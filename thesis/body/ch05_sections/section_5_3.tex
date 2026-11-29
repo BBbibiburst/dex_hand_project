@@ -2,12 +2,12 @@
 \section{GMM统计先验引导的仿真触觉伪配对构建}
 \label{sec:ch05_gmm_pseudopairs}
 
-真实触觉的响应聚集位置、扩散范围及多峰模式，为仿真探针的接触构造提供统计指导。为利用这些信息，本文以真实训练数据建立高斯混合模型（Gaussian Mixture Model，GMM）统计先验，引导球形探针在仿真手部形成接触，再经原有传感器读取与处理获得触觉输出。图\ref{fig:ch05_gmm_physical_pipeline}给出构建过程。这种构造将统计目标转为可执行的探针条件，为后续潜变量映射提供伪配对监督。
+真实触觉的响应聚集位置、扩散范围及多峰模式，为仿真探针的接触构造提供统计指导。为利用这些信息，本文以真实训练数据建立高斯混合模型（Gaussian Mixture Model，GMM）统计先验，引导球形探针在仿真手部形成接触，再经原有传感器读取与处理获得触觉输出。图\ref{fig:ch05_gmm_physical_pipeline}给出构建过程。这种构造将统计目标转为可执行的探针条件，为后续潜变量映射提供伪配对监督。图中展示指定Paired Train窗口的Real侧响应、相应Patch的冻结统计先验及独立字典位置的加载记录；它们用于说明各环节的数据形式，不将独立字典示例冒充该窗口已选定的匹配。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_gmm_physical_pipeline.pdf}
-  \caption{GMM统计先验引导仿真接触与伪配对构建流程}
+  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/gmm_prior_dictionary_evidence.pdf}
+  \caption{Real训练侧响应、冻结GMM与独立探针字典记录的统计构造依据}
  \label{fig:ch05_gmm_physical_pipeline}
 \end{figure}
 
@@ -54,8 +54,8 @@ GMM按Patch建模。各Taxel行列索引映射至$[-0.5,0.5]^2$网格，以训�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_gmm_candidate_selection.pdf}
-  \caption{软分量分解、候选压缩与单一伪配对选择示意}
+  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/gmm_candidate_recorded_selection.pdf}
+  \caption{保存训练目标的分量压缩、探针条件调整及三次候选评分}
  \label{fig:ch05_gmm_candidate_selection}
 \end{figure}
 
@@ -67,7 +67,7 @@ GMM按Patch建模。各Taxel行列索引映射至$[-0.5,0.5]^2$网格，以训�
 \end{equation}
 其中，$s_a$为逐帧Patch响应比例余弦相似度的四帧均值，零响应帧也计入。$d_a$在Real主响应Patch双方活跃帧上，比较Sim质心与Real质心加GMM混合均值的锚点；无双方活跃帧时，排序中该项取1且不允许登记。该锚点未改变责任度求值坐标，未消除原点不一致，仍为索引启发式参照。混合均值按冻结权重$\pi_{pk}$计算，而非按$m_{pk}$计算；混合协方差同时包含分量协方差与分量间均值差异。$e_a$是Sim协方差与该混合协方差之差的Frobenius范数的四帧均值，零Sim帧协方差按0计入，未除以目标协方差范数。响应比例及质心、协方差计算中的响应总量分母设$10^{-12}$下限，这不构成误差的相对归一化。仅当所选结果非零、$s_a\ge0.8$、$d_a\le0.2$、$e_a\le0.1$且不重复时登记。argmin包含未通过候选，故即使出现通过者，最终最小代价者仍可能不达门槛而被拒收。该选择限定于已执行集合，所用距离均为索引空间统计量。目标按元数据预定顺序处理，域分类器不参与候选评分。来源、探针条件和匹配记录随Episode保存，未通过候选的评分也予以保留；窗口去重用于排除数值重复，物理初态独立性则另作来源检查。
 
-图\ref{fig:ch05_gmm_candidate_selection}中的两次压缩具有不同影响：Top-5可能丢弃较弱的响应分量，单一最佳候选则将多种可能的物理条件压缩为一个监督目标。既有数据包含1200个训练窗口和240个验证窗口，均为$4\times712$，但1440窗不等于1440个独立Root。Real与Sim物理Taxel对应尚未认证，统计准入也不保证Natural Sim输入被充分覆盖。后续Translator只使用选定窗口的对应关系，未完整保留分量责任度和候选多解概率。保留这些信息用于软监督是一种后续方向，其收益仍待验证。
+图\ref{fig:ch05_gmm_candidate_selection}采用一个保存训练目标的分量与三次实际执行评分，展示最小代价选择及拒收结果。图\ref{fig:ch05_gmm_candidate_selection}中的两次压缩具有不同影响：Top-5可能丢弃较弱的响应分量，单一最佳候选则将多种可能的物理条件压缩为一个监督目标。既有数据包含1200个训练窗口和240个验证窗口，均为$4\times712$，但1440窗不等于1440个独立Root。Real与Sim物理Taxel对应尚未认证，统计准入也不保证Natural Sim输入被充分覆盖。后续Translator只使用选定窗口的对应关系，未完整保留分量责任度和候选多解概率。保留这些信息用于软监督是一种后续方向，其收益仍待验证。
 
 算法\ref{alg:gmm_pseudo_pair}归纳统计目标到物理候选的实际选择过程。候选循环的提前停止与最终准入分开执行，不保证找到一个通过者后一定登记。
 \begin{algorithm}[H]

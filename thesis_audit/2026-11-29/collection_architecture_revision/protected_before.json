@@ -1,0 +1,22 @@
+{
+  "thesis/thesis.tex": "c3744242dfa7d74b7691ecd15e6e911adcfd909026617b9666211fda309f7c24",
+  "thesis/reference.bib": "b4fe4f81a6a097eaa5c025dc5fcfc660966b9bfd427f259214a4999f60378805",
+  "thesis/body/ch05_sections/section_5_5.tex": "c8f85fbfc2a9bb60cf3401219d0912289f86c5d95c020d3bac50735ead5ac486",
+  "thesis/body/ch05_sections/section_5_4.tex": "78773e065b65399e190aca34b93cdc37dfedb80c12dcae737ae9e3a436e686f3",
+  "thesis/body/ch05_sections/section_5_6.tex": "819f2e2917f878e339407a237478f4ae961a81218edd70ed47027889391aef03",
+  "thesis/body/ch05_sections/section_5_3.tex": "fe161fc0cb3f391824aa38316afc6bd3c0f08e2b06d65c56d3243513446e57c2",
+  "thesis/body/ch05_sections/section_5_1.tex": "35921eb08accae51ddbe374f796bfef63d7ca0b503e2f638ba1c09901f198b24",
+  "thesis/body/ch05_sections/section_5_2.tex": "aa815118dd27a06c6b64f1c51c45277a55d102a6f0ab1e54fdae565253e5ae9b",
+  "thesis/body/ch06_sections/section_6_3_multi_round_adversarial.tex": "944ecda0d952f24ad917d52e2ac59d6b7722cc452c7f09022b238da1c8d5265d",
+  "thesis/body/ch06_sections/section_6_4_multiview_residual_refiner.tex": "33c8b22460553790f9ae1577f177b898ec9ad108254e179f561a592606f663c2",
+  "thesis/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex": "a9d4891fa435b7b84cd0e7074af4b3a25e08483eb0f40bd92a2e67b7f2cc815b",
+  "thesis/body/ch06_sections/section_6_1_shared_vector_field.tex": "68b634df2e1fd7fe986abfb25db357a9c89a26bf834dc814d065600620c6d980",
+  "thesis/body/ch06_sections/section_6_2_discriminator_gradient.tex": "9e6e8a77784a48a1b50fe881ce0f492734e826eac0018a2413c01d1defa0bdc6",
+  "thesis/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex": "b9d7c84922c837092948e545cefc8f00ec937b97664c1f9b2d693727c82f812f",
+  "thesis/body/ch07_sections/section_7_1_research_work_summary.tex": "9d9cd52d26b682e843df371d2322dbf21d64a5d8a2436942114c7cc25883fa54",
+  "thesis/body/ch07_sections/section_7_2_main_research_conclusions.tex": "281426c4798f7acf7e6adbb3a419ec0fe428efdd469b5e8afddb3010123da8e8",
+  "thesis/body/ch07_sections/section_7_3_limitations_and_future_work.tex": "e33dd48af16693d308227dc5a39cc190c23bca5eb99d5d2fafd2a0ee04f670f7",
+  "thesis/hithesisbook.cls": "1e3ffaf52eec64e424d741fe459b50dc65baa893157cd1beb74b55004e7adcd1",
+  "thesis/hithesis.sty": "ebe9a24873a8c132f70274e1b153c487ea2ebb82a708bb776d5b60e3530a875e",
+  "thesis/wiseref.sty": "10c1be20c0c28fca6c66200f91cb885a15c7597639ca4d7192d7031632909d2f"
+}

@@ -1,0 +1,10 @@
+{
+  "compiled_from_extracted_zip": true,
+  "pages": 113,
+  "main_pdf_pages": 113,
+  "zip_vs_extracted_mismatches": [],
+  "xelatex_success_outputs": 4,
+  "driver_exit": 143,
+  "post_checks_completed_separately": true,
+  "limitation": "驱动进程在完成TeX输出后、写总结JSON前终止，后置文件、页数、日志与源码包内容核对已单独完成；不声称驱动正常退出。"
+}

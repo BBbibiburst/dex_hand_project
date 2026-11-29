@@ -1,0 +1,30 @@
+{
+  "files": {
+    "outputs/tactile_p43_c2_spherical_indenter_2026-11-16/sensor_metadata.json": "46f97cd35ba2bc6a85785fd6541b3641edf384e4efd4409406410eb205349506",
+    "outputs/tactile_gmm_dual_vae_2026-11-16/gmm_parameters.npz": "155ab1d480dbbaff6a7a5d25e5064071de8b0bf0dac6c51990eae594f50ce3da",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/paired_train.npz": "c4a156a2a08343a2a6f3c9a130e44dab7192436d39ea011a29068cc59c9bae25",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/dictionary_responses.npz": "d049011662123286e9082a6bcf9d1849f928db0ca063e0983a41c481f5af953b",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/dictionary_manifest.csv": "6c5d79edceacaf21ef1aff79d89210985aa007352144b5d911616ac85698992b",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/inverse_attempts.csv": "d2fb01b401acf3ff8bb5b6c4267a3cfa3b9d55e2450a1e804073b7dc06ad66eb",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/inverse_gmm_train_000.json": "c86a2b13c3769d36854906b1bd37ae9a5ef31b80dbae1fdc559d41f3db8ae713",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/models.py": "e90dd0cd08f250d85ce5c89df16f1b760ab915fae41d81a934c251cbe4e694f0",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/matching.py": "a23870860ade9568ce887d5d259a07771da70ea1f1f8b4b3b070905388d5c096",
+    "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/inverse.py": "217a1aaa86588a873446733e8a789c1a4d5082ab7315ee5349bb9e92b939e565",
+    "outputs/tactile_p43_c11_latent_support_audit_2026-11-17/probe_metrics.csv": "cda446cf2f42032a0eef262fe998305d70eae99cb666bce0819924d12068aec5",
+    "outputs/tactile_c13_frozen_c0_validation_2026-11-18/metrics.csv": "7ab17c8bfc8485801042906411cbe7589ef25943dee9cf484fcdb67974347954",
+    "outputs/tactile_c27_c3_route_improvement_2026-11-18/metrics.csv": "68d935242c7eb542354951a77b3e99353c7b0103c1fff234d7d393989559dde9"
+  },
+  "role": "Train windows + dictionary records and existing Validation scalar CSVs only",
+  "no_neural_forward_or_model_loading": true,
+  "no_training_simulation_C0": true,
+  "gmm_example_patch": 12,
+  "gmm_components": 3,
+  "paired_train_example": 0,
+  "dictionary_example_is_independent_not_matched_pair": true,
+  "candidate_example": "train_000; all three fail, no false successful registration",
+  "C0_pass_counts": [
+    1,
+    1,
+    2
+  ]
+}

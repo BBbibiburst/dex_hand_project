@@ -1,0 +1,18 @@
+--- before/ch03_grasp_demonstrations.tex
++++ after/ch03_grasp_demonstrations.tex
+@@ -38,12 +38,12 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/grasp_evidence_pipeline.pdf}
+-  \caption{Sugar Box同物体案例的候选几何、执行反馈与示教构建证据}
++  \includegraphics[width=0.97\textwidth]{figures/grasp_cases_20261129/four_grasp_cases.pdf}
++  \caption{四个保存抓取案例的手物几何、候选接触点与末端接近路径重建}
+  \label{fig:ch03_overall_pipeline}
+ \end{figure}
+ 
+-图\ref{fig:ch03_overall_pipeline}以Sugar Box贯穿候选几何与执行反馈：物体表面和保存的接触候选为几何评价提供输入，进化档案补充物理反馈，腕姿扩展与IK筛选再连接机械臂目标，连续命令进入实际执行与Strict回放。各画面保留原始记录身份，用于说明同一物体上的各环节，而非将不同候选拼成同一条优化轨迹。机器人约束筛选将对象相对目标转换为世界坐标下的机械臂末端目标，轨迹执行再连接接近、闭合、保持和后续操作。只有经过执行，才能获得状态、接触和物体运动等反馈；Strict质量验收进一步检查尾段稳定性。Lift提供抓持和抬升的基本案例，搬移与堆叠可在抓持前缀上构造任务后缀，推动和装配则需要额外的接触或姿态控制。五类任务共享示教数据合同，但不共享完全相同的物理执行逻辑。本章重点讨论示教如何形成，记录关联、数据转换与全量质量审计留在第四章。
++图\ref{fig:ch03_overall_pipeline}展示Sugar Box、Tomato Soup Can、Mustard Bottle和Apple四条保存记录。上排将保持阶段末帧的手部网格、物体几何与候选接触点放入同一物体坐标系，并由接近阶段的保存关节状态重建末端路径；下排给出对应物体的归一化形状、静态资产渲染和历史执行状态。手部几何采用同一归档机器人模型重建，候选点与执行结果分别取自各自记录，接近路径不另作无碰撞认证。三个成功案例与一个失败案例并列，用于观察手物构型与任务结果的关系；几何接触点的存在本身不构成抓持成功判据。机器人约束筛选将对象相对目标转换为世界坐标下的机械臂末端目标，轨迹执行再连接接近、闭合、保持和后续操作。只有经过执行，才能获得状态、接触和物体运动等反馈；Strict质量验收进一步检查尾段稳定性。Lift提供抓持和抬升的基本案例，搬移与堆叠可在抓持前缀上构造任务后缀，推动和装配则需要额外的接触或姿态控制。五类任务共享示教数据合同，但不共享完全相同的物理执行逻辑。本章重点讨论示教如何形成，记录关联、数据转换与全量质量审计留在第四章。
+ 
+ \section{多来源抓取候选生成}
+ \label{sec:grasp_candidate_generation}

@@ -1,0 +1,702 @@
+[
+  {
+    "object_id": "gso:Kong_Puppy_Teething_Rubber_Small_Pink",
+    "registered": 0.8978188916750292,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008278201721029776,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:JarroDophilusFOS_Value_Size",
+    "registered": 0.8872314503654404,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008239462242196849,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Twinlab_Premium_Creatine_Fuel_Powder",
+    "registered": 0.8849668117245353,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008596262248475872,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Jarrow_Formulas_Glucosamine_Hci_Mega_1000_100_ct",
+    "registered": 0.8849158297728067,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008631519507074858,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Saccharomyces_Boulardii_MOS_Value_Size",
+    "registered": 0.8838294065240416,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008903498310747993,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Blackcurrant_Lutein",
+    "registered": 0.8827648160235744,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0087686895045761,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Borage_GLA240Gamma_Tocopherol",
+    "registered": 0.882667247057046,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00884275431515169,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:STACKING_RING",
+    "registered": 0.8785118442795984,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007202062760868988,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:JBL_Charge_Speaker_portable_wireless_wired_Green",
+    "registered": 0.8785087354131679,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00787670273301877,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:005_tomato_soup_can",
+    "registered": 0.8717354938887089,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009336666435103003,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold",
+    "registered": 0.8575613152187996,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006640173033768515,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Weston_No_22_Cajun_Jerky_Tonic_12_fl_oz_nLj64ZnGwDh",
+    "registered": 0.8555400376827795,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0058096964164451315,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Perricone_MD_No_Mascara_Mascara",
+    "registered": 0.8504713840424684,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007382604692122596,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Black_Elderberry_Syrup_54_oz_Gaia_Herbs",
+    "registered": 0.8490251641736521,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007838963303037239,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original",
+    "registered": 0.8424230636612325,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006642302952952872,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:HeavyDuty_Flashlight",
+    "registered": 0.8399729287884616,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005642044891130404,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:010_potted_meat_can",
+    "registered": 0.8367299847415,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008574927430728518,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:006_mustard_bottle",
+    "registered": 0.8210272261092638,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005655035611420445,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:007_tuna_fish_can",
+    "registered": 0.8164279172747128,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006887319599461206,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+    "registered": 0.8004387691620505,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007608146660895487,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:013_apple",
+    "registered": 0.8905178532949543,
+    "old_formula_abs_error": 0.010953215681530848,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "gso:Cole_Hardware_School_Bell_Solid_Brass_38",
+    "registered": 0.7906125912904515,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005704631054379239,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle",
+    "registered": 0.7846418880328371,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004764267115443088,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz",
+    "registered": 0.7027968612579767,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006478431077239999,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:072-d_toy_airplane",
+    "registered": 0.6942555784879925,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005088994801868196,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Snack_Catcher_Snack_Dispenser",
+    "registered": 0.6623221056305046,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006488954906581301,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Olive_Kids_Paisley_Pencil_Case",
+    "registered": 0.6250396807048735,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00604459725492279,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:061_foam_brick",
+    "registered": 0.8530157039959921,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010178029592025628,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:073-b_lego_duplo",
+    "registered": 0.8436607758734164,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010372263667026038,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:073-f_lego_duplo",
+    "registered": 0.8349234248175853,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010337787934383114,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:009_gelatin_box",
+    "registered": 0.7930802931716767,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005524924123160857,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:008_pudding_box",
+    "registered": 0.7855507234085566,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007346832195448183,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:077_rubiks_cube",
+    "registered": 0.7706926842063268,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009263967316576083,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:004_sugar_box",
+    "registered": 0.7701827754182524,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004012839755939912,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:ReadytoUse_Rolled_Fondant_Pure_White_24_oz_box",
+    "registered": 0.7460645791544575,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004768058477420789,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nestl_Crunch_Girl_Scouts_Cookie_Flavors_Caramel_Coconut_78_oz_box",
+    "registered": 0.5538803333916179,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004388121602467487,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Threshold_Ramekin_White_Porcelain",
+    "registered": 0.8379472953809333,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006979942042771858,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:065-a_cups",
+    "registered": 0.8247829270693147,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.01016470438610273,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup",
+    "registered": 0.8139661135065547,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005962988338315212,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Cole_Hardware_Bowl_Scirocco_YellowBlue",
+    "registered": 0.7277145953148266,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004441090001996106,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nestl_Skinny_Cow_Heavenly_Crisp_Candy_Bar_Chocolate_Raspberry_6_pack_462_oz_total",
+    "registered": 0.784124004563316,
+    "old_formula_abs_error": 0.006091677261410577,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "gso:Crayola_Bonus_64_Crayons",
+    "registered": 0.7797777154162076,
+    "old_formula_abs_error": 0.005204362092204873,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "ycb:014_lemon",
+    "registered": 0.9019601633395957,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00933004382157221,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:017_orange",
+    "registered": 0.8963933605384896,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009928811008950822,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:018_plum",
+    "registered": 0.8889638687250628,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.01032553363295341,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:015_peach",
+    "registered": 0.8878570478787995,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010610202879805741,
+    "matched": "old"
+  },
+  {
+    "object_id": "egad:F2",
+    "registered": 0.8477529308659109,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009205745602470339,
+    "matched": "old"
+  },
+  {
+    "object_id": "egad:E0",
+    "registered": 0.8412166678319069,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009489220476950666,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Crayola_Crayons_Washable_24_crayons",
+    "registered": 0.7609035424402325,
+    "old_formula_abs_error": 0.0069417495574465304,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "egad:G0",
+    "registered": 0.8317987704838333,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005929726203583119,
+    "matched": "old"
+  },
+  {
+    "object_id": "egad:F6",
+    "registered": 0.828892145037038,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0068628573699992534,
+    "matched": "old"
+  },
+  {
+    "object_id": "egad:C1",
+    "registered": 0.771352617650181,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007879163447931603,
+    "matched": "old"
+  },
+  {
+    "object_id": "ycb:055_baseball",
+    "registered": 0.9038048877216429,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009487344839476552,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nikon_1_AW1_w11275mm_Lens_Silver",
+    "registered": 0.8779031981765166,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010273439180345845,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Mastic_Gum",
+    "registered": 0.8708439246025802,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00995403714531451,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Android_Figure_Chrome",
+    "registered": 0.8635306973992183,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0076273896375188555,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Android_Figure_Panda",
+    "registered": 0.8624528134251657,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007964692394168083,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:YumYum_D3_Liquid",
+    "registered": 0.8579843914854418,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008366175008304388,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Perricone_MD_Face_Finishing_Moisturizer",
+    "registered": 0.856447769636314,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010459626243969011,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:PINEAPPLE_MARACA_6_PCSSET",
+    "registered": 0.8557442625077428,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009040549464413794,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Kotex_U_Barely_There_Liners_Thin_60_count",
+    "registered": 0.8535789792621722,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009186758255235516,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Perricoen_MD_No_Concealer_Concealer",
+    "registered": 0.8506858479334037,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008952740569731166,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:PEEKABOO_ROLLER",
+    "registered": 0.8500682454495501,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010292332436921514,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Thomas_Friends_Wooden_Railway_Porter_5JzRhMm3a9o",
+    "registered": 0.8445083784680166,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008118739205487335,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:WHALE_WHISTLE_6PCS_SET",
+    "registered": 0.8428941814624922,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009038518946209106,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Great_Dinos_Triceratops_Toy",
+    "registered": 0.8417196636757992,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00955145111652056,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nescafe_Momento_Mocha_Specialty_Coffee_Mix_8_ct",
+    "registered": 0.8413804731930007,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007836959474583183,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:3D_Dollhouse_Refrigerator",
+    "registered": 0.8393314095206668,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008185922165111714,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Office_Depot_Canon_CL_41_Remanufactured_Ink_Cartridge_TriColor",
+    "registered": 0.833412429310157,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007348414326689645,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Office_Depot_HP_950XL_Ink_Cartridge_Black_CN045AN",
+    "registered": 0.8309999059128426,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007650647218768736,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:COAST_GUARD_BOAT",
+    "registered": 0.8299372061558965,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.012630609929108472,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Ecoforms_Plant_Container_B4_Har",
+    "registered": 0.5976302319867526,
+    "old_formula_abs_error": 0.008254441885266695,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "gso:SCHOOL_BUS",
+    "registered": 0.8243893907456676,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008382941239019503,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Phillips_Stool_Softener_Liquid_Gels_30_liquid_gels",
+    "registered": 0.8205257359719709,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008322975828786494,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Fujifilm_instax_SHARE_SP1_10_photos",
+    "registered": 0.8103586638019826,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006391623032284799,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Crosley_Alarm_Clock_Vintage_Metal",
+    "registered": 0.7899448474078072,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007433988800369051,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:LACING_SHEEP",
+    "registered": 0.6987837145419946,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00821665836710328,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Ecoforms_Plant_Pot_GP9AAvocado",
+    "registered": 0.5971197303968738,
+    "old_formula_abs_error": 0.0056841382725584255,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "ycb:054_softball",
+    "registered": 0.5971605524353011,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.005451484275354246,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nestle_Skinny_Cow_Dreamy_Clusters_Candy_Dark_Chocolate_6_pack_1_oz_pouches",
+    "registered": 0.5940271219866256,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004312302091036502,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Shurtape_Gaffers_Tape_Silver_2_x_60_yd",
+    "registered": 0.5818763707019607,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0037963454044752654,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Reebok_RETRO_RUSH_2V",
+    "registered": 0.5415525253718056,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006916790439871701,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:3D_Dollhouse_Sink",
+    "registered": 0.5245888948634537,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.010674809366583493,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Philips_EcoVantage_43_W_Light_Bulbs_Natural_Light_2_pack",
+    "registered": 0.5206173512994141,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.004376353187533599,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nintendo_Yoshi_Action_Figure",
+    "registered": 0.8364322389609158,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009942065958614243,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Thomas_Friends_Wooden_Railway_Talking_Thomas_z7yi7UFHJRj",
+    "registered": 0.8215251538498591,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009635582991561198,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Threshold_Bamboo_Ceramic_Soap_Dish",
+    "registered": 0.8170991607444889,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006606478508201841,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Shurtape_Tape_Purple_CP28",
+    "registered": 0.8131426827682394,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006024638240740177,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Just_For_Men_Mustache_Beard_Brushin_Hair_Color_Gel_MediumDark_Brown_M40",
+    "registered": 0.8107413590830483,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006211595902070766,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Squirtin_Barnyard_Friends_4pk",
+    "registered": 0.8077037558151878,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.008976718786386728,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Nintendo_Mario_Action_Figure",
+    "registered": 0.8054347857732472,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.00962672314760471,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Toysmith_Windem_Up_Flippin_Animals_Dog",
+    "registered": 0.8040212450977477,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.011770080403598948,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+    "registered": 0.8002785251099511,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.009982348911099503,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Xyli_Pure_Xylitol",
+    "registered": 0.510081569934518,
+    "old_formula_abs_error": 0.006171885444068215,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "gso:Just_For_Men_Mustache_Beard_Brushin_Hair_Color_Gel_Kit_Jet_Black_M60",
+    "registered": 0.79448957522039,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.006359299451682565,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Arm_Hammer_Diaper_Pail_Refills_12_Pack_MFWkmoweejt",
+    "registered": 0.47974288721788155,
+    "old_formula_abs_error": 0.005410745987547649,
+    "new_formula_abs_error": 0.0,
+    "matched": "new"
+  },
+  {
+    "object_id": "gso:Playmates_nickelodeon_teenage_mutant_ninja_turtles_shredder",
+    "registered": 0.7886299160508438,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0064965929739351225,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Playmates_Industrial_CoSplinter_Teenage_Mutant_Ninja_Turtle_Action_Figure",
+    "registered": 0.7859566549522243,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.011694301802607554,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:BABY_CAR",
+    "registered": 0.7846411933368298,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.007154078526056429,
+    "matched": "old"
+  },
+  {
+    "object_id": "gso:Schleich_African_Black_Rhino",
+    "registered": 0.7819905485931398,
+    "old_formula_abs_error": 0.0,
+    "new_formula_abs_error": 0.0068822195746250925,
+    "matched": "old"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "duplicate_labels": [],
+  "unresolved_refs": [],
+  "missing_bibkeys": [],
+  "serious_log_lines": [],
+  "old_bib_retained": true,
+  "chapter_5_numbered_math_unchanged": {
+    "thesis/body/ch05_sections/section_5_5.tex": true,
+    "thesis/body/ch05_sections/section_5_4.tex": true,
+    "thesis/body/ch05_sections/section_5_6.tex": true,
+    "thesis/body/ch05_sections/section_5_3.tex": true
+  }
+}

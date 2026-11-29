@@ -1,0 +1,13 @@
+{
+  "body_change_is_layout_wording_only": true,
+  "same_printed_width_height_reduction_fraction": 0.353675411555584,
+  "paper_pages": 115,
+  "figure_pdf_pages": [
+    43
+  ],
+  "serious_log_lines": [],
+  "pdf_matches_build": true,
+  "body_sha256": "6e057132e5c3fb1ea2611596ec5d4e1f1347f2593b7a3fc2c69466fa5b1e2f19",
+  "pdf_sha256": "bb6a8fca1e3b93f5d1af46c29407e4d1b7eeb8500c0f2d0e3c785bcb191b606f",
+  "figure_sha256": "3a8cfc1029300dec88b1f7d6c69f1bee0cb4bcc1398648f5fd7b02af4a6c4d14"
+}

@@ -1,0 +1,172 @@
+--- before/thesis/body/ch03_grasp_demonstrations.tex
++++ after/thesis/body/ch03_grasp_demonstrations.tex
+@@ -7,6 +7,26 @@
+ \label{sec:grasp_task_pipeline}
+ 
+ 第二章建立了机器人执行与触觉观测的仿真基础，但具有可控模型并不意味着能够直接生成有效操作轨迹。面对不同形状和摆放状态的物体，系统既要寻找手部可形成接触的构型，也要使该构型满足机械臂运动约束，并在实际动力学推进后保持物体。因此，本章从候选生成、机器人约束筛选、轨迹执行和质量验收四个层次展开：先寻找可抓取构型，再检验机械臂能否到达、操作能否执行以及所得轨迹是否满足示教要求。
++
++为使候选搜索覆盖不同接触形状，物体首先从公开模型库中筛选，而非仅使用少量手工建模物体。本文使用的资产来自Google Scanned Objects（GSO）、Yale--CMU--Berkeley（YCB）物体集和Evolved Grasping Analysis Dataset（EGAD）。GSO与YCB提供日常物品扫描模型，EGAD补充具有不同几何复杂度的生成形状\cite{downs2022gso,calli2015ycb,morrison2020egad}。资产目录统一保存来源标识、网格路径和单位换算关系，候选名单保留原始数据集前缀，以便将几何评价、执行结果与数据来源连接起来。当前百物体名单包含75个GSO、20个YCB及5个EGAD模型，图\ref{fig:ch03_object_catalog}给出按该名单顺序绘制的形状总览；为比较轮廓，各模型单独归一化显示，图中大小不表示实际尺寸。
++
++\begin{figure}[p]
++ \centering
++ \includegraphics[width=0.98\textwidth,height=0.86\textheight,keepaspectratio]{figures/ch05_revision_20261129/object_catalog_current_100.pdf}
++ \caption{来自公开物体库的当前百物体候选名单：编号按配置顺序，G、Y、E分别标记GSO、YCB与EGAD}
++ \label{fig:ch03_object_catalog}
++\end{figure}
++
++筛选面向六驱动欠驱动手的包络抓持能力。程序先将网格转换到米制单位，在凸包表面采样并建立主轴坐标，以三个方向的跨度描述尺寸和细长程度。设排序后的跨度为$d_1\le d_2\le d_3$，有效抓持跨度取$\sqrt{d_1d_2}$，长宽比取$d_3/d_1$；前者反映手指需要包覆的横向尺度，后者用于限制过度细长的对象。几何门槛包括抓持跨度25--100~mm、最小跨度至少18~mm、最大跨度不超过240~mm及长宽比不超过5；尺寸适配分数在35--80~mm区间取较高值。形状规则性结合凸包球形度与长宽比适配，包络适合度综合尺寸、两横向跨度的均衡性和凸度，旋转对称性则根据主轴半周旋转后的近邻误差估计。上述量用于提前排除明显不适合当前手型的几何，而实际抓持仍由后续执行评价。
++
++候选按几何先验评分排序，并结合圆柱、盒状、容器、球状、规则和边界形状等粗类别配额组织，近似尺寸与形状的对象共享量化分组，以限制重复扫描模型占据过多名额。历史评分对形状、包络适合度、尺寸和对称性的权重分别为0.25、0.25、0.30和0.20；后续实现将其调整为0.26、0.26、0.30和0.18。当前配置保留原名单92项并替换8项，各自登记分数与相应权重一致，因此属于版本化修订名单，而非一次重新排序的统一基准。替换后类别数量也随之变化，且一项替换物体登记分数约为0.47974，低于配置声明的0.5门槛，该例外保留在来源清单中。图\ref{fig:ch03_object_selection_stats}显示实际来源、跨度和登记分数；几何评分为抓取生成分配搜索对象，后续机器人约束与物理执行决定哪些对象能够形成示教。
++
++\begin{figure}[htbp]
++ \centering
++ \includegraphics[width=0.98\textwidth]{figures/ch05_revision_20261129/object_selection_statistics.pdf}
++ \caption{百物体候选集的公开来源、抓持跨度及不同版本登记评分}
++ \label{fig:ch03_object_selection_stats}
++\end{figure}
+ 
+ 抓取输入包括物体标识、表面采样及法向、初始位姿与任务条件。候选以物体坐标系下的手部平移、旋转和六维驱动比例表示，可记为
+ \begin{equation}
+--- before/thesis/body/ch04_multimodal_data.tex
++++ after/thesis/body/ch04_multimodal_data.tex
+@@ -194,7 +194,40 @@
+ \section{数据集统计与质量验证}
+ \label{sec:dataset_quality_validation}
+ 
+-本节以明确的数据范围检验上述合同和审查机制。材料核验直接读取三组LeRobot目录的全部选定数值Parquet行，以及十一条指定源NPZ，后者包括五条旧在线记录、五个v4开发包和一个Sink精度对照源。数字均绑定对应目录与版本，不以历史summary替代当前读取结果。对于视频解码、物理回放或真实触觉原始全库，本轮没有重新执行相应验证，其已有合同和成绩分别标明来源层级。
++面向合作项目的多任务示教需求，平台以累计1000小时仿真轨迹作为阶段性采集目标，将抬升、搬移放置、堆叠、推动和装配分别配置为200小时，并设置物体资产覆盖要求。该目标将前三章的机器人模型、候选生成和任务执行转化为可持续生产需求：调度器既要补足任务时长，也需记录样本来源和任务分布。时长采用轨迹的累计仿真时间，区别于程序运行的墙钟时间；对于允许计入合法失败的版本，成功与失败时长分别保存，再按登记规则汇总。1000小时是待完成目标，本节报告现有可核对的生产进展。
++
++2026年11月24日重新接入存储盘时，读取的主批次汇总更新时间为11月18日。该历史记录登记107773个Episode，可计入时长745.138569小时，其中成功轨迹736.429722小时，符合规则的失败轨迹8.708847小时。直接枚举的Episode目录数量与登记总数相符，形成了超过十万条执行记录的数据资产；统计检查与故障记录仍按第四节的分层要求分别审查。表\ref{tab:ch04_production_progress}与图\ref{fig:ch04_collection_progress}按五个任务展开这一规模，既显示平台持续生产的实际成果，也显示后续采集的重点。
++
++\begin{table}[htbp]
++ \centering\small
++ \caption{主生产批次的历史登记规模与采集目标（汇总更新于2026年11月18日）}
++ \label{tab:ch04_production_progress}
++ \begin{tabular}{lrrrrr}
++ \hline
++ 任务 & Episode数 & 成功/h & 合法失败/h & 可计入/h & 目标/h\\
++ \hline
++ 抬升 & 20783 & 111.38 & 0.35 & 111.74 & 200\\
++ 搬移放置 & 22799 & 199.26 & 0.81 & 200.08 & 200\\
++ 堆叠 & 37377 & 196.20 & 3.86 & 200.06 & 200\\
++ 推动 & 23201 & 197.45 & 2.60 & 200.05 & 200\\
++ 装配 & 3613 & 32.14 & 1.08 & 33.22 & 200\\
++ \hline
++ 合计 & 107773 & 736.43 & 8.71 & 745.14 & 1000\\
++ \hline
++ \end{tabular}
++ \par\smallskip\footnotesize 分项独立四舍五入，合计按未舍入值计算；成功与失败分项不再与可计入时长相加。
++\end{table}
++
++\begin{figure}[htbp]
++ \centering
++ \includegraphics[width=0.94\textwidth]{figures/ch05_revision_20261129/collection_target_progress.pdf}
++ \caption{五任务历史可计入时长及200小时目标：成功与合法失败分别堆叠显示}
++ \label{fig:ch04_collection_progress}
++\end{figure}
++
++该时点搬移放置、堆叠和推动的可计入时长已达到各自200小时，抬升与装配仍有较大缺口。各任务登记asset数量依次为63、85、41、80和1，说明总体规模与对象覆盖并不均衡，尤其装配数据集中于单一登记资产。全局登记asset为101，这是该批次资产标识的统计结果，与百物体候选名单、独立Root及各任务覆盖分别解释。上述数字是已保存汇总与目录核对结果，不是本轮对服务器实时数据库的查询，也不是全部数组、视频和回放的全量复验。后续采集应同时考虑任务缺口、对象分布和质量准入；这批合作采集产物与第五章固定Real、Natural Sim及Paired数据合同分别统计。
++
++下面以明确的数据范围检验上述合同和审查机制。材料核验直接读取三组LeRobot目录的全部选定数值Parquet行，以及十一条指定源NPZ，后者包括五条旧在线记录、五个v4开发包和一个Sink精度对照源。数字均绑定对应目录与版本，不以历史summary替代当前读取结果。对于视频解码、物理回放或真实触觉原始全库，本轮没有重新执行相应验证，其已有合同和成绩分别标明来源层级。
+ 
+ 三组LeRobot库存见表\ref{tab:ch04_lerobot_inventory}。实际episode\_index数量和Parquet行数与info中的Episode、Frame声明一致，state、action和tactile分别符合39、13、712维，所读数值finite，触觉非负。这个结果说明指定数值文件可按所声明结构读取，但不证明早期版本的动作语义和时序正确。两个旧目录仍保留其历史合同问题，不能因为当前程序已经修复，就把旧数据和模型性能重新解释为合规基线。
+ 
+--- before/thesis/body/ch05_sections/section_5_5.tex
++++ after/thesis/body/ch05_sections/section_5_5.tex
+@@ -28,8 +28,8 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_translator_paths.pdf}
+-  \caption{伪配对监督训练与自由推理的数据流}
++  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/translator_gradient_training_deployment.pdf}
++  \caption{Translator的伪配对训练、冻结Decoder梯度路径与自由读出}
+  \label{fig:ch05_translator_paths}
+ \end{figure}
+ 
+--- before/thesis/body/ch05_sections/section_5_4.tex
++++ after/thesis/body/ch05_sections/section_5_4.tex
+@@ -6,8 +6,8 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_dual_vae.pdf}
+-  \caption{双域VAE独立表示学习与条件解码结构}
++  \includegraphics[width=0.98\textwidth,height=0.83\textheight,keepaspectratio]{figures/ch05_revision_20261129/dual_vae_temporal_conditional.pdf}
++  \caption{双域独立表示、时序Encoder及Mask条件Gamma Decoder的内部结构}
+  \label{fig:ch05_dual_vae}
+ \end{figure}
+ 
+--- before/thesis/body/ch05_sections/section_5_6.tex
++++ after/thesis/body/ch05_sections/section_5_6.tex
+@@ -6,8 +6,8 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_c0_validation_protocol.pdf}
+-  \caption{迁移前冻结C0的Validation评价协议}
++  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/frozen_validation_protocol_and_instances.pdf}
++  \caption{原冻结Validation协议及三个迁移版本的逐实例AUC与联合判定}
+  \label{fig:ch05_c0_validation_protocol}
+ \end{figure}
+ 
+--- before/thesis/body/ch05_sections/section_5_3.tex
++++ after/thesis/body/ch05_sections/section_5_3.tex
+@@ -2,12 +2,12 @@
+ \section{GMM统计先验引导的仿真触觉伪配对构建}
+ \label{sec:ch05_gmm_pseudopairs}
+ 
+-真实触觉的响应聚集位置、扩散范围及多峰模式，为仿真探针的接触构造提供统计指导。为利用这些信息，本文以真实训练数据建立高斯混合模型（Gaussian Mixture Model，GMM）统计先验，引导球形探针在仿真手部形成接触，再经原有传感器读取与处理获得触觉输出。图\ref{fig:ch05_gmm_physical_pipeline}给出构建过程。这种构造将统计目标转为可执行的探针条件，为后续潜变量映射提供伪配对监督。
++真实触觉的响应聚集位置、扩散范围及多峰模式，为仿真探针的接触构造提供统计指导。为利用这些信息，本文以真实训练数据建立高斯混合模型（Gaussian Mixture Model，GMM）统计先验，引导球形探针在仿真手部形成接触，再经原有传感器读取与处理获得触觉输出。图\ref{fig:ch05_gmm_physical_pipeline}给出构建过程。这种构造将统计目标转为可执行的探针条件，为后续潜变量映射提供伪配对监督。图中展示指定Paired Train窗口的Real侧响应、相应Patch的冻结统计先验及独立字典位置的加载记录；它们用于说明各环节的数据形式，不将独立字典示例冒充该窗口已选定的匹配。
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_gmm_physical_pipeline.pdf}
+-  \caption{GMM统计先验引导仿真接触与伪配对构建流程}
++  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/gmm_prior_dictionary_evidence.pdf}
++  \caption{Real训练侧响应、冻结GMM与独立探针字典记录的统计构造依据}
+  \label{fig:ch05_gmm_physical_pipeline}
+ \end{figure}
+ 
+@@ -54,8 +54,8 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/ch05_gmm_candidate_selection.pdf}
+-  \caption{软分量分解、候选压缩与单一伪配对选择示意}
++  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/gmm_candidate_recorded_selection.pdf}
++  \caption{保存训练目标的分量压缩、探针条件调整及三次候选评分}
+  \label{fig:ch05_gmm_candidate_selection}
+ \end{figure}
+ 
+@@ -67,7 +67,7 @@
+ \end{equation}
+ 其中，$s_a$为逐帧Patch响应比例余弦相似度的四帧均值，零响应帧也计入。$d_a$在Real主响应Patch双方活跃帧上，比较Sim质心与Real质心加GMM混合均值的锚点；无双方活跃帧时，排序中该项取1且不允许登记。该锚点未改变责任度求值坐标，未消除原点不一致，仍为索引启发式参照。混合均值按冻结权重$\pi_{pk}$计算，而非按$m_{pk}$计算；混合协方差同时包含分量协方差与分量间均值差异。$e_a$是Sim协方差与该混合协方差之差的Frobenius范数的四帧均值，零Sim帧协方差按0计入，未除以目标协方差范数。响应比例及质心、协方差计算中的响应总量分母设$10^{-12}$下限，这不构成误差的相对归一化。仅当所选结果非零、$s_a\ge0.8$、$d_a\le0.2$、$e_a\le0.1$且不重复时登记。argmin包含未通过候选，故即使出现通过者，最终最小代价者仍可能不达门槛而被拒收。该选择限定于已执行集合，所用距离均为索引空间统计量。目标按元数据预定顺序处理，域分类器不参与候选评分。来源、探针条件和匹配记录随Episode保存，未通过候选的评分也予以保留；窗口去重用于排除数值重复，物理初态独立性则另作来源检查。
+ 
+-图\ref{fig:ch05_gmm_candidate_selection}中的两次压缩具有不同影响：Top-5可能丢弃较弱的响应分量，单一最佳候选则将多种可能的物理条件压缩为一个监督目标。既有数据包含1200个训练窗口和240个验证窗口，均为$4\times712$，但1440窗不等于1440个独立Root。Real与Sim物理Taxel对应尚未认证，统计准入也不保证Natural Sim输入被充分覆盖。后续Translator只使用选定窗口的对应关系，未完整保留分量责任度和候选多解概率。保留这些信息用于软监督是一种后续方向，其收益仍待验证。
++图\ref{fig:ch05_gmm_candidate_selection}采用一个保存训练目标的分量与三次实际执行评分，展示最小代价选择及拒收结果。图\ref{fig:ch05_gmm_candidate_selection}中的两次压缩具有不同影响：Top-5可能丢弃较弱的响应分量，单一最佳候选则将多种可能的物理条件压缩为一个监督目标。既有数据包含1200个训练窗口和240个验证窗口，均为$4\times712$，但1440窗不等于1440个独立Root。Real与Sim物理Taxel对应尚未认证，统计准入也不保证Natural Sim输入被充分覆盖。后续Translator只使用选定窗口的对应关系，未完整保留分量责任度和候选多解概率。保留这些信息用于软监督是一种后续方向，其收益仍待验证。
+ 
+ 算法\ref{alg:gmm_pseudo_pair}归纳统计目标到物理候选的实际选择过程。候选循环的提前停止与最终准入分开执行，不保证找到一个通过者后一定登记。
+ \begin{algorithm}[H]
+--- before/thesis/reference.bib
++++ after/thesis/reference.bib
+@@ -389,3 +389,19 @@
+   doi = {10.15607/RSS.2023.XIX.015},
+   url = {https://www.roboticsproceedings.org/rss19/p015.html}
+ }
++
++@article{calli2015ycb,
++ author={Calli, Berk and Walsman, Aaron and Singh, Arjun and Srinivasa, Siddhartha and Abbeel, Pieter and Dollar, Aaron M.},
++ title={Benchmarking in Manipulation Research: Using the Yale--CMU--Berkeley Object and Model Set},
++ journal={IEEE Robotics and Automation Magazine}, year={2015}, volume={22}, number={3}, pages={36--52}, doi={10.1109/MRA.2015.2448951}
++}
++@online{downs2022gso,
++ author={Downs, Laura and Francis, Anthony and Koenig, Nate and Kinman, Brandon and Hickman, Ryan and Reymann, Krista and McHugh, Thomas B. and Vanhoucke, Vincent},
++ title={Google Scanned Objects: A High-Quality Dataset of 3D Scanned Household Items},
++ year={2022}, url={https://arxiv.org/abs/2204.11918}, citedate={2026-11-29}, note={arXiv:2204.11918}
++}
++@online{morrison2020egad,
++ author={Morrison, Douglas and Corke, Peter and Leitner, J{\"u}rgen},
++ title={EGAD! An Evolved Grasping Analysis Dataset for Diversity and Reproducibility in Robotic Manipulation},
++ year={2020}, url={https://arxiv.org/abs/2003.01314}, citedate={2026-11-29}, note={arXiv:2003.01314}
++}

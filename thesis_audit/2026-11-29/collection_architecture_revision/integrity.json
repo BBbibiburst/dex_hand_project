@@ -1,0 +1,139 @@
+{
+  "protected_files": {
+    "thesis/thesis.tex": {
+      "before": "c3744242dfa7d74b7691ecd15e6e911adcfd909026617b9666211fda309f7c24",
+      "after": "c3744242dfa7d74b7691ecd15e6e911adcfd909026617b9666211fda309f7c24",
+      "unchanged": true
+    },
+    "thesis/reference.bib": {
+      "before": "b4fe4f81a6a097eaa5c025dc5fcfc660966b9bfd427f259214a4999f60378805",
+      "after": "b4fe4f81a6a097eaa5c025dc5fcfc660966b9bfd427f259214a4999f60378805",
+      "unchanged": true
+    },
+    "thesis/body/ch05_sections/section_5_5.tex": {
+      "before": "c8f85fbfc2a9bb60cf3401219d0912289f86c5d95c020d3bac50735ead5ac486",
+      "after": "c8f85fbfc2a9bb60cf3401219d0912289f86c5d95c020d3bac50735ead5ac486",
+      "unchanged": true
+    },
+    "thesis/body/ch05_sections/section_5_4.tex": {
+      "before": "78773e065b65399e190aca34b93cdc37dfedb80c12dcae737ae9e3a436e686f3",
+      "after": "78773e065b65399e190aca34b93cdc37dfedb80c12dcae737ae9e3a436e686f3",
+      "unchanged": true
+    },
+    "thesis/body/ch05_sections/section_5_6.tex": {
+      "before": "819f2e2917f878e339407a237478f4ae961a81218edd70ed47027889391aef03",
+      "after": "819f2e2917f878e339407a237478f4ae961a81218edd70ed47027889391aef03",
+      "unchanged": true
+    },
+    "thesis/body/ch05_sections/section_5_3.tex": {
+      "before": "fe161fc0cb3f391824aa38316afc6bd3c0f08e2b06d65c56d3243513446e57c2",
+      "after": "fe161fc0cb3f391824aa38316afc6bd3c0f08e2b06d65c56d3243513446e57c2",
+      "unchanged": true
+    },
+    "thesis/body/ch05_sections/section_5_1.tex": {
+      "before": "35921eb08accae51ddbe374f796bfef63d7ca0b503e2f638ba1c09901f198b24",
+      "after": "35921eb08accae51ddbe374f796bfef63d7ca0b503e2f638ba1c09901f198b24",
+      "unchanged": true
+    },
+    "thesis/body/ch05_sections/section_5_2.tex": {
+      "before": "aa815118dd27a06c6b64f1c51c45277a55d102a6f0ab1e54fdae565253e5ae9b",
+      "after": "aa815118dd27a06c6b64f1c51c45277a55d102a6f0ab1e54fdae565253e5ae9b",
+      "unchanged": true
+    },
+    "thesis/body/ch06_sections/section_6_3_multi_round_adversarial.tex": {
+      "before": "944ecda0d952f24ad917d52e2ac59d6b7722cc452c7f09022b238da1c8d5265d",
+      "after": "944ecda0d952f24ad917d52e2ac59d6b7722cc452c7f09022b238da1c8d5265d",
+      "unchanged": true
+    },
+    "thesis/body/ch06_sections/section_6_4_multiview_residual_refiner.tex": {
+      "before": "33c8b22460553790f9ae1577f177b898ec9ad108254e179f561a592606f663c2",
+      "after": "33c8b22460553790f9ae1577f177b898ec9ad108254e179f561a592606f663c2",
+      "unchanged": true
+    },
+    "thesis/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex": {
+      "before": "a9d4891fa435b7b84cd0e7074af4b3a25e08483eb0f40bd92a2e67b7f2cc815b",
+      "after": "a9d4891fa435b7b84cd0e7074af4b3a25e08483eb0f40bd92a2e67b7f2cc815b",
+      "unchanged": true
+    },
+    "thesis/body/ch06_sections/section_6_1_shared_vector_field.tex": {
+      "before": "68b634df2e1fd7fe986abfb25db357a9c89a26bf834dc814d065600620c6d980",
+      "after": "68b634df2e1fd7fe986abfb25db357a9c89a26bf834dc814d065600620c6d980",
+      "unchanged": true
+    },
+    "thesis/body/ch06_sections/section_6_2_discriminator_gradient.tex": {
+      "before": "9e6e8a77784a48a1b50fe881ce0f492734e826eac0018a2413c01d1defa0bdc6",
+      "after": "9e6e8a77784a48a1b50fe881ce0f492734e826eac0018a2413c01d1defa0bdc6",
+      "unchanged": true
+    },
+    "thesis/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex": {
+      "before": "b9d7c84922c837092948e545cefc8f00ec937b97664c1f9b2d693727c82f812f",
+      "after": "b9d7c84922c837092948e545cefc8f00ec937b97664c1f9b2d693727c82f812f",
+      "unchanged": true
+    },
+    "thesis/body/ch07_sections/section_7_1_research_work_summary.tex": {
+      "before": "9d9cd52d26b682e843df371d2322dbf21d64a5d8a2436942114c7cc25883fa54",
+      "after": "9d9cd52d26b682e843df371d2322dbf21d64a5d8a2436942114c7cc25883fa54",
+      "unchanged": true
+    },
+    "thesis/body/ch07_sections/section_7_2_main_research_conclusions.tex": {
+      "before": "281426c4798f7acf7e6adbb3a419ec0fe428efdd469b5e8afddb3010123da8e8",
+      "after": "281426c4798f7acf7e6adbb3a419ec0fe428efdd469b5e8afddb3010123da8e8",
+      "unchanged": true
+    },
+    "thesis/body/ch07_sections/section_7_3_limitations_and_future_work.tex": {
+      "before": "e33dd48af16693d308227dc5a39cc190c23bca5eb99d5d2fafd2a0ee04f670f7",
+      "after": "e33dd48af16693d308227dc5a39cc190c23bca5eb99d5d2fafd2a0ee04f670f7",
+      "unchanged": true
+    },
+    "thesis/hithesisbook.cls": {
+      "before": "1e3ffaf52eec64e424d741fe459b50dc65baa893157cd1beb74b55004e7adcd1",
+      "after": "1e3ffaf52eec64e424d741fe459b50dc65baa893157cd1beb74b55004e7adcd1",
+      "unchanged": true
+    },
+    "thesis/hithesis.sty": {
+      "before": "ebe9a24873a8c132f70274e1b153c487ea2ebb82a708bb776d5b60e3530a875e",
+      "after": "ebe9a24873a8c132f70274e1b153c487ea2ebb82a708bb776d5b60e3530a875e",
+      "unchanged": true
+    },
+    "thesis/wiseref.sty": {
+      "before": "10c1be20c0c28fca6c66200f91cb885a15c7597639ca4d7192d7031632909d2f",
+      "after": "10c1be20c0c28fca6c66200f91cb885a15c7597639ca4d7192d7031632909d2f",
+      "unchanged": true
+    }
+  },
+  "code_sources": {
+    "source/robots/builder.py": "82815dd6580c69366fb7c580afc28b92a01925c00b7f2a87821ef0ab28357356",
+    "source/envs/rl_env.py": "c2dc63454ca94df8983e03ca0e65923fcd8a77cd6f33725736fef0027fbd9b97",
+    "source/control/composite.py": "6eabc3e21a8a72ad3cd4f1b33daa0cbca778941d7b2bdb4ca4bc7bf103bac9b9",
+    "source/sensors/base.py": "1799d23272d6c5310e14e55d64ff3de09ca213ff6493de7e330056b42cd04c9e",
+    "source/data/production_coordinator.py": "827aff6ba58feadebeec4fb32f20b0398fd2247720240d50936f72bb6b405e48",
+    "source/data/production_queue.py": "10d0f301069aee73f1bb8e5709eec2c5c150adde616e45347d6f9f0fd1505c1c",
+    "source/data/production_recorder.py": "9a1e4f53e0f377f81ed91f9ce75b93760ad563d84a52c57ab57d2865294f6e0e",
+    "source/data/production_supervisor.py": "657f49f7a264aa1f95849f6ce1b86fbc10fdea51a87194070492cb49cbcb47ec",
+    "apps/collection_autorecover.py": "0144b00536270a287429b13f95333bc246a45ab68b45770302dd679f90e0e65c",
+    "scripts/install_collection_autorecover_service.sh": "bde7577619fe48b1c1d35ab048d15f7bf4b85ee783205387c177feaef19e7309",
+    "apps/watch_collection.py": "1f74082005ffa432aa16eea167dca48538cc4699e7ab2712ec7bc88810496f32"
+  },
+  "illustrative_input": {
+    "path": "image.png",
+    "sha256": "51d9191d41c36451122a37d7a3c177bfc9b673dfbb6f567bf997251bb3962d06"
+  },
+  "changed_body_files": {
+    "thesis/body/ch02_simulation_platform.tex": "c78ecc419fc76c5dbb65a2fd762dfab71de11672160d7c3c368bd5ac8305b943",
+    "thesis/body/ch04_multimodal_data.tex": "6c8591db015dc380d767fd09ae57f2129d989cd54dba64f4dd6557b3771075d8"
+  },
+  "new_figures": {
+    "thesis/figures/collection_architecture_20261129/platform_assembly_runtime.png": "57ddc322a13ea625d7faf05da0708074598ac195451b2297a55fdb523a3a0503",
+    "thesis/figures/collection_architecture_20261129/platform_assembly_runtime.svg": "c29aac79d0fe0f37344f272e201eca30fe4910dd1484c9e63816bcb921c12289",
+    "thesis/figures/collection_architecture_20261129/platform_assembly_runtime.pdf": "d12b89d7f2194cd077bbe0f7326dc3acb0725d7ac734c1ea5a4b68d53dc26fba",
+    "thesis/figures/collection_architecture_20261129/collection_production_architecture.png": "93f73cc183a1c051dac9f6f1bf09bdafbf67f5bceef26e4e4214874c71d90f30",
+    "thesis/figures/collection_architecture_20261129/collection_production_architecture.svg": "d84884df61d9af2d917a017086f4f2bede401a4b374730e84ab056a1a68457e5",
+    "thesis/figures/collection_architecture_20261129/collection_production_architecture.pdf": "ee03e008f43a758b05b761cdd6a355f006e7168951f9ba99c65506805975ef9f"
+  },
+  "new_pdf_sha256": "3a447f7a055e3a318d5bb9eb50828953d93124553fff99f767c89eb9d1b19111",
+  "no_training_inference_simulation": true,
+  "no_commit_push_freeze": true,
+  "final_pdf_matches_build_pdf": true,
+  "final_driver_exit": 143,
+  "delivery_recovered_by_direct_copy": true
+}
