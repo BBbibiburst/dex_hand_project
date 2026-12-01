@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "root": "/home/zmy/dex_hand_project",
+    "HEAD": "27e6a13fef85b190900300c0c648341fa5609ac8",
+    "python": "3.10.20",
+    "mujoco": "3.10.0",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "sources": {
+    "docs/writing_audit/ch05_material_audit_v1_2026-11-20/CH05_MATERIAL_AUDIT.md": "67c72396f2f32d049758b9110b515f4016465fc918cb268ac70e91901f6f3ef4",
+    "docs/writing_audit/ch05_54_material_audit_v1_2026-11-21/CH05_54_LOSS_AND_TRAINING.md": "1bfa4a0ccc1a344c8a6e85a720f20bd9147c3a004b80e1900682e71b4427d4c7",
+    "releases/tactile_c27_D090_v1/acceptance_scope.json": "cd904bd77486dc84424fc8f7aba7f10f56bffdb677bc28b1b4e3682e9507ef82",
+    "docs/writing_audit/ch05_material_audit_v1_2026-11-20/CH05_GMM_PSEUDOPAIR_AUDIT.md": "ecf083bf3db0e5056cdca24b8a4743d56920233cfbdb7e92fefedc969504e952",
+    "docs/writing_audit/ch05_54_material_audit_v1_2026-11-21/CH05_54_MODEL_ARCHITECTURE.md": "fdc5dc757c54a130459ef0d5818ca54b23285eacb36cdf76ae96fd787c3ce68f",
+    "source/control/arm.py": "f511f6f3ed5ec4bed81e791c3dbf1bd7059256a8a12fff127cc5187cc00793b3",
+    "source/sensors/tactile/dex_hand.py": "a107c535e39490d4b605c8568c884cb353652588a951a7a4ffe667272ffcee0c",
+    "source/data/production_recorder.py": "9a1e4f53e0f377f81ed91f9ce75b93760ad563d84a52c57ab57d2865294f6e0e",
+    "source/data/production_acceptance.py": "0e6fe9b1f212113e91863541bdec8225385e30c826b8f418a4b876a9b742a4e9",
+    "docs/writing_audit/ch04_material_audit_v1_2026-11-20/CH04_DATASET_INVENTORY.md": "3fd33ffc773d621bb665bc72751860ca4239ce72cb19f57eb7a35f925dbb843e",
+    "docs/writing_audit/ch04_material_audit_v1_2026-11-20/CH04_MATERIAL_AUDIT.md": "e1105b3462b57a313e8a5efd4e85e8d4bcf5877c9bbd61ff5e3fc98107f68c30",
+    "docs/writing_audit/ch03_material_audit_v1_2026-11-20/CH03_MATERIAL_AUDIT.md": "644b90f8a31bca415018232818e4322d9986a4e7ea6ad1c37d612561026369c9",
+    "source/sensors/tactile/signal_processing.py": "1252a12322e4e808be931531b3dfdd304ba0ce2564843a61720ed764e87f9a7a",
+    "configs/robot_profiles/rm75b_dex_hand.json": "4e48460129c9d8a0a2bc6285c8d770bc42656b2095fcb35e60d70be07cd86399",
+    "source/envs/manipulation/builtins.py": "f27274b60d514f390283601082d3f0b8f1feb95a471fc311a337696ce5d127c0",
+    "docs/writing_audit/ch05_material_audit_v1_2026-11-20/CH05_C0_PROTOCOL_AND_METRIC_AUDIT.md": "226aa47a57678a0f481f6fa7ff9d4f638dedacc0a23df1726bd03d7767ded288",
+    "releases/tactile_c27_D090_v1/results/full_BA_AUC_D.csv": "68d935242c7eb542354951a77b3e99353c7b0103c1fff234d7d393989559dde9",
+    "outputs/five_task_p44_integration_2026-11-05/dataset/episodes/push_tomato_84651ac09b7a0bc393d3/source_episode/episode.npz": "de5438b2697a6fb060328e5dde00242c8dc37d04a34412565434a7aa5a98f3b1"
+  },
+  "new_experiments": 0
+}

@@ -1,0 +1,501 @@
+{
+  "date": "2026-12-01",
+  "provenance": "用户指定V5为最新论文并授权同步工作区",
+  "git_head": "27e6a13fef85b190900300c0c648341fa5609ac8",
+  "counts": {
+    "updated": 24,
+    "added": 8,
+    "unchanged": 48
+  },
+  "files": [
+    {
+      "path": "thesis/hithesis.sty",
+      "status": "unchanged",
+      "before_sha256": "ebe9a24873a8c132f70274e1b153c487ea2ebb82a708bb776d5b60e3530a875e",
+      "after_sha256": "ebe9a24873a8c132f70274e1b153c487ea2ebb82a708bb776d5b60e3530a875e"
+    },
+    {
+      "path": "thesis/thesis.tex",
+      "status": "updated",
+      "before_sha256": "249a38b0cea8ea81007611a7c1a5a3b67d692762d9e1eb9cee4297ab23879c44",
+      "after_sha256": "3c3e1a33dd35aa049388c4bd03935c118517e83147c20e6147d11e317b827b63"
+    },
+    {
+      "path": "thesis/README_revision_v3.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "e1bf44accba0ed76a51d6d6cba5126bbd5743f70b6dea0f09dc133206f5529fc"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/tactile_layout.pdf",
+      "status": "unchanged",
+      "before_sha256": "999ba2a24120c2b19072383ca9cf9c83124d1eeabeac3d8c859af2423c7e0fe0",
+      "after_sha256": "999ba2a24120c2b19072383ca9cf9c83124d1eeabeac3d8c859af2423c7e0fe0"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/robot_model_annotated.png",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "078e612bbf01a8877993066ed8ec2ed0e9df277b126d63455d423282c323f857"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/ch04_timing.pdf",
+      "status": "unchanged",
+      "before_sha256": "3e3184dcd850f7f6aeec390e7d6d2eed040373017b2c6bb9bd327f20fe7f3c83",
+      "after_sha256": "3e3184dcd850f7f6aeec390e7d6d2eed040373017b2c6bb9bd327f20fe7f3c83"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/robot_model.pdf",
+      "status": "unchanged",
+      "before_sha256": "c2de4c4a28a262ea6caba379c48e9c492fd695044a4490cc2163cef3480e90a2",
+      "after_sha256": "c2de4c4a28a262ea6caba379c48e9c492fd695044a4490cc2163cef3480e90a2"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/surface_layout_strategies.pdf",
+      "status": "unchanged",
+      "before_sha256": "6afca93cfa87bf4fa4e1e226c15cbd5e9264a69bc4293006d9459bd578b92cad",
+      "after_sha256": "6afca93cfa87bf4fa4e1e226c15cbd5e9264a69bc4293006d9459bd578b92cad"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/robot_model_annotated.pdf",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "460472a6e6feed31989534cfe7b6d6ff2c218148a729316c59c3875cf4acd41b"
+    },
+    {
+      "path": "thesis/figures/revision_20261127/ch04_multirate.pdf",
+      "status": "unchanged",
+      "before_sha256": "02d19332ed00b0325a0a470652c20ec5306890417d0758470e86f40b9ccafa50",
+      "after_sha256": "02d19332ed00b0325a0a470652c20ec5306890417d0758470e86f40b9ccafa50"
+    },
+    {
+      "path": "thesis/figures/annotation_batch2/historical_lift_trajectory.pdf",
+      "status": "unchanged",
+      "before_sha256": "cc8f2d728f2e30aafdde3e0dd3c2d09298d1c9fba5e7762b7e1c8c79ea017483",
+      "after_sha256": "cc8f2d728f2e30aafdde3e0dd3c2d09298d1c9fba5e7762b7e1c8c79ea017483"
+    },
+    {
+      "path": "thesis/figures/annotation_batch2/tactile_processing_operators.pdf",
+      "status": "unchanged",
+      "before_sha256": "b019256d95a75639168bb0d9a884cf042762fb6fd86664776534c7a673c7fb9b",
+      "after_sha256": "b019256d95a75639168bb0d9a884cf042762fb6fd86664776534c7a673c7fb9b"
+    },
+    {
+      "path": "thesis/figures/annotation_batch2/control_implementation.pdf",
+      "status": "unchanged",
+      "before_sha256": "e3182eb83900b27b6df9a79fa5e775f0fe1fc0af43a40352b970658217e17273",
+      "after_sha256": "e3182eb83900b27b6df9a79fa5e775f0fe1fc0af43a40352b970658217e17273"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/candidate_geometry_sugar.pdf",
+      "status": "unchanged",
+      "before_sha256": "00f0359811b26704f0fcf58afa8950d854176d7e0e30b99aac201d418dd0b6c4",
+      "after_sha256": "00f0359811b26704f0fcf58afa8950d854176d7e0e30b99aac201d418dd0b6c4"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/sampling_processes.pdf",
+      "status": "unchanged",
+      "before_sha256": "c77c23b31c14243b6be2b5c3c7fa4d47ee1d9b9737ff02dc4be3055b089dc606",
+      "after_sha256": "c77c23b31c14243b6be2b5c3c7fa4d47ee1d9b9737ff02dc4be3055b089dc606"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/joint_tendon_geometry_annotated.pdf",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "4ff9daf09a4e65866c055ee3053c00b4a7b8b21a9fd387e8c6d97539c45e8d7a"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/five_task_phase_records.pdf",
+      "status": "unchanged",
+      "before_sha256": "aa0e617c456ea8da93ca8ef4c50088c412f759b85aedd3a707239ce4eb736d6c",
+      "after_sha256": "aa0e617c456ea8da93ca8ef4c50088c412f759b85aedd3a707239ce4eb736d6c"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/joint_tendon_geometry.pdf",
+      "status": "unchanged",
+      "before_sha256": "53357d66642d5ad41d38ed29427017edadf4214b296cab6ac60878bc6df1d2cf",
+      "after_sha256": "53357d66642d5ad41d38ed29427017edadf4214b296cab6ac60878bc6df1d2cf"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/wrist_recorded_targets.pdf",
+      "status": "unchanged",
+      "before_sha256": "c8c3727ad6bb7d48ee49c93ccb2471a994f9000becd4a96137f50bda41b907b5",
+      "after_sha256": "c8c3727ad6bb7d48ee49c93ccb2471a994f9000becd4a96137f50bda41b907b5"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/joint_tendon_geometry_annotated.png",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "bcfb3e4e2ea3008bd6400b7e7a0adf0f3b56ad60abac8719891aa4c106a950cf"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/recorded_tracking_strict_cn.pdf",
+      "status": "unchanged",
+      "before_sha256": "706e311531941fe721f99f82cf930f8f70aaa19c6451a5a34098fe7c6a17c628",
+      "after_sha256": "706e311531941fe721f99f82cf930f8f70aaa19c6451a5a34098fe7c6a17c628"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/assembly_failure_records.pdf",
+      "status": "unchanged",
+      "before_sha256": "e8284952415e314ecaae8af063d202a182b2515adb834ada2014cebde2683a8c",
+      "after_sha256": "e8284952415e314ecaae8af063d202a182b2515adb834ada2014cebde2683a8c"
+    },
+    {
+      "path": "thesis/figures/annotation_R2/nut_archival_keyframes.pdf",
+      "status": "unchanged",
+      "before_sha256": "de7e5bec11e64658bfff17bfc152a210574aeccfc7fbc950e094f44095357555",
+      "after_sha256": "de7e5bec11e64658bfff17bfc152a210574aeccfc7fbc950e094f44095357555"
+    },
+    {
+      "path": "thesis/figures/annotation_r2/historical_tactile_heatmaps.pdf",
+      "status": "unchanged",
+      "before_sha256": "435843ca7806ef1657ece66054f8e80ef349d810149df42c246d62fb6bacc4e8",
+      "after_sha256": "435843ca7806ef1657ece66054f8e80ef349d810149df42c246d62fb6bacc4e8"
+    },
+    {
+      "path": "thesis/figures/annotation_r2/lift_patch_zoom.pdf",
+      "status": "unchanged",
+      "before_sha256": "bec670fd6a9c40c958cde4883268f9b82d1ff945ed4d9ddaac8c3849b79614d5",
+      "after_sha256": "bec670fd6a9c40c958cde4883268f9b82d1ff945ed4d9ddaac8c3849b79614d5"
+    },
+    {
+      "path": "thesis/figures/annotation_r2/historical_five_task_scenes.pdf",
+      "status": "unchanged",
+      "before_sha256": "de250ebdbf9feab06ff46e34f77d5fb3f85a799609d6ba3665a912ced1bf5e2e",
+      "after_sha256": "de250ebdbf9feab06ff46e34f77d5fb3f85a799609d6ba3665a912ced1bf5e2e"
+    },
+    {
+      "path": "thesis/figures/nut_assembly_20261129/nut_mating_and_task_roles.pdf",
+      "status": "unchanged",
+      "before_sha256": "406afad6311f70713b292800eb01d2a33041676c135ef46a7d49fb57c4632aef",
+      "after_sha256": "406afad6311f70713b292800eb01d2a33041676c135ef46a7d49fb57c4632aef"
+    },
+    {
+      "path": "thesis/figures/nut_assembly_20261129/nut_100_historical_sections.pdf",
+      "status": "unchanged",
+      "before_sha256": "b620e2923a4c9569718c2eea4e7d76f517fa64fa39ea80ebffc2c12b28daadfc",
+      "after_sha256": "b620e2923a4c9569718c2eea4e7d76f517fa64fa39ea80ebffc2c12b28daadfc"
+    },
+    {
+      "path": "thesis/figures/collection_architecture_20261129/platform_interfaces_cn.pdf",
+      "status": "unchanged",
+      "before_sha256": "120d58455add4e9fd051236b50225dc40c17d5b8203013014d0ceedea2c09ca5",
+      "after_sha256": "120d58455add4e9fd051236b50225dc40c17d5b8203013014d0ceedea2c09ca5"
+    },
+    {
+      "path": "thesis/figures/ch06/mask_gradient_paths.pdf",
+      "status": "unchanged",
+      "before_sha256": "32ecdfca47d430485d82b6638a00665436172de8e43c48e05db9dea0b883c342",
+      "after_sha256": "32ecdfca47d430485d82b6638a00665436172de8e43c48e05db9dea0b883c342"
+    },
+    {
+      "path": "thesis/figures/ch06/round_acceptance_states.pdf",
+      "status": "unchanged",
+      "before_sha256": "5ba7bc98fe7faa28a26967c56391dff65210e8dbe96fef235ca4e4b18afcac6b",
+      "after_sha256": "5ba7bc98fe7faa28a26967c56391dff65210e8dbe96fef235ca4e4b18afcac6b"
+    },
+    {
+      "path": "thesis/figures/ch06/multi_round_distribution.pdf",
+      "status": "unchanged",
+      "before_sha256": "63ecd0fb251f522d8420e5af449ee59d9ef8323930c3e0a5c520bf97b9e2ca21",
+      "after_sha256": "63ecd0fb251f522d8420e5af449ee59d9ef8323930c3e0a5c520bf97b9e2ca21"
+    },
+    {
+      "path": "thesis/figures/ch06/shared_vector_field.pdf",
+      "status": "unchanged",
+      "before_sha256": "55b5c2596c6ea160efe3f89f6af61a3a842fdccbe8e153cd0ca8e587936d54da",
+      "after_sha256": "55b5c2596c6ea160efe3f89f6af61a3a842fdccbe8e153cd0ca8e587936d54da"
+    },
+    {
+      "path": "thesis/figures/ch06/f0_swd_baseline.pdf",
+      "status": "unchanged",
+      "before_sha256": "a46eabdf69e11d6bf121f6db3592683407820183588d535ccd0094fd6e371ab9",
+      "after_sha256": "a46eabdf69e11d6bf121f6db3592683407820183588d535ccd0094fd6e371ab9"
+    },
+    {
+      "path": "thesis/figures/ch06/multiview_gradient_training.pdf",
+      "status": "unchanged",
+      "before_sha256": "a2d6499b4cfa24e1a2c241351f16baaf8b00ae793d48e211852243cf684ea275",
+      "after_sha256": "a2d6499b4cfa24e1a2c241351f16baaf8b00ae793d48e211852243cf684ea275"
+    },
+    {
+      "path": "thesis/figures/ch06/multiview_refiner_architecture.pdf",
+      "status": "unchanged",
+      "before_sha256": "45e35c1808d10b48e15990a9c0bb57a3041e3eb649ecf734f529d57bea0d3f50",
+      "after_sha256": "45e35c1808d10b48e15990a9c0bb57a3041e3eb649ecf734f529d57bea0d3f50"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/positive_amplitude_train.pdf",
+      "status": "unchanged",
+      "before_sha256": "07c49b21557c2ff2858bda7dca9c3b671ad6de6ca0a4b9b2b41ad11a53bdd3b8",
+      "after_sha256": "07c49b21557c2ff2858bda7dca9c3b671ad6de6ca0a4b9b2b41ad11a53bdd3b8"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/domain_patch_description.pdf",
+      "status": "unchanged",
+      "before_sha256": "0938284b4c982a713bd20431c79195549fdb73365b80d886d1d3d1a9ea8cedd6",
+      "after_sha256": "0938284b4c982a713bd20431c79195549fdb73365b80d886d1d3d1a9ea8cedd6"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/translator_gradient_training_deployment.pdf",
+      "status": "unchanged",
+      "before_sha256": "077b8a2e78c562128f3610f13c5f8d8b47794d4a0b0f53a626d82fb4f8f3f405",
+      "after_sha256": "077b8a2e78c562128f3610f13c5f8d8b47794d4a0b0f53a626d82fb4f8f3f405"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/gmm_prior_dictionary_evidence.pdf",
+      "status": "unchanged",
+      "before_sha256": "0935aeff2c4edd794440bde5763c0fe1b13202ac78e368169da7e52c922d989b",
+      "after_sha256": "0935aeff2c4edd794440bde5763c0fe1b13202ac78e368169da7e52c922d989b"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/gmm_candidate_recorded_selection.pdf",
+      "status": "unchanged",
+      "before_sha256": "e7087c74796077939b757c68eba5fb819edfa40ce81e9cce0ccda55b2d7972a5",
+      "after_sha256": "e7087c74796077939b757c68eba5fb819edfa40ce81e9cce0ccda55b2d7972a5"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/frozen_validation_protocol_and_instances.pdf",
+      "status": "unchanged",
+      "before_sha256": "7662bba9538daa42d98dcbca2debad7a5c8714d5183a63fa029dc4b11c5ad692",
+      "after_sha256": "7662bba9538daa42d98dcbca2debad7a5c8714d5183a63fa029dc4b11c5ad692"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/dual_vae_temporal_conditional.pdf",
+      "status": "unchanged",
+      "before_sha256": "e686434d74c6e12e9efae4ad0583e2e6cb2f94416d45967db4ee00e0581b424e",
+      "after_sha256": "e686434d74c6e12e9efae4ad0583e2e6cb2f94416d45967db4ee00e0581b424e"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/object_catalog_current_100.pdf",
+      "status": "unchanged",
+      "before_sha256": "a9f053cde30f56bd97916c30d31a8069d85df3c91aa7fc330066bc6514a65ac6",
+      "after_sha256": "a9f053cde30f56bd97916c30d31a8069d85df3c91aa7fc330066bc6514a65ac6"
+    },
+    {
+      "path": "thesis/figures/ch05_revision_20261129/object_selection_statistics.pdf",
+      "status": "unchanged",
+      "before_sha256": "e3cb3430c2c3cb391b8fbf1c05f4a139e0fb0246d15f3a50ea54fde56ec2ffab",
+      "after_sha256": "e3cb3430c2c3cb391b8fbf1c05f4a139e0fb0246d15f3a50ea54fde56ec2ffab"
+    },
+    {
+      "path": "thesis/figures/grasp_cases_20261129/four_grasp_recorded_signals.pdf",
+      "status": "unchanged",
+      "before_sha256": "95fb00a1ce8f51ca0c84db7904f00d1496e190183dfa3b3185480231f7d09b90",
+      "after_sha256": "95fb00a1ce8f51ca0c84db7904f00d1496e190183dfa3b3185480231f7d09b90"
+    },
+    {
+      "path": "thesis/figures/grasp_cases_20261129/four_grasp_cases.pdf",
+      "status": "unchanged",
+      "before_sha256": "3a8cfc1029300dec88b1f7d6c69f1bee0cb4bcc1398648f5fd7b02af4a6c4d14",
+      "after_sha256": "3a8cfc1029300dec88b1f7d6c69f1bee0cb4bcc1398648f5fd7b02af4a6c4d14"
+    },
+    {
+      "path": "thesis/hithesisbook.cfg",
+      "status": "unchanged",
+      "before_sha256": "106231e5e9a26b9aeb1b503ae997b8351e8b1034a7334662b3cdddd9e9d74b18",
+      "after_sha256": "106231e5e9a26b9aeb1b503ae997b8351e8b1034a7334662b3cdddd9e9d74b18"
+    },
+    {
+      "path": "thesis/README_revision_v4.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "3de88dd9ec4870a41ce7b51769841e79acc37939789697e595955ac63b79df29"
+    },
+    {
+      "path": "thesis/back/acknowledgements.tex",
+      "status": "unchanged",
+      "before_sha256": "32c04107c42c7fb9cdbb56ff72befe088df73c11ea90c390fd29c870c189b21a",
+      "after_sha256": "32c04107c42c7fb9cdbb56ff72befe088df73c11ea90c390fd29c870c189b21a"
+    },
+    {
+      "path": "thesis/README_revision_v5.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "f9bbe125008d9f40c647fe48e9133e870cbbdc9087f1bfe0bdde0edb24955146"
+    },
+    {
+      "path": "thesis/hithesis.bst",
+      "status": "unchanged",
+      "before_sha256": "f113136ec2e0e7bf17c38dc69fa883e378d46910290d4779ea807cb9fb314d58",
+      "after_sha256": "f113136ec2e0e7bf17c38dc69fa883e378d46910290d4779ea807cb9fb314d58"
+    },
+    {
+      "path": "thesis/README_revision_v2.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "f96d34c3a062090e7a06eb15ef099b540a21fb062efa7e00a5a06414ba15b7d3"
+    },
+    {
+      "path": "thesis/wiseref.sty",
+      "status": "unchanged",
+      "before_sha256": "10c1be20c0c28fca6c66200f91cb885a15c7597639ca4d7192d7031632909d2f",
+      "after_sha256": "10c1be20c0c28fca6c66200f91cb885a15c7597639ca4d7192d7031632909d2f"
+    },
+    {
+      "path": "thesis/body/ch02_simulation_platform.tex",
+      "status": "updated",
+      "before_sha256": "ff64a0102dea85502402491820827f2aad2f90077557be036516f34ef8db6ea0",
+      "after_sha256": "9fe73c537897b8d4981a5d09389f54ecd183b796f5b2ce40a90416b22c994618"
+    },
+    {
+      "path": "thesis/body/ch06_adversarial_evaluation.tex",
+      "status": "updated",
+      "before_sha256": "7cdd496d5dc658771875a9aad822b60658e46c41367867635ebdabb8420fcbcd",
+      "after_sha256": "8daeaeaa96ebd109e7ee41ca0bfb09d05c181946b5bc3fe171c243933309cc44"
+    },
+    {
+      "path": "thesis/body/ch07_sections/section_7_1_research_work_summary.tex",
+      "status": "updated",
+      "before_sha256": "9262d7958ab622374b567f192a72618753867575cace85faca20bf99dbdf939f",
+      "after_sha256": "4a96c392bb729b58f13cf1af1a433a763de0698fa5c0864276540eeffd12e344"
+    },
+    {
+      "path": "thesis/body/ch07_sections/section_7_3_limitations_and_future_work.tex",
+      "status": "updated",
+      "before_sha256": "16d39d0e2fbd68c15e3d7ff153c395a9af82128c08d08008d3a422f5885bc33b",
+      "after_sha256": "488b898414604411fe1272a212bb916f820da89eefc8569915ba6c5d4931fcf5"
+    },
+    {
+      "path": "thesis/body/ch07_sections/section_7_2_main_research_conclusions.tex",
+      "status": "updated",
+      "before_sha256": "e4af132b979c605a5c424e8cb999732bced38dac4d32835dbf14d1017aa513bc",
+      "after_sha256": "ac7fe2c3cded531b1f57cfee0f87b3371c3dbb401a144e57055df234d39c4cbb"
+    },
+    {
+      "path": "thesis/body/ch07_conclusion.tex",
+      "status": "unchanged",
+      "before_sha256": "577b49aaa711a1e66b7925970d612bddfc5e7ce4f62efb3fe41e1988d8b560cc",
+      "after_sha256": "577b49aaa711a1e66b7925970d612bddfc5e7ce4f62efb3fe41e1988d8b560cc"
+    },
+    {
+      "path": "thesis/body/ch06_sections/section_6_2_discriminator_gradient.tex",
+      "status": "updated",
+      "before_sha256": "26b91ee95e4070d1a9daec60fd88ef7e88e84b46a1c519a58777959e967ebc6c",
+      "after_sha256": "08f33abca5a478af08e7784a20585112f1ea906b7b9dac7ac89f777a8c88810f"
+    },
+    {
+      "path": "thesis/body/ch06_sections/section_6_4_multiview_residual_refiner.tex",
+      "status": "updated",
+      "before_sha256": "60033ea096ee57b4b39cde085d91b2c122971369a42594cdef72b4be14fac4ed",
+      "after_sha256": "998d08ffbfa8f38caf718888a895f3cb3e7ea45b4594c0ff31b1c05f4f5ad4dd"
+    },
+    {
+      "path": "thesis/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex",
+      "status": "updated",
+      "before_sha256": "78e428b488b80fba04584a6664887cb5b1a728e96c59ee02b6ae5ed1eee1f2d6",
+      "after_sha256": "fdba31ec7b6ced3f42f7ce234f9845e33e7d94791ac280b84de7251af6f27ac8"
+    },
+    {
+      "path": "thesis/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex",
+      "status": "updated",
+      "before_sha256": "1bb65486556a0db70591d376533a1760b966f5b771c09440e2ae96b85d6013ec",
+      "after_sha256": "86b106daa9f6b1c1a5451d04d73ed7946f4e5b937f9497d8e953c62d2e121274"
+    },
+    {
+      "path": "thesis/body/ch06_sections/section_6_3_multi_round_adversarial.tex",
+      "status": "updated",
+      "before_sha256": "6a999ab24df37f4f4822034aa71816ec84f8f4d72c9992ff39146449586bc59f",
+      "after_sha256": "bca8b955cd0911aa374a0257ae140d40d8c5c41b964ce761e1ca89f7dbcf34b0"
+    },
+    {
+      "path": "thesis/body/ch06_sections/section_6_1_shared_vector_field.tex",
+      "status": "updated",
+      "before_sha256": "cc0bf0599973f6f745832d570241d32193e98d961bc071320c1e7df150fcbeb5",
+      "after_sha256": "286b7d5d7726a7538c7e10bd5b19f9954672b819c6599fe5e2036987af4d3ca4"
+    },
+    {
+      "path": "thesis/body/ch05_dual_domain_reconstruction.tex",
+      "status": "unchanged",
+      "before_sha256": "8f575c285f5af50f9f667fb4b786fd929402589dd8ea53240ac40640a99ca76c",
+      "after_sha256": "8f575c285f5af50f9f667fb4b786fd929402589dd8ea53240ac40640a99ca76c"
+    },
+    {
+      "path": "thesis/body/ch03_grasp_demonstrations.tex",
+      "status": "updated",
+      "before_sha256": "c8010ed0f1daaea2ca1b72a83cbdca06c0f9773932ee6f75f4902ca58d7256a3",
+      "after_sha256": "f400c94570cb4e5c8340e702315c6dcd7d7745aa1f618527640b6cc0a104516f"
+    },
+    {
+      "path": "thesis/body/ch05_sections/section_5_4.tex",
+      "status": "updated",
+      "before_sha256": "ec5e59254dd93a257b457ddc85b3ee549e6f915e066b2c54d3e2f7636b9ed046",
+      "after_sha256": "bab4638059a8c3d248060468e9146ba5b42f827498f0534ad1dd7d57b3f445c5"
+    },
+    {
+      "path": "thesis/body/ch05_sections/section_5_5.tex",
+      "status": "updated",
+      "before_sha256": "e58a1b0b9489c819d4c48eb2f6771dd59b14b360d4ae739e9824ffdc04ce3fe0",
+      "after_sha256": "8da8ad42439829fa30dd5dd61529a12536b7e2e835bd752bbaa1360dd42729fe"
+    },
+    {
+      "path": "thesis/body/ch05_sections/section_5_1.tex",
+      "status": "updated",
+      "before_sha256": "dd2a36130d1036cbdb3589bb91e759b20665255bd556190623bacc97483ac317",
+      "after_sha256": "7b6260832731d826dc246e6c9e85a33cab0968378db6e84bcbb0d2fb2b361d78"
+    },
+    {
+      "path": "thesis/body/ch05_sections/section_5_2.tex",
+      "status": "updated",
+      "before_sha256": "35a18b4cf88c0869a8db4abc977b76178f15e101d7a6972618ae11fcc8c4e421",
+      "after_sha256": "ab02c733a57f1f292da534c5cecb81e0d244f844b3b95506d2c30e27f5236c74"
+    },
+    {
+      "path": "thesis/body/ch05_sections/section_5_6.tex",
+      "status": "updated",
+      "before_sha256": "017c8cc2ee515bf21540fd826eb769740bbcd51caa25633478f8169362c7c615",
+      "after_sha256": "ea5f516a598db02c7d187707636569a34fa7c6e014a262a275e19e8a3f579322"
+    },
+    {
+      "path": "thesis/body/ch05_sections/section_5_3.tex",
+      "status": "updated",
+      "before_sha256": "42b922dcf6a508d0d6571157518f9651756aa6c2d08dbdc2add329780e2ce0d9",
+      "after_sha256": "b41fa5e16a7f87f48449554a2bdf29e2cd35d93cf38e510a4748d02f667592cf"
+    },
+    {
+      "path": "thesis/body/ch04_multimodal_data.tex",
+      "status": "updated",
+      "before_sha256": "10d588708fe0df132f604dabe905357b1b94621718d581fc79c0448203e96070",
+      "after_sha256": "bb9b21128bd0d822f7c492beac21b68fc975f3009aff15eeddf98243befc7a6c"
+    },
+    {
+      "path": "thesis/body/ch01_introduction.tex",
+      "status": "updated",
+      "before_sha256": "743fd8760bcbaa5888c496f408698fbc46bb713e158438b84542b8f2c2435d11",
+      "after_sha256": "135b29d5aaa50e287fc12be6f42253c21e95f615c2ed637ebe91e1b24ade777d"
+    },
+    {
+      "path": "thesis/front/abstract.tex",
+      "status": "updated",
+      "before_sha256": "811bf401ac6547761a26420f3f4b0608d78537f511fd6376beaca68ce142bd82",
+      "after_sha256": "e796449570a4610ec615cc85df1fc3849386f2d0a27563ccb81dfbbe7c5bc079"
+    },
+    {
+      "path": "thesis/front/cover.tex",
+      "status": "updated",
+      "before_sha256": "dedc630ca68b5f1ae28b0b7fc473b38361b8a06b20ace180717d54a6710be3c3",
+      "after_sha256": "60a15fcdb916fca9534a8bcb92af6494f8f18abbeeb0d2cb7e5f575694600dcb"
+    },
+    {
+      "path": "thesis/hithesisbook.cls",
+      "status": "updated",
+      "before_sha256": "1e3ffaf52eec64e424d741fe459b50dc65baa893157cd1beb74b55004e7adcd1",
+      "after_sha256": "91598fdc8de78a4718cd0f12660909408a748334fc975f9e2018fb6d59af63a3"
+    },
+    {
+      "path": "thesis/reference.bib",
+      "status": "unchanged",
+      "before_sha256": "d456643cc9c250dfcbe5cc4f3d671b4b3acfc24705a97841f64a9299ca413dbe",
+      "after_sha256": "d456643cc9c250dfcbe5cc4f3d671b4b3acfc24705a97841f64a9299ca413dbe"
+    }
+  ],
+  "source_packages": {
+    "thesis_revision_v5.pdf": "f3466a2db3f83d19f4456f4293111e020bb7878e61cb23ea1d963d383535d856",
+    "thesis_revision_v5_source.zip": "b10533b16ad00f073da2c1e56eb6815a49224db00c59b60ccdd8eb2056a1d03d"
+  },
+  "zip_crc": "passed",
+  "all_imported_hashes_match": true,
+  "deleted_files": [],
+  "compiled": false,
+  "commit_push": false
+}

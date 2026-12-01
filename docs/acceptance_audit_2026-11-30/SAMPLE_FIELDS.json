@@ -1,0 +1,144 @@
+{
+  "path": "/home/zmy/dex_hand_project/outputs/five_task_p44_integration_2026-11-05/dataset/episodes/push_tomato_84651ac09b7a0bc393d3/source_episode/episode.npz",
+  "rows": 613,
+  "span": 30.600000000014415,
+  "dt_min": 0.04999999999997229,
+  "dt_max": 0.05000000000006111,
+  "fields": [
+    [
+      "qpos",
+      "(613, 26)",
+      "float32"
+    ],
+    [
+      "qvel",
+      "(613, 25)",
+      "float32"
+    ],
+    [
+      "ctrl",
+      "(613, 13)",
+      "float32"
+    ],
+    [
+      "action",
+      "(613, 13)",
+      "float32"
+    ],
+    [
+      "object_position",
+      "(613, 3)",
+      "float32"
+    ],
+    [
+      "object_quaternion_wxyz",
+      "(613, 4)",
+      "float32"
+    ],
+    [
+      "stage",
+      "(613,)",
+      "int16"
+    ],
+    [
+      "reward",
+      "(613,)",
+      "float32"
+    ],
+    [
+      "task_success",
+      "(613,)",
+      "bool"
+    ],
+    [
+      "robot_object_contact_count",
+      "(613,)",
+      "int16"
+    ],
+    [
+      "robot_object_normal_force",
+      "(613,)",
+      "float32"
+    ],
+    [
+      "robot_object_digit_contact_count",
+      "(613, 5)",
+      "int16"
+    ],
+    [
+      "robot_object_digit_normal_force",
+      "(613, 5)",
+      "float32"
+    ],
+    [
+      "tactile",
+      "(613, 712)",
+      "float32"
+    ],
+    [
+      "palm_object_contact",
+      "(613,)",
+      "bool"
+    ],
+    [
+      "object_support_contact",
+      "(613,)",
+      "bool"
+    ],
+    [
+      "timestamp",
+      "(613,)",
+      "float64"
+    ],
+    [
+      "state",
+      "(613, 39)",
+      "float32"
+    ],
+    [
+      "sensor_tactile",
+      "(613, 712)",
+      "float32"
+    ],
+    [
+      "object_state",
+      "(613, 1, 7)",
+      "float32"
+    ],
+    [
+      "pre_qpos",
+      "(613, 26)",
+      "float32"
+    ],
+    [
+      "pre_qvel",
+      "(613, 25)",
+      "float32"
+    ],
+    [
+      "pre_integration_state",
+      "(613, 277)",
+      "float64"
+    ],
+    [
+      "next_timestamp",
+      "(613,)",
+      "float64"
+    ],
+    [
+      "position_action",
+      "(613, 13)",
+      "float32"
+    ],
+    [
+      "applied_ctrl64",
+      "(613, 13)",
+      "float64"
+    ],
+    [
+      "ik_action",
+      "(613, 13)",
+      "float32"
+    ]
+  ]
+}

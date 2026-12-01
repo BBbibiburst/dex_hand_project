@@ -1,49 +1,54 @@
 \section{触觉分布质量与输入保持评价}
 \label{sec:ch06_distribution_quality_input_preservation}
 
-前两节表明，当前判别器接受样本，不保证输出逼近Real分布。本节进一步区分边际距离、局部覆盖和输入依赖，检验不同指标能否识别相应退化。各项沿用已有Validation及冻结评价合同，不据终点表现重新调整尺度，也不将指标合成为新的迁移成功分数。
+生成样本的判别器接受率、边际分布和输入依赖分别反映不同性质。本节沿用固定Validation划分和训练集确定的预处理参数，从分布距离、局部邻域覆盖及输入依赖三个方面评价各阶段输出。
 
-距离表示由Real Train的$\log(1+X)$逐坐标均值和标准差确定，标准差下限为0.05。展平后采用1024个固定单位随机投影，Real按Session、Sim按Root等权，计算
+分布距离在Real Train的$\log(1+X)$表示上计算，逐坐标减去训练均值并除以标准差，标准差下限为0.05。展平后的窗口采用1024个固定单位随机投影，Real按Session、Sim按Root等权，切片Wasserstein距离定义为
 \begin{equation}
  \mathrm{SWD}(R,Y)=\frac{1}{1024}\sum_{\ell=1}^{1024}
  \int\left|F_{R,\ell}(u)-F_{Y,\ell}(u)\right|\,\mathrm du .
  \label{eq:ch06_projected_wasserstein}
 \end{equation}
-其中$F_{R,\ell}$、$F_{Y,\ell}$为相应加权投影累积分布。该量是投影边际Wasserstein-1的均值，不是完整高维距离，更不认证逐样本正确。MMD使用相同表示，以固定512个Real Train窗口的两两距离中位数确定带宽，对0.5、1、2倍带宽的径向基函数（Radial Basis Function，RBF）核取平均，计算组加权V统计量后取非负平方根，不能称为无偏U统计。
+其中$F_{R,\ell}$和$F_{Y,\ell}$分别为真实与生成样本在第$\ell$个投影方向上的加权累积分布。最大均值差异（Maximum Mean Discrepancy，MMD）使用相同表示，以固定Real Train样本的两两距离中位数确定径向基函数（Radial Basis Function，RBF）核带宽，并对三个尺度的核结果取平均。
 
-表\ref{tab:ch06_quality_dependency_comparison}中，Original是未转换的Natural Sim processed Validation窗口，并非零潜变量解码。定义$R_W=(\mathrm{SWD}_{\mathrm{Original}}-\mathrm{SWD}_{F_0})/\mathrm{SWD}_{\mathrm{Original}}$，P48登记值为0.4977202817338595，即49.77\%；$R_W$的95\%组Bootstrap区间约为$[0.408514,0.566743]$，不是SWD原值区间。该值沿用P48记录，不用后续输出重算。P48与后续$F_0$的SWD原值相差约$2\times10^{-11}$，保留各自来源；P50与CPU参照还存在上一节所述读出后端差异，同一测量合同不等于输出逐位相同。
+共享参数向量场单步输出的SWD由未转换输入的0.411343降至0.206609，相对下降率为
+\begin{equation}
+ R_W=\frac{\mathrm{SWD}_{\mathrm{unconverted}}-\mathrm{SWD}_{\mathrm{single}}}
+ {\mathrm{SWD}_{\mathrm{unconverted}}}.
+\end{equation}
+原始相对下降率为49.772\%，按真实采集Session和仿真Root重采样得到的95\%区间为40.85\%至56.67\%。这一结果是本章共享向量场单步输出的主要分布改善。
 
-\begin{table}[htbp]
-\centering
-\caption{共同评价合同下的分布、邻域与依赖指标}
-\label{tab:ch06_quality_dependency_comparison}
-\begingroup\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrr}
-\toprule
-输出 & SWD & MMD & P@5 & R@5 & HSIC\\
-\midrule
-Original & 0.411343 & 0.392554 & 0.181615 & 0.195821 & 1.000000\\
-$F_0$ & 0.206609 & 0.343678 & 0.108859 & 0.039936 & 0.507147\\
-P49 $F_3$ & 0.411330 & 0.676806 & 0 & 0 & 0.492566\\
-$F_{50}$ & 4.247227 & 0.882140 & 0 & 0 & 0.514820\\
- $F_{50}$终点关闭Refiner（诊断） & 0.340365 & 0.365503 & 0.243167 & 0.000321 & 0.433952\\
-\bottomrule
-\end{tabular}
-\endgroup
-\end{table}
-
-局部覆盖采用精确率、召回率、密度与覆盖率四项指标（Precision、Recall、Density、Coverage，PRDC），分别检查真实与生成样本邻域的相互覆盖。沿用严格小于号邻域判定，取$k=3,5,10,20$，共用100次子样本；Real窗口为参考，Sim按Root比例配额，区别于距离的组等权。Precision为落入至少一个真实样本$k$近邻球的生成点比例，Recall为落入至少一个生成样本$k$近邻球的真实点比例；Density对各生成点所处真实邻域数除以$k$后取均值，可大于1；Coverage为最近生成点距离严格小于该真实点$k$近邻半径的真实点比例。高Precision不保证高Recall： $F_{50}$终点关闭Refiner（诊断）虽有0.243167的P@5，R@5仅0.000321，不能视为覆盖充分，更不能替代正式终点。四个邻域量观察的集合关系不同，故表中选取$k=5$只是便于展示，不能由这一列另造统一通过阈值。100次共用抽样用于降低比较中的采样波动，不代表100次独立采集，也不将相邻窗口视为独立物理条件。$F_0$也只是相对非退化参照。
-
-输入依赖采用基于希尔伯特--施密特独立性准则（Hilbert--Schmidt Independence Criterion，HSIC）的归一化核对齐。先在Root内构造并中心化RBF Gram矩阵，再计算：
+输入依赖采用归一化希尔伯特--施密特独立性准则（Hilbert--Schmidt Independence Criterion，HSIC），衡量源输入窗口与生成输出窗口之间的统计依赖：
 \begin{equation}
  \mathrm{HSIC}_{\mathrm{norm}}(X,Y)=
  \frac{\langle K_c,L_c\rangle_F}{\|K_c\|_F\|L_c\|_F}.
  \label{eq:ch06_normalized_hsic}
 \end{equation}
-各Root按既定正两两距离规则确定带宽，考察0.5、1、2倍，主结果取1倍，再作Root宏平均；常量核分母不超过$10^{-20}$时置零。HSIC描述的是输入与输出的统计依赖，其物理语义仍需同步接触或任务证据检验。表中两个失败终点仍有约0.5的HSIC，说明依赖存在不能抵消边际质量不足。
+其中$K_c$和$L_c$为输入、输出核矩阵中心化后的结果。HSIC越高，表示生成结果与对应输入之间保留的统计关联越强。
 
 \begin{table}[htbp]
-\centering
+\centering\small
+\caption{共同评价协议下的分布、邻域与输入依赖指标}
+\label{tab:ch06_quality_dependency_comparison}
+\begin{tabular}{lrrrrrrr}
+\toprule
+输出 & SWD & MMD & 精确率 & 召回率 & 密度 & 覆盖率 & HSIC\\
+\midrule
+未转换输入 & 0.411343 & 0.392554 & 0.181615 & 0.195821 & 0.303236 & 0.016667 & 1.000000\\
+共享向量场单步输出 & 0.206609 & 0.343678 & 0.108859 & 0.039936 & 0.092431 & 0.022769 & 0.507147\\
+第三轮终点 & 0.411330 & 0.676806 & 0 & 0 & 0.000000 & 0.000000 & 0.492566\\
+多视角残差终点 & 4.247227 & 0.882140 & 0 & 0 & 0.000000 & 0.000000 & 0.514820\\
+关闭残差分支 & 0.340365 & 0.365503 & 0.243167 & 0.000321 & 0.123864 & 0.018679 & 0.433952\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+局部邻域的相互覆盖以精确率、召回率、密度和覆盖率四项指标（Precision、Recall、Density、Coverage，PRDC）衡量。精确率关注生成点落入真实样本邻域的比例，召回率考察相反方向，即真实点落入生成样本邻域的比例；密度统计生成点覆盖的真实邻域数量，覆盖率则衡量最近生成邻居位于真实样本邻域内的比例。邻域规模取$k=3,5,10,20$，表\ref{tab:ch06_quality_dependency_comparison}列出$k=5$的结果。初始单步输出的SWD最低，但PRDC各项仍低于未转换输入，边际分布改善与样本覆盖并未同步提高。
+
+为分析评价指标对不同退化形式的响应，本文构造三类同源负对照：Constant将所有输入映射为固定输出，RealDonor从真实样本中抽取输出，PairShuffle则打乱源输入与输出的配对关系。三类对照的结果见表\ref{tab:ch06_quality_negative_controls}。
+
+\begin{table}[htbp]
+\centering\small
 \caption{同源Validation派生负对照的互补诊断}
 \label{tab:ch06_quality_negative_controls}
 \begin{tabular}{lrrrl}
@@ -57,10 +62,8 @@ PairShuffle & 1.000000 & 4.247227 & 0.312631 & 未通过\\
 \end{tabular}
 \end{table}
 
-表\ref{tab:ch06_quality_negative_controls}进一步揭示盲区。Constant可获得看似良好的部分Precision，却缺少覆盖与变化；RealDonor提供真实边际样本，不保留对应输入关系。PairShuffle仅打乱配对而保留输出集合，SWD不能检测这种损坏，PRDC也不能，需要依赖对照补充。这些是历史派生诊断，不是新增独立采集或物理验证。三种对照分别暴露常量退化、来源条件缺失与对应关系损坏，完整护栏均将其拒绝，并不证明所有未知退化都能被识别。特别是Original的自身依赖为1，也不意味着其真实域分布质量合格。
+Constant展示了固定输出在部分分布指标上的表现，RealDonor保留真实域边际分布但不保留原输入对应关系，PairShuffle则保持输出集合不变、改变输入与输出之间的配对。三种对照分别检验输出变化、输入来源和对应关系对评价结果的影响。PairShuffle的SWD不变而HSIC下降，说明单独比较边际分布无法识别配对关系被打乱的情况，需要结合输入依赖指标。
 
-综合护栏各相对阈值均以登记$F_0$对应项为参照：SWD/MMD不超过1.1倍，各$k$下PRDC各项下降不超过0.02；HSIC至少0.8倍且与PairShuffle差异的组Bootstrap下界为正；跨窗标准差至少0.5倍，唯一窗口数至少0.9倍。尾部、时序、空间及零结构误差不超过1.1倍，最大响应不超过$F_0$输出最大响应的1.5倍，而非Real最大值。上述距离及误差上界比较按源码加$10^{-8}$数值容差。严重收缩另按标准差低于0.1倍或HSIC低于0.2倍标记，不能与正常通过条件混淆。这些不是通用物理验收标准。尾部对照正值分位数，空间检查索引激活及Patch份额，短时序检查帧间变化；其中Mask以$x>0$定义数值支持，不是物理接触真值；Real帧索引差分不是经真实时间标定的物理导数，也不能认证真实Taxel配准。各分项保留原始判定，不以一项改善抵消另一项失败，也不把全部相对护栏通过误写为完整迁移认证。
+综合评价以共享向量场单步输出为参照，指标涵盖SWD、MMD、PRDC、HSIC、跨窗口响应变化及空间和时序结构误差。距离和结构误差设置相对变化范围，HSIC则要求保留一定比例的输入依赖；同时检查响应标准差、唯一窗口数量和最大幅值，避免输出集中到少数模式。表\ref{tab:ch06_quality_dependency_comparison}列出各生成阶段在这一评价体系下的表现。
 
-既有替代路线也未完成验收认证：P46的RVC因Constant负对照而NO-GO；P48的4对10组匹配等价检验中，12个候选均未通过预设的区间上界小于0的判定条件，但不等于证明绝对不等价。其JSD Probe实际训练43个、按规则未训练48个，后者不能记零分，也不能据此认证全部家族可靠。$\log2-\mathrm{CE}$仅为分类器限制下的代理，负值不是负真实JS散度。
-
-上述评价分别检查分布接近程度、样本覆盖、输入响应及短时序结构，FR、BA和AUC则反映判别器的接受与排序表现。各指标的分歧有助于定位退化发生在哪一层。下一节继续检查判别器对真实数据的跨Session泛化能力，以明确这些分数的可靠参照。
+初始单步输出的SWD有明显改善，第三轮终点和多视角残差终点的分布距离则升高，邻域覆盖也出现下降。不同生成阶段的输入依赖仍在一定程度上保留，这可由HSIC结果观察。分布距离、局部覆盖与输入依赖提供互补信息。下一节考察多视角判别器在不同真实采集Session上的接受率和分数稳定性。

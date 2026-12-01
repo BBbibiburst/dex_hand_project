@@ -3,6 +3,17 @@
 % 已接入审核中的第一至第七章初稿；未完成章节不冒充正式正文。
 \documentclass[fontset=fandol,type=master,campus=harbin]{hithesisbook}
 \usepackage{hithesis}
+\usepackage{float}
+% 字体按论文书写范例配置：中文正文采用宋体风格，标题采用黑体风格；
+% 英文与数字采用Times兼容字体。当前Linux编译环境以Noto/Liberation字体替代。
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
+\setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
+\setCJKfamilyfont{zhkai}{Noto Serif CJK SC}
+\setCJKfamilyfont{zhfs}{Noto Serif CJK SC}
 \graphicspath{{figures/}{figures/framework/}{figures/network/}{figures/experiments/}}
 \begin{document}
 \frontmatter
@@ -26,8 +37,6 @@
 % 复用已核验参考文献库。
 \bibliography{reference}
 % 本科、硕士、博士后置顺序不同；当前不引入博士答辩决议/博士个人简历。
-% 有真实内容后按学院要求启用：
-% \begin{appendix}\input{back/appendix}\end{appendix}
 % \include{back/publications}
 \authorization
 \include{back/acknowledgements}

@@ -1,0 +1,26 @@
+usage: record_task_demo.py [-h] --manifest MANIFEST
+                           [--task {lift,pick_place,stack,nut_assembly,push}]
+                           [--task-config TASK_CONFIG] --output OUTPUT
+                           [--width WIDTH] [--height HEIGHT] [--fps FPS]
+                           [--frame-stride FRAME_STRIDE]
+                           [--start-frame START_FRAME] [--end-frame END_FRAME]
+                           [--hold-last-seconds HOLD_LAST_SECONDS]
+                           [--camera CAMERA] [--no-overlay]
+
+Record a compact MP4 from any of the five manipulation-task episodes.
+
+options:
+  -h, --help            show this help message and exit
+  --manifest MANIFEST
+  --task {lift,pick_place,stack,nut_assembly,push}
+  --task-config TASK_CONFIG
+  --output OUTPUT
+  --width WIDTH
+  --height HEIGHT
+  --fps FPS
+  --frame-stride FRAME_STRIDE
+  --start-frame START_FRAME
+  --end-frame END_FRAME
+  --hold-last-seconds HOLD_LAST_SECONDS
+  --camera CAMERA
+  --no-overlay

@@ -484,20 +484,12 @@
  BoldItalicFont~=~*-BoldItalic~,
  Extension~=~.otf~,
  ]
-\setsansfont{texgyreheros}[
- UprightFont~=~*-regular~,
- BoldFont~=~*-bold~,
- ItalicFont~=~*-italic~,
- BoldItalicFont~=~*-bolditalic~,
- Extension~=~.otf~,
- ]
-\setmonofont{texgyrecursor}[
- UprightFont~=~*-regular~,
- BoldFont~=~*-bold~,
- ItalicFont~=~*-italic~,
- BoldItalicFont~=~*-bolditalic~,
- Extension~=~.otf~,
-]
+\IfFontExistsTF{TeX Gyre Heros}
+ {\setsansfont{TeX Gyre Heros}}
+ {\setsansfont{Liberation Sans}}
+\IfFontExistsTF{TeX Gyre Cursor}
+ {\setmonofont{TeX Gyre Cursor}}
+ {\setmonofont{Liberation Mono}}
 \bool_if:cTF {l__hit_newtxmath_bool} {
  \cs_set_eq:NN \oldencodingdefault \encodingdefault
  \cs_set_eq:NN \oldrmdefault \rmdefault

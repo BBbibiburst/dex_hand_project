@@ -1,0 +1,78 @@
+{
+  "source_hash_files_checked": 62,
+  "source_hash_mismatches": [],
+  "shell_syntax_checks": [
+    {
+      "block": 1,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 2,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 3,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 4,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 5,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 6,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 7,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 8,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 9,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 10,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 11,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "block": 12,
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "new_simulation_runs": 0,
+  "training_or_inference_runs": 0,
+  "source_modifications": false,
+  "git_commit_push": false,
+  "scope": "只创建本次审计目录文件；帮助解析与静态检查不构成当前任务运行验证",
+  "report_hashes": {
+    "FIVE_TASK_EVIDENCE_INVENTORY.md": "fe3d3b101240999f5d17ec44099ecf0c87bda1b7ff309f8f22d70de6676b0f94",
+    "FIVE_TASK_SUCCESS_CRITERIA.md": "80e23d121f774b1c4982a4ba09964ab7bbe129f5bcb40a0fb23e2655102651c7",
+    "FIVE_TASK_AUDIT.md": "27ecd9187b3f1b2430145a2417376a1b18e9350318ea33973d8c93393203d187",
+    "FIVE_TASK_EXECUTION_GUIDE.md": "74dffca1b24b725f23738864a1da895da5e0577eb56133ca46b540b7c96a8089",
+    "ACCEPTANCE_TEST_READINESS.md": "ca170d1304e87f19719b0d7b7f38126ce6e41d2a9b852b7a26b43175d3f7f995"
+  }
+}

@@ -1,0 +1,25 @@
+usage: run_p32_online_contract.py [-h] --task
+                                  {lift,pick_place,stack,push,nut_assembly}
+                                  --manifest MANIFEST --seed SEED --output
+                                  OUTPUT [--rgb]
+                                  [--handle-manifest HANDLE_MANIFEST]
+                                  [--nut-grasp-offset-z NUT_GRASP_OFFSET_Z]
+                                  [--nut-grip-policy {adaptive,retain}]
+                                  [--conditions CONDITIONS]
+                                  [--lift-source-manifest LIFT_SOURCE_MANIFEST]
+
+Bounded P32 online contract check; one template, one actual execution.
+
+options:
+  -h, --help            show this help message and exit
+  --task {lift,pick_place,stack,push,nut_assembly}
+  --manifest MANIFEST
+  --seed SEED
+  --output OUTPUT
+  --rgb                 Capture native 1080p20 during execution
+  --handle-manifest HANDLE_MANIFEST
+  --nut-grasp-offset-z NUT_GRASP_OFFSET_Z
+  --nut-grip-policy {adaptive,retain}
+  --conditions CONDITIONS
+                        JSON task-specific initial/goal perturbation
+  --lift-source-manifest LIFT_SOURCE_MANIFEST

@@ -1,30 +1,36 @@
-% Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
 \section{真实与仿真触觉差异分析}
 \label{sec:ch05_real_sim_difference}
 
-真实与仿真触觉具有相同数组维度，并不意味着能够直接用于同一操作表示。本文采用的观测按16个Patch组织，共712个标量通道，仿真阵列覆盖五指及手掌。其传感器原生raw读数来自MuJoCo native touch，对感知区域内的法向接触力累加\cite{mujoco2026xml}；仿真processed观测则经过死区、限幅、非线性响应、时间滤波及Patch内邻域扩散处理（实现参数名为crosstalk）。Real processed观测来自实机自身采集处理流程，因此两域processed均应视为处理后的数值响应，不能直接称为真实压力或共同力学单位。对这种观测进行迁移，需要检查保留了哪些接触信息，而不只是核对输出形状。
+真实与仿真触觉均按16个Patch组织为四帧窗口，每帧包含712个标量通道。仿真侧的原生读数由MuJoCo touch传感器获得，随后经过死区、幅值压缩、时间滤波和Patch内邻域扩散，形成processed观测；真实侧则来自灵巧手传感器的采集与处理流程。两域数据具有相同的数组结构，便于建立统一的模型输入，具体响应仍呈现不同的空间分布和幅值范围。
 
-P37旧开发数据的Real Train/Validation为5153/1408窗，Sim为1824/406窗；P43当前主线中，Real Train/Validation分别为5153/780窗，Natural Sim Train/Validation分别为4049/905窗，均采用$4\times712$窗口。P37统计不外推至P43，后者规模仅描述当前数据划分，不代表差异复现。后续统计按相应版本分别报告，并以来源分组考察样本独立性。
+令$X_{tj}$表示第$t$帧第$j$个通道的响应，定义激活掩码（Mask）为$M_{tj}=\mathbf1[X_{tj}>0]$。Mask记录每帧712个通道中出现正响应的位置，可用于描述局部阵列的激活范围及其随时间的变化。在差异分析样本中，真实触觉与未转换仿真触觉的激活比例分别约为17.60\%和13.31\%，说明两域在响应支持范围上存在差异。
 
-令$X_{tj}$为第$t$帧第$j$通道响应，精确非零Mask定义为$M_{tj}=\mathbf1[X_{tj}>0]$。在旧训练集上，Real与未转换Sim的激活比例分别约17.60\%和13.31\%，说明数值支持范围存在差异。Mask表示保留每帧712个激活位置，可以反映Patch内部支持及区域组合，却不是物理接触真值。滤波残留等微弱正值也会计入激活。因此，Mask首先反映数值支持范围；跨域热图按固定通道索引比较，物理配准的前提在下一节统一界定。
+图\ref{fig:tactile_domain_patch_description}将全局统计分解到16个Patch。各区域的正值占比描述激活范围，正值分位数描述已激活Taxel的响应幅值。不同Patch的统计差异体现了区域结构的重要性，跨域重建既需考虑全局响应分布，也需保持各感知区域的结构。
 
-幅值分析仅取$X>0$的响应。旧训练集汇总正值中位数，Real约为0.00500250，未转换Sim约为$1.03974\times10^{-5}$；P95分别约1.50101与0.459485。这些是各域全部正值池的统计，不是逐Patch分位数的平均，也不是接触力误差。幅值分解以每帧正值的P10、P25、P50、P75、P90构成有效$4\times5$表示，其余通道仅补零以复用网络接口；不输入Taxel位置、正值数量或空Patch标志。对包含至少一帧全零响应帧的窗口，按照预定规则予以排除，故该表示只刻画有响应条件下的幅值，不能覆盖完全无接触状态。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/ch05_revision_20261129/domain_patch_description.pdf}
+\caption{真实与未转换仿真触觉在16个Patch上的激活范围和正值幅值分布。正值分位数采用对数坐标，散点按真实采集Session和仿真来源组汇总}
+\label{fig:tactile_domain_patch_description}
+\end{figure}
 
-表\ref{tab:ch05_domain_feature_difference}列出旧P37数据上既有转换输出经幅值校准后的表示分解诊断。Full与分位数先作log1p，各表示分别用Train拟合标准化，Probe由Logistic、kNN各1个及MLP、GRU、Transformer各Seed11、12、13组成，共11个；Full复用P38在相同输出、划分和预处理上的Probe拟合，不新增训练。此处为迁移后Probe诊断，非后文迁移前冻结的域分类评价基线（C0）验收。定义$D=1-2|\mathrm{BA}-0.5|$，只度量BA偏离0.5的程度；表中三个表示的最小D均低于0.90，表明至少存在Probe未满足固定阈值下的BA等价门槛；其排序判别能力仍需结合AUC判断。因此，不能仅凭这些结果认定支持或正值摘要已经实现域混淆。幅值调整保持Mask不变，不代表完整触觉已匹配。
+幅值统计以$X>0$的响应为对象。真实触觉的正值中位数约为0.0050025，未转换仿真触觉约为$1.04\times10^{-5}$；两者的正值第95百分位依次约为1.501和0.459。可见真实触觉的典型正响应幅值较高，高响应尾部也更宽。取每帧正值响应的P10、P25、P50、P75和P90五个分位数，四帧共同构成$4\times5$的时序幅值摘要。该摘要保留各帧响应幅值的统计变化，与完整712维响应共同用于后续诊断。
+
+表\ref{tab:ch05_domain_feature_difference}比较Mask、幅值分位数和完整响应三种表示的域判别结果。Probe由Logistic、$k$近邻分类器（$k$-Nearest Neighbors，kNN）、多层感知机（Multilayer Perceptron，MLP）、门控循环单元网络（Gated Recurrent Unit，GRU）和Transformer组成，共11个实例。平衡准确率（Balanced Accuracy，BA）是两类召回率的平均值；ROC曲线下面积（Area Under the Receiver Operating Characteristic Curve，AUC）评价分类分数的排序能力。定义$D=1-2|\mathrm{BA}-0.5|$，用于描述BA接近0.5的程度。表中三种表示的最小$D$均低于0.90，说明不同摘要保留的域判别信息有所差异，Mask和幅值分位数也无法单独描述完整触觉窗口。
 
 \begin{table}[htbp]
  \centering\small
- \caption{旧P37数据校准后触觉的表示分解诊断}
+ \caption{三种触觉表示的域判别诊断}
  \label{tab:ch05_domain_feature_difference}
  \begin{tabular}{llc}
- \hline
- 表示&有效内容&11个Probe实例中的最小D\\\hline
- Mask&$4\times712$精确非零支持&0.0272\\
- Amplitude&$4\times5$正值分位数&0.1494\\
- Full&$4\times712$完整响应&0.0573\\\hline
+ \toprule
+ 表示 & 输入内容 & 11个Probe实例中的最小$D$\\
+ \midrule
+ Mask & $4\times712$激活位置 & 0.0272\\
+ Amplitude & $4\times5$正值分位数 & 0.1494\\
+ Full & $4\times712$完整响应 & 0.0573\\
+ \bottomrule
  \end{tabular}
 \end{table}
 
-三种表示的特征空间、预处理及纳入条件不同，D值不能相减计算信息贡献，也不证明支持与幅度独立。低维分位数舍弃了响应所在通道及跨Patch组合，即使边际分布相似，也可能无法维持原接触结构。差异还可能来自任务构成、采集协议与处理链，不能全部归因于传感器物理性能。
-
-四帧窗口还承载激活持续、出现、消失及幅值变化。P37验证集第1至第2帧的Mask变化比例，Real约1.7154\%，未转换Sim约0.0958\%，分母为各自窗口与通道总数，而非条件转移概率。真实帧间隔并非恒定，帧间差分不能直接解释为物理时间导数或频率差异。幅值还需检查相邻帧全通道绝对差，不能仅用Mask持续性代替响应强度变化。因此，完整重建应同时保留激活支持、正值幅度及短时序关系。下一节据此在缺少同步物理配对的条件下定义跨域重建问题。
+四帧窗口还记录接触响应的出现、持续和消失，其中真实数据的相邻帧Mask变化比例约为1.7154\%，未转换仿真数据约为0.0958\%。相较之下，仿真响应较平稳，真实触觉的激活位置变化更频繁。结合幅值统计可以看出，真实与仿真触觉在激活支持、正值幅度和帧间变化三个方面均存在差异。后续重建因此采用完整四帧712维窗口作为目标表示，并分别评价输出分布与输入结构。

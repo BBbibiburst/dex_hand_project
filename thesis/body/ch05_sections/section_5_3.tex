@@ -2,25 +2,34 @@
 \section{GMM统计先验引导的仿真触觉伪配对构建}
 \label{sec:ch05_gmm_pseudopairs}
 
-真实触觉的响应聚集位置、扩散范围及多峰模式，为仿真探针的接触构造提供统计指导。为利用这些信息，本文以真实训练数据建立高斯混合模型（Gaussian Mixture Model，GMM）统计先验，引导球形探针在仿真手部形成接触，再经原有传感器读取与处理获得触觉输出。图\ref{fig:ch05_gmm_physical_pipeline}给出构建过程。这种构造将统计目标转为可执行的探针条件，为后续潜变量映射提供伪配对监督。图中展示指定Paired Train窗口的Real侧响应、相应Patch的冻结统计先验及独立字典位置的加载记录；它们用于说明各环节的数据形式，不将独立字典示例冒充该窗口已选定的匹配。
+真实触觉在不同Patch中呈现出具有空间聚集和多峰特征的响应分布。本文以Real Train数据拟合高斯混合模型（Gaussian Mixture Model，GMM），提取各Patch内激活位置相对响应质心的偏移分布，再利用该统计先验选择仿真球形探针的接触位置和加载深度。探针在MuJoCo中执行后，通过原生触觉传感器和既有处理流程得到Sim触觉窗口，从而建立Real窗口与仿真探针结果之间的统计伪配对。图\ref{fig:ch05_gmm_physical_pipeline}展示Real响应、GMM分量及探针加载记录。
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/gmm_prior_dictionary_evidence.pdf}
-  \caption{Real训练侧响应、冻结GMM与独立探针字典记录的统计构造依据}
+  \par\smallskip
+  \begin{tikzpicture}[every node/.style={align=center,font=\footnotesize},
+    stage/.style={draw,rounded corners=2pt,text width=.23\linewidth,minimum height=.75cm}]
+  \node[stage,fill=blue!8] (fit) at (0,0) {拟合输入\\响应位置减去帧质心};
+  \node[stage] (model) at (.31\linewidth,0) {冻结高斯混合先验\\偏移分量参数};
+  \node[stage,fill=teal!10] (query) at (.62\linewidth,0) {逆构造查询\\固定网格坐标};
+  \draw[->,thick] (fit) -- (model);
+  \draw[->,thick] (model) -- (query);
+  \end{tikzpicture}
+  \caption{真实训练侧响应、冻结先验与独立探针字典。上右圆点为分量均值，坐标为质心偏移。下左各深度仅有一条保存记录，点值为四帧均值}
  \label{fig:ch05_gmm_physical_pipeline}
 \end{figure}
 
-GMM按Patch建模。各Taxel行列索引映射至$[-0.5,0.5]^2$网格，以训练集该Patch正值响应的第5百分位筛选有效响应。每个Session最多取48帧，每帧按响应权重抽取16个位置，并减去该帧响应质心；随后按Session轮转抽样，形成最多2048个二维偏移点。因此，拟合对象是响应相对质心的扩散偏移，而非原始712维数组、物理压力或后续VAE潜变量。记偏移为$\boldsymbol u$，第$p$个Patch的分布为
+GMM按Patch分别拟合。首先将Taxel行列索引映射到$[-0.5,0.5]^2$的局部网格，并依据正值响应筛选有效位置。对每帧计算响应加权质心，再将激活位置减去该质心，得到描述响应形状的二维偏移点。每个Session最多抽取48帧，每帧按响应强度抽取16个位置，并按Session轮转采样，最终每个Patch最多使用2048个偏移点。这样，GMM描述的是Patch内响应相对于质心的空间扩散模式。记偏移为$\boldsymbol u$，第$p$个Patch的分布为
 \begin{equation}
  p_p(\boldsymbol u)=\sum_{k=1}^{K_p}\pi_{pk}
  \mathcal N(\boldsymbol u;\boldsymbol\mu_{pk},\boldsymbol\Sigma_{pk}),
  \qquad \sum_{k=1}^{K_p}\pi_{pk}=1.
  \label{eq:ch05_gmm_prior}
 \end{equation}
-其中，$\pi_{pk}$为混合权重，$\boldsymbol\mu_{pk}$和完整协方差$\boldsymbol\Sigma_{pk}$描述偏移中心与扩散。实现采用EM拟合，候选分量数为1、2、3，最多60次迭代，以BIC选择，并检查Session三折核稳定性。协方差初始化与更新分别加入$0.0025\boldsymbol I$和$0.0004\boldsymbol I$正则项。虽保存了分阶段模型，本节逆构造使用全阶段合并先验；参数拟合不使用Real Validation。BIC采用$-2\log L+(6K_p-1)\log n$，其中$n$为拟合偏移点数，不能作为独立采集数量。若阶段数据不足，回退同Patch合并阶段数据；三折平均核总变差超过0.25且\mbox{分量数}大于1时，回退单分量模型。对Session限制取帧并轮转抽样，可减轻长记录对拟合样本构成的支配，但不消除会话间差异。
+其中，$\pi_{pk}$为第$k$个分量的混合权重，$\boldsymbol\mu_{pk}$和$\boldsymbol\Sigma_{pk}$分别描述该分量的偏移中心与空间扩散。拟合采用期望最大化（Expectation--Maximization，EM）算法。高斯分量数的候选值为1、2、3，最终依据贝叶斯信息准则（Bayesian Information Criterion，BIC）选择。EM在给定分量数下交替估计样本对各分量的责任度和更新分量参数；BIC则在拟合误差与模型复杂度之间进行权衡。协方差更新加入小幅对角正则，以保持矩阵数值稳定。
 
-对指定Real窗口，令$w_{pj}$为Taxel四帧平均响应，$\boldsymbol q_{pj}$为固定网格坐标。当前实现直接在该网格评估冻结分量，计算责任度及分量响应量：
+对于待构造伪配对的Real窗口，令$w_{pj}$为第$p$个Patch中第$j$个Taxel的四帧平均响应，$\boldsymbol q_{pj}$为其固定网格坐标。利用冻结GMM计算该位置属于各分量的软责任度，并据此分配响应量：
 \begin{equation}
  \begin{aligned}
  r_{pjk}&=\frac{\pi_{pk}\mathcal N(\boldsymbol q_{pj};\boldsymbol\mu_{pk},\boldsymbol\Sigma_{pk})}
@@ -30,7 +39,7 @@ GMM按Patch建模。各Taxel行列索引映射至$[-0.5,0.5]^2$网格，以训�
  \end{aligned}
  \label{eq:ch05_gmm_responsibility}
 \end{equation}
-仅处理$m_{pk}>0$的分量。软责任度分解Taxel响应，并非物理接触归属概率；$\boldsymbol c_{pk}$由原网格重加权获得，并非分量均值加回目标质心。训练坐标已中心化，逆构造却未减去目标质心，二者存在原点语义不一致。故仅能作启发式权重，不保证空间先验的平移一致性。
+其中，$r_{pjk}$表示Taxel响应由第$k$个高斯分量解释的相对权重，$m_{pk}$为该分量分配到的响应总量，$\boldsymbol c_{pk}$为相应响应中心。保留$m_{pk}>0$的分量，并按响应总量排序，作为后续探针候选构造的统计目标。
 
 \begin{table}[htbp]
  \centering\small
@@ -44,48 +53,49 @@ GMM按Patch建模。各Taxel行列索引映射至$[-0.5,0.5]^2$网格，以训�
  探针与加载 & 半径4~mm；基础深度0.25、0.5、1~mm\\
  手部初态设置 & 2种驱动指令；与位置、深度组合成480行\\
  记录及取窗 & 每条32帧，固定取零基索引12--15帧\\
- 状态指纹 & 首个保存步的qpos与目标球心量化后联合散列，共160种，非独立Root认证\\
  响应与来源 & 原生及processed触觉、探针条件和Episode来源\\
  \hline
  \end{tabular}
 \end{table}
 
-字典将可执行条件与观测响应关联，见表\ref{tab:ch05_probe_dictionary}。各Patch分量按$m_{pk}$合并排序后保留最多5个。对每个保留分量，先在手部驱动指令为0、深度0.25~mm且非零响应的字典条目中，选择响应质心最接近$\boldsymbol c_{pk}$的位置；再利用同位置的响应总量与深度关系插值估计基础加载。四帧Patch总量相对其均值的变化用于设置加载因子，而不直接写入触觉数组。基础命令受既定范围约束，不能解释为真实材料压陷量。具体而言，四帧加载因子限制在$[0,2]$；反馈按目标与生成Patch总响应之比估计调整倍率，并将倍率限制在$[0.5,2]$、基础深度限制在$[0.1,1]$~mm。该估计以两域processed响应的数值关系指导加载，控制边界限制的是探针操作范围；其与物理接触强度的对应仍取决于标定。
+探针字典覆盖16个Patch，每个Patch设置中心及上下左右5个位置，并在0.25、0.5和1~mm三个加载深度下记录响应；两种手部驱动初态与位置、深度组合后形成480条探针记录。每条记录保存32帧，统一选取第12至15帧构成四帧窗口。对探针字典和905个Natural Sim验证窗口，分别计算各Patch的四帧平均响应总量。探针字典在16个Patch均产生非零响应；Natural Sim中有791个窗口至少在一个Patch上的响应超过字典记录的幅值上界，显示自然任务中的响应范围高于当前探针字典覆盖的幅值区间。
+
+表\ref{tab:ch05_probe_dictionary}列出探针字典的主要设置。每个Patch按$m_{pk}$保留响应量最大的5个GMM分量。对每个分量，先从手部驱动指令为0、深度0.25~mm且响应非零的字典记录中，选出响应中心最接近$\boldsymbol c_{pk}$的位置。该位置在不同加载深度下的响应总量为插值依据，由此得到基础探针深度。四帧Patch响应总量的相对变化用于调整加载因子，加载因子范围为$[0,2]$，反馈调整倍率限制在$[0.5,2]$，基础深度限制在$[0.1,1]$~mm。
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/gmm_candidate_recorded_selection.pdf}
-  \caption{保存训练目标的分量压缩、探针条件调整及三次候选评分}
+  \caption{保存训练目标的分量压缩、探针条件调整及三次候选评分。横轴数字为训练目标样本序号}
  \label{fig:ch05_gmm_candidate_selection}
 \end{figure}
 
-探针由目标体约束驱动球形碰撞体，在MuJoCo中推进接触并读取原生触觉，经既有处理得到无量纲712维观测，而非真实压力场。每个目标至多执行初始检索、深度反馈、深度反馈加邻近位置修正三个候选，统计门槛通过即停止，后续候选不再执行。记实际执行集合为$\mathcal A$，选择规则为
+探针控制器根据候选位置和加载深度驱动球形碰撞体，在MuJoCo中执行接触并读取712维processed触觉。每个Real目标最多执行三个候选：初始字典检索、深度反馈调整，以及在此基础上增加邻近位置修正。记实际执行集合为$\mathcal A$，候选代价定义为
 \begin{equation}
  a^*=\operatorname*{arg\,min}_{a\in\mathcal A}
  \left[1-s_a+d_a+e_a\right],
  \label{eq:ch05_pair_selection}
 \end{equation}
-其中，$s_a$为逐帧Patch响应比例余弦相似度的四帧均值，零响应帧也计入。$d_a$在Real主响应Patch双方活跃帧上，比较Sim质心与Real质心加GMM混合均值的锚点；无双方活跃帧时，排序中该项取1且不允许登记。该锚点未改变责任度求值坐标，未消除原点不一致，仍为索引启发式参照。混合均值按冻结权重$\pi_{pk}$计算，而非按$m_{pk}$计算；混合协方差同时包含分量协方差与分量间均值差异。$e_a$是Sim协方差与该混合协方差之差的Frobenius范数的四帧均值，零Sim帧协方差按0计入，未除以目标协方差范数。响应比例及质心、协方差计算中的响应总量分母设$10^{-12}$下限，这不构成误差的相对归一化。仅当所选结果非零、$s_a\ge0.8$、$d_a\le0.2$、$e_a\le0.1$且不重复时登记。argmin包含未通过候选，故即使出现通过者，最终最小代价者仍可能不达门槛而被拒收。该选择限定于已执行集合，所用距离均为索引空间统计量。目标按元数据预定顺序处理，域分类器不参与候选评分。来源、探针条件和匹配记录随Episode保存，未通过候选的评分也予以保留；窗口去重用于排除数值重复，物理初态独立性则另作来源检查。
+其中，$s_a$为四帧Patch响应比例的平均余弦相似度；$d_a$为主要响应Patch中Sim响应中心与Real统计中心的平均距离；$e_a$为两域响应协方差差异的平均Frobenius范数。三项分别评价区域响应分布、空间中心和扩散形状。候选需同时满足$s_a\ge0.8$、$d_a\le0.2$、$e_a\le0.1$，且窗口响应非零、来源不重复，方可登记。候选评分由统计量计算，不使用域分类器输出。
 
-图\ref{fig:ch05_gmm_candidate_selection}采用一个保存训练目标的分量与三次实际执行评分，展示最小代价选择及拒收结果。图\ref{fig:ch05_gmm_candidate_selection}中的两次压缩具有不同影响：Top-5可能丢弃较弱的响应分量，单一最佳候选则将多种可能的物理条件压缩为一个监督目标。既有数据包含1200个训练窗口和240个验证窗口，均为$4\times712$，但1440窗不等于1440个独立Root。Real与Sim物理Taxel对应尚未认证，统计准入也不保证Natural Sim输入被充分覆盖。后续Translator只使用选定窗口的对应关系，未完整保留分量责任度和候选多解概率。保留这些信息用于软监督是一种后续方向，其收益仍待验证。
+图\ref{fig:ch05_gmm_candidate_selection}以一个训练目标为例，展示GMM分量筛选、三次探针候选的加载深度、统计评分及最终选择。分量Top-5筛选将复杂响应分布压缩为有限的探针目标，候选选择再从已执行条件中确定一个伪配对样本。最终得到1200个训练窗口和240个验证窗口，均为$4\times712$。这些伪配对为Translator提供了明确的训练对应关系，使真实统计先验能够通过仿真探针进入后续潜变量映射。
 
-算法\ref{alg:gmm_pseudo_pair}归纳统计目标到物理候选的实际选择过程。候选循环的提前停止与最终准入分开执行，不保证找到一个通过者后一定登记。
-\begin{algorithm}[H]
+算法\ref{alg:gmm_pseudo_pair}归纳从Real统计目标到仿真探针伪配对的构建过程。探针执行达到停止条件后，在已执行候选中按代价排序，并对最终候选进行统计门槛检查。
+\begin{algorithm}[htbp]
 \small
 \caption{GMM统计引导的物理候选与伪配对选择}\label{alg:gmm_pseudo_pair}
 \KwIn{指定Real窗口、冻结GMM、探针字典及统计准入条件}
 \KwOut{登记的统计伪配对或拒收记录}
-按现有固定网格求责任度，以响应量分解各Patch分量\;
-按分量响应量降序保留至多5个分量，不将责任度解释为物理归属概率\;
+用响应质心中心化的偏移拟合冻结GMM，并在固定网格上计算各Taxel的分量责任度\;
+按分量响应量降序保留至多5个分量\;
 检索字典位置，由响应量插值得到探针深度及四帧加载因子\;
 初始化已执行集合$\mathcal A=\varnothing$\;
 \For{$a=0,1,2$}{
 首候选使用字典估计；后续按反馈修正深度，第三次另作单格质心修正\;
-执行物理探针，读取并处理触觉，保存Episode与评分\;
-计算$s_a,d_a,e_a$，将候选加入$\mathcal A$\;
+执行物理探针，读取并处理触觉，保存执行记录\;
+计算$s_a,d_a,e_a$，保存该次评分并将候选加入$\mathcal A$\;
 \If{当前候选满足统计门槛}{提前结束候选循环\;}
 }
 在$\mathcal A$内选择$1-s_a+d_a+e_a$最小的候选\;
 对所选候选重新检查统计门槛、非零响应及重复条件\;
-通过则登记Real--Sim伪配对，否则记录拒收；保留既有执行证据\;
+通过则登记Real--Sim统计伪配对，否则记录拒收\;
 \end{algorithm}

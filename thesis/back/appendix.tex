@@ -1,3 +1,225 @@
 % !TeX root = ../thesis.tex
-\chapter{待填写附录标题}
-% 有实际附录材料时再加入。
+\chapter{数据处理与触觉重建实验的证据索引}
+\label{app:tactile_evidence_index}
+
+实验归档保留原编号，便于定位配置和数值结果。表\ref{tab:tactile_run_crosswalk}将正文采用的语义名称、历史实验编号、图中简写及结果文件对应起来。正文优先使用方法或实验阶段名称；原编号只在本附录中用于追溯。自然任务仿真验证和真实域自重建诊断分别登记。多轮实验中的判别器下标表示相应轮次冻结的判别边界，生成器下标表示该轮更新后的模型状态；未转换输入则作为分布距离基准。
+
+\begin{table}[htbp]
+\centering\small
+\caption{第四至第六章主要实验的语义名称、归档标识与原始证据对应关系}
+\label{tab:tactile_run_crosswalk}
+\begin{tabular}{p{.30\linewidth}p{.18\linewidth}p{.40\linewidth}}
+\toprule
+正文语义名称 & 原归档标识或图中简写 & 结果文件与用途说明\\
+\midrule
+历史导出时序修复 & P31 & \texttt{five\_task\_dataset.py}中的观测与动作索引修复\\
+早期开发划分与完整响应探针 & P37、P38 & P37登记早期数据；完整响应分解沿用P38的同划分分类器\\
+当前触觉数据划分 & P43 & 冻结主实验的真实与自然任务仿真窗口，另登记统计伪配对\\
+RVC替代路线诊断 & P46 & RVC与Constant负对照的停止诊断，详细判据见本附录后文\\
+匹配等价检验与JSD Probe诊断 & P48 & 候选匹配、等价区间与有限分类器代理量的停止诊断，详见本附录后文\\
+原冻结域分类器组 & C0 & 11个冻结分类器，采用固定预处理、标签和分类阈值\\
+基础潜变量映射 & C3 & 冻结验证复现及逐实例结果，作为改进映射的原方案对照\\
+幅值条件修订 & C13 & \texttt{metrics.csv}，自然任务仿真转换的逐实例验证\\
+真实域自重建诊断 & C23、C24 & 真实输入的读出分析；C24在原读出上加入时序幅值约束\\
+改进潜变量映射 & C27 & \texttt{C3\_candidate\_comparison.csv}及\texttt{decision.json}，保留原双域表示\\
+未转换自然任务仿真输入 & Original & \texttt{metrics\_swd.csv}中的分布距离参照，不是模型版本\\
+共享参数向量场单步输出 & A\_K1 & \texttt{metrics\_swd.csv}中的$K=1$转换输出\\
+原域判别器 & $D_0$ & 基于未转换Real与Natural Sim训练的初始判别边界\\
+第1轮冻结判别器 & $D_1$ & 第1轮生成器更新前训练并冻结的判别边界\\
+第2轮冻结判别器 & $D_2$ & 第2轮生成器更新前训练并冻结的判别边界\\
+第3轮冻结判别器 & $D_3$ & 第3轮生成器更新前训练并冻结的判别边界\\
+初始共享场生成器 & $F_0$ & 多轮对抗更新前的单步生成器状态\\
+第1轮生成器终点 & $F_1$ & 第1轮对抗更新完成后的生成器状态\\
+第2轮生成器终点 & $F_2$ & 第2轮对抗更新完成后的生成器状态\\
+第3轮生成器终点 & $F_3$ & 第3轮对抗更新完成后的生成器状态\\
+多视角残差修正实验 & P50，$F_{50}$ & \texttt{distribution\_metrics.csv}与\texttt{branch\_gradients.csv}，分别记录正式终点与梯度诊断\\
+多视角评价器可靠性 & P51，$D_{50}$ & \texttt{classification\_metrics.csv}与\texttt{envelope\_LOSO.csv}，固定判别器的开发审计\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图5-4(a)为避免在正文图中显示内部候选编号，改用按原图顺序排列的样本序号。表\ref{tab:ch05_candidate_label_map}保留原始标识，便于回查来源。当前论文源包仅包含图中标签及对应绘图文件，未包含这些标识的原始实验登记、配置和结果记录，因此此处只登记图示顺序，不推断P、C字段的内部编码语义。
+
+\begin{table}[htbp]
+\centering\small
+\caption{图5-4(a)训练目标样本序号与原始图示标识的对应关系}
+\label{tab:ch05_candidate_label_map}
+\begin{tabular}{cl|cl}
+\toprule
+图中序号 & 原始标识 & 图中序号 & 原始标识\\
+\midrule
+1 & P12:C0 & 7 & P0:C1\\
+2 & P12:C2 & 8 & P8:C0\\
+3 & P11:C0 & 9 & P3:C0\\
+4 & P0:C0 & 10 & P5:C1\\
+5 & P13:C1 & 11 & P2:C1\\
+6 & P9:C2 & 12 & P7:C1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{替代路线的停止诊断}
+共享参数向量场之外，前期还登记了两类替代性探索。其结果用于界定方法选择范围，不作为第六章共享向量场结果的反证或替代。
+
+第一类为RVC替代路线（P46）。现有记录指出，该路线在Constant负对照下触发停止条件，因而未进入完整迁移验收。该停止结论仅针对该路线及其当前负对照配置，不扩展为对共享参数向量场、双域潜变量映射或所有向量修正方法的否定。RVC的全称、负对照生成细节及原始结果文件对应关系，需以项目工程登记进一步核验。
+
+第二类为匹配等价检验及JSD Probe（P48）。在4对10组匹配等价检验中，12个候选均未满足预设的区间上界小于0的判定条件；这一结果表示当前检验未能支持预设等价结论，并不等于证明两组分布绝对不等价。JSD Probe实际训练43个候选，另有48个候选按预定规则未训练，未训练项不计为零分，也不纳入已训练结果的通过率。$\log 2-\mathrm{CE}$是有限分类器条件下的代理量，其负值不能解释为负的真实Jensen--Shannon散度。上述诊断依赖所用配对、分组与评价器，不能替代完整输出分布、输入依赖和跨会话稳定性评价。
+
+\paragraph{多视角残差实验的数值后端记录（P50）}
+多视角残差实验保留CUDA推理结果作为正式终点。历史初始CUDA输出与CPU参照的最大绝对差为1.5591305494308472，Mask判定相差169项；终点CUDA重载的最大绝对差约为$8.58307\times10^{-6}$，满足当时使用的allclose检查，但仍有5695个近零Mask条目不同，对应响应不超过$4.76837\times10^{-7}$。未加权存储零比例约为0.491242，按来源组等权汇总的零比例约为0.500657，二者统计口径不同。该记录说明近零响应及计算后端会影响Mask边界判定，CPU参照仅用于数值稳定性诊断，不作为另一项模型性能结果。
+
+\chapter{抓取物体名录及替换记录}
+\label{app:grasp_catalog}
+资产标识的前缀对应原始模型库。表中系数为网格坐标到米的单位换算，具体任务可以另行统一缩放。摘要列为本次成图所用网格文件SHA256的前12位。完整摘要与网格路径见配套资产清单。
+
+\begin{longtable}{rp{.55\linewidth}rr}
+\caption{当前百物体的资产标识与网格版本}\label{tab:object_mesh_versions}\\
+\toprule
+序号 & 资产标识 & 换算系数 & 网格摘要前缀\\
+\midrule
+\endfirsthead
+\toprule
+序号 & 资产标识 & 换算系数 & 网格摘要前缀\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & gso:Kong\_\allowbreak{}Puppy\_\allowbreak{}Teething\_\allowbreak{}Rubber\_\allowbreak{}Small\_\allowbreak{}Pink & 1 & f126100915de\\
+2 & gso:JarroDophilusFOS\_\allowbreak{}Value\_\allowbreak{}Size & 1 & 571a03f6ed46\\
+3 & gso:Twinlab\_\allowbreak{}Premium\_\allowbreak{}Creatine\_\allowbreak{}Fuel\_\allowbreak{}Powder & 1 & 04fa247e968b\\
+4 & gso:Jarrow\_\allowbreak{}Formulas\_\allowbreak{}Glucosamine\_\allowbreak{}Hci\_\allowbreak{}Mega\_\allowbreak{}1000\_\allowbreak{}100\_\allowbreak{}ct & 1 & d8b41e3f3fbd\\
+5 & gso:Saccharomyces\_\allowbreak{}Boulardii\_\allowbreak{}MOS\_\allowbreak{}Value\_\allowbreak{}Size & 1 & b85e4436d887\\
+6 & gso:Blackcurrant\_\allowbreak{}Lutein & 1 & 7ebec6357fa4\\
+7 & gso:Borage\_\allowbreak{}GLA240Gamma\_\allowbreak{}Tocopherol & 1 & 696a4c717789\\
+8 & gso:STACKING\_\allowbreak{}RING & 1 & d4950559bb38\\
+9 & gso:JBL\_\allowbreak{}Charge\_\allowbreak{}Speaker\_\allowbreak{}portable\_\allowbreak{}wireless\_\allowbreak{}wired\_\allowbreak{}Green & 1 & 6b5ebd416c91\\
+10 & ycb:005\_\allowbreak{}tomato\_\allowbreak{}soup\_\allowbreak{}can & 1 & 71dfa3f89dee\\
+11 & gso:Wilton\_\allowbreak{}Pearlized\_\allowbreak{}Sugar\_\allowbreak{}Sprinkles\_\allowbreak{}525\_\allowbreak{}oz\_\allowbreak{}Gold & 1 & 5a44a48d89d7\\
+12 & gso:Weston\_\allowbreak{}No\_\allowbreak{}22\_\allowbreak{}Cajun\_\allowbreak{}Jerky\_\allowbreak{}Tonic\_\allowbreak{}12\_\allowbreak{}fl\_\allowbreak{}oz\_\allowbreak{}nLj64ZnGwDh & 1 & 7cccb3ad704c\\
+13 & gso:Perricone\_\allowbreak{}MD\_\allowbreak{}No\_\allowbreak{}Mascara\_\allowbreak{}Mascara & 1 & 28494573f853\\
+14 & gso:Black\_\allowbreak{}Elderberry\_\allowbreak{}Syrup\_\allowbreak{}54\_\allowbreak{}oz\_\allowbreak{}Gaia\_\allowbreak{}Herbs & 1 & 3f558c2364ec\\
+15 & gso:Phillips\_\allowbreak{}Milk\_\allowbreak{}of\_\allowbreak{}Magnesia\_\allowbreak{}Saline\_\allowbreak{}Laxative\_\allowbreak{}Liquid\_\allowbreak{}Original & 1 & 724f1310c1a5\\
+16 & gso:HeavyDuty\_\allowbreak{}Flashlight & 1 & bcb8b60a8702\\
+17 & ycb:010\_\allowbreak{}potted\_\allowbreak{}meat\_\allowbreak{}can & 1 & 2aa94145e2f5\\
+18 & ycb:006\_\allowbreak{}mustard\_\allowbreak{}bottle & 1 & f13077f26b1f\\
+19 & ycb:007\_\allowbreak{}tuna\_\allowbreak{}fish\_\allowbreak{}can & 1 & 6fb6989240cc\\
+20 & gso:Nestle\_\allowbreak{}Nesquik\_\allowbreak{}Chocolate\_\allowbreak{}Powder\_\allowbreak{}Flavored\_\allowbreak{}Milk\_\allowbreak{}Additive\_\allowbreak{}109\_\allowbreak{}Oz\_\allowbreak{}Canister & 1 & b496fb7e4ae4\\
+21 & ycb:013\_\allowbreak{}apple & 1 & 024a35596c90\\
+22 & gso:Cole\_\allowbreak{}Hardware\_\allowbreak{}School\_\allowbreak{}Bell\_\allowbreak{}Solid\_\allowbreak{}Brass\_\allowbreak{}38 & 1 & f9e3ae6324de\\
+23 & gso:Marc\_\allowbreak{}Anthony\_\allowbreak{}Strictly\_\allowbreak{}Curls\_\allowbreak{}Curl\_\allowbreak{}Envy\_\allowbreak{}Perfect\_\allowbreak{}Curl\_\allowbreak{}Cream\_\allowbreak{}6\_\allowbreak{}fl\_\allowbreak{}oz\_\allowbreak{}bottle & 1 & c4ceb7eebe19\\
+24 & gso:Nescafe\_\allowbreak{}Tasters\_\allowbreak{}Choice\_\allowbreak{}Instant\_\allowbreak{}Coffee\_\allowbreak{}Decaf\_\allowbreak{}House\_\allowbreak{}Blend\_\allowbreak{}Light\_\allowbreak{}7\_\allowbreak{}oz & 1 & b7c961dabad0\\
+25 & ycb:072-d\_\allowbreak{}toy\_\allowbreak{}airplane & 1 & 2a2914d1545a\\
+26 & gso:Snack\_\allowbreak{}Catcher\_\allowbreak{}Snack\_\allowbreak{}Dispenser & 1 & 2eaa6f1b86d7\\
+27 & gso:Olive\_\allowbreak{}Kids\_\allowbreak{}Paisley\_\allowbreak{}Pencil\_\allowbreak{}Case & 1 & 338d73034a3e\\
+28 & ycb:061\_\allowbreak{}foam\_\allowbreak{}brick & 1 & f115a8f7d156\\
+29 & ycb:073-b\_\allowbreak{}lego\_\allowbreak{}duplo & 1 & cdd31d9ffa38\\
+30 & ycb:073-f\_\allowbreak{}lego\_\allowbreak{}duplo & 1 & 22a7f04b6512\\
+31 & ycb:009\_\allowbreak{}gelatin\_\allowbreak{}box & 1 & 18ac60d3c751\\
+32 & ycb:008\_\allowbreak{}pudding\_\allowbreak{}box & 1 & c0592cd5b319\\
+33 & ycb:077\_\allowbreak{}rubiks\_\allowbreak{}cube & 1 & 82ec06e15e16\\
+34 & ycb:004\_\allowbreak{}sugar\_\allowbreak{}box & 1 & 7bd97d5cb4ba\\
+35 & gso:ReadytoUse\_\allowbreak{}Rolled\_\allowbreak{}Fondant\_\allowbreak{}Pure\_\allowbreak{}White\_\allowbreak{}24\_\allowbreak{}oz\_\allowbreak{}box & 1 & 36e50c0f12f5\\
+36 & gso:Nestl\_\allowbreak{}Crunch\_\allowbreak{}Girl\_\allowbreak{}Scouts\_\allowbreak{}Cookie\_\allowbreak{}Flavors\_\allowbreak{}Caramel\_\allowbreak{}Coconut\_\allowbreak{}78\_\allowbreak{}oz\_\allowbreak{}box & 1 & 613134138123\\
+37 & gso:Threshold\_\allowbreak{}Ramekin\_\allowbreak{}White\_\allowbreak{}Porcelain & 1 & cdb8caa95832\\
+38 & ycb:065-a\_\allowbreak{}cups & 1 & 4155debe84eb\\
+39 & gso:BIA\_\allowbreak{}Porcelain\_\allowbreak{}Ramekin\_\allowbreak{}With\_\allowbreak{}Glazed\_\allowbreak{}Rim\_\allowbreak{}35\_\allowbreak{}45\_\allowbreak{}oz\_\allowbreak{}cup & 1 & 76e16b2c0ecf\\
+40 & gso:Cole\_\allowbreak{}Hardware\_\allowbreak{}Bowl\_\allowbreak{}Scirocco\_\allowbreak{}YellowBlue & 1 & d79dfced8510\\
+41 & gso:Nestl\_\allowbreak{}Skinny\_\allowbreak{}Cow\_\allowbreak{}Heavenly\_\allowbreak{}Crisp\_\allowbreak{}Candy\_\allowbreak{}Bar\_\allowbreak{}Chocolate\_\allowbreak{}Raspberry\_\allowbreak{}6\_\allowbreak{}pack\_\allowbreak{}462\_\allowbreak{}oz\_\allowbreak{}total & 1 & abd2da000ff0\\
+42 & gso:Crayola\_\allowbreak{}Bonus\_\allowbreak{}64\_\allowbreak{}Crayons & 1 & 3b8f13ef8502\\
+43 & ycb:014\_\allowbreak{}lemon & 1 & dc66c7e02bb5\\
+44 & ycb:017\_\allowbreak{}orange & 1 & 6ef19ddfc971\\
+45 & ycb:018\_\allowbreak{}plum & 1 & c631a0a9ea12\\
+46 & ycb:015\_\allowbreak{}peach & 1 & 5c4c9e644d5f\\
+47 & egad:F2 & 0.001 & 9e2294ddcc14\\
+48 & egad:E0 & 0.001 & 5d55aa79aa22\\
+49 & gso:Crayola\_\allowbreak{}Crayons\_\allowbreak{}Washable\_\allowbreak{}24\_\allowbreak{}crayons & 1 & 4b958fb1e614\\
+50 & egad:G0 & 0.001 & c54da0b70ed0\\
+51 & egad:F6 & 0.001 & ca881d4914d2\\
+52 & egad:C1 & 0.001 & 006d5f8acdc5\\
+53 & ycb:055\_\allowbreak{}baseball & 1 & d759f736d7cc\\
+54 & gso:Nikon\_\allowbreak{}1\_\allowbreak{}AW1\_\allowbreak{}w11275mm\_\allowbreak{}Lens\_\allowbreak{}Silver & 1 & 0c653e4f1244\\
+55 & gso:Mastic\_\allowbreak{}Gum & 1 & 87e4429c3b10\\
+56 & gso:Android\_\allowbreak{}Figure\_\allowbreak{}Chrome & 1 & 48a1a3cfba30\\
+57 & gso:Android\_\allowbreak{}Figure\_\allowbreak{}Panda & 1 & a528ad546140\\
+58 & gso:YumYum\_\allowbreak{}D3\_\allowbreak{}Liquid & 1 & ecd1cf6df24d\\
+59 & gso:Perricone\_\allowbreak{}MD\_\allowbreak{}Face\_\allowbreak{}Finishing\_\allowbreak{}Moisturizer & 1 & 2ab43fe25e3d\\
+60 & gso:PINEAPPLE\_\allowbreak{}MARACA\_\allowbreak{}6\_\allowbreak{}PCSSET & 1 & 2ec35ae11974\\
+61 & gso:Kotex\_\allowbreak{}U\_\allowbreak{}Barely\_\allowbreak{}There\_\allowbreak{}Liners\_\allowbreak{}Thin\_\allowbreak{}60\_\allowbreak{}count & 1 & 826e0990a734\\
+62 & gso:Perricoen\_\allowbreak{}MD\_\allowbreak{}No\_\allowbreak{}Concealer\_\allowbreak{}Concealer & 1 & c32414143e12\\
+63 & gso:PEEKABOO\_\allowbreak{}ROLLER & 1 & ceddc20e8ffe\\
+64 & gso:Thomas\_\allowbreak{}Friends\_\allowbreak{}Wooden\_\allowbreak{}Railway\_\allowbreak{}Porter\_\allowbreak{}5JzRhMm3a9o & 1 & 73c88f17b0da\\
+65 & gso:WHALE\_\allowbreak{}WHISTLE\_\allowbreak{}6PCS\_\allowbreak{}SET & 1 & 867ea9869542\\
+66 & gso:Great\_\allowbreak{}Dinos\_\allowbreak{}Triceratops\_\allowbreak{}Toy & 1 & 821b8ad324d0\\
+67 & gso:Nescafe\_\allowbreak{}Momento\_\allowbreak{}Mocha\_\allowbreak{}Specialty\_\allowbreak{}Coffee\_\allowbreak{}Mix\_\allowbreak{}8\_\allowbreak{}ct & 1 & 3eda5dcbb6ed\\
+68 & gso:3D\_\allowbreak{}Dollhouse\_\allowbreak{}Refrigerator & 1 & 3b828014453a\\
+69 & gso:Office\_\allowbreak{}Depot\_\allowbreak{}Canon\_\allowbreak{}CL\_\allowbreak{}41\_\allowbreak{}Remanufactured\_\allowbreak{}Ink\_\allowbreak{}Cartridge\_\allowbreak{}TriColor & 1 & ed0ba99dab49\\
+70 & gso:Office\_\allowbreak{}Depot\_\allowbreak{}HP\_\allowbreak{}950XL\_\allowbreak{}Ink\_\allowbreak{}Cartridge\_\allowbreak{}Black\_\allowbreak{}CN045AN & 1 & 781bf5d5c22a\\
+71 & gso:COAST\_\allowbreak{}GUARD\_\allowbreak{}BOAT & 1 & 311b416c2715\\
+72 & gso:Ecoforms\_\allowbreak{}Plant\_\allowbreak{}Container\_\allowbreak{}B4\_\allowbreak{}Har & 1 & b5aa29d18c29\\
+73 & gso:SCHOOL\_\allowbreak{}BUS & 1 & b694ddf8e8a7\\
+74 & gso:Phillips\_\allowbreak{}Stool\_\allowbreak{}Softener\_\allowbreak{}Liquid\_\allowbreak{}Gels\_\allowbreak{}30\_\allowbreak{}liquid\_\allowbreak{}gels & 1 & db4217100eeb\\
+75 & gso:Fujifilm\_\allowbreak{}instax\_\allowbreak{}SHARE\_\allowbreak{}SP1\_\allowbreak{}10\_\allowbreak{}photos & 1 & 66b9dad3686a\\
+76 & gso:Crosley\_\allowbreak{}Alarm\_\allowbreak{}Clock\_\allowbreak{}Vintage\_\allowbreak{}Metal & 1 & 25358c8967a2\\
+77 & gso:LACING\_\allowbreak{}SHEEP & 1 & ca6c3fe111e6\\
+78 & gso:Ecoforms\_\allowbreak{}Plant\_\allowbreak{}Pot\_\allowbreak{}GP9AAvocado & 1 & a2b712d4a105\\
+79 & ycb:054\_\allowbreak{}softball & 1 & 7c2844a54691\\
+80 & gso:Nestle\_\allowbreak{}Skinny\_\allowbreak{}Cow\_\allowbreak{}Dreamy\_\allowbreak{}Clusters\_\allowbreak{}Candy\_\allowbreak{}Dark\_\allowbreak{}Chocolate\_\allowbreak{}6\_\allowbreak{}pack\_\allowbreak{}1\_\allowbreak{}oz\_\allowbreak{}pouches & 1 & 44075212e6d6\\
+81 & gso:Shurtape\_\allowbreak{}Gaffers\_\allowbreak{}Tape\_\allowbreak{}Silver\_\allowbreak{}2\_\allowbreak{}x\_\allowbreak{}60\_\allowbreak{}yd & 1 & fda02202f7d7\\
+82 & gso:Reebok\_\allowbreak{}RETRO\_\allowbreak{}RUSH\_\allowbreak{}2V & 1 & 7e666ba3f894\\
+83 & gso:3D\_\allowbreak{}Dollhouse\_\allowbreak{}Sink & 1 & d952f5f96891\\
+84 & gso:Philips\_\allowbreak{}EcoVantage\_\allowbreak{}43\_\allowbreak{}W\_\allowbreak{}Light\_\allowbreak{}Bulbs\_\allowbreak{}Natural\_\allowbreak{}Light\_\allowbreak{}2\_\allowbreak{}pack & 1 & d1b9427dd6f7\\
+85 & gso:Nintendo\_\allowbreak{}Yoshi\_\allowbreak{}Action\_\allowbreak{}Figure & 1 & a0c6da6a4554\\
+86 & gso:Thomas\_\allowbreak{}Friends\_\allowbreak{}Wooden\_\allowbreak{}Railway\_\allowbreak{}Talking\_\allowbreak{}Thomas\_\allowbreak{}z7yi7UFHJRj & 1 & 6e1221372952\\
+87 & gso:Threshold\_\allowbreak{}Bamboo\_\allowbreak{}Ceramic\_\allowbreak{}Soap\_\allowbreak{}Dish & 1 & 859a1f8d0a2b\\
+88 & gso:Shurtape\_\allowbreak{}Tape\_\allowbreak{}Purple\_\allowbreak{}CP28 & 1 & 76cd2fea350c\\
+89 & gso:Just\_\allowbreak{}For\_\allowbreak{}Men\_\allowbreak{}Mustache\_\allowbreak{}Beard\_\allowbreak{}Brushin\_\allowbreak{}Hair\_\allowbreak{}Color\_\allowbreak{}Gel\_\allowbreak{}MediumDark\_\allowbreak{}Brown\_\allowbreak{}M40 & 1 & 8c25f96a76bd\\
+90 & gso:Squirtin\_\allowbreak{}Barnyard\_\allowbreak{}Friends\_\allowbreak{}4pk & 1 & bdc15e218c0f\\
+91 & gso:Nintendo\_\allowbreak{}Mario\_\allowbreak{}Action\_\allowbreak{}Figure & 1 & 44bdfe1e4d88\\
+92 & gso:Toysmith\_\allowbreak{}Windem\_\allowbreak{}Up\_\allowbreak{}Flippin\_\allowbreak{}Animals\_\allowbreak{}Dog & 1 & 92c37b46ebb5\\
+93 & gso:Teenage\_\allowbreak{}Mutant\_\allowbreak{}Ninja\_\allowbreak{}Turtles\_\allowbreak{}Rahzar\_\allowbreak{}Action\_\allowbreak{}Figure & 1 & ae359a061228\\
+94 & gso:Xyli\_\allowbreak{}Pure\_\allowbreak{}Xylitol & 1 & 9b9f56c2fbe6\\
+95 & gso:Just\_\allowbreak{}For\_\allowbreak{}Men\_\allowbreak{}Mustache\_\allowbreak{}Beard\_\allowbreak{}Brushin\_\allowbreak{}Hair\_\allowbreak{}Color\_\allowbreak{}Gel\_\allowbreak{}Kit\_\allowbreak{}Jet\_\allowbreak{}Black\_\allowbreak{}M60 & 1 & 8091711a4386\\
+96 & gso:Arm\_\allowbreak{}Hammer\_\allowbreak{}Diaper\_\allowbreak{}Pail\_\allowbreak{}Refills\_\allowbreak{}12\_\allowbreak{}Pack\_\allowbreak{}MFWkmoweejt & 1 & 9a8fb4827da7\\
+97 & gso:Playmates\_\allowbreak{}nickelodeon\_\allowbreak{}teenage\_\allowbreak{}mutant\_\allowbreak{}ninja\_\allowbreak{}turtles\_\allowbreak{}shredder & 1 & 14971973fb98\\
+98 & gso:Playmates\_\allowbreak{}Industrial\_\allowbreak{}CoSplinter\_\allowbreak{}Teenage\_\allowbreak{}Mutant\_\allowbreak{}Ninja\_\allowbreak{}Turtle\_\allowbreak{}Action\_\allowbreak{}Figure & 1 & eb7884659a3b\\
+99 & gso:BABY\_\allowbreak{}CAR & 1 & 50dacb8ba02b\\
+100 & gso:Schleich\_\allowbreak{}African\_\allowbreak{}Black\_\allowbreak{}Rhino & 1 & 610344f6eee2\\
+\end{longtable}
+
+历史配置以A/B类失败为总体替换规则，保留92项并替换8项。替换工具的默认排除类别为初始姿态不稳和无严格抓取。表中八组对应关系来自实际配置；逐项归属哪一失败类别缺少当时的分类报告。Arm Hammer补充件的登记评分为0.4797429，低于0.5参考门槛，八项补充资产均登记为初始摆放稳定。Arm Hammer的记录还给出1.5~s仿真观察及约0.247~mm的水平位移，并在最终配置中标记可纳入。这是该项保留的现有证据，具体采用何种门槛豁免规则仍缺少登记。对象覆盖按实际配置统计。
+
+\begin{longtable}{p{.32\linewidth}p{.44\linewidth}r}
+\caption{八项替换的配置记录}\label{tab:object_replacements}\\
+\toprule
+原资产 & 替换资产 & 新项评分\\
+\midrule
+\endfirsthead
+\toprule
+原资产 & 替换资产 & 新项评分\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+gso:OXO\_\allowbreak{}Soft\_\allowbreak{}Works\_\allowbreak{}Can\_\allowbreak{}Opener\_\allowbreak{}SnapLock & ycb:013\_\allowbreak{}apple & 0.8905\\
+ycb:056\_\allowbreak{}tennis\_\allowbreak{}ball & gso:Nestl\_\allowbreak{}Skinny\_\allowbreak{}Cow\_\allowbreak{}Heavenly\_\allowbreak{}Crisp\_\allowbreak{}Candy\_\allowbreak{}Bar\_\allowbreak{}Chocolate\_\allowbreak{}Raspberry\_\allowbreak{}6\_\allowbreak{}pack\_\allowbreak{}462\_\allowbreak{}oz\_\allowbreak{}total & 0.7841\\
+ycb:016\_\allowbreak{}pear & gso:Crayola\_\allowbreak{}Bonus\_\allowbreak{}64\_\allowbreak{}Crayons & 0.7798\\
+egad:E4 & gso:Crayola\_\allowbreak{}Crayons\_\allowbreak{}Washable\_\allowbreak{}24\_\allowbreak{}crayons & 0.7609\\
+gso:LADYBUG\_\allowbreak{}BEAD & gso:Ecoforms\_\allowbreak{}Plant\_\allowbreak{}Container\_\allowbreak{}B4\_\allowbreak{}Har & 0.5976\\
+gso:Reebok\_\allowbreak{}CLASSIC\_\allowbreak{}JOGGER & gso:Ecoforms\_\allowbreak{}Plant\_\allowbreak{}Pot\_\allowbreak{}GP9AAvocado & 0.5971\\
+gso:My\_\allowbreak{}First\_\allowbreak{}Wiggle\_\allowbreak{}Crocodile & gso:Xyli\_\allowbreak{}Pure\_\allowbreak{}Xylitol & 0.5101\\
+gso:BIRD\_\allowbreak{}RATTLE & gso:Arm\_\allowbreak{}Hammer\_\allowbreak{}Diaper\_\allowbreak{}Pail\_\allowbreak{}Refills\_\allowbreak{}12\_\allowbreak{}Pack\_\allowbreak{}MFWkmoweejt & 0.4797\\
+\end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.64\linewidth]{figures/annotation_R2/candidate_refrigerator_edit.pdf}
+\caption{Refrigerator的条件性模板编辑。六个归一化动作来自该对象的独立保存记录}
+\label{fig:refrigerator_optional_edit}
+\end{figure}
+
+\begin{figure}[p]
+ \centering
+ \includegraphics[width=0.97\textwidth,height=0.84\textheight,keepaspectratio]{figures/nut_assembly_20261129/nut_100_historical_sections.pdf}
+ \caption{NutAssembly历史100个程序化变体：10种配合截面与10个尺寸族，依据保存参数重绘}
+ \label{fig:ch03_nut_historical_variants}
+\end{figure}

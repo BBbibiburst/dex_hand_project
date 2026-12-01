@@ -1,0 +1,21 @@
+{
+  "root": "/home/zmy/dex_hand_project",
+  "HEAD": "27e6a13fef85b190900300c0c648341fa5609ac8",
+  "python": "/home/zmy/miniconda3/envs/mujoco/bin/python",
+  "python_version": "3.10.20",
+  "mujoco_version": "3.10.0",
+  "registered_tasks": [
+    "lift",
+    "nut_assembly",
+    "pick_place",
+    "push",
+    "stack"
+  ],
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "new_simulation_runs": 0,
+  "help_files": [
+    "online_help.txt",
+    "viewer_help.txt",
+    "video_help.txt"
+  ]
+}

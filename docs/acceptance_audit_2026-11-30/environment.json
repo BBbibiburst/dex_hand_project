@@ -1,0 +1,7 @@
+{
+  "root": "/home/zmy/dex_hand_project",
+  "HEAD": "27e6a13fef85b190900300c0c648341fa5609ac8",
+  "python": "3.10.20",
+  "mujoco": "3.10.0",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+}

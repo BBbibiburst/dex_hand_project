@@ -1,0 +1,86 @@
+{
+  "batches": [
+    {
+      "path": "outputs/dex_hand_top100_v2/summary.json",
+      "declared_count": 100,
+      "rows": 100,
+      "statuses": {
+        "LATTICE_SUCCESS": 98,
+        "RL_SUCCESS": 2
+      },
+      "cached_rows": 0,
+      "cached_field_missing": 100,
+      "pipeline_version": null,
+      "source_hashes": {
+        "apps/train_grasp_edit_rl.py": "9bb2eb98e176ebd8c73f9aed5f21fd1da29f9180f6acaed2a5dbbb9054930126",
+        "assets/grippers/dex_hand/dex_hand.xml": "74399f5110ed8880bd8c21795e8b3431a8068a5d90aa8f68aeb6a46bb5d6277c",
+        "configs/grasping/default.json": "834b2338287d06a8d2ab47024435ed65bb26f122e96497f9b2c1426b616c488c",
+        "source/envs/manipulation/objects.py": "c996264ecefc372480b348525ee7deda3ba1de279caeaf55a19eb3f097affe7f",
+        "source/grasping/catalog.py": "8bf111b3b9f40fa827aceaf0c7475b7436d76f2c001fceb4e345f0edfe6df09b",
+        "source/grasping/collision_decomposition.py": "cb955b1309d20b1635f5b01c558e5d201e1eb705db15f8f625b6235674a05c0c",
+        "source/grasping/dexevolve.py": "f75c5e27a1cede8aebe14af645ce3ceeb60c5599f0d7e7d19cad520dfd8b3af0",
+        "source/grasping/dexevolve_contacts.py": "bcd5962caeebc654cfd5fee1358b68ee10fbd3f81f9d7103e349d06ee971fc3b",
+        "source/grasping/executor.py": "36542d8d2feae9bade0312639c555beb9094a41cdc954ec16345fa07974dc55e",
+        "source/grasping/graspqp_adapter.py": "c1c8a9c57d4779cbb732f9f4ed67ae65c900e8b806397d7abeb6574a2865c1f1",
+        "source/grasping/hand_surrogate.py": "b207c53b595338f62403192f6a6e1b1a174f280521c3ff09d1d68bc6615e1bed",
+        "source/grasping/seeds.py": "d34f4795ad54e0e70b645b3088d7de8005b5a604bb92460336eecab7578f8f1b",
+        "source/rl/common/ppo.py": "89924a3fbbc555c44b9bc5a8e83bb9876bbec1f288cf6f0320970382c2f9eefc",
+        "source/rl/grasp_edit/env.py": "566bb8c2638d2566dd783a9092c49372527fac58d6de3f12bc7d65cbea861556",
+        "source/rl/grasp_edit/ppo.py": "e8400d2650ce16bfb903267a991dcf697b379abece995bf6e877b698b6d5caff",
+        "source/rl/grasp_edit/templates.py": "9e913a60b42040a9f4e3e461f084cedb7afcf99a6f22536ab9295640ae4e7309",
+        "tools/grasp_generation/graspqp_evolve.py": "70b9332a729d72ad2527e1b8b8fa4a6e496d14abc65ae923a679be7ca1085042",
+        "tools/grasping/batch_grasp_edit.py": "1e89780619d5d0be073c3e03837387a79538c51646059d33b05149fc041cf350"
+      }
+    },
+    {
+      "path": "outputs/pick_place_top100_final/summary.json",
+      "declared_count": 100,
+      "rows": 100,
+      "statuses": {
+        "SUCCESS": 100
+      },
+      "cached_rows": 100,
+      "cached_field_missing": 0,
+      "pipeline_version": "pick-place-transfer-v3",
+      "source_hashes": null
+    },
+    {
+      "path": "outputs/stack_task_valid_v24/summary.json",
+      "declared_count": 48,
+      "rows": 48,
+      "statuses": {
+        "SUCCESS": 43,
+        "FAILED": 5
+      },
+      "cached_rows": 0,
+      "cached_field_missing": 0,
+      "pipeline_version": "stack-transfer-v24",
+      "source_hashes": null
+    },
+    {
+      "path": "outputs/push_top100_final/summary.json",
+      "declared_count": 100,
+      "rows": 100,
+      "statuses": {
+        "SUCCESS": 100
+      },
+      "cached_rows": 98,
+      "cached_field_missing": 0,
+      "pipeline_version": "palm-tactile-push-v8",
+      "source_hashes": null
+    },
+    {
+      "path": "outputs/nut_assembly_top100_final/summary.json",
+      "declared_count": 100,
+      "rows": 100,
+      "statuses": {
+        "SUCCESS": 100
+      },
+      "cached_rows": 0,
+      "cached_field_missing": 100,
+      "pipeline_version": "fixed-nut-bolt-transfer-v22",
+      "source_hashes": null
+    }
+  ],
+  "push_71_76_exact_summary_candidates": []
+}

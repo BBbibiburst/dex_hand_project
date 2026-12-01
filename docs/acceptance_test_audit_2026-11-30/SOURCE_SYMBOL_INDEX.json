@@ -1,0 +1,1922 @@
+[
+  {
+    "file": "source/envs/manipulation/rewards.py",
+    "name": "staged_multi_object_reward",
+    "start": 11,
+    "end": 51
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "PickPlaceTask",
+    "start": 25,
+    "end": 99
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "__init__",
+    "start": 28,
+    "end": 41
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "name",
+    "start": 44,
+    "end": 45
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "create_objects",
+    "start": 47,
+    "end": 48
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "reset",
+    "start": 50,
+    "end": 54
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "table_offset",
+    "start": 57,
+    "end": 61
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "_target_center",
+    "start": 63,
+    "end": 65
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "_in_target",
+    "start": 67,
+    "end": 74
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "check_success",
+    "start": 76,
+    "end": 82
+  },
+  {
+    "file": "source/envs/manipulation/pick_place.py",
+    "name": "compute_task_reward",
+    "start": 84,
+    "end": 99
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "PlacementRegion",
+    "start": 17,
+    "end": 46
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "FixedTablePlacementSampler",
+    "start": 79,
+    "end": 147
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "UniformTablePlacementSampler",
+    "start": 150,
+    "end": 321
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "__post_init__",
+    "start": 23,
+    "end": 29
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "sample_xy",
+    "start": 31,
+    "end": 46
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "__init__",
+    "start": 82,
+    "end": 108
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "sample",
+    "start": 110,
+    "end": 147
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "__init__",
+    "start": 159,
+    "end": 189
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "for_object_centers",
+    "start": 192,
+    "end": 209
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "sample",
+    "start": 211,
+    "end": 277
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "_sample_valid_xy",
+    "start": 279,
+    "end": 296
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "_sample_yaw_quaternion",
+    "start": 298,
+    "end": 305
+  },
+  {
+    "file": "source/envs/manipulation/placement.py",
+    "name": "_effective_range",
+    "start": 307,
+    "end": 321
+  },
+  {
+    "file": "source/envs/manipulation/factory.py",
+    "name": "make_manipulation_env",
+    "start": 12,
+    "end": 21
+  },
+  {
+    "file": "source/envs/manipulation/factory.py",
+    "name": "make_lift_env",
+    "start": 24,
+    "end": 30
+  },
+  {
+    "file": "source/envs/manipulation/factory.py",
+    "name": "make_stack_env",
+    "start": 33,
+    "end": 39
+  },
+  {
+    "file": "source/envs/manipulation/factory.py",
+    "name": "make_pick_place_env",
+    "start": 42,
+    "end": 43
+  },
+  {
+    "file": "source/envs/manipulation/factory.py",
+    "name": "make_nut_assembly_env",
+    "start": 46,
+    "end": 47
+  },
+  {
+    "file": "source/envs/manipulation/factory.py",
+    "name": "make_push_env",
+    "start": 50,
+    "end": 51
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_configure_free_joint",
+    "start": 25,
+    "end": 35
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_configure_object_collision",
+    "start": 38,
+    "end": 59
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "ManipulationObjectSpec",
+    "start": 62,
+    "end": 86
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_read_obj_bounds",
+    "start": 89,
+    "end": 99
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "MeshObjectSpec",
+    "start": 103,
+    "end": 224
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "FreeBoxSpec",
+    "start": 228,
+    "end": 294
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "FreeCylinderSpec",
+    "start": 298,
+    "end": 343
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "FreeBoltSpec",
+    "start": 347,
+    "end": 496
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "FreeNutSpec",
+    "start": 500,
+    "end": 557
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "XmlNutSpec",
+    "start": 561,
+    "end": 815
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 67,
+    "end": 67
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 71,
+    "end": 71
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 75,
+    "end": 75
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 79,
+    "end": 79
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 83,
+    "end": 83
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 86,
+    "end": 86
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "__post_init__",
+    "start": 115,
+    "end": 148
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 151,
+    "end": 152
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 155,
+    "end": 156
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 159,
+    "end": 162
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 165,
+    "end": 166
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 169,
+    "end": 170
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 172,
+    "end": 224
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 240,
+    "end": 241
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 244,
+    "end": 245
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_name",
+    "start": 248,
+    "end": 249
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 252,
+    "end": 253
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 256,
+    "end": 257
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 260,
+    "end": 261
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 263,
+    "end": 294
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 308,
+    "end": 309
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 312,
+    "end": 313
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 316,
+    "end": 317
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 320,
+    "end": 321
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 324,
+    "end": 325
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 327,
+    "end": 343
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "__post_init__",
+    "start": 365,
+    "end": 377
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 380,
+    "end": 381
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 384,
+    "end": 385
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 388,
+    "end": 393
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 396,
+    "end": 397
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "shoulder_radius",
+    "start": 400,
+    "end": 401
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 404,
+    "end": 405
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 407,
+    "end": 448
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_shaft_mesh",
+    "start": 450,
+    "end": 496
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 510,
+    "end": 511
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 514,
+    "end": 515
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 518,
+    "end": 519
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 522,
+    "end": 523
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 526,
+    "end": 527
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 529,
+    "end": 557
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "ring_segments",
+    "start": 573,
+    "end": 576
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "body_name",
+    "start": 579,
+    "end": 580
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "joint_name",
+    "start": 583,
+    "end": 584
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "geom_names",
+    "start": 587,
+    "end": 593
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "horizontal_radius",
+    "start": 596,
+    "end": 597
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "bottom_offset",
+    "start": 600,
+    "end": 601
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "handle_site_name",
+    "start": 604,
+    "end": 605
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "add_to_spec",
+    "start": 607,
+    "end": 630
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_material",
+    "start": 632,
+    "end": 651
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_refined_collisions",
+    "start": 653,
+    "end": 695
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_refined_visuals",
+    "start": 697,
+    "end": 719
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_round_ring_visual",
+    "start": 721,
+    "end": 734
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_square_ring_visual",
+    "start": 736,
+    "end": 752
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_polygon_ring_visual",
+    "start": 754,
+    "end": 773
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_capsule_collision",
+    "start": 776,
+    "end": 795
+  },
+  {
+    "file": "source/envs/manipulation/objects.py",
+    "name": "_add_capsule_visual",
+    "start": 798,
+    "end": 815
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "PushTask",
+    "start": 26,
+    "end": 192
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "__init__",
+    "start": 31,
+    "end": 68
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "name",
+    "start": 71,
+    "end": 72
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "create_objects",
+    "start": 74,
+    "end": 75
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "extra_observation_space",
+    "start": 77,
+    "end": 81
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "bind",
+    "start": 83,
+    "end": 89
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "reset",
+    "start": 91,
+    "end": 134
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "get_extra_observation",
+    "start": 136,
+    "end": 142
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "check_success",
+    "start": 144,
+    "end": 154
+  },
+  {
+    "file": "source/envs/manipulation/push.py",
+    "name": "compute_task_reward",
+    "start": 156,
+    "end": 192
+  },
+  {
+    "file": "source/envs/manipulation/bindings.py",
+    "name": "ObjectBinding",
+    "start": 10,
+    "end": 15
+  },
+  {
+    "file": "source/envs/manipulation/bindings.py",
+    "name": "TaskBindings",
+    "start": 19,
+    "end": 23
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "TableArena",
+    "start": 17,
+    "end": 231
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "BinsArena",
+    "start": 235,
+    "end": 257
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "PushArena",
+    "start": 261,
+    "end": 280
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "PegsArena",
+    "start": 284,
+    "end": 351
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "ProceduralPegArena",
+    "start": 355,
+    "end": 421
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "FixedNutArena",
+    "start": 425,
+    "end": 528
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "table_half_size",
+    "start": 39,
+    "end": 40
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "table_top_pos",
+    "start": 43,
+    "end": 44
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "table_top_z",
+    "start": 47,
+    "end": 48
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "augment_spec",
+    "start": 50,
+    "end": 56
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_configure_agentview_camera",
+    "start": 58,
+    "end": 86
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_merge_arena_spec",
+    "start": 88,
+    "end": 121
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_clone_body",
+    "start": 123,
+    "end": 136
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_clone_geom",
+    "start": 138,
+    "end": 140
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_clone_site",
+    "start": 142,
+    "end": 144
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_clone_light",
+    "start": 146,
+    "end": 148
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_clone_camera",
+    "start": 150,
+    "end": 152
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_copy_mjs_attributes",
+    "start": 154,
+    "end": 179
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_configure_table_from_robosuite_template",
+    "start": 181,
+    "end": 204
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_configure_table_legs",
+    "start": 206,
+    "end": 231
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "augment_spec",
+    "start": 242,
+    "end": 257
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "augment_spec",
+    "start": 268,
+    "end": 280
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "augment_spec",
+    "start": 292,
+    "end": 351
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "augment_spec",
+    "start": 363,
+    "end": 395
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "_add_prism_mesh",
+    "start": 397,
+    "end": 421
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "environment_geom_names",
+    "start": 437,
+    "end": 446
+  },
+  {
+    "file": "source/envs/manipulation/arenas.py",
+    "name": "augment_spec",
+    "start": 448,
+    "end": 528
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "object_records",
+    "start": 68,
+    "end": 81
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "object_ids",
+    "start": 84,
+    "end": 86
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "lift_object_ids",
+    "start": 89,
+    "end": 90
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "pick_place_object_ids",
+    "start": 93,
+    "end": 94
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "push_object_ids",
+    "start": 97,
+    "end": 99
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "stack_object_ids",
+    "start": 102,
+    "end": 104
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "task_object_eligibility",
+    "start": 107,
+    "end": 124
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "partition_task_objects",
+    "start": 127,
+    "end": 139
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "resolve_record",
+    "start": 142,
+    "end": 147
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "resolve_record_path",
+    "start": 150,
+    "end": 152
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "record_scale_to_meters",
+    "start": 155,
+    "end": 168
+  },
+  {
+    "file": "source/envs/manipulation/object_catalog.py",
+    "name": "limited_mesh_scale",
+    "start": 171,
+    "end": 195
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "NutAssemblyTask",
+    "start": 25,
+    "end": 188
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "ProceduralNutVariant",
+    "start": 192,
+    "end": 199
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "procedural_nut_variant",
+    "start": 202,
+    "end": 231
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "__init__",
+    "start": 29,
+    "end": 72
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "name",
+    "start": 75,
+    "end": 76
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "create_objects",
+    "start": 78,
+    "end": 92
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "reset",
+    "start": 94,
+    "end": 107
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "_peg_center",
+    "start": 109,
+    "end": 115
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "check_success",
+    "start": 117,
+    "end": 171
+  },
+  {
+    "file": "source/envs/manipulation/nut_assembly.py",
+    "name": "compute_task_reward",
+    "start": 173,
+    "end": 188
+  },
+  {
+    "file": "source/envs/manipulation/lift.py",
+    "name": "LiftTask",
+    "start": 16,
+    "end": 53
+  },
+  {
+    "file": "source/envs/manipulation/lift.py",
+    "name": "__init__",
+    "start": 21,
+    "end": 25
+  },
+  {
+    "file": "source/envs/manipulation/lift.py",
+    "name": "name",
+    "start": 28,
+    "end": 29
+  },
+  {
+    "file": "source/envs/manipulation/lift.py",
+    "name": "create_objects",
+    "start": 31,
+    "end": 32
+  },
+  {
+    "file": "source/envs/manipulation/lift.py",
+    "name": "compute_task_reward",
+    "start": 34,
+    "end": 49
+  },
+  {
+    "file": "source/envs/manipulation/lift.py",
+    "name": "check_success",
+    "start": 51,
+    "end": 53
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "StackTask",
+    "start": 27,
+    "end": 252
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "__init__",
+    "start": 32,
+    "end": 69
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "name",
+    "start": 72,
+    "end": 73
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "create_objects",
+    "start": 75,
+    "end": 101
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "augment_spec",
+    "start": 103,
+    "end": 132
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "extra_observation_space",
+    "start": 134,
+    "end": 142
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "get_extra_observation",
+    "start": 144,
+    "end": 147
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "compute_task_reward",
+    "start": 149,
+    "end": 164
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "staged_rewards",
+    "start": 166,
+    "end": 194
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "check_success",
+    "start": 196,
+    "end": 201
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "_stable_platform_contact",
+    "start": 203,
+    "end": 237
+  },
+  {
+    "file": "source/envs/manipulation/stack.py",
+    "name": "reset",
+    "start": 239,
+    "end": 252
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "SingleArmManipulationTask",
+    "start": 22,
+    "end": 253
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "__init__",
+    "start": 27,
+    "end": 58
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "create_objects",
+    "start": 61,
+    "end": 62
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "objects",
+    "start": 65,
+    "end": 66
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "table_top_z",
+    "start": 69,
+    "end": 70
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "table_offset",
+    "start": 73,
+    "end": 74
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "observation_space",
+    "start": 77,
+    "end": 89
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "extra_observation_space",
+    "start": 91,
+    "end": 92
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "get_extra_observation",
+    "start": 94,
+    "end": 95
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "augment_spec",
+    "start": 97,
+    "end": 108
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "bind",
+    "start": 110,
+    "end": 149
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "_require_bindings",
+    "start": 151,
+    "end": 154
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "reset",
+    "start": 156,
+    "end": 177
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "get_observation",
+    "start": 179,
+    "end": 199
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "evaluate",
+    "start": 201,
+    "end": 209
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "compute_task_reward",
+    "start": 212,
+    "end": 213
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "check_success",
+    "start": 216,
+    "end": 217
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "scale_reward",
+    "start": 219,
+    "end": 222
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "_body_pos",
+    "start": 224,
+    "end": 227
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "_is_robot_touching_object",
+    "start": 229,
+    "end": 240
+  },
+  {
+    "file": "source/envs/manipulation/base.py",
+    "name": "_objects_touching",
+    "start": 242,
+    "end": 253
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "PushTransferConfig",
+    "start": 24,
+    "end": 99
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_palm_geometry_in_ee_frame",
+    "start": 102,
+    "end": 134
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_palm_facing_rotation",
+    "start": 137,
+    "end": 159
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_four_finger_geometry_in_ee_frame",
+    "start": 162,
+    "end": 212
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_four_finger_tactile_indices",
+    "start": 215,
+    "end": 226
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_four_finger_object_contact",
+    "start": 229,
+    "end": 241
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_push_advance",
+    "start": 244,
+    "end": 251
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "_hand_table_contact_frames",
+    "start": 254,
+    "end": 278
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "execute_push_transfer",
+    "start": 281,
+    "end": 615
+  },
+  {
+    "file": "source/grasping/push_transfer.py",
+    "name": "validate",
+    "start": 54,
+    "end": 99
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "ExecutionConfig",
+    "start": 36,
+    "end": 88
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "ReachabilityResult",
+    "start": 92,
+    "end": 96
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "grasp_hand_targets",
+    "start": 99,
+    "end": 128
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "quaternion_wxyz_to_matrix",
+    "start": 131,
+    "end": 133
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "hand_attach_rotation",
+    "start": 136,
+    "end": 142
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "candidate_world_pose",
+    "start": 145,
+    "end": 158
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "rank_candidates_for_scene",
+    "start": 161,
+    "end": 244
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "actuator_targets_from_fractions",
+    "start": 247,
+    "end": 254
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_slerp_wxyz",
+    "start": 257,
+    "end": 270
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_orientation_error",
+    "start": 273,
+    "end": 275
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_Recorder",
+    "start": 278,
+    "end": 355
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_palm_object_contact",
+    "start": 358,
+    "end": 372
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_contact_digit",
+    "start": 375,
+    "end": 399
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_robot_object_contact_summary",
+    "start": 402,
+    "end": 430
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_step",
+    "start": 433,
+    "end": 437
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_run_pose_segment",
+    "start": 440,
+    "end": 473
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "_target_error",
+    "start": 476,
+    "end": 484
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "execute_grasp",
+    "start": 487,
+    "end": 741
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "maximum_steps",
+    "start": 58,
+    "end": 68
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "validate",
+    "start": 70,
+    "end": 88
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "__init__",
+    "start": 279,
+    "end": 298
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "append",
+    "start": 300,
+    "end": 337
+  },
+  {
+    "file": "source/grasping/executor.py",
+    "name": "arrays",
+    "start": 339,
+    "end": 355
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "PickPlaceTransferConfig",
+    "start": 33,
+    "end": 100
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "_select_transport_hand",
+    "start": 103,
+    "end": 169
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "_combine_arrays",
+    "start": 172,
+    "end": 190
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "_hand_collision_min_z",
+    "start": 193,
+    "end": 211
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "_safe_descent_distance",
+    "start": 214,
+    "end": 231
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "_object_touches_table",
+    "start": 234,
+    "end": 246
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "_run_adaptive_release",
+    "start": 249,
+    "end": 278
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "execute_pick_place_transfer",
+    "start": 281,
+    "end": 781
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "validate",
+    "start": 60,
+    "end": 87
+  },
+  {
+    "file": "source/grasping/task_transfer.py",
+    "name": "appended_steps",
+    "start": 90,
+    "end": 100
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "_StackTransferPlacement",
+    "start": 28,
+    "end": 47
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "StackTransferConfig",
+    "start": 51,
+    "end": 137
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "_servo_grasped_object",
+    "start": 140,
+    "end": 199
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "_best_lift_transfer_frame",
+    "start": 202,
+    "end": 229
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "_object_downward_extent",
+    "start": 232,
+    "end": 270
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "_restore_lift_terminal_into_stack",
+    "start": 273,
+    "end": 296
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "execute_stack_transfer",
+    "start": 299,
+    "end": 604
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "sample",
+    "start": 31,
+    "end": 47
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "validate",
+    "start": 81,
+    "end": 123
+  },
+  {
+    "file": "source/grasping/stack_transfer.py",
+    "name": "maximum_steps",
+    "start": 126,
+    "end": 137
+  },
+  {
+    "file": "source/grasping/nut_transfer.py",
+    "name": "NutTransferConfig",
+    "start": 36,
+    "end": 93
+  },
+  {
+    "file": "source/grasping/nut_transfer.py",
+    "name": "_servo_bolt_orientation",
+    "start": 96,
+    "end": 148
+  },
+  {
+    "file": "source/grasping/nut_transfer.py",
+    "name": "_servo_bolt_yaw",
+    "start": 151,
+    "end": 195
+  },
+  {
+    "file": "source/grasping/nut_transfer.py",
+    "name": "execute_nut_transfer",
+    "start": 198,
+    "end": 500
+  },
+  {
+    "file": "source/grasping/nut_transfer.py",
+    "name": "validate",
+    "start": 60,
+    "end": 93
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "_array",
+    "start": 18,
+    "end": 22
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "GraspCandidate",
+    "start": 26,
+    "end": 106
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "DemonstrationEpisode",
+    "start": 110,
+    "end": 190
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "__post_init__",
+    "start": 40,
+    "end": 73
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "to_dict",
+    "start": 75,
+    "end": 89
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "from_dict",
+    "start": 92,
+    "end": 106
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "validate",
+    "start": 134,
+    "end": 142
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "save",
+    "start": 144,
+    "end": 167
+  },
+  {
+    "file": "source/grasping/contracts.py",
+    "name": "load",
+    "start": 170,
+    "end": 190
+  },
+  {
+    "file": "source/robots/scene.py",
+    "name": "_add_skybox",
+    "start": 11,
+    "end": 19
+  },
+  {
+    "file": "source/robots/scene.py",
+    "name": "add_preview_scene",
+    "start": 22,
+    "end": 56
+  },
+  {
+    "file": "source/robots/scene.py",
+    "name": "add_basic_scene",
+    "start": 59,
+    "end": 94
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_items",
+    "start": 37,
+    "end": 39
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_load_spec_or_raise",
+    "start": 42,
+    "end": 46
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_first_body_or_raise",
+    "start": 49,
+    "end": 54
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_site_or_raise",
+    "start": 57,
+    "end": 65
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_euler_deg_to_wxyz",
+    "start": 68,
+    "end": 71
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_reset_body_pos",
+    "start": 74,
+    "end": 77
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_mount_arm_on_base",
+    "start": 80,
+    "end": 99
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_attach_hand_to_arm",
+    "start": 102,
+    "end": 121
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "_configure_solver",
+    "start": 124,
+    "end": 129
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "build_robot_spec",
+    "start": 132,
+    "end": 212
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "build_robot_model",
+    "start": 215,
+    "end": 252
+  },
+  {
+    "file": "source/robots/builder.py",
+    "name": "build_robot_model_from_config",
+    "start": 255,
+    "end": 282
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "robot_config_path",
+    "start": 34,
+    "end": 39
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "_resolve_profile_path",
+    "start": 42,
+    "end": 49
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "_load_robot_config_file",
+    "start": 52,
+    "end": 81
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "load_robot_config",
+    "start": 84,
+    "end": 87
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "apply_config_overrides",
+    "start": 90,
+    "end": 99
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "dataclass_from_robot_config",
+    "start": 102,
+    "end": 109
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "descriptors_from_robot_config",
+    "start": 112,
+    "end": 118
+  },
+  {
+    "file": "source/robots/config.py",
+    "name": "optional_tuple",
+    "start": 121,
+    "end": 128
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "load_builtin_descriptors",
+    "start": 23,
+    "end": 31
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "register_arm",
+    "start": 34,
+    "end": 35
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "register_hand",
+    "start": 38,
+    "end": 39
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "register_base",
+    "start": 42,
+    "end": 43
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "get_arm",
+    "start": 46,
+    "end": 48
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "get_hand",
+    "start": 51,
+    "end": 53
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "get_base",
+    "start": 56,
+    "end": 58
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "registered_arms",
+    "start": 61,
+    "end": 63
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "registered_hands",
+    "start": 66,
+    "end": 68
+  },
+  {
+    "file": "source/robots/registry.py",
+    "name": "registered_bases",
+    "start": 71,
+    "end": 73
+  },
+  {
+    "file": "source/robots/descriptors.py",
+    "name": "ArmDescriptor",
+    "start": 35,
+    "end": 45
+  },
+  {
+    "file": "source/robots/descriptors.py",
+    "name": "EndEffectorDescriptor",
+    "start": 49,
+    "end": 63
+  },
+  {
+    "file": "source/robots/descriptors.py",
+    "name": "BaseDescriptor",
+    "start": 67,
+    "end": 73
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "TaskStepResult",
+    "start": 18,
+    "end": 24
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "RobotTask",
+    "start": 27,
+    "end": 69
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "NoopTask",
+    "start": 72,
+    "end": 91
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "name",
+    "start": 36,
+    "end": 36
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "observation_space",
+    "start": 40,
+    "end": 40
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "augment_spec",
+    "start": 42,
+    "end": 43
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "bind",
+    "start": 45,
+    "end": 47
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "reset",
+    "start": 50,
+    "end": 57
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "get_observation",
+    "start": 60,
+    "end": 60
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "evaluate",
+    "start": 63,
+    "end": 69
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "name",
+    "start": 74,
+    "end": 75
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "observation_space",
+    "start": 78,
+    "end": 79
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "reset",
+    "start": 81,
+    "end": 83
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "get_observation",
+    "start": 85,
+    "end": 87
+  },
+  {
+    "file": "source/envs/core/tasks.py",
+    "name": "evaluate",
+    "start": 89,
+    "end": 91
+  },
+  {
+    "file": "source/envs/core/registry.py",
+    "name": "load_builtin_tasks",
+    "start": 18,
+    "end": 25
+  },
+  {
+    "file": "source/envs/core/registry.py",
+    "name": "register_task",
+    "start": 28,
+    "end": 35
+  },
+  {
+    "file": "source/envs/core/registry.py",
+    "name": "make_task",
+    "start": 38,
+    "end": 40
+  },
+  {
+    "file": "source/envs/core/registry.py",
+    "name": "registered_tasks",
+    "start": 43,
+    "end": 45
+  },
+  {
+    "file": "source/envs/core/registry.py",
+    "name": "decorator",
+    "start": 31,
+    "end": 33
+  }
+]
