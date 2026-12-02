@@ -1,15 +1,15 @@
 # 硕士论文工程
 
-当前最新版（2026-12-02）：《灵巧手仿真示教数据生成与触觉跨域重建方法研究》，113页。
+当前最新版（2026-12-02）：《灵巧手仿真示教数据生成与触觉跨域重建方法研究》，124页。
 
 ## 最新交付
 
-- [完整PDF](releases/draft_2026-12-02/thesis_latest.pdf)
-- [完整TeX源码包](releases/draft_2026-12-02/thesis_source.zip)
-- [版本说明与检查](releases/draft_2026-12-02/RELEASE_NOTES.md)
+- [完整PDF](releases/innovation1_surface_arrays_2026-12-02/thesis_latest.pdf)
+- [完整TeX源码包](releases/innovation1_surface_arrays_2026-12-02/thesis_source.zip)
+- [版本说明与检查](releases/innovation1_surface_arrays_2026-12-02/RELEASE_NOTES.md)
 - [最新版本清单](LATEST.json)
 
-本版包含老师要求的章节合并、正式字体、定向文风修订、实际采集统计和装配对象覆盖修订。用户已授权将该审阅稿同步为当前最新版并提交推送；这不等同于学校定稿或实验验收认证。
+本版在已有论文基础上接入第二章2.5节曲面阵列生成对照实验。用户授权完成三处微调后冻结创新点一实验章节并推送；完整论文作为当前版本同步归档。其他研究点保持现状。
 
 ## 当前结构
 

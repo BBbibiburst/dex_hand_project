@@ -1,0 +1,115 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option gravity="0 0 0"/>
+
+  <extension>
+    <plugin plugin="mujoco.sensor.touch_grid"/>
+  </extension>
+
+  <asset>
+    <mesh name="skin_0_1_p" content_type="model/stl" file="/home/zmy/dex_hand_project/assets/grippers/dex_hand/meshes/skin_0_1_p.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="skin">
+      <geom name="skin_0_1_p" pos="-0.0140028 0.00423085 0.0001" quat="-0.476897 -0.494017 0.505912 -0.522082" type="mesh" contype="2" conaffinity="3" condim="4" friction="1.3 0.02 0.0002" solref="0.01" mesh="skin_0_1_p"/>
+      <site name="angular_origin" pos="-0.0138945 0.000979309 0.000100231" quat="0.505912 -0.522082 0.476897 0.494017" size="0.001"/>
+      <site name="taxel_skin_0_1_p_r00_c00" pos="-0.0202936 -0.00370713 -0.00860294" quat="-0.0685343 0.724752 0.684216 0.0434196" size="0.00254396 0.00297742 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c01" pos="-0.0200496 0.0003055 -0.00796503" quat="-0.180706 0.681061 0.698072 0.127266" size="0.0025437 0.00281015 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c02" pos="-0.0203482 0.00335168 -0.00528251" quat="-0.369142 0.555716 0.695092 0.267882" size="0.00231058 0.00285402 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c03" pos="-0.020877 0.00463545 -0.00185621" quat="-0.489853 0.460682 0.622808 0.399909" size="0.00229056 0.00295151 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c04" pos="-0.0210408 0.00467005 0.00180487" quat="0.594295 -0.379746 -0.513961 -0.488313" size="0.00229056 0.0029147 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c05" pos="-0.0209151 0.00324572 0.0053226" quat="0.669048 -0.236952 -0.388384 -0.587696" size="0.00237327 0.00278194 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c06" pos="-0.0209814 -7.20371e-05 0.00808899" quat="0.679212 -0.1142 -0.206928 -0.694845" size="0.00242657 0.00273957 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r00_c07" pos="-0.021322 -0.00387113 0.00881342" quat="0.671654 -0.0708417 -0.0613876 -0.734911" size="0.00242657 0.00296499 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c00" pos="-0.0155327 -0.00359986 -0.0087345" quat="-0.0576973 0.699506 0.710715 0.0473904" size="0.00287473 0.00287498 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c01" pos="-0.0156004 0.000948342 -0.00805232" quat="-0.146057 0.675703 0.711661 0.125026" size="0.0027245 0.0027323 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c02" pos="-0.0159166 0.00443889 -0.00546028" quat="-0.33062 0.588591 0.680485 0.284939" size="0.00244021 0.00272883 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c03" pos="-0.0163023 0.00580686 -0.00182383" quat="-0.474308 0.486395 0.591678 0.434016" size="0.00244021 0.00285362 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c04" pos="-0.0165194 0.00572322 0.00224804" quat="0.569154 -0.396895 -0.490941 -0.526798" size="0.00249556 0.00285645 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c05" pos="-0.016596 0.00414393 0.00591454" quat="0.6566 -0.246777 -0.346758 -0.622684" size="0.00249556 0.00274045 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c06" pos="-0.016648 0.000512299 0.00839486" quat="0.700939 -0.0980733 -0.138925 -0.692651" size="0.00269424 0.00273957 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r01_c07" pos="-0.0165803 -0.00378763 0.00869311" quat="0.712472 -0.0153803 -0.033427 -0.700735" size="0.00269424 0.00296166 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c00" pos="-0.0109422 -0.00330768 -0.00869171" quat="-0.0513088 0.681996 0.727209 0.0584386" size="0.00282437 0.00287498 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c01" pos="-0.0112337 0.00114765 -0.00799428" quat="-0.123102 0.670295 0.71381 0.161325" size="0.0027638 0.0027323 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c02" pos="-0.011558 0.00463637 -0.00529643" quat="-0.275615 0.626244 0.637391 0.354385" size="0.00244822 0.00272883 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c03" pos="-0.0117443 0.00597981 -0.00162157" quat="-0.429556 0.53869 0.534005 0.490035" size="0.00244822 0.00285362 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c04" pos="-0.011956 0.00585046 0.00246587" quat="0.517955 -0.448637 -0.441151 -0.579511" size="0.00238981 0.00285645 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c05" pos="-0.0122186 0.00438693 0.00598862" quat="0.621323 -0.311759 -0.282729 -0.66093" size="0.00238981 0.00274045 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c06" pos="-0.0122116 0.000934046 0.00828487" quat="0.708909 -0.136037 -0.121942 -0.681228" size="0.0025917 0.00275183 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r02_c07" pos="-0.01186 -0.00355488 0.00903902" quat="0.731639 -0.0566765 -0.0604734 -0.676635" size="0.00285337 0.00290272 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c00" pos="-0.00617056 -0.00306021 -0.00860165" quat="-0.0694851 0.641613 0.758841 0.0875485" size="0.00251577 0.00298683 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c01" pos="-0.00684281 0.00081045 -0.00772495" quat="-0.134835 0.648095 0.716776 0.219148" size="0.00251577 0.00275752 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c02" pos="-0.00716671 0.00395213 -0.00475403" quat="-0.262336 0.640326 0.602009 0.398431" size="0.00238311 0.00279831 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c03" pos="-0.00717841 0.005266 -0.00117459" quat="-0.40772 0.567853 0.502969 0.508262" size="0.00225534 0.0029018 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c04" pos="-0.00733118 0.00509221 0.00242653" quat="-0.498025 0.460841 0.406581 0.611791" size="0.00225534 0.00292923 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c05" pos="-0.00774276 0.00359392 0.00572968" quat="0.586293 -0.350379 -0.261221 -0.682099" size="0.00228147 0.00284558 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c06" pos="-0.00783191 0.000482055 0.00828886" quat="0.712275 -0.162677 -0.124953 -0.671257" size="0.00243003 0.00275183 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_0_1_p_r03_c07" pos="-0.00723125 -0.003334 0.00872909" quat="0.756825 -0.0667886 -0.0174456 -0.649962" size="0.00243003 0.00290272 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+    </body>
+    <body name="probe" pos="0 0 0.5">
+      <joint type="free"/>
+      <geom name="probe_geom" size="0.002" conaffinity="2" mass="0.01"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="wide_1">
+      <config key="nchannel" value="1"/>
+      <config key="size" value="8 4"/>
+      <config key="fov" value="180.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="wide_3">
+      <config key="nchannel" value="3"/>
+      <config key="size" value="8 4"/>
+      <config key="fov" value="180.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="front_1">
+      <config key="nchannel" value="1"/>
+      <config key="size" value="8 4"/>
+      <config key="fov" value="90.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="front_3">
+      <config key="nchannel" value="3"/>
+      <config key="size" value="8 4"/>
+      <config key="fov" value="90.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <touch site="taxel_skin_0_1_p_r00_c00" name="touch_skin_0_1_p_r00_c00"/>
+    <touch site="taxel_skin_0_1_p_r00_c01" name="touch_skin_0_1_p_r00_c01"/>
+    <touch site="taxel_skin_0_1_p_r00_c02" name="touch_skin_0_1_p_r00_c02"/>
+    <touch site="taxel_skin_0_1_p_r00_c03" name="touch_skin_0_1_p_r00_c03"/>
+    <touch site="taxel_skin_0_1_p_r00_c04" name="touch_skin_0_1_p_r00_c04"/>
+    <touch site="taxel_skin_0_1_p_r00_c05" name="touch_skin_0_1_p_r00_c05"/>
+    <touch site="taxel_skin_0_1_p_r00_c06" name="touch_skin_0_1_p_r00_c06"/>
+    <touch site="taxel_skin_0_1_p_r00_c07" name="touch_skin_0_1_p_r00_c07"/>
+    <touch site="taxel_skin_0_1_p_r01_c00" name="touch_skin_0_1_p_r01_c00"/>
+    <touch site="taxel_skin_0_1_p_r01_c01" name="touch_skin_0_1_p_r01_c01"/>
+    <touch site="taxel_skin_0_1_p_r01_c02" name="touch_skin_0_1_p_r01_c02"/>
+    <touch site="taxel_skin_0_1_p_r01_c03" name="touch_skin_0_1_p_r01_c03"/>
+    <touch site="taxel_skin_0_1_p_r01_c04" name="touch_skin_0_1_p_r01_c04"/>
+    <touch site="taxel_skin_0_1_p_r01_c05" name="touch_skin_0_1_p_r01_c05"/>
+    <touch site="taxel_skin_0_1_p_r01_c06" name="touch_skin_0_1_p_r01_c06"/>
+    <touch site="taxel_skin_0_1_p_r01_c07" name="touch_skin_0_1_p_r01_c07"/>
+    <touch site="taxel_skin_0_1_p_r02_c00" name="touch_skin_0_1_p_r02_c00"/>
+    <touch site="taxel_skin_0_1_p_r02_c01" name="touch_skin_0_1_p_r02_c01"/>
+    <touch site="taxel_skin_0_1_p_r02_c02" name="touch_skin_0_1_p_r02_c02"/>
+    <touch site="taxel_skin_0_1_p_r02_c03" name="touch_skin_0_1_p_r02_c03"/>
+    <touch site="taxel_skin_0_1_p_r02_c04" name="touch_skin_0_1_p_r02_c04"/>
+    <touch site="taxel_skin_0_1_p_r02_c05" name="touch_skin_0_1_p_r02_c05"/>
+    <touch site="taxel_skin_0_1_p_r02_c06" name="touch_skin_0_1_p_r02_c06"/>
+    <touch site="taxel_skin_0_1_p_r02_c07" name="touch_skin_0_1_p_r02_c07"/>
+    <touch site="taxel_skin_0_1_p_r03_c00" name="touch_skin_0_1_p_r03_c00"/>
+    <touch site="taxel_skin_0_1_p_r03_c01" name="touch_skin_0_1_p_r03_c01"/>
+    <touch site="taxel_skin_0_1_p_r03_c02" name="touch_skin_0_1_p_r03_c02"/>
+    <touch site="taxel_skin_0_1_p_r03_c03" name="touch_skin_0_1_p_r03_c03"/>
+    <touch site="taxel_skin_0_1_p_r03_c04" name="touch_skin_0_1_p_r03_c04"/>
+    <touch site="taxel_skin_0_1_p_r03_c05" name="touch_skin_0_1_p_r03_c05"/>
+    <touch site="taxel_skin_0_1_p_r03_c06" name="touch_skin_0_1_p_r03_c06"/>
+    <touch site="taxel_skin_0_1_p_r03_c07" name="touch_skin_0_1_p_r03_c07"/>
+  </sensor>
+</mujoco>

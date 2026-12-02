@@ -1,0 +1,115 @@
+{
+  "area": {
+    "target_samples": 4096,
+    "contact_samples": 4096,
+    "native_response_samples": 3881,
+    "wide_1_response_samples": 3864,
+    "wide_3_response_samples": 4096
+  },
+  "centres": {
+    "target_samples": 712,
+    "contact_samples": 712,
+    "native_response_samples": 712,
+    "wide_1_response_samples": 679,
+    "wide_3_response_samples": 712,
+    "native_expected_hit_samples": 712
+  },
+  "binary_patterns_per_patch": [
+    {
+      "patch": "skin_0_0_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_0_1_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_0_2_p",
+      "native_unique_patterns": 56,
+      "angular_unique_patterns": 34,
+      "native_peak_matches_target": 56
+    },
+    {
+      "patch": "skin_1_0_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_1_1_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_1_2_p",
+      "native_unique_patterns": 56,
+      "angular_unique_patterns": 34,
+      "native_peak_matches_target": 56
+    },
+    {
+      "patch": "skin_2_0_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_2_1_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_2_2_p",
+      "native_unique_patterns": 56,
+      "angular_unique_patterns": 34,
+      "native_peak_matches_target": 56
+    },
+    {
+      "patch": "skin_3_0_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_3_1_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_3_2_p",
+      "native_unique_patterns": 56,
+      "angular_unique_patterns": 35,
+      "native_peak_matches_target": 56
+    },
+    {
+      "patch": "skin_4_0_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_4_1_p",
+      "native_unique_patterns": 32,
+      "angular_unique_patterns": 20,
+      "native_peak_matches_target": 32
+    },
+    {
+      "patch": "skin_4_2_p",
+      "native_unique_patterns": 56,
+      "angular_unique_patterns": 35,
+      "native_peak_matches_target": 56
+    },
+    {
+      "patch": "skin_palm_p",
+      "native_unique_patterns": 112,
+      "angular_unique_patterns": 32,
+      "native_peak_matches_target": 112
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "patch": "skin_0_0_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_0_1_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_0_2_p",
+    "native_unique_patterns": 56,
+    "angular_unique_patterns": 34,
+    "native_peak_matches_target": 56
+  },
+  {
+    "patch": "skin_1_0_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_1_1_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_1_2_p",
+    "native_unique_patterns": 56,
+    "angular_unique_patterns": 34,
+    "native_peak_matches_target": 56
+  },
+  {
+    "patch": "skin_2_0_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_2_1_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_2_2_p",
+    "native_unique_patterns": 56,
+    "angular_unique_patterns": 34,
+    "native_peak_matches_target": 56
+  },
+  {
+    "patch": "skin_3_0_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_3_1_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_3_2_p",
+    "native_unique_patterns": 56,
+    "angular_unique_patterns": 35,
+    "native_peak_matches_target": 56
+  },
+  {
+    "patch": "skin_4_0_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_4_1_p",
+    "native_unique_patterns": 32,
+    "angular_unique_patterns": 20,
+    "native_peak_matches_target": 32
+  },
+  {
+    "patch": "skin_4_2_p",
+    "native_unique_patterns": 56,
+    "angular_unique_patterns": 35,
+    "native_peak_matches_target": 56
+  },
+  {
+    "patch": "skin_palm_p",
+    "native_unique_patterns": 112,
+    "angular_unique_patterns": 32,
+    "native_peak_matches_target": 112
+  }
+]

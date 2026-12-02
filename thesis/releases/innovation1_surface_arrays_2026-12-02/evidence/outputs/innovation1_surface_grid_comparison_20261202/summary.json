@@ -1,0 +1,62 @@
+[
+  {
+    "method": "proposed",
+    "status": "COMPLETE_ARRAY",
+    "complete_patches": 16,
+    "target_taxels": 712,
+    "generated_taxels": 712,
+    "missing_taxels": 0,
+    "pooled_adherence_mean_mm": 0.09634893368842538,
+    "generation_call_seconds": 13.221799861988984,
+    "normal_metric_independent": false,
+    "design_pitch_error": null
+  },
+  {
+    "method": "LSCM",
+    "status": "INCOMPLETE_ARRAY",
+    "complete_patches": 11,
+    "target_taxels": 712,
+    "generated_taxels": 689,
+    "missing_taxels": 23,
+    "pooled_adherence_mean_mm": 0.0010767190481665375,
+    "generation_call_seconds": 0.118019164987345,
+    "normal_metric_independent": false,
+    "design_pitch_error": null
+  },
+  {
+    "method": "ARAP",
+    "status": "INCOMPLETE_ARRAY",
+    "complete_patches": 11,
+    "target_taxels": 712,
+    "generated_taxels": 689,
+    "missing_taxels": 23,
+    "pooled_adherence_mean_mm": 0.0024761033804876443,
+    "generation_call_seconds": 0.34814059900236316,
+    "normal_metric_independent": false,
+    "design_pitch_error": null
+  },
+  {
+    "method": "DiscreteAuthalic",
+    "status": "INCOMPLETE_ARRAY",
+    "complete_patches": 11,
+    "target_taxels": 712,
+    "generated_taxels": 689,
+    "missing_taxels": 23,
+    "pooled_adherence_mean_mm": 0.0024370123734834327,
+    "generation_call_seconds": 0.18701269800658338,
+    "normal_metric_independent": false,
+    "design_pitch_error": null
+  },
+  {
+    "method": "MuJoCo Touch Grid",
+    "status": "INTERFACE_SMOKE_ONLY",
+    "target_taxels": 712,
+    "generated_taxels": null,
+    "geometry_metrics": null
+  },
+  {
+    "method": "B-Spline Spatial Calibration 2023",
+    "status": "NOT_REPRODUCED",
+    "reason": "No recovered original package; no faithful constrained plane-line NLLS adapter. Generic spline pilot rejected, not counted."
+  }
+]

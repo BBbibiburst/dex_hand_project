@@ -1,0 +1,16 @@
+{
+  "max_iter": 20,
+  "initialization": "LSCM",
+  "fixed_all_boundary_vertices": true,
+  "unmapped_indices": [
+    47,
+    48,
+    49,
+    54,
+    55
+  ],
+  "multi_hit_indices": [
+    41,
+    46
+  ]
+}

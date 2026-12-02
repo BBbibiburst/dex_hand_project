@@ -1,0 +1,68 @@
+{
+  "combined_arrays": [
+    {
+      "method": "proposed",
+      "shape": [
+        712,
+        3
+      ],
+      "target": 712,
+      "finite": 712
+    },
+    {
+      "method": "LSCM",
+      "shape": [
+        712,
+        3
+      ],
+      "target": 712,
+      "finite": 689
+    },
+    {
+      "method": "ARAP",
+      "shape": [
+        712,
+        3
+      ],
+      "target": 712,
+      "finite": 689
+    },
+    {
+      "method": "DiscreteAuthalic",
+      "shape": [
+        712,
+        3
+      ],
+      "target": 712,
+      "finite": 689
+    }
+  ],
+  "representative_frozen_function_exact_match": true,
+  "plugin_27_contact_snapshots_pass": true,
+  "all_64_result_counts_match": true,
+  "figures": [
+    {
+      "path": "figures/all_16_frozen_arrays.pdf",
+      "pages": 1,
+      "bytes": 164542
+    },
+    {
+      "path": "figures/historical_geometry_comparison.pdf",
+      "pages": 1,
+      "bytes": 91355
+    },
+    {
+      "path": "figures/representative_surface_arrays.pdf",
+      "pages": 1,
+      "bytes": 155474
+    },
+    {
+      "path": "figures/uv_domains_and_missing_taxels.pdf",
+      "pages": 1,
+      "bytes": 152828
+    }
+  ],
+  "completed_external_geometry_algorithms": 3,
+  "faithful_BSpline_reproduction": false,
+  "final_five_method_benchmark_complete": false
+}

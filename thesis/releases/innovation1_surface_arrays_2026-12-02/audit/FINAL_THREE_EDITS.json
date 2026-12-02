@@ -1,0 +1,17 @@
+[
+  {
+    "file": "thesis/body/ch01_introduction.tex",
+    "before": "本文已在仿真模型中建立逐单元的位置、朝向及通道索引对应关系，后续实机实验将开展触觉响应的幅值标定。",
+    "after": "仿真模型按照真实电子皮肤的阵列规格，在对应皮肤曲面上建立了逐单元的位置、朝向及通道索引关系；后续实机实验将开展触觉响应幅值标定。"
+  },
+  {
+    "file": "thesis/body/ch02_sections/section_surface_array_comparison.tex",
+    "before": "\\shortstack{不同二值\\\\激活模式数}",
+    "after": "\\shortstack{各Patch内不同\\\\二值激活模式数\\\\之和}"
+  },
+  {
+    "file": "thesis/body/ch02_sections/section_surface_array_comparison.tex",
+    "before": "Touch Grid单分量 & 94.34\\% & 679 & 未报告",
+    "after": "Touch Grid单分量 & 94.34\\% & 679 & 未统计"
+  }
+]

@@ -1,0 +1,95 @@
+﻿id,chapter,section,file,line,end_line,offset,end_offset,paragraph,text,han,role,start_type,frame_matches,frame,function,key,clauses,neg_clauses,neg_count,rhet_count,result_flag,self_ref,log_count
+1,正文,实验目的与设置,section_surface_array_comparison.tex,6,6,85,144,1,在第节给出的阵列构建方法基础上，本节比较不同几何映射方式。,27,experiment,条件开头,['主体执行动作'],主体执行动作,method,44939901aa0e1bde8e49,2,0,0,0,0,1,0
+2,正文,实验目的与设置,section_surface_array_comparison.tex,6,6,144,166,1,灵巧手不同部位的皮肤表面具有不同的几何特征。,21,experiment,其他,['属性判断'],属性判断,other,c8dfcb96ee0324c534cf,1,0,0,0,0,0,0
+3,正文,实验目的与设置,section_surface_array_comparison.tex,6,6,166,232,1,指节沿关节轴向延伸，表面呈现近似弧形的长条结构；指尖向末端逐渐收拢，曲率变化较为明显；手掌覆盖范围较大，外轮廓和局部起伏也更加复杂。,60,experiment,其他,[],未分类,other,c28e747afecc5b47cd0c,6,0,0,0,0,0,0
+4,正文,实验目的与设置,section_surface_array_comparison.tex,6,6,232,283,1,对于这类结构，直接采用统一的平面网格或通用曲面展开方式，难以同时保持触觉阵列的行列结构和曲面适应能力。,48,experiment,对象开头,[],未分类,method,ca02d17953289ebd0d59,3,0,0,0,0,0,0
+5,正文,实验目的与设置,section_surface_array_comparison.tex,8,8,285,362,2,本实验以RM75B机械臂与途见科技灵巧手的皮肤STL模型为对象，将真实电子皮肤的阵列规格作为固定输入，比较不同曲面映射方法生成规则触觉阵列的效果。,62,experiment,其他,['转换关系'],转换关系,other,c8128bf9d4ae34544e27,3,0,0,0,0,1,0
+6,正文,实验目的与设置,section_surface_array_comparison.tex,8,8,362,421,2,整只手共设置16个感知区域，包括10个4×8指节阵列、5个7×8指尖阵列和1个7×16手掌阵列，总计712个触觉单元。,36,experiment,其他,['组成'],组成,other,1582ed839a0e91831eea,3,0,0,0,0,0,0
+7,正文,实验目的与设置,section_surface_array_comparison.tex,8,8,421,465,2,各区域按照真实阵列的行列规格及编号顺序组织，生成结果用于后续仿真模型中的触觉传感器布置。,42,experiment,其他,"['功能', '依据手段']",功能,other,0dd74f4e6cedcec05ec3,2,0,0,0,0,0,0
+8,正文,实验目的与设置,section_surface_array_comparison.tex,10,10,467,632,3,前节给出的分区域策略覆盖指节、指尖和手掌三类几何结构：指节采用基于PCA轴向和截面外壳的Segment方法，结合Bezier曲面拟合生成规则采样点；指尖采用Swept-shell外包络提取与Bezier拟合，处理末端收拢区域的采样分布；手掌采用Mesh-UV方法，通过PCA二维投影、三角形重心插值及外侧表面选择恢复三维采样位置。,113,experiment,其他,['依据手段'],依据手段,method,281189bed500c7f4f238,6,0,0,0,0,0,0
+9,正文,实验目的与设置,section_surface_array_comparison.tex,12,12,634,826,4,外部几何对照选取三种通用曲面参数化方法：最小二乘保角映射（LeastSquaresConformalMaps，LSCM）、尽可能刚性参数化（As-Rigid-As-Possible，ARAP）和离散面积型参数化（DiscreteAuthalic）。,44,experiment,其他,[],未分类,compare,5fea4dbac85b17010ae5,3,0,0,0,0,0,0
+10,正文,实验目的与设置,section_surface_array_comparison.tex,12,12,826,851,4,三种方法共用相应皮肤STL、候选外侧面及投影边界。,20,experiment,其他,[],未分类,other,013429af1ddbaead700b,1,0,0,0,0,0,0
+11,正文,实验目的与设置,section_surface_array_comparison.tex,12,12,851,895,4,在得到二维参数域后，按各Patch的实际行列规格设置格点，三维坐标由三角形重心插值恢复。,36,experiment,条件开头,[],未分类,other,4410249fdd4bb16cc22e,3,0,0,0,0,0,0
+12,正文,实验目的与设置,section_surface_array_comparison.tex,12,12,895,917,4,本文方法沿用既定的分区域建模配置与拟合参数。,21,experiment,自指开头,[],未分类,other,1882afa3639aa326ff22,1,0,0,0,0,1,0
+13,正文,实验目的与设置,section_surface_array_comparison.tex,12,12,917,974,4,LSCM和ARAP分别调用libigl的参数化接口；离散面积型方法使用CGAL公开权重公式与SciPy稀疏求解器。,32,experiment,其他,['并列'],并列,other,2e79baf79cbe2e59bf9e,2,0,0,0,0,0,0
+14,正文,实验目的与设置,section_surface_array_comparison.tex,12,12,974,1019,4,外部方法共用候选外侧面和固定边界，本文方法保留原有外壳范围，比较对象为各自的阵列生成流程。,42,experiment,其他,[],未分类,other,faad47261cc0d8419d91,3,0,0,0,0,1,0
+15,正文,实验目的与设置,section_surface_array_comparison.tex,14,14,1021,1075,5,此外，选取MuJoCo原生TouchGrid触觉网格插件作为外部参照，主要考虑其平台集成性及角度分箱机制。,35,experiment,连接开头,[],未分类,explain,0d754180bfdf7e6065d3,3,0,0,0,0,0,0
+16,正文,实验目的与设置,section_surface_array_comparison.tex,14,14,1075,1142,5,该插件通过模型描述中的插件与传感器配置接入仿真，可复用MuJoCo的接触计算和传感器读出接口。,39,experiment,指代开头,['主体执行动作'],主体执行动作,method,a54a43e056734d82d531,2,0,0,0,0,0,0
+17,正文,实验目的与设置,section_surface_array_comparison.tex,14,14,1142,1201,5,TouchGrid以共同site坐标系和视场进行角度分箱，本文方法则沿皮肤曲面逐个构建Taxel的位置、朝向和索引。,37,experiment,其他,[],未分类,method,075994deff2d73a02810,2,0,0,0,0,1,0
+18,正文,实验目的与设置,section_surface_array_comparison.tex,14,14,1201,1254,5,两者分别代表角度分区与逐Taxel曲面布置路线，适合用于比较复杂曲面触觉阵列的接触覆盖和空间位置区分能力。,46,experiment,指代开头,"['功能', '并列']",功能,other,e7887268146f0ac3481d,2,0,0,0,0,0,0
+19,正文,实验目的与设置,section_surface_array_comparison.tex,16,16,1256,1299,6,TouchGrid与本文阵列使用相同的行列分辨率，在同一曲面接触场景中读取原生响应。,31,experiment,其他,[],未分类,other,920747e679716a145adc,2,0,0,0,0,1,0
+20,正文,实验目的与设置,section_surface_array_comparison.tex,16,16,1299,1328,6,前者使用共同参考坐标系，后者为各单元设置局部定向感知区域。,27,experiment,其他,"['主体执行动作', '并列对举']",主体执行动作,other,ce93721989d0013c9b80,2,0,0,0,0,0,0
+21,正文,实验目的与设置,section_surface_array_comparison.tex,16,16,1328,1352,6,两种空间组织方式的差异通过接触位置扫描加以比较。,23,experiment,其他,['主体执行动作'],主体执行动作,method,f8bc500cac89e69f001e,1,0,0,0,0,0,0
+22,正文,评价指标,section_surface_array_comparison.tex,20,20,1373,1405,7,实验从阵列完整性、曲面贴合、行列间距和生成效率四个方面进行评价。,29,general,其他,[],未分类,other,39534481bad2d1733d79,1,0,0,0,0,0,0
+23,正文,评价指标,section_surface_array_comparison.tex,22,22,1407,1424,8,（1）阵列完整性。,5,general,其他,[],未分类,other,c43c6dd7db7fc9d9dc69,1,0,0,0,0,0,0
+24,正文,评价指标,section_surface_array_comparison.tex,22,22,1426,1484,8,统计完整生成的Patch数量、实际生成的Taxel数量及总体生成率，重点检查各区域是否保留原定的行列规格和通道数量。,45,general,其他,"['主体执行动作', '属性判断']",主体执行动作,other,5d8f9693fb9ff2772c05,2,0,0,0,0,0,0
+25,正文,评价指标,section_surface_array_comparison.tex,24,24,1486,1504,9,（2）曲面贴合误差。,6,general,其他,[],未分类,other,104b29de7c0f08b4aba4,1,0,0,0,1,0,0
+26,正文,评价指标,section_surface_array_comparison.tex,24,24,1506,1572,9,计算生成的Taxel中心到原始STL三角网格的最近距离，统计平均值及第95百分位数（P95），用于衡量采样位置与目标曲面的贴合程度。,48,general,其他,"['功能', '主体执行动作']",功能,other,b3e519366bac910ced8b,3,0,0,0,0,0,1
+27,正文,评价指标,section_surface_array_comparison.tex,26,26,1574,1594,10,（3）行列间距变异系数。,8,general,其他,[],未分类,other,a3f436eb05d5acb7444f,1,0,0,0,0,0,0
+28,正文,评价指标,section_surface_array_comparison.tex,26,26,1596,1634,10,分别计算相邻行、列Taxel的三维间距，并以变异系数衡量阵列间距的离散程度。,30,general,其他,"['并列', '主体执行动作']",并列,other,6f98dae742ffba1b5833,2,0,0,0,0,0,0
+29,正文,评价指标,section_surface_array_comparison.tex,26,26,1634,1655,10,该指标越小，说明对应方向的采样间距越稳定。,19,general,指代开头,[],未分类,conclusion,00a29d999d09f6b1efd4,2,0,0,0,0,0,0
+30,正文,评价指标,section_surface_array_comparison.tex,28,28,1657,1673,11,（4）生成效率。,4,general,其他,['主体执行动作'],主体执行动作,other,a59a22504adff640667a,1,0,0,0,0,0,0
+31,正文,评价指标,section_surface_array_comparison.tex,28,28,1675,1708,11,统计各方法完成阵列生成所需的时间，比较不同曲面建模方法的计算开销。,31,general,其他,['主体执行动作'],主体执行动作,other,772b1cd7a22fc5afe8c1,2,0,0,0,0,0,0
+32,正文,整体阵列生成结果,section_surface_array_comparison.tex,34,34,1755,1817,12,表给出了不同方法在16个Patch上的阵列生成结果。,18,experiment,图表开头,['图表引介'],图表引介,other,8f836ad69f287a870db2,1,0,0,0,0,0,0
+33,正文,整体阵列生成结果,section_surface_array_comparison.tex,53,53,2305,2358,13,本文方法在全部16个Patch上完成了阵列生成，共输出712个Taxel，保持了预定的阵列规格和索引数量。,35,experiment,自指开头,[],未分类,other,6133f11d2f37426363cb,3,0,0,0,0,1,0
+34,正文,整体阵列生成结果,section_surface_array_comparison.tex,53,53,2358,2425,13,三种通用参数化方法在指节和手掌区域均完成了阵列生成，但在指尖区域出现不同程度的逆映射缺失，最终生成689个Taxel，缺少23个单元。,53,experiment,其他,['转折'],转折,other,7ad9e1d507b945b546fd,4,0,0,0,0,0,0
+35,正文,整体阵列生成结果,section_surface_array_comparison.tex,55,55,2427,2496,14,在本实验的固定边界设置下，指节和手掌的曲面结构相对适合通用参数化方法，指尖末端逐渐收拢，二维参数域中的部分采样位置难以对应到有效三维表面。,65,experiment,条件开头,[],未分类,other,8b382b96531ebb18b22c,4,0,0,0,0,1,0
+36,正文,整体阵列生成结果,section_surface_array_comparison.tex,55,55,2496,2554,14,本文采用Swept-shell方法提取指尖外包络，并结合Bezier曲面组织采样位置，最终完成了全部指尖阵列的生成。,38,experiment,自指开头,"['自指方法', '主体执行动作']",自指方法,method,5556840b0226f8aabc59,3,0,0,0,0,1,0
+37,正文,整体阵列生成结果,section_surface_array_comparison.tex,57,57,2556,2579,15,在曲面贴合误差方面，三种通用方法的结果均较小。,21,experiment,其他,[],未分类,other,86a0eea085fa62abb9de,2,0,0,0,1,0,0
+38,正文,整体阵列生成结果,section_surface_array_comparison.tex,57,57,2579,2615,15,这与其采用三角片重心插值恢复三维坐标有关，采样点直接落在原始网格表面上。,34,experiment,其他,['主体执行动作'],主体执行动作,method,3ffbe81bccbe76b36b98,2,0,0,0,0,0,0
+39,正文,整体阵列生成结果,section_surface_array_comparison.tex,57,57,2615,2658,15,本文的指节和指尖方法通过Bezier曲面拟合生成采样位置，因而存在一定的曲面拟合偏差。,35,experiment,自指开头,['手段目的'],手段目的,method,0d96858f8d91bdc15292,2,0,0,0,0,1,0
+40,正文,整体阵列生成结果,section_surface_array_comparison.tex,57,57,2658,2726,15,整体平均贴合误差为0.096349mm，其中指节和指尖分别为0.080474mm和0.153043mm，手掌区域接近数值精度范围。,32,experiment,其他,['并列'],并列,data,2ada2d4d0d2d27d1395c,3,0,0,0,1,0,0
+41,正文,整体阵列生成结果,section_surface_array_comparison.tex,59,59,2728,2787,16,上述结果表明，不同曲面生成方式在局部贴合误差方面各有特点，而阵列完整性能够进一步反映其对实际触觉传感器规格的适应能力。,56,experiment,指代开头,"['结果推论', '属性判断']",结果推论,conclusion,027e71424901ca795939,3,0,0,0,1,0,0
+42,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,63,63,2818,2928,17,为进一步分析不同方法在不同几何结构上的表现，选取一块4×8指节Patch、一块7×8指尖Patch和一块7×16手掌Patch进行比较，结果见表。,44,general,其他,[],未分类,other,1ca112cc990281b4dd44,3,0,0,0,0,0,0
+43,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,95,95,4156,4206,18,在指节区域，本文方法的行、列间距变异系数分别为0.0297和0.0702，均低于三种通用参数化方法。,34,general,其他,"['条件推论', '比较', '并列']",条件推论,compare,0e5424b4bffc8e8851b6,3,0,0,0,0,1,0
+44,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,95,95,4206,4262,18,说明基于主轴、截面和外壳拟合的采样方式能够较好地适应该区域的长条形弧面结构，保持阵列点在两个方向上的分布稳定性。,53,general,其他,['属性判断'],属性判断,conclusion,1dbec3c22875316033fe,2,0,0,0,0,0,0
+45,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,104,104,4505,4531,19,在指尖区域，各通用方法均未能生成完整的56个采样点。,22,general,其他,[],未分类,other,4f90c1b376a9ee0aa93e,2,1,1,0,0,0,0
+46,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,104,104,4531,4576,19,本文方法通过Swept-shell外壳提取和Bezier拟合，完成了全部56个单元的布置。,24,general,自指开头,['手段目的'],手段目的,method,b55988c084206f9910b4,2,0,0,0,0,1,0
+47,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,104,104,4576,4632,19,其列方向间距变异系数为0.2544，低于三种对照方法；行方向间距变异系数为0.2208，与不同方法相比各有差异。,40,general,其他,['比较'],比较,compare,9ad593e51e19052a591c,4,0,0,0,0,0,0
+48,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,104,104,4632,4668,19,该区域的主要改进体现在完整阵列的生成，以及末端收拢曲面上的连续布置能力。,34,general,指代开头,[],未分类,other,80eab8c9e40621e5271b,2,0,0,0,0,0,0
+49,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,113,113,4915,4940,20,在手掌区域，四种方法均完成了112个采样点的生成。,20,general,其他,[],未分类,other,680b6643aaaca7021c7d,2,0,0,0,0,0,0
+50,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,113,113,4940,4986,20,本文方法的行、列间距变异系数分别为0.0074和0.0000，与通用参数化方法处于相近水平。,31,general,自指开头,['并列'],并列,other,c6b6d8006e2e874ad7bb,2,0,0,0,0,1,0
+51,正文,代表性曲面上的阵列分布,section_surface_array_comparison.tex,113,113,4986,5054,20,手掌表面范围较大且边界不规则，Mesh-UV方法利用二维投影组织采样位置，再通过三角形重心插值恢复三维坐标，能够保留原始网格的局部形态。,57,general,其他,[],未分类,method,09f3439b15c43c0dcf09,4,0,0,0,0,0,0
+52,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,124,124,5350,5440,21,实际曲面接触响应实验为16块皮肤网格分别建立独立接触场景，并从每块的候选外侧面按面积均匀抽取256个位置，共4096个采样位置；另在712个阵列中心对应的网格表面位置逐一施加接触。,74,general,其他,['并列'],并列,method,306a6dc3f01482d3c850,4,0,0,0,0,0,0
+53,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,124,124,5440,5466,21,探针为半径2mm的球体，初始压入量为0.1mm。,14,general,其他,[],未分类,data,f71f5e8466d63dedaa2c,2,0,0,0,0,0,0
+54,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,124,124,5466,5523,21,每个位置独立调用MuJoCo接触求解，响应采用信号后处理前的原生读数，以作为数值响应检测阈值。,38,general,其他,[],未分类,method,f5f91573c9f2dc89835e,3,0,0,0,0,0,0
+55,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,124,124,5523,5558,21,面积采样结果按Patch等权汇总，中心接触结果按712个目标位置计数。,25,general,其他,[],未分类,other,ff7a20af12a3f46ea629,2,0,0,0,0,0,0
+56,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,124,124,5558,5585,21,碰撞计算沿用MuJoCo对原始mesh资产的编译表示。,16,general,其他,['主体执行动作'],主体执行动作,other,f92d2fb49b2685be7808,1,0,0,0,0,0,0
+57,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,124,124,5585,5637,21,本文阵列的厚度、重叠系数及感知区尺寸取自现有机器人配置，分别与共同场景中的TouchGrid输出比较。,39,general,自指开头,['并列'],并列,other,56b96e429a8103da5af5,2,0,0,0,0,1,0
+58,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,126,126,5639,5677,22,TouchGrid保持与对应Patch相同的行列分辨率，角度集中参数取0。,20,general,其他,[],未分类,other,7f55e8eef01749d2dcc8,2,0,0,0,0,0,0
+59,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,126,126,5677,5760,22,实验设置与两组视场参数，后者为插件允许的最大范围；同时读取单分量与三分量接触力。,37,general,其他,['属性判断'],属性判断,other,655cb0c02a7620b32b84,3,0,0,0,0,0,0
+60,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,126,126,5760,5803,22,单分量输出保留每个角度单元一个标量，三分量输出则用于观察共同参考系中不同方向的力响应。,41,general,其他,"['功能', '主体执行动作']",功能,other,f0a1a0f7895d141c27ef,2,0,0,0,0,0,0
+61,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,126,126,5803,5824,22,三分量配置的输出通道数相应为单分量的三倍。,20,general,其他,['主体执行动作'],主体执行动作,other,017d1f47094548d338a7,1,0,0,0,0,0,0
+62,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,128,128,5826,5846,23,全部4096个面积采样位置均产生了接触。,15,general,其他,[],未分类,other,70ed5c1f7e7e5b780d86,1,0,0,0,0,0,0
+63,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,128,128,5846,5935,23,本文阵列在其中3881个位置出现响应，占94.75；最大视场下TouchGrid单分量在3864个位置出现响应，占94.34，三分量配置为4096个位置，占100。,42,general,自指开头,[],未分类,other,2e36aecc2900f8e8b3ff,6,0,0,0,0,1,0
+64,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,128,128,5935,5992,23,图按指节、指尖和手掌分别展示响应比例。,17,general,其他,"['并列', '图表引介']",并列,other,34d0aebe8de2db6f4ef5,1,0,0,0,0,0,0
+65,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,128,128,5992,6025,23,扩大视场并保留三分量力，使角度分箱能够检测本次扫描的全部接触位置。,31,general,其他,['属性判断'],属性判断,other,4f6fa659dd649c9c06b4,2,0,0,0,0,0,0
+66,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,137,137,6292,6337,24,在712个阵列中心接触位置，本文阵列的目标通道全部响应，712种二值通道激活模式均可区分。,36,general,其他,['条件推论'],条件推论,other,cd71b0e604a46abbe16b,3,0,0,0,0,1,0
+67,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,137,137,6337,6412,24,最大视场下TouchGrid三分量也在全部位置产生响应，按有响应角度单元组成的二值模式统计，得到404种不同模式；单分量配置在679个位置产生响应。,55,general,其他,[],未分类,other,129f9e32947a2e3503fc,4,0,0,0,0,0,0
+68,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,137,137,6412,6432,24,上述模式数量在各Patch内去重后求和。,14,general,指代开头,[],未分类,other,9ec1210f83066e9a0a90,1,0,0,0,0,0,0
+69,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,137,137,6432,6534,24,图给出三个代表区域的响应矩阵：本文阵列的响应通道与施加接触的中心索引对应，TouchGrid中则存在多个中心位置落入相同角度单元的情况。,56,general,图表开头,['图表引介'],图表引介,other,9e2440d7b75e81d31378,2,0,0,0,0,1,0
+70,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,139,139,6536,6588,25,表汇总两类阵列的接触响应与二值激活模式。,19,general,图表开头,['图表引介'],图表引介,other,44f03d866e493a94ed76,1,0,0,0,0,0,0
+71,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,139,139,6588,6626,25,响应率描述接触检测覆盖，不同二值模式数量描述本次指定中心接触的位置区分能力。,36,general,其他,['主体执行动作'],主体执行动作,other,81698786fd7a676b2cb1,2,0,0,0,0,0,0
+72,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,169,169,7512,7533,26,这组实验将接触检测覆盖与位置区分分别量化。,20,general,其他,['并列'],并列,other,465b36e13711f8c2732e,1,0,0,0,0,0,0
+73,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,169,169,7533,7592,26,TouchGrid的最大视场三分量配置在本次扫描中具有完整响应覆盖，而逐点阵列在指定中心接触下保留了更细的通道区分。,47,general,其他,['属性判断'],属性判断,other,72cedfd30a9898b3bbb3,2,0,0,0,0,0,0
+74,正文,MuJoCo Touch Grid对比,section_surface_array_comparison.tex,169,169,7592,7628,26,二值模式统计描述本次单点接触的通道组织；连续幅值信息仍保存在原始读数中。,34,general,其他,['主体执行动作'],主体执行动作,other,4bf9ff7e3808f17931b2,2,0,0,0,0,0,0
+75,正文,生成效率分析,section_surface_array_comparison.tex,173,173,7654,7697,27,本文方法完成16个Patch、712个Taxel的阵列生成，总耗时为13.222s。,17,general,自指开头,[],未分类,other,498aa18d72f9661e17f1,2,0,0,0,0,1,0
+76,正文,生成效率分析,section_surface_array_comparison.tex,173,173,7697,7765,27,LSCM、ARAP和DiscreteAuthalic的生成调用耗时分别为0.118s、0.348s和0.187s，计算速度更快。,18,general,其他,['并列'],并列,other,6eaca082210ed1e46f24,2,0,0,0,0,0,0
+77,正文,生成效率分析,section_surface_array_comparison.tex,175,175,7767,7814,28,本文方法需要根据不同部位执行轴向分析、曲面拟合和外表面筛选，因此生成过程包含更多几何处理步骤。,44,general,自指开头,"['主体执行动作', '对象约束', '依据手段']",主体执行动作,other,70403373ab8cf50ef24a,2,0,0,0,0,1,0
+78,正文,生成效率分析,section_surface_array_comparison.tex,175,175,7814,7830,28,这一过程在仿真模型构建阶段完成。,15,general,指代开头,['主体执行动作'],主体执行动作,method,a8118ffba3b82c56bd91,1,0,0,0,0,0,0
+79,正文,生成效率分析,section_surface_array_comparison.tex,175,175,7830,7875,28,生成的位置和方向随后作为固定的局部模型参数使用，20Hz控制循环读取已建感知区域的响应。,38,general,其他,[],未分类,data,38abe75b35f2133330af,2,0,0,0,0,0,0
+80,正文,结果分析,section_surface_array_comparison.tex,179,179,7896,7980,29,综合三类代表曲面的实验结果，本文采用的分区域建模方法能够适应RM75B机械臂与途见科技灵巧手不同部位的几何结构，并完整生成与真实电子皮肤阵列规格对应的712个触觉单元。,73,experiment,其他,['属性判断'],属性判断,data,364eb47fc931f54908d3,3,0,0,0,0,1,0
+81,正文,结果分析,section_surface_array_comparison.tex,181,181,7982,8000,30,不同方法在各类曲面上的表现存在差异。,17,experiment,其他,[],未分类,other,ad812aafd09dc137cf44,1,0,0,0,0,0,0
+82,正文,结果分析,section_surface_array_comparison.tex,181,181,8000,8153,30,对于指节，基于PCA轴向和截面外壳的Segment方法能够保持较稳定的行列间距；对于指尖，Swept-shell方法能够处理末端逐渐收拢的外壳结构，避免通用参数化方法在部分采样位置出现逆映射缺失；对于手掌，Mesh-UV方法能够利用不规则网格的投影关系生成规则阵列，获得与通用参数化方法接近的空间分布结果。,117,experiment,对象开头,"['手段目的', '属性判断']",手段目的,method,a50c5b095898f872152f,8,0,0,0,0,0,0
+83,正文,结果分析,section_surface_array_comparison.tex,183,183,8155,8208,31,三种通用参数化方法在成功生成的采样点上具有较小的曲面贴合误差，但在本实验的指尖边界条件下均出现了单元缺失。,51,experiment,其他,"['转折', '主体执行动作', '属性判断']",转折,other,b1e2271cf24f784d7427,2,0,0,0,1,1,0
+84,正文,结果分析,section_surface_array_comparison.tex,183,183,8208,8251,31,相比之下，本文方法通过针对不同Patch建立相应的几何模型，完成了全部区域的阵列生成。,35,experiment,连接开头,"['比较', '手段目的', '转折']",比较,compare,eeb78d0343faca358694,3,0,0,0,0,1,0
+85,正文,结果分析,section_surface_array_comparison.tex,183,183,8251,8280,31,该结果体现了针对目标灵巧手几何结构设计专用采样策略的价值。,28,experiment,指代开头,['属性判断'],属性判断,method,3cf4c9dc239cd2657456,1,0,0,0,0,1,0
+86,正文,结果分析,section_surface_array_comparison.tex,185,185,8282,8348,32,TouchGrid的曲面扫描表明，宽视场和三分量力可获得完整的接触响应覆盖；在指定阵列中心的接触测试中，多个中心位置共享角度分箱。,52,experiment,其他,[],未分类,conclusion,67c96174c14e5d5b0785,4,0,0,0,0,0,0
+87,正文,结果分析,section_surface_array_comparison.tex,185,185,8348,8398,32,本文通过为各单元分别确定中心位置、局部方向和索引，在相同中心接触下得到712种可区分的二值激活模式。,44,experiment,自指开头,['并列'],并列,method,ed44d3526f9a016be39b,2,0,0,0,0,1,0
+88,正文,结果分析,section_surface_array_comparison.tex,185,185,8398,8424,32,两种空间组织方式的差异由此落实到响应位置的区分粒度。,25,experiment,其他,['主体执行动作'],主体执行动作,other,1516c4c3738482df08c1,1,0,0,0,0,0,0
+89,正文,实验小结,section_surface_array_comparison.tex,189,189,8445,8522,33,本实验比较了分区域曲面采样方法、三种通用曲面参数化方法以及MuJoCo原生TouchGrid在RM75B机械臂与途见科技灵巧手皮肤模型上的阵列生成效果。,54,conclusion,其他,[],未分类,other,deaa9bb93942b21e1d60,1,0,0,0,0,1,0
+90,正文,实验小结,section_surface_array_comparison.tex,191,191,8524,8559,34,实验结果表明，本文方法能够完整生成16个Patch共712个触觉单元。,23,conclusion,结果开头,"['结果推论', '属性判断']",结果推论,data,f1e866aec7cc96f3aa0e,2,0,0,0,0,1,0
+91,正文,实验小结,section_surface_array_comparison.tex,191,191,8559,8601,34,通用参数化方法在指节和手掌区域能够完成规则阵列映射，但在指尖区域出现23个单元缺失。,38,conclusion,其他,"['转折', '属性判断']",转折,other,99a33bb760a3aa6836ac,2,0,0,0,0,0,0
+92,正文,实验小结,section_surface_array_comparison.tex,191,191,8601,8665,34,TouchGrid最大视场三分量配置在本次曲面扫描中覆盖全部接触位置；逐点阵列在指定中心接触下保留了712种二值通道激活模式。,49,conclusion,其他,[],未分类,other,dd29059cfc3e7c7dcb55,2,0,0,0,0,0,0
+93,正文,实验小结,section_surface_array_comparison.tex,193,193,8667,8750,35,通过分别采用Segment、Swept-shell和Mesh-UV策略，本文方法适应了指节、指尖和手掌不同的几何形态，在保持阵列完整性和行列结构方面取得了较好的结果。,53,conclusion,工具开头,"['并列', '主体执行动作']",并列,method,94dbc038c7335e911d0e,3,0,0,0,0,1,0
+94,正文,实验小结,section_surface_array_comparison.tex,193,193,8750,8817,35,该方法将真实电子皮肤的阵列规格与目标灵巧手的三维皮肤几何结合，为后续触觉传感器布置、多任务触觉观测和仿真数据采集提供了统一的空间基础。,64,conclusion,指代开头,['转换关系'],转换关系,other,dc5fe8dae19b497e98a7,2,0,0,0,0,1,0

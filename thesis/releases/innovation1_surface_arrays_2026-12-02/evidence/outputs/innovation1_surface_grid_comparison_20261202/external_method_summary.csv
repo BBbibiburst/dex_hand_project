@@ -1,0 +1,7 @@
+method,status,complete_patches,target_taxels,generated_taxels,missing_taxels,pooled_adherence_mean_mm,generation_call_seconds,normal_metric_independent,design_pitch_error,geometry_metrics,reason
+proposed,COMPLETE_ARRAY,16,712,712,0,0.09634893368842538,13.221799861988984,False,,,
+LSCM,INCOMPLETE_ARRAY,11,712,689,23,0.0010767190481665375,0.118019164987345,False,,,
+ARAP,INCOMPLETE_ARRAY,11,712,689,23,0.0024761033804876443,0.34814059900236316,False,,,
+DiscreteAuthalic,INCOMPLETE_ARRAY,11,712,689,23,0.0024370123734834327,0.18701269800658338,False,,,
+MuJoCo Touch Grid,INTERFACE_SMOKE_ONLY,,712,,,,,,,,
+B-Spline Spatial Calibration 2023,NOT_REPRODUCED,,,,,,,,,,"No recovered original package; no faithful constrained plane-line NLLS adapter. Generic spline pilot rejected, not counted."

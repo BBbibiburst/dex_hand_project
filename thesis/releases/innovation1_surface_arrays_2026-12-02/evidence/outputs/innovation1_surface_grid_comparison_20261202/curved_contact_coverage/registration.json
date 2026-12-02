@@ -1,0 +1,34 @@
+{
+  "seed": 20261202,
+  "area_samples_per_patch": 256,
+  "probe_radius_m": 0.002,
+  "probe_penetration_m": 0.0001,
+  "response_threshold": 1e-10,
+  "gravity": [
+    0,
+    0,
+    0
+  ],
+  "fov_presets": {
+    "wide": [
+      180,
+      90
+    ],
+    "front": [
+      90,
+      90
+    ]
+  },
+  "gamma": 0,
+  "channel_counts": [
+    1,
+    3
+  ],
+  "scopes": [
+    "16 original skin mesh assets, independent frozen patch scenes",
+    "area-uniform ROI contacts and registered taxel-centre contacts",
+    "raw native sensors before signal processing"
+  ],
+  "collision": "native MuJoCo mesh collision (convex representation); actual contact positions and original STL distances saved",
+  "formal_profile": "/home/zmy/dex_hand_project/configs/robot_profiles/rm75b_dex_hand.json"
+}

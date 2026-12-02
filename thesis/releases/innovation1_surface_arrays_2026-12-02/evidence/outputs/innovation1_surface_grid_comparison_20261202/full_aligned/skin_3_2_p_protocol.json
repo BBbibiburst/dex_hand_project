@@ -1,0 +1,37 @@
+{
+  "mesh": "assets/grippers/dex_hand/meshes/skin_3_2_p.STL",
+  "sha256": "7e72f721774b2e21fa4667be18d1bb46de199198aae3e5e6867f9d159608f41f",
+  "outward_axis": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "chart_axes": [
+    0,
+    1
+  ],
+  "chart_signs": [
+    -1.0,
+    1.0
+  ],
+  "chart_low": [
+    -0.008800000883638859,
+    -0.010171012952923775
+  ],
+  "chart_span": [
+    0.017600001767277718,
+    0.022505858913064003
+  ],
+  "original_faces": 3806,
+  "roi_faces": 1866,
+  "discarded_components": 2,
+  "boundary_loop_sizes": [
+    92,
+    48
+  ],
+  "roi_euler": 0,
+  "rows": 7,
+  "cols": 8,
+  "preprocess_seconds": 0.014027282999450108,
+  "design_pitch_source": "NOT FOUND; never substitute proposed method distances as truth"
+}

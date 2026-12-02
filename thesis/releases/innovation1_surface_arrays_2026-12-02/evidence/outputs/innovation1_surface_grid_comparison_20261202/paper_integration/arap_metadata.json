@@ -1,0 +1,431 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        11,
+        27
+      ]
+    ],
+    "date-time": "2026-11-27T00:04:08Z",
+    "timestamp": 1795737848670,
+    "version": "4.11.3"
+  },
+  "reference-count": 36,
+  "publisher": "Wiley",
+  "issue": "5",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2008,
+            9,
+            29
+          ]
+        ],
+        "date-time": "2008-09-29T00:00:00Z",
+        "timestamp": 1222646400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 90,
+      "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "onlinelibrary.wiley.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Computer Graphics Forum"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2008,
+        7
+      ]
+    ]
+  },
+  "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>We present a novel approach to parameterize a mesh with disk topology to the plane in a shape‐preserving manner. Our key contribution is a local/global algorithm, which combines a local mapping of each 3D triangle to the plane, using transformations taken from a restricted set, with a global “stitch” operation of all triangles, involving a sparse linear system. The local transformations can be taken from a variety of families, e.g. similarities or rotations, generating different types of parameterizations. In the first case, the parameterization tries to force each 2D triangle to be an as‐similar‐as‐possible version of its 3D counterpart. This is shown to yield results identical to those of the LSCM algorithm. In the second case, the parameterization tries to force each 2D triangle to be an as‐rigid‐as‐possible version of its 3D counterpart. This approach preserves shape as much as possible. It is simple, effective, and fast, due to pre‐factoring of the linear system involved in the global phase. Experimental results show that our approach provides almost isometric parameterizations and obtains more shape‐preserving results than other state‐of‐the‐art approaches.</jats:p>\n                  <jats:p>We present also a more general “hybrid” parameterization model which provides a continuous spectrum of possibilities, controlled by a single parameter. The two cases described above lie at the two ends of the spectrum. We generalize our local/global algorithm to compute these parameterizations. The local phase may also be accelerated by parallelizing the independent computations per triangle.</jats:p>",
+  "DOI": "10.1111/j.1467-8659.2008.01290.x",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2008,
+        9,
+        29
+      ]
+    ],
+    "date-time": "2008-09-29T12:35:27Z",
+    "timestamp": 1222691727000
+  },
+  "page": "1495-1504",
+  "update-policy": "https://doi.org/10.1002/crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 274,
+  "title": [
+    "A Local/Global Approach to Mesh Parameterization"
+  ],
+  "prefix": "10.1111",
+  "volume": "27",
+  "author": [
+    {
+      "given": "Ligang",
+      "family": "Liu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Lei",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yin",
+      "family": "Xu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Craig",
+      "family": "Gotsman",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Steven J.",
+      "family": "Gortler",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "311",
+  "published-online": {
+    "date-parts": [
+      [
+        2008,
+        9,
+        29
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "e_1_2_9_2_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1111/j.1467-8659.2008.01142.x"
+    },
+    {
+      "key": "e_1_2_9_3_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "ChenZ. G. LiuL. G. ZhangZ. Y. WangG. J.:Surface parameterization via aligning optimal local flattening. InProc. Symposium on Solid and Physical Modeling(2007) pp.291–296.",
+      "DOI": "10.1145/1236246.1236287"
+    },
+    {
+      "key": "e_1_2_9_4_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "DongS. GarlandM.:Iterative methods for improving mesh parameterizations. InProc. IEEE Shape Modeling International(2007) pp.119–210.",
+      "DOI": "10.1109/SMI.2007.23"
+    },
+    {
+      "key": "e_1_2_9_5_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1111/1467-8659.00580"
+    },
+    {
+      "key": "e_1_2_9_6_2",
+      "unstructured": "DegenerP. MesethJ. KleinR.:An adaptable surface parameterization method. InProc. of 12th International Meshing Roundtable(2003) pp.227–237."
+    },
+    {
+      "key": "e_1_2_9_7_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "EckM. DeRoseT. DuchampT. HoppeH. LounsberyM. StuetzleW.:Multiresolution analysis of arbitrary meshes. InProc. Siggraph 1995(1995) pp.173–182.",
+      "DOI": "10.1145/218380.218440"
+    },
+    {
+      "key": "e_1_2_9_8_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "FloaterM. S. HormannK.:Surface parameterization: a tutorial and survey. InAdvances in Multiresolution for Geometric Modeling(2005) pp.157–186.",
+      "DOI": "10.1007/3-540-26808-1_9"
+    },
+    {
+      "key": "e_1_2_9_9_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S0167-8396(96)00031-3"
+    },
+    {
+      "key": "e_1_2_9_10_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S0167-8396(03)00002-5"
+    },
+    {
+      "key": "e_1_2_9_11_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1093/acprof:oso/9780198510581.001.0001"
+    },
+    {
+      "key": "e_1_2_9_12_2",
+      "volume-title": "Matrix Computation",
+      "author": "Golub G. H.",
+      "year": "2005"
+    },
+    {
+      "key": "e_1_2_9_13_2",
+      "unstructured": "HormannK. GreinerG.:MIPS: an efficient global parameterization method. InProc. Curves and Surfaces(1999) pp.153–162."
+    },
+    {
+      "key": "e_1_2_9_14_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/1073204.1073323"
+    },
+    {
+      "key": "e_1_2_9_15_2",
+      "unstructured": "Intel math kernel library.http://developer.intel.com."
+    },
+    {
+      "key": "e_1_2_9_16_2",
+      "unstructured": "KarniZ. GotsmanC. GortlerS. J.:Free‐boundary linear parameterization of 3D meshes in the presence of constraints. InProc. IEEE Shape Modeling and Applications(2005) pp.268–277."
+    },
+    {
+      "key": "e_1_2_9_17_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S0097-8493(02)00123-1"
+    },
+    {
+      "key": "e_1_2_9_18_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/566654.566590"
+    },
+    {
+      "key": "e_1_2_9_19_2",
+      "unstructured": "LiuY. S. YuP.Q. DuM.C. YongJ. H. ZhangH. PaulJ. C.:Mesh parameterization for an open connected surface without partition. InProc. of Computer Aided Design and Computer Graphics(2005) pp.306–312."
+    },
+    {
+      "key": "e_1_2_9_20_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "MaillotJ. YahiaH. VerroustA.:Interactive texture mapping. InProc. Siggraph 1993(1993) pp.27–34.",
+      "DOI": "10.1145/166117.166120"
+    },
+    {
+      "key": "e_1_2_9_21_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1080/10586458.1993.10504266"
+    },
+    {
+      "key": "e_1_2_9_22_2",
+      "unstructured": "SorkineO. AlexaM.:As‐rigid‐as‐possible surface modeling. InProc. Eurographics Symposium on Geometry Processing(2007) pp.109–116."
+    },
+    {
+      "key": "e_1_2_9_23_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "SorkineO. Cohen‐OrD. LipmanY. AlexaM. RoesslC. SeidelH.‐P.:Laplacian surface editing. InProc. Eurographics Symposium on Geometry Processing(2004) pp.175–184.",
+      "DOI": "10.1145/1057432.1057456"
+    },
+    {
+      "key": "e_1_2_9_24_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/PL00013391"
+    },
+    {
+      "key": "e_1_2_9_25_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/1061347.1061354"
+    },
+    {
+      "key": "e_1_2_9_26_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1561/0600000011"
+    },
+    {
+      "key": "e_1_2_9_27_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "SanderP. V. SnyderJ. GorterS. J. HoppeH.:Texture mapping progressive meshes. InProc. SIGGRAPH 1901(2001) pp.409–416.",
+      "DOI": "10.1145/383259.383307"
+    },
+    {
+      "key": "e_1_2_9_28_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/1360612.1360676"
+    },
+    {
+      "key": "e_1_2_9_29_2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "TutteW.:How to draw a graph. InProc. London Mathematical Society(1963) pp.743–768.",
+      "DOI": "10.1112/plms/s3-13.1.743"
+    },
+    {
+      "key": "e_1_2_9_30_2",
+      "unstructured": "YoshizawaS. BelyaevA. G. SeidelH.‐P.:A fast and simple stretch‐minimizing mesh parameterization. InProc. Shape Modeling International(2004) pp.200–208."
+    },
+    {
+      "key": "e_1_2_9_31_2",
+      "article-title": "Optimal surface parameterization using inverse curvature map",
+      "author": "Yang Y.",
+      "year": "2008",
+      "journal-title": "IEEE TVCG"
+    },
+    {
+      "key": "e_1_2_9_32_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVCG.2006.10"
+    },
+    {
+      "key": "e_1_2_9_33_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/2945.998671"
+    },
+    {
+      "key": "e_1_2_9_34_2",
+      "unstructured": "ZayerR. LévyB. SeidelH.‐P.:Linear angle based parameterization. InProc. Eurographics Symposium on Geometry Processing(2007) pp.135–141."
+    },
+    {
+      "key": "e_1_2_9_35_2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/1037957.1037958"
+    },
+    {
+      "key": "e_1_2_9_36_2",
+      "unstructured": "ZayerR. RoesslC. SeidelH.‐P.:Discrete tensorial quasi‐harmonic maps. InProc. IEEE Shape Modeling and Applications(2005) pp.278–287."
+    },
+    {
+      "key": "e_1_2_9_37_2",
+      "unstructured": "ZayerR. RoesslC. SeidelH.‐P.:Setting the boundary free: A composite approach to surface parameterization. InProc. Eurographics Symposium on Geometry Processing(2005) pp.91–100."
+    }
+  ],
+  "container-title": [
+    "Computer Graphics Forum"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.1467-8659.2008.01290.x",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1467-8659.2008.01290.x",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        1
+      ]
+    ],
+    "date-time": "2025-02-01T03:21:44Z",
+    "timestamp": 1738380104000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-8659.2008.01290.x"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2008,
+        7
+      ]
+    ]
+  },
+  "references-count": 36,
+  "journal-issue": {
+    "issue": "5",
+    "published-print": {
+      "date-parts": [
+        [
+          2008,
+          7
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10.1111/j.1467-8659.2008.01290.x"
+  ],
+  "URL": "https://doi.org/10.1111/j.1467-8659.2008.01290.x",
+  "archive": [
+    "Portico"
+  ],
+  "relation": {},
+  "ISSN": [
+    "0167-7055",
+    "1467-8659"
+  ],
+  "issn-type": [
+    {
+      "value": "0167-7055",
+      "type": "print"
+    },
+    {
+      "value": "1467-8659",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2008,
+        7
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "2008-09-29",
+      "order": 2,
+      "name": "published",
+      "label": "Published",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    }
+  ]
+}

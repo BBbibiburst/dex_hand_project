@@ -1,0 +1,544 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        11,
+        24
+      ]
+    ],
+    "date-time": "2026-11-24T06:30:04Z",
+    "timestamp": 1795501804386,
+    "version": "4.11.0"
+  },
+  "reference-count": 39,
+  "publisher": "Wiley",
+  "issue": "3",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2015,
+            9,
+            1
+          ]
+        ],
+        "date-time": "2015-09-01T00:00:00Z",
+        "timestamp": 1441065600000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 4748,
+      "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2002,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.1111/1467-8659.00580",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2003,
+        5,
+        6
+      ]
+    ],
+    "date-time": "2003-05-06T07:48:24Z",
+    "timestamp": 1052207304000
+  },
+  "page": "209-218",
+  "source": "Crossref",
+  "is-referenced-by-count": 452,
+  "title": [
+    "Intrinsic Parameterizations of Surface Meshes"
+  ],
+  "prefix": "10.1111",
+  "volume": "21",
+  "author": [
+    {
+      "given": "Mathieu",
+      "family": "Desbrun",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Mark",
+      "family": "Meyer",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Pierre",
+      "family": "Alliez",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "311",
+  "reference": [
+    {
+      "issue": "4",
+      "key": "10.1111/1467-8659.00580-BIB1",
+      "doi-asserted-by": "crossref",
+      "first-page": "237",
+      "DOI": "10.1145/127719.122744",
+      "article-title": "Piecewise Surface Flattening for Non-Distorted Texture Mapping",
+      "volume": "25",
+      "author": "Bennis",
+      "year": "1991",
+      "journal-title": "Computer Graphics (Proceedings of SIGGRAPH 91)"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB2",
+      "first-page": "287",
+      "article-title": "Parameterizing Meshes with Arbitrary Topology",
+      "author": "Campagna",
+      "year": "1998",
+      "journal-title": "Image and Multidimensional Digital Signal Processing"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB3",
+      "article-title": "Two-dimensional Trimmed Surface Development using a Physics-based Model",
+      "author": "Wang",
+      "year": "1999",
+      "journal-title": "Proceedings of the 25th Design Automation Conference"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB4",
+      "article-title": "Surface Flattening based on Energy Model",
+      "author": "Wang",
+      "journal-title": "Computer Aided Design (to appear)"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB5",
+      "first-page": "317",
+      "article-title": "Implicit Fairing of Arbitrary Meshes using Diffusion and Curvature Flow",
+      "author": "Desbrun",
+      "year": "1999",
+      "journal-title": "Proceedings of SIGGRAPH 1999"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB6",
+      "article-title": "Hierarchical Computation of PL Harmonic Embeddings\"",
+      "author": "Duchamp",
+      "year": "1997",
+      "journal-title": "Technical Report"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB7",
+      "doi-asserted-by": "crossref",
+      "first-page": "173",
+      "DOI": "10.1145/218380.218440",
+      "article-title": "Multiresolution Analysis of Arbitrary Meshes",
+      "author": "Eck",
+      "year": "1995",
+      "journal-title": "Proceedings of SIGGRAPH 95"
+    },
+    {
+      "issue": "3",
+      "key": "10.1111/1467-8659.00580-BIB8",
+      "doi-asserted-by": "crossref",
+      "first-page": "231",
+      "DOI": "10.1016/S0167-8396(96)00031-3",
+      "article-title": "Parametrization and Smooth Approximation of Surface Triangulations",
+      "volume": "14",
+      "author": "Floater",
+      "year": "1997",
+      "journal-title": "Computer Aided Geometric Design"
+    },
+    {
+      "issue": "2",
+      "key": "10.1111/1467-8659.00580-BIB9",
+      "doi-asserted-by": "crossref",
+      "first-page": "77",
+      "DOI": "10.1016/S0167-8396(01)00013-9",
+      "article-title": "Meshless parameterization and surface reconstruction",
+      "volume": "18",
+      "author": "Floater",
+      "year": "2001",
+      "journal-title": "Computer Aided Geometric Design"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB10",
+      "doi-asserted-by": "crossref",
+      "first-page": "49",
+      "DOI": "10.1145/364338.364345",
+      "article-title": "Hierarchical Face Clustering on Polygonal Meshes",
+      "author": "Garland",
+      "year": "2001",
+      "journal-title": "2001 ACM Symposium on Interactive 3D Graphics"
+    },
+    {
+      "issue": "1",
+      "key": "10.1111/1467-8659.00580-BIB11",
+      "doi-asserted-by": "crossref",
+      "first-page": "67",
+      "DOI": "10.1016/S0097-8493(00)00108-4",
+      "article-title": "Guaranteed Intersection-free Polygon Morphing",
+      "volume": "25",
+      "author": "Gotsman",
+      "year": "2001",
+      "journal-title": "Computer and Graphics"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB12",
+      "year": "1998",
+      "unstructured": "12. Gray, A., Ed.Modern Differential Geometry of Curves and Surfaces. Second edition. CRC Press, 1998.",
+      "journal-title": "Modern Differential Geometry of Curves and Surfaces"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB13",
+      "doi-asserted-by": "crossref",
+      "first-page": "359",
+      "DOI": "10.1145/218380.218475",
+      "article-title": "Modeling Surfaces of Arbitrary Topology using Manifolds",
+      "author": "Grimm",
+      "year": "1995",
+      "journal-title": "Proceedings of SIGGRAPH 95"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB14",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1007/978-3-642-94702-5",
+      "author": "Hadwiger",
+      "year": "1957",
+      "journal-title": "Vorlesungen Über Inhalt, Oberfläche und Isoperimetrie"
+    },
+    {
+      "issue": "2",
+      "key": "10.1111/1467-8659.00580-BIB15",
+      "doi-asserted-by": "crossref",
+      "first-page": "181",
+      "DOI": "10.1109/2945.856998",
+      "article-title": "Conformal Surface Parameterization for Texture Mapping",
+      "volume": "6",
+      "author": "Haker",
+      "year": "-2000",
+      "journal-title": "IEEE Transactions on Visualization and Computer Graphics"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB16",
+      "first-page": "153",
+      "article-title": "MIPS: An Efficient Global Parametrization Method",
+      "author": "Hormann",
+      "year": "2000",
+      "journal-title": "Curve and Surface Design: Saint-Malo 1999"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB17",
+      "first-page": "219",
+      "article-title": "Hierarchical Parametrization of Triangulated Surfaces",
+      "author": "Hormann",
+      "year": "1998",
+      "journal-title": "Proceedings of Vision, Modeling and Visualization"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB18",
+      "first-page": "453",
+      "article-title": "Morphological Characterization of Spatial Patterns",
+      "volume": "138",
+      "author": "Michielsen",
+      "year": "2000",
+      "journal-title": "Prog. Theor/Phys. Suppl"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB19",
+      "doi-asserted-by": "crossref",
+      "first-page": "47",
+      "DOI": "10.1145/142920.134007",
+      "article-title": "Shape Transformation for Polyhedral Objects",
+      "author": "Kent",
+      "year": "1992",
+      "journal-title": "Proceedings of SIGGRAPH 92"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB20",
+      "doi-asserted-by": "crossref",
+      "first-page": "313",
+      "DOI": "10.1145/237170.237270",
+      "article-title": "Fitting Smooth Surfaces to Dense Polygon Meshes",
+      "author": "Krishnamurthy",
+      "year": "1996",
+      "journal-title": "Proceedings of SIGGRAPH 96"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB21",
+      "doi-asserted-by": "crossref",
+      "first-page": "95",
+      "DOI": "10.1145/280814.280828",
+      "article-title": "MAPS: Multiresolution Adaptive Parameterization of Surfaces",
+      "author": "Lee",
+      "year": "1998",
+      "journal-title": "Proceedings of SIGGRAPH 98"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB22",
+      "first-page": "417",
+      "article-title": "Constrained Texture Mapping for Polygonal Meshes",
+      "author": "Lévy",
+      "year": "2001",
+      "journal-title": "Proceedings of SIGGRAPH 2001"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB23",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1145/566654.566590",
+      "article-title": "Least Squares Conformal Maps for Automatic Texture Atlas Generation",
+      "author": "Lévy",
+      "year": "2002",
+      "journal-title": "ACM SIGGRAPH Proceedings"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB24",
+      "doi-asserted-by": "crossref",
+      "first-page": "343",
+      "DOI": "10.1145/280814.280930",
+      "article-title": "Non-Distorted Texture Mapping for Sheared Triangulated Meshes",
+      "author": "Lévy",
+      "year": "1998",
+      "journal-title": "Proceedings of SIGGRAPH 98"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB25",
+      "doi-asserted-by": "crossref",
+      "first-page": "27",
+      "DOI": "10.1145/166117.166120",
+      "article-title": "Interactive Texture Mapping",
+      "author": "Ma'illot",
+      "year": "1993",
+      "journal-title": "Proceedings of SIGGRAPH 93"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB26",
+      "doi-asserted-by": "crossref",
+      "unstructured": "26. Meyer, M. , Desbrun, M. , Schröder, P. , and Barr, A.H. Discrete Differential-Geometry Operators for Triangulated 2-Manifolds, 2002. submitted, found at http://www.multires.caltech.edu/pubs/difGeoOps.pdf.",
+      "DOI": "10.1007/978-3-662-05105-4_2"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB27",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1080/10867651.2002.10487551",
+      "article-title": "Generalyzed Barycentric Coordinates for Irregular N-gons",
+      "author": "Meyer",
+      "year": "2002",
+      "journal-title": "Journal Of Graphic Tools (to appear)"
+    },
+    {
+      "issue": "4",
+      "key": "10.1111/1467-8659.00580-BIB28",
+      "doi-asserted-by": "crossref",
+      "first-page": "225",
+      "DOI": "10.1016/0010-4485(93)90053-Q",
+      "article-title": "Constraint-satisfying Plannar Development of Complex Surfaces",
+      "volume": "25",
+      "author": "Parida",
+      "year": "1993",
+      "journal-title": "Computer Aided Design"
+    },
+    {
+      "issue": "1",
+      "key": "10.1111/1467-8659.00580-BIB29",
+      "doi-asserted-by": "crossref",
+      "first-page": "15",
+      "DOI": "10.1080/10586458.1993.10504266",
+      "article-title": "Computing Discrete Minimal Surfaces",
+      "volume": "2",
+      "author": "Pinkall",
+      "year": "1993",
+      "journal-title": "Experimental Mathematics"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB30",
+      "first-page": "465",
+      "article-title": "Lapped Textures",
+      "author": "Praun",
+      "year": "2000",
+      "journal-title": "Proceedings of SIGGRAPH 2000"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB31",
+      "first-page": "179",
+      "article-title": "Consistent Mesh Parameterizations",
+      "author": "PRAUN",
+      "year": "2001",
+      "journal-title": "Proceedings of SIGGRAPH 2001"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB32",
+      "author": "Press",
+      "year": "1994",
+      "journal-title": "Numerical Recipes in C: the Art of Scientific Computing"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB33",
+      "doi-asserted-by": "crossref",
+      "first-page": "523",
+      "DOI": "10.1007/s002110050180",
+      "article-title": "A Variational Approach to Optimal Meshes",
+      "volume": "72",
+      "author": "Rumpf",
+      "year": "1996",
+      "journal-title": "Numer. Math."
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB34",
+      "article-title": "Signal-Specialized Parameterization",
+      "author": "Sander",
+      "year": "2002",
+      "journal-title": "MSR Technical Report MSR-TR-2002-27"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB35",
+      "first-page": "409",
+      "article-title": "Texture Mapping Progressive Meshes",
+      "author": "Sander",
+      "year": "2001",
+      "journal-title": "Proceedings of SIGGRAPH 2001"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB36",
+      "author": "Santalo",
+      "year": "1976",
+      "journal-title": "Integral Geometry and Geometric Probability"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB37",
+      "doi-asserted-by": "crossref",
+      "first-page": "255",
+      "DOI": "10.1007/978-94-009-0053-0_15",
+      "article-title": "Minkowsky Functionals in Cosmology",
+      "author": "Schmalzing",
+      "year": "1997",
+      "journal-title": "Generation of Large-Scale Structure in Cosmology"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB38",
+      "first-page": "161",
+      "article-title": "Surface Parameterization For Meshing by Triangulation Flattening",
+      "author": "Sheffer",
+      "year": "2000",
+      "journal-title": "Proceedings of the 9th International Meshing Roundtable, Sandia National Laboratories"
+    },
+    {
+      "key": "10.1111/1467-8659.00580-BIB39",
+      "first-page": "176",
+      "article-title": "A Technique for Constructing Developable Surfaces",
+      "author": "Sun",
+      "year": "1996",
+      "journal-title": "Graphics Interface '96"
+    }
+  ],
+  "container-title": [
+    "Computer Graphics Forum"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2F1467-8659.00580",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "http://onlinelibrary.wiley.com/wol1/doi/10.1111/1467-8659.00580/fullpdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2021,
+        7,
+        5
+      ]
+    ],
+    "date-time": "2021-07-05T13:48:47Z",
+    "timestamp": 1625492927000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://onlinelibrary.wiley.com/doi/10.1111/1467-8659.00580"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2002,
+        9
+      ]
+    ]
+  },
+  "references-count": 39,
+  "journal-issue": {
+    "issue": "3",
+    "published-print": {
+      "date-parts": [
+        [
+          2002,
+          9
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1111/1467-8659.00580",
+  "relation": {},
+  "ISSN": [
+    "0167-7055",
+    "1467-8659"
+  ],
+  "issn-type": [
+    {
+      "value": "0167-7055",
+      "type": "print"
+    },
+    {
+      "value": "1467-8659",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2002,
+        9
+      ]
+    ]
+  }
+}

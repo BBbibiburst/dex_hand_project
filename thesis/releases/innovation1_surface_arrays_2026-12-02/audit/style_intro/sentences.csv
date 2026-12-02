@@ -1,0 +1,2 @@
+﻿id,chapter,section,file,line,end_line,offset,end_offset,paragraph,text,han,role,start_type,frame_matches,frame,function,key,clauses,neg_clauses,neg_count,rhet_count,result_flag,self_ref,log_count
+1,正文,,intro_sentence.txt,1,1,0,64,1,仿真模型按照真实电子皮肤的阵列规格，在对应皮肤曲面上建立了逐单元的位置、朝向及通道索引关系；后续实机实验将开展触觉响应幅值标定。,60,general,其他,[],未分类,method,7c96eea35369e1bcd4e5,3,0,0,0,0,0,0

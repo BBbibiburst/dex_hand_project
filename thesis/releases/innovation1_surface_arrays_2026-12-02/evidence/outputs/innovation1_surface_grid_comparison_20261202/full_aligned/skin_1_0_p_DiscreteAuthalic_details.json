@@ -1,0 +1,6 @@
+{
+  "adapter": "CGAL v6.0 formula + SciPy sparse Dirichlet solve; NOT CGAL binary",
+  "negative_directed_weights": 406,
+  "unmapped_indices": [],
+  "multi_hit_indices": []
+}

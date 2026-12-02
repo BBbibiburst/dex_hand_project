@@ -1,0 +1,275 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option gravity="0 0 0"/>
+
+  <extension>
+    <plugin plugin="mujoco.sensor.touch_grid"/>
+  </extension>
+
+  <asset>
+    <mesh name="skin_palm_p" content_type="model/stl" file="/home/zmy/dex_hand_project/assets/grippers/dex_hand/meshes/skin_palm_p.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="skin">
+      <geom name="skin_palm_p" pos="-0.01544 0.11121 -0.003" quat="0.000796327 1 0 0" type="mesh" contype="2" conaffinity="3" condim="4" friction="1.3 0.02 0.0002" solref="0.01" mesh="skin_palm_p"/>
+      <site name="angular_origin" pos="-0.0134638 0.110595 -0.00215768" quat="0.707107 -0.000563088 0.707107 -0.000563088" size="0.001"/>
+      <site name="taxel_skin_palm_p_r00_c00" pos="-0.0171874 0.097755 0.038118" quat="-0.01144 -0.706121 0.00954792 0.707934" size="0.00328278 0.00305368 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c01" pos="-0.0172006 0.0975991 0.0328678" quat="-0.0105614 -0.706581 0.0105748 0.707474" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c02" pos="-0.0172006 0.097441 0.0276178" quat="0.010641 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c03" pos="-0.0172006 0.0972829 0.0223677" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c04" pos="-0.0172006 0.0971249 0.0171176" quat="0.010641 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c05" pos="-0.0172006 0.0969668 0.0118675" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c06" pos="-0.0172006 0.0968087 0.00661745" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c07" pos="-0.0172006 0.0966507 0.00136738" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c08" pos="-0.0172006 0.0964926 -0.0038827" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c09" pos="-0.0172006 0.0963345 -0.00913277" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c10" pos="-0.0172006 0.0961764 -0.0143828" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c11" pos="-0.0172006 0.0960184 -0.0196329" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c12" pos="-0.0172006 0.0958603 -0.024883" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c13" pos="-0.0172006 0.0957022 -0.0301331" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c14" pos="-0.0172006 0.0955442 -0.0353832" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r00_c15" pos="-0.0172006 0.0953861 -0.0406332" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c00" pos="-0.0172006 0.102639 0.037972" quat="-0.0111209 -0.707019 0.0101612 0.707034" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c01" pos="-0.0172006 0.102481 0.032722" quat="-0.010641 -0.707027 0.0106411 0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c02" pos="-0.0172006 0.102323 0.0274719" quat="-0.010641 -0.707027 0.0106411 0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c03" pos="-0.0172006 0.102164 0.0222218" quat="-0.010641 -0.707027 0.0106411 0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c04" pos="-0.0172006 0.102006 0.0169717" quat="0.010641 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c05" pos="-0.0172006 0.101848 0.0117216" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c06" pos="-0.0172006 0.10169 0.00647157" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c07" pos="-0.0172006 0.101532 0.0012215" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c08" pos="-0.0172006 0.101374 -0.00402858" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c09" pos="-0.0172006 0.101216 -0.00927865" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c10" pos="-0.0172006 0.101058 -0.0145287" quat="0.0106411 0.707027 -0.0106411 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c11" pos="-0.0172006 0.1009 -0.0197788" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c12" pos="-0.0172006 0.100742 -0.0250289" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c13" pos="-0.0172006 0.100584 -0.030279" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c14" pos="-0.0172006 0.100426 -0.035529" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r01_c15" pos="-0.0172006 0.100268 -0.0407791" quat="0.0106411 0.707027 -0.010641 -0.707027" size="0.00328278 0.00305232 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c00" pos="-0.0172006 0.10752 0.0378261" quat="0.00361536 0.707098 -0.0176657 -0.706886" size="0.00328278 0.00303496 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c01" pos="-0.0172006 0.107362 0.0325761" quat="0.00477476 0.707091 -0.0165066 -0.706914" size="0.00328278 0.00303748 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c02" pos="-0.0172006 0.107204 0.027326" quat="0.00621388 0.707079 -0.0150678 -0.706946" size="0.00328278 0.0030408 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c03" pos="-0.0172006 0.107046 0.0220759" quat="0.00640083 0.707078 -0.0148809 -0.70695" size="0.00328278 0.00304125 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c04" pos="-0.0172006 0.106888 0.0168258" quat="0.00674147 0.707075 -0.0145403 -0.706957" size="0.00328278 0.00304207 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c05" pos="-0.0172006 0.10673 0.0115758" quat="0.00705088 0.707072 -0.014231 -0.706964" size="0.00328278 0.00304283 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c06" pos="-0.0172006 0.106572 0.00632569" quat="0.00718446 0.70707 -0.0140974 -0.706966" size="0.00328278 0.00304316 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c07" pos="-0.0172006 0.106414 0.00107562" quat="0.00730028 0.707069 -0.0139816 -0.706969" size="0.00328278 0.00304344 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c08" pos="-0.0172006 0.106256 -0.00417446" quat="0.00721922 0.70707 -0.0140627 -0.706967" size="0.00328278 0.00304324 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c09" pos="-0.0172006 0.106098 -0.00942453" quat="0.0071214 0.707071 -0.0141605 -0.706965" size="0.00328278 0.003043 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c10" pos="-0.0172006 0.105939 -0.0146746" quat="0.00684624 0.707074 -0.0144356 -0.706959" size="0.00328278 0.00304233 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c11" pos="-0.0172006 0.105781 -0.0199247" quat="0.00655435 0.707076 -0.0147274 -0.706953" size="0.00328278 0.00304162 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c12" pos="-0.0172006 0.105623 -0.0251748" quat="0.00606452 0.707081 -0.0152172 -0.706943" size="0.00328278 0.00304045 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c13" pos="-0.0172006 0.105465 -0.0304248" quat="0.00553731 0.707085 -0.0157443 -0.706931" size="0.00328278 0.00303921 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c14" pos="-0.0172006 0.105307 -0.0356749" quat="0.00545107 0.707086 -0.0158305 -0.70693" size="0.00328278 0.00303902 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r02_c15" pos="-0.0172006 0.105149 -0.040925" quat="0.00485882 0.70709 -0.0164226 -0.706916" size="0.00328278 0.00303767 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c00" pos="-0.0170071 0.11237 0.0376809" quat="0.0193395 -0.704694 0.0400825 0.708114" size="0.00328282 0.00301404 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c01" pos="-0.017039 0.112217 0.0324308" quat="0.0188212 -0.704447 0.039498 0.708406" size="0.00328282 0.0030137 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c02" pos="-0.0170785 0.112066 0.0271805" quat="0.0181433 -0.705367 0.039038 0.707534" size="0.00328278 0.00301327 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c03" pos="-0.0170837 0.111908 0.0219305" quat="0.017467 -0.706402 0.0386115 0.706541" size="0.00328278 0.00301343 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c04" pos="-0.0170931 0.111752 0.0166803" quat="0.0170129 -0.706299 0.038129 0.706681" size="0.00328278 0.00301349 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c05" pos="-0.0171016 0.111595 0.0114302" quat="0.0165162 -0.706503 0.03768 0.706513" size="0.00328278 0.00301356 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c06" pos="-0.0171053 0.111438 0.00618015" quat="-0.016021 0.706694 -0.0372299 -0.706357" size="0.00328278 0.00301373 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c07" pos="-0.0171085 0.11128 0.000930064" quat="-0.015586 0.706903 -0.0368454 -0.706178" size="0.00328278 0.00301389 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c08" pos="-0.0171062 0.111122 -0.00432" quat="-0.0159277 0.707093 -0.0372364 -0.70596" size="0.00328279 0.00301373 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c09" pos="-0.0171035 0.110963 -0.00957007" quat="-0.0162722 0.707265 -0.0376254 -0.705759" size="0.00328279 0.00301359 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c10" pos="-0.0170959 0.110804 -0.0148201" quat="-0.0166169 0.707437 -0.0380142 -0.705558" size="0.00328279 0.00301355 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c11" pos="-0.0170879 0.110645 -0.0200702" quat="-0.0169575 0.707627 -0.0384031 -0.705338" size="0.0032828 0.00301352 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c12" pos="-0.0170744 0.110484 -0.0253202" quat="-0.0180796 0.707817 -0.0395747 -0.705055" size="0.00328281 0.00301322 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c13" pos="-0.0170599 0.110324 -0.0305702" quat="-0.0193417 0.70741 -0.0407417 -0.705363" size="0.00328279 0.00301297 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c14" pos="-0.0170576 0.110165 -0.0358203" quat="-0.0204149 0.70744 -0.0418261 -0.705239" size="0.00328279 0.00301267 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r03_c15" pos="-0.0170413 0.110005 -0.0410703" quat="-0.0211427 0.707886 -0.0426621 -0.70472" size="0.00328281 0.00301262 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c00" pos="-0.0163896 0.117151 0.0375372" quat="-0.0602402 0.703519 -0.0812887 -0.703438" size="0.00328278 0.00301404 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c01" pos="-0.0164046 0.116995 0.0322871" quat="-0.0600665 0.703533 -0.0811151 -0.703458" size="0.00328278 0.0030137 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c02" pos="-0.0164197 0.116839 0.027037" quat="-0.0598399 0.70357 -0.0808907 -0.703466" size="0.00328278 0.00301327 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c03" pos="-0.0164342 0.116684 0.0217869" quat="-0.0585112 0.70376 -0.0795722 -0.703539" size="0.00328278 0.00301343 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c04" pos="-0.016447 0.116528 0.0165367" quat="-0.0581444 0.703851 -0.0792134 -0.703519" size="0.00328278 0.00301349 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c05" pos="-0.0164597 0.116372 0.0112866" quat="-0.0577507 0.703883 -0.0788198 -0.703563" size="0.00328278 0.00301356 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c06" pos="-0.0164725 0.116216 0.0060365" quat="-0.0571714 0.703988 -0.0782485 -0.703569" size="0.00328278 0.00301373 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c07" pos="-0.0164835 0.11606 0.000786381" quat="-0.0566261 0.704802 -0.0778072 -0.702847" size="0.00328278 0.00301389 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c08" pos="-0.0164735 0.1159 -0.00446366" quat="-0.0570383 0.705479 -0.078313 -0.702078" size="0.0032828 0.00301373 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c09" pos="-0.0164635 0.11574 -0.0097137" quat="-0.0574921 0.705442 -0.0787646 -0.702027" size="0.0032828 0.00301359 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c10" pos="-0.0164534 0.11558 -0.0149637" quat="-0.0577635 0.705418 -0.0790345 -0.701998" size="0.0032828 0.00301355 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c11" pos="-0.0164435 0.115421 -0.0202138" quat="-0.0579589 0.706116 -0.0793221 -0.701248" size="0.0032828 0.00301352 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c12" pos="-0.0164123 0.115258 -0.0254637" quat="-0.0591268 0.706787 -0.0805793 -0.700331" size="0.00328287 0.00301322 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c13" pos="-0.0163795 0.115094 -0.0307137" quat="-0.0604209 0.706612 -0.0818535 -0.700249" size="0.00328286 0.00301297 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c14" pos="-0.0163503 0.114931 -0.0359637" quat="-0.0621097 0.706082 -0.0834816 -0.700444" size="0.00328283 0.00301267 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r04_c15" pos="-0.0163289 0.11477 -0.0412137" quat="-0.0632592 0.705714 -0.0845913 -0.700579" size="0.00328283 0.00301262 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c00" pos="-0.0150862 0.121819 0.0373959" quat="0.105706 -0.696668 0.126714 0.698157" size="0.00328283 0.00303069 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c01" pos="-0.0151228 0.121667 0.0321457" quat="0.10362 -0.69667 0.124624 0.698844" size="0.00328283 0.00302922 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c02" pos="-0.0151684 0.121517 0.0268955" quat="0.10239 -0.696702 0.123389 0.699213" size="0.00328285 0.00302724 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c03" pos="-0.0152094 0.121365 0.0216453" quat="0.101319 -0.697763 0.12232 0.698498" size="0.00328279 0.00302563 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c04" pos="-0.0152286 0.12121 0.0163951" quat="-0.100455 0.69863 -0.121462 -0.697906" size="0.00328279 0.00302525 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c05" pos="-0.0152477 0.121055 0.011145" quat="-0.0999919 0.698694 -0.120999 -0.697988" size="0.00328279 0.00302488 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c06" pos="-0.015267 0.1209 0.00589485" quat="-0.0996196 0.698848 -0.120628 -0.697951" size="0.00328279 0.00302451 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c07" pos="-0.0152832 0.120745 0.000644722" quat="-0.0995513 0.700021 -0.120574 -0.696795" size="0.00328279 0.00302421 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c08" pos="-0.0152682 0.120584 -0.0046053" quat="-0.0994732 0.70109 -0.120508 -0.695741" size="0.00328281 0.00302449 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c09" pos="-0.0152533 0.120424 -0.00985532" quat="-0.099816 0.70104 -0.120848 -0.695683" size="0.00328281 0.00302477 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c10" pos="-0.0152384 0.120263 -0.0151053" quat="-0.100205 0.700982 -0.121234 -0.695619" size="0.00328281 0.00302505 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c11" pos="-0.0152235 0.120103 -0.0203554" quat="-0.100959 0.701951 -0.12199 -0.6944" size="0.00328281 0.00302534 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c12" pos="-0.0151769 0.119937 -0.0256053" quat="-0.102161 0.702942 -0.123183 -0.693009" size="0.00328296 0.00302626 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c13" pos="-0.0151276 0.119771 -0.0308552" quat="-0.103199 0.702808 -0.124206 -0.692809" size="0.00328296 0.00302728 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c14" pos="-0.0150805 0.119605 -0.0361051" quat="-0.1038 0.702636 -0.124799 -0.692787" size="0.00328296 0.00302843 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r05_c15" pos="-0.0150337 0.11944 -0.041355" quat="-0.105043 0.702439 -0.126024 -0.692577" size="0.00328296 0.00303013 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c00" pos="-0.0132202 0.126396 0.0372566" quat="0.125421 -0.690836 0.146622 0.69679" size="0.00328305 0.00309021 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c01" pos="-0.0132939 0.12625 0.0320063" quat="0.122867 -0.692124 0.144 0.696514" size="0.00328289 0.00308505 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c02" pos="-0.0133435 0.1261 0.026756" quat="0.12261 -0.693187 0.143686 0.695567" size="0.00328286 0.00308451 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c03" pos="-0.0133876 0.125949 0.0215058" quat="0.122399 -0.693675 0.14345 0.695166" size="0.00328283 0.00308408 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c04" pos="-0.013424 0.125797 0.0162556" quat="0.121201 -0.694516 0.142218 0.694789" size="0.0032828 0.00308175 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c05" pos="-0.0134497 0.125643 0.0110054" quat="-0.120754 0.695053 -0.141748 -0.694425" size="0.0032828 0.00308089 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c06" pos="-0.0134728 0.125489 0.00575528" quat="-0.12049 0.695557 -0.141462 -0.694025" size="0.00328278 0.00308038 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c07" pos="-0.013485 0.125333 0.000505165" quat="-0.120777 0.696586 -0.141696 -0.692894" size="0.00328278 0.0030809 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c08" pos="-0.0134766 0.125173 -0.00474488" quat="-0.120333 0.697749 -0.141202 -0.691902" size="0.0032828 0.00308005 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c09" pos="-0.013457 0.125012 -0.00999489" quat="-0.120659 0.698114 -0.141505 -0.691415" size="0.00328282 0.00308066 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c10" pos="-0.0134362 0.12485 -0.0152449" quat="-0.121079 0.69845 -0.1419 -0.690921" size="0.00328283 0.00308144 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c11" pos="-0.0134047 0.124687 -0.0204949" quat="-0.12226 0.699753 -0.142988 -0.689168" size="0.00328287 0.00308368 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c12" pos="-0.0133395 0.124518 -0.0257447" quat="-0.123571 0.700546 -0.14422 -0.687871" size="0.00328307 0.00308622 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c13" pos="-0.0132779 0.12435 -0.0309946" quat="-0.12443 0.699739 -0.145102 -0.688351" size="0.00328295 0.00308793 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c14" pos="-0.0132319 0.124185 -0.0362445" quat="-0.124342 0.699562 -0.145027 -0.688563" size="0.00328295 0.00308776 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+      <site name="taxel_skin_palm_p_r06_c15" pos="-0.013176 0.124018 -0.0414944" quat="-0.124985 0.699788 -0.14564 -0.688087" size="0.00328302 0.00308903 0.004" group="4" type="box" rgba="0 0.8 1 0.25"/>
+    </body>
+    <body name="probe" pos="0 0 0.5">
+      <joint type="free"/>
+      <geom name="probe_geom" size="0.002" conaffinity="2" mass="0.01"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="wide_1">
+      <config key="nchannel" value="1"/>
+      <config key="size" value="16 7"/>
+      <config key="fov" value="180.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="wide_3">
+      <config key="nchannel" value="3"/>
+      <config key="size" value="16 7"/>
+      <config key="fov" value="180.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="front_1">
+      <config key="nchannel" value="1"/>
+      <config key="size" value="16 7"/>
+      <config key="fov" value="90.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <plugin objtype="site" objname="angular_origin" plugin="mujoco.sensor.touch_grid" name="front_3">
+      <config key="nchannel" value="3"/>
+      <config key="size" value="16 7"/>
+      <config key="fov" value="90.0 90.0"/>
+      <config key="gamma" value="0"/>
+    </plugin>
+    <touch site="taxel_skin_palm_p_r00_c00" name="touch_skin_palm_p_r00_c00"/>
+    <touch site="taxel_skin_palm_p_r00_c01" name="touch_skin_palm_p_r00_c01"/>
+    <touch site="taxel_skin_palm_p_r00_c02" name="touch_skin_palm_p_r00_c02"/>
+    <touch site="taxel_skin_palm_p_r00_c03" name="touch_skin_palm_p_r00_c03"/>
+    <touch site="taxel_skin_palm_p_r00_c04" name="touch_skin_palm_p_r00_c04"/>
+    <touch site="taxel_skin_palm_p_r00_c05" name="touch_skin_palm_p_r00_c05"/>
+    <touch site="taxel_skin_palm_p_r00_c06" name="touch_skin_palm_p_r00_c06"/>
+    <touch site="taxel_skin_palm_p_r00_c07" name="touch_skin_palm_p_r00_c07"/>
+    <touch site="taxel_skin_palm_p_r00_c08" name="touch_skin_palm_p_r00_c08"/>
+    <touch site="taxel_skin_palm_p_r00_c09" name="touch_skin_palm_p_r00_c09"/>
+    <touch site="taxel_skin_palm_p_r00_c10" name="touch_skin_palm_p_r00_c10"/>
+    <touch site="taxel_skin_palm_p_r00_c11" name="touch_skin_palm_p_r00_c11"/>
+    <touch site="taxel_skin_palm_p_r00_c12" name="touch_skin_palm_p_r00_c12"/>
+    <touch site="taxel_skin_palm_p_r00_c13" name="touch_skin_palm_p_r00_c13"/>
+    <touch site="taxel_skin_palm_p_r00_c14" name="touch_skin_palm_p_r00_c14"/>
+    <touch site="taxel_skin_palm_p_r00_c15" name="touch_skin_palm_p_r00_c15"/>
+    <touch site="taxel_skin_palm_p_r01_c00" name="touch_skin_palm_p_r01_c00"/>
+    <touch site="taxel_skin_palm_p_r01_c01" name="touch_skin_palm_p_r01_c01"/>
+    <touch site="taxel_skin_palm_p_r01_c02" name="touch_skin_palm_p_r01_c02"/>
+    <touch site="taxel_skin_palm_p_r01_c03" name="touch_skin_palm_p_r01_c03"/>
+    <touch site="taxel_skin_palm_p_r01_c04" name="touch_skin_palm_p_r01_c04"/>
+    <touch site="taxel_skin_palm_p_r01_c05" name="touch_skin_palm_p_r01_c05"/>
+    <touch site="taxel_skin_palm_p_r01_c06" name="touch_skin_palm_p_r01_c06"/>
+    <touch site="taxel_skin_palm_p_r01_c07" name="touch_skin_palm_p_r01_c07"/>
+    <touch site="taxel_skin_palm_p_r01_c08" name="touch_skin_palm_p_r01_c08"/>
+    <touch site="taxel_skin_palm_p_r01_c09" name="touch_skin_palm_p_r01_c09"/>
+    <touch site="taxel_skin_palm_p_r01_c10" name="touch_skin_palm_p_r01_c10"/>
+    <touch site="taxel_skin_palm_p_r01_c11" name="touch_skin_palm_p_r01_c11"/>
+    <touch site="taxel_skin_palm_p_r01_c12" name="touch_skin_palm_p_r01_c12"/>
+    <touch site="taxel_skin_palm_p_r01_c13" name="touch_skin_palm_p_r01_c13"/>
+    <touch site="taxel_skin_palm_p_r01_c14" name="touch_skin_palm_p_r01_c14"/>
+    <touch site="taxel_skin_palm_p_r01_c15" name="touch_skin_palm_p_r01_c15"/>
+    <touch site="taxel_skin_palm_p_r02_c00" name="touch_skin_palm_p_r02_c00"/>
+    <touch site="taxel_skin_palm_p_r02_c01" name="touch_skin_palm_p_r02_c01"/>
+    <touch site="taxel_skin_palm_p_r02_c02" name="touch_skin_palm_p_r02_c02"/>
+    <touch site="taxel_skin_palm_p_r02_c03" name="touch_skin_palm_p_r02_c03"/>
+    <touch site="taxel_skin_palm_p_r02_c04" name="touch_skin_palm_p_r02_c04"/>
+    <touch site="taxel_skin_palm_p_r02_c05" name="touch_skin_palm_p_r02_c05"/>
+    <touch site="taxel_skin_palm_p_r02_c06" name="touch_skin_palm_p_r02_c06"/>
+    <touch site="taxel_skin_palm_p_r02_c07" name="touch_skin_palm_p_r02_c07"/>
+    <touch site="taxel_skin_palm_p_r02_c08" name="touch_skin_palm_p_r02_c08"/>
+    <touch site="taxel_skin_palm_p_r02_c09" name="touch_skin_palm_p_r02_c09"/>
+    <touch site="taxel_skin_palm_p_r02_c10" name="touch_skin_palm_p_r02_c10"/>
+    <touch site="taxel_skin_palm_p_r02_c11" name="touch_skin_palm_p_r02_c11"/>
+    <touch site="taxel_skin_palm_p_r02_c12" name="touch_skin_palm_p_r02_c12"/>
+    <touch site="taxel_skin_palm_p_r02_c13" name="touch_skin_palm_p_r02_c13"/>
+    <touch site="taxel_skin_palm_p_r02_c14" name="touch_skin_palm_p_r02_c14"/>
+    <touch site="taxel_skin_palm_p_r02_c15" name="touch_skin_palm_p_r02_c15"/>
+    <touch site="taxel_skin_palm_p_r03_c00" name="touch_skin_palm_p_r03_c00"/>
+    <touch site="taxel_skin_palm_p_r03_c01" name="touch_skin_palm_p_r03_c01"/>
+    <touch site="taxel_skin_palm_p_r03_c02" name="touch_skin_palm_p_r03_c02"/>
+    <touch site="taxel_skin_palm_p_r03_c03" name="touch_skin_palm_p_r03_c03"/>
+    <touch site="taxel_skin_palm_p_r03_c04" name="touch_skin_palm_p_r03_c04"/>
+    <touch site="taxel_skin_palm_p_r03_c05" name="touch_skin_palm_p_r03_c05"/>
+    <touch site="taxel_skin_palm_p_r03_c06" name="touch_skin_palm_p_r03_c06"/>
+    <touch site="taxel_skin_palm_p_r03_c07" name="touch_skin_palm_p_r03_c07"/>
+    <touch site="taxel_skin_palm_p_r03_c08" name="touch_skin_palm_p_r03_c08"/>
+    <touch site="taxel_skin_palm_p_r03_c09" name="touch_skin_palm_p_r03_c09"/>
+    <touch site="taxel_skin_palm_p_r03_c10" name="touch_skin_palm_p_r03_c10"/>
+    <touch site="taxel_skin_palm_p_r03_c11" name="touch_skin_palm_p_r03_c11"/>
+    <touch site="taxel_skin_palm_p_r03_c12" name="touch_skin_palm_p_r03_c12"/>
+    <touch site="taxel_skin_palm_p_r03_c13" name="touch_skin_palm_p_r03_c13"/>
+    <touch site="taxel_skin_palm_p_r03_c14" name="touch_skin_palm_p_r03_c14"/>
+    <touch site="taxel_skin_palm_p_r03_c15" name="touch_skin_palm_p_r03_c15"/>
+    <touch site="taxel_skin_palm_p_r04_c00" name="touch_skin_palm_p_r04_c00"/>
+    <touch site="taxel_skin_palm_p_r04_c01" name="touch_skin_palm_p_r04_c01"/>
+    <touch site="taxel_skin_palm_p_r04_c02" name="touch_skin_palm_p_r04_c02"/>
+    <touch site="taxel_skin_palm_p_r04_c03" name="touch_skin_palm_p_r04_c03"/>
+    <touch site="taxel_skin_palm_p_r04_c04" name="touch_skin_palm_p_r04_c04"/>
+    <touch site="taxel_skin_palm_p_r04_c05" name="touch_skin_palm_p_r04_c05"/>
+    <touch site="taxel_skin_palm_p_r04_c06" name="touch_skin_palm_p_r04_c06"/>
+    <touch site="taxel_skin_palm_p_r04_c07" name="touch_skin_palm_p_r04_c07"/>
+    <touch site="taxel_skin_palm_p_r04_c08" name="touch_skin_palm_p_r04_c08"/>
+    <touch site="taxel_skin_palm_p_r04_c09" name="touch_skin_palm_p_r04_c09"/>
+    <touch site="taxel_skin_palm_p_r04_c10" name="touch_skin_palm_p_r04_c10"/>
+    <touch site="taxel_skin_palm_p_r04_c11" name="touch_skin_palm_p_r04_c11"/>
+    <touch site="taxel_skin_palm_p_r04_c12" name="touch_skin_palm_p_r04_c12"/>
+    <touch site="taxel_skin_palm_p_r04_c13" name="touch_skin_palm_p_r04_c13"/>
+    <touch site="taxel_skin_palm_p_r04_c14" name="touch_skin_palm_p_r04_c14"/>
+    <touch site="taxel_skin_palm_p_r04_c15" name="touch_skin_palm_p_r04_c15"/>
+    <touch site="taxel_skin_palm_p_r05_c00" name="touch_skin_palm_p_r05_c00"/>
+    <touch site="taxel_skin_palm_p_r05_c01" name="touch_skin_palm_p_r05_c01"/>
+    <touch site="taxel_skin_palm_p_r05_c02" name="touch_skin_palm_p_r05_c02"/>
+    <touch site="taxel_skin_palm_p_r05_c03" name="touch_skin_palm_p_r05_c03"/>
+    <touch site="taxel_skin_palm_p_r05_c04" name="touch_skin_palm_p_r05_c04"/>
+    <touch site="taxel_skin_palm_p_r05_c05" name="touch_skin_palm_p_r05_c05"/>
+    <touch site="taxel_skin_palm_p_r05_c06" name="touch_skin_palm_p_r05_c06"/>
+    <touch site="taxel_skin_palm_p_r05_c07" name="touch_skin_palm_p_r05_c07"/>
+    <touch site="taxel_skin_palm_p_r05_c08" name="touch_skin_palm_p_r05_c08"/>
+    <touch site="taxel_skin_palm_p_r05_c09" name="touch_skin_palm_p_r05_c09"/>
+    <touch site="taxel_skin_palm_p_r05_c10" name="touch_skin_palm_p_r05_c10"/>
+    <touch site="taxel_skin_palm_p_r05_c11" name="touch_skin_palm_p_r05_c11"/>
+    <touch site="taxel_skin_palm_p_r05_c12" name="touch_skin_palm_p_r05_c12"/>
+    <touch site="taxel_skin_palm_p_r05_c13" name="touch_skin_palm_p_r05_c13"/>
+    <touch site="taxel_skin_palm_p_r05_c14" name="touch_skin_palm_p_r05_c14"/>
+    <touch site="taxel_skin_palm_p_r05_c15" name="touch_skin_palm_p_r05_c15"/>
+    <touch site="taxel_skin_palm_p_r06_c00" name="touch_skin_palm_p_r06_c00"/>
+    <touch site="taxel_skin_palm_p_r06_c01" name="touch_skin_palm_p_r06_c01"/>
+    <touch site="taxel_skin_palm_p_r06_c02" name="touch_skin_palm_p_r06_c02"/>
+    <touch site="taxel_skin_palm_p_r06_c03" name="touch_skin_palm_p_r06_c03"/>
+    <touch site="taxel_skin_palm_p_r06_c04" name="touch_skin_palm_p_r06_c04"/>
+    <touch site="taxel_skin_palm_p_r06_c05" name="touch_skin_palm_p_r06_c05"/>
+    <touch site="taxel_skin_palm_p_r06_c06" name="touch_skin_palm_p_r06_c06"/>
+    <touch site="taxel_skin_palm_p_r06_c07" name="touch_skin_palm_p_r06_c07"/>
+    <touch site="taxel_skin_palm_p_r06_c08" name="touch_skin_palm_p_r06_c08"/>
+    <touch site="taxel_skin_palm_p_r06_c09" name="touch_skin_palm_p_r06_c09"/>
+    <touch site="taxel_skin_palm_p_r06_c10" name="touch_skin_palm_p_r06_c10"/>
+    <touch site="taxel_skin_palm_p_r06_c11" name="touch_skin_palm_p_r06_c11"/>
+    <touch site="taxel_skin_palm_p_r06_c12" name="touch_skin_palm_p_r06_c12"/>
+    <touch site="taxel_skin_palm_p_r06_c13" name="touch_skin_palm_p_r06_c13"/>
+    <touch site="taxel_skin_palm_p_r06_c14" name="touch_skin_palm_p_r06_c14"/>
+    <touch site="taxel_skin_palm_p_r06_c15" name="touch_skin_palm_p_r06_c15"/>
+  </sensor>
+</mujoco>

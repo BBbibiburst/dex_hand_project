@@ -1,0 +1,426 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        11,
+        24
+      ]
+    ],
+    "date-time": "2026-11-24T20:42:05Z",
+    "timestamp": 1795552925853,
+    "version": "4.11.0"
+  },
+  "reference-count": 31,
+  "publisher": "Association for Computing Machinery (ACM)",
+  "issue": "3",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2002,
+            7,
+            1
+          ]
+        ],
+        "date-time": "2002-07-01T00:00:00Z",
+        "timestamp": 1025481600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://www.acm.org/publications/policies/copyright_policy#Background"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "dl.acm.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "ACM Trans. Graph."
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2002,
+        7
+      ]
+    ]
+  },
+  "abstract": "<jats:p>A Texture Atlas is an efficient color representation for 3D Paint Systems. The model to be textured is decomposed into charts homeomorphic to discs, each chart is parameterized, and the unfolded charts are packed in texture space. Existing texture atlas methods for triangulated surfaces suffer from several limitations, requiring them to generate a large number of small charts with simple borders. The discontinuities between the charts cause artifacts, and make it difficult to paint large areas with regular patterns.In this paper, our main contribution is a new quasi-conformal parameterization method, based on a least-squares approximation of the Cauchy-Riemann equations. The so-defined objective function minimizes angle deformations, and we prove the following properties: the minimum is unique, independent of a similarity in texture space, independent of the resolution of the mesh and cannot generate triangle flips. The function is numerically well behaved and can therefore be very efficiently minimized. Our approach is robust, and can parameterize large charts with complex borders.We also introduce segmentation methods to decompose the model into charts with natural shapes, and a new packing algorithm to gather them in texture space. We demonstrate our approach applied to paint both scanned and modeled data sets.</jats:p>",
+  "DOI": "10.1145/566654.566590",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2002,
+        10,
+        7
+      ]
+    ],
+    "date-time": "2002-10-07T09:52:47Z",
+    "timestamp": 1033984367000
+  },
+  "page": "362-371",
+  "update-policy": "https://doi.org/10.1145/crossmark-policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 674,
+  "title": [
+    "Least squares conformal maps for automatic texture atlas generation"
+  ],
+  "prefix": "10.1145",
+  "volume": "21",
+  "author": [
+    {
+      "given": "Bruno",
+      "family": "Lévy",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "ISA (Inria Lorraine and CNRS), France"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Sylvain",
+      "family": "Petitjean",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "ISA (Inria Lorraine and CNRS), France"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Nicolas",
+      "family": "Ray",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "ISA (Inria Lorraine and CNRS), France"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jérome",
+      "family": "Maillot",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "ISA (Inria Lorraine and CNRS), France and Alias|Wavefront"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "320",
+  "published-online": {
+    "date-parts": [
+      [
+        2002,
+        7
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "e_1_2_1_1_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/199404.199429"
+    },
+    {
+      "key": "e_1_2_1_2_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1006/jagm.1997.0876"
+    },
+    {
+      "key": "e_1_2_1_3_1",
+      "first-page": "59",
+      "volume-title": "Proc. of IEEE Visualization Conf.",
+      "author": "Cigogni P.",
+      "year": "1998",
+      "unstructured": "P. Cigogni , C. Montani , C. Rocchini , and R. Scopino . A general method for recovering attributes values on simplified meshes . In Proc. of IEEE Visualization Conf. , pages 59 - 66 . ACM Press , 1998 . P. Cigogni, C. Montani, C. Rocchini, and R. Scopino. A general method for recovering attributes values on simplified meshes. In Proc. of IEEE Visualization Conf., pages 59-66. ACM Press, 1998."
+    },
+    {
+      "key": "e_1_2_1_4_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/218380.218440"
+    },
+    {
+      "key": "e_1_2_1_5_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1112/blms/20.5.385"
+    },
+    {
+      "key": "e_1_2_1_6_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S0167-8396(96)00031-3"
+    },
+    {
+      "key": "e_1_2_1_7_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/344779.344831"
+    },
+    {
+      "key": "e_1_2_1_8_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/2945.856998"
+    },
+    {
+      "key": "e_1_2_1_9_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/97879.97903"
+    },
+    {
+      "key": "e_1_2_1_10_1",
+      "first-page": "153",
+      "volume-title": "P.-J",
+      "author": "Hormann K.",
+      "year": "1999",
+      "unstructured": "K. Hormann and G. Greiner . MIPS: An efficient global parametrization method . In P.-J . Laurent, P. Sablonnière, and L. Schumaker, editors, Curve and Surface Design: Saint- Malo 1999 , pages 153 - 162 . Vanderbilt University Press , 2000. K. Hormann and G. Greiner. MIPS: An efficient global parametrization method. In P.-J. Laurent, P. Sablonnière, and L. Schumaker, editors, Curve and Surface Design: Saint-Malo 1999, pages 153-162. Vanderbilt University Press, 2000."
+    },
+    {
+      "key": "e_1_2_1_11_1",
+      "volume-title": "Proc. of IEEE Visualization Conf.",
+      "author": "Hubeli A.",
+      "year": "2001",
+      "unstructured": "A. Hubeli and M. Gross . Multiresolution features extraction from unstructured meshes . In Proc. of IEEE Visualization Conf. , 2001 . A. Hubeli and M. Gross. Multiresolution features extraction from unstructured meshes. In Proc. of IEEE Visualization Conf., 2001."
+    },
+    {
+      "key": "e_1_2_1_12_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.5555/646922.710069"
+    },
+    {
+      "key": "e_1_2_1_13_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/364338.364404"
+    },
+    {
+      "key": "e_1_2_1_14_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/237170.237270"
+    },
+    {
+      "key": "e_1_2_1_15_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/304012.304025"
+    },
+    {
+      "key": "e_1_2_1_16_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/280814.280828"
+    },
+    {
+      "key": "e_1_2_1_17_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/383259.383308"
+    },
+    {
+      "key": "e_1_2_1_18_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/280814.280930"
+    },
+    {
+      "key": "e_1_2_1_19_1",
+      "first-page": "301",
+      "volume-title": "Proc. of 5th Symp. on Theo. Aspects in Comp. Sci.",
+      "author": "Lienhardt P.",
+      "year": "1988",
+      "unstructured": "P. Lienhardt . Extension of the notion of map and subdivisions of a 3D space . In Proc. of 5th Symp. on Theo. Aspects in Comp. Sci. , pages 301 - 311 , 1988 . P. Lienhardt. Extension of the notion of map and subdivisions of a 3D space. In Proc. of 5th Symp. on Theo. Aspects in Comp. Sci., pages 301-311, 1988."
+    },
+    {
+      "key": "e_1_2_1_20_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/166117.166120"
+    },
+    {
+      "key": "e_1_2_1_21_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S0925-7721(99)00006-1"
+    },
+    {
+      "key": "e_1_2_1_22_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.5555/224841.225094"
+    },
+    {
+      "key": "e_1_2_1_23_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/218380.218458"
+    },
+    {
+      "key": "e_1_2_1_24_1",
+      "volume-title": "Computing discrete minimal surfaces and their conjugates. Experimental Math., 2(15)",
+      "author": "Pinkall U.",
+      "year": "1993",
+      "unstructured": "U. Pinkall and K. Polthier . Computing discrete minimal surfaces and their conjugates. Experimental Math., 2(15) , 1993 . U. Pinkall and K. Polthier. Computing discrete minimal surfaces and their conjugates. Experimental Math., 2(15), 1993."
+    },
+    {
+      "key": "e_1_2_1_25_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/344779.344990"
+    },
+    {
+      "key": "e_1_2_1_26_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/344779.344987"
+    },
+    {
+      "key": "e_1_2_1_27_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/383259.383307"
+    },
+    {
+      "key": "e_1_2_1_28_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/PL00013391"
+    },
+    {
+      "key": "e_1_2_1_29_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/38.90568"
+    },
+    {
+      "key": "e_1_2_1_30_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1112/plms/s3-10.1.304"
+    },
+    {
+      "key": "e_1_2_1_31_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/2945.998671"
+    }
+  ],
+  "container-title": [
+    "ACM Transactions on Graphics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://dl.acm.org/doi/10.1145/566654.566590",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://dl.acm.org/doi/pdf/10.1145/566654.566590",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        6,
+        18
+      ]
+    ],
+    "date-time": "2025-06-18T13:24:19Z",
+    "timestamp": 1750253059000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://dl.acm.org/doi/10.1145/566654.566590"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2002,
+        7
+      ]
+    ]
+  },
+  "references-count": 31,
+  "journal-issue": {
+    "issue": "3",
+    "published-print": {
+      "date-parts": [
+        [
+          2002,
+          7
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10.1145/566654.566590"
+  ],
+  "URL": "https://doi.org/10.1145/566654.566590",
+  "relation": {
+    "is-identical-to": [
+      {
+        "id-type": "doi",
+        "id": "10.1145/3596711.3596734",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "ISSN": [
+    "0730-0301",
+    "1557-7368"
+  ],
+  "issn-type": [
+    {
+      "value": "0730-0301",
+      "type": "print"
+    },
+    {
+      "value": "1557-7368",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2002,
+        7
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "2002-07-01",
+      "order": 2,
+      "name": "published",
+      "label": "Published",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    }
+  ]
+}

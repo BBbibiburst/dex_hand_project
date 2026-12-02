@@ -1,0 +1,130 @@
+[
+  {
+    "patch": "skin_0_0_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 0,
+    "stop": 32,
+    "stl": "assets/grippers/dex_hand/meshes/skin_0_0_p.STL"
+  },
+  {
+    "patch": "skin_0_1_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 32,
+    "stop": 64,
+    "stl": "assets/grippers/dex_hand/meshes/skin_0_1_p.STL"
+  },
+  {
+    "patch": "skin_0_2_p",
+    "rows": 7,
+    "cols": 8,
+    "start": 64,
+    "stop": 120,
+    "stl": "assets/grippers/dex_hand/meshes/skin_0_2_p.STL"
+  },
+  {
+    "patch": "skin_1_0_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 120,
+    "stop": 152,
+    "stl": "assets/grippers/dex_hand/meshes/skin_1_0_p.STL"
+  },
+  {
+    "patch": "skin_1_1_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 152,
+    "stop": 184,
+    "stl": "assets/grippers/dex_hand/meshes/skin_1_1_p.STL"
+  },
+  {
+    "patch": "skin_1_2_p",
+    "rows": 7,
+    "cols": 8,
+    "start": 184,
+    "stop": 240,
+    "stl": "assets/grippers/dex_hand/meshes/skin_1_2_p.STL"
+  },
+  {
+    "patch": "skin_2_0_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 240,
+    "stop": 272,
+    "stl": "assets/grippers/dex_hand/meshes/skin_2_0_p.STL"
+  },
+  {
+    "patch": "skin_2_1_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 272,
+    "stop": 304,
+    "stl": "assets/grippers/dex_hand/meshes/skin_2_1_p.STL"
+  },
+  {
+    "patch": "skin_2_2_p",
+    "rows": 7,
+    "cols": 8,
+    "start": 304,
+    "stop": 360,
+    "stl": "assets/grippers/dex_hand/meshes/skin_2_2_p.STL"
+  },
+  {
+    "patch": "skin_3_0_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 360,
+    "stop": 392,
+    "stl": "assets/grippers/dex_hand/meshes/skin_3_0_p.STL"
+  },
+  {
+    "patch": "skin_3_1_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 392,
+    "stop": 424,
+    "stl": "assets/grippers/dex_hand/meshes/skin_3_1_p.STL"
+  },
+  {
+    "patch": "skin_3_2_p",
+    "rows": 7,
+    "cols": 8,
+    "start": 424,
+    "stop": 480,
+    "stl": "assets/grippers/dex_hand/meshes/skin_3_2_p.STL"
+  },
+  {
+    "patch": "skin_4_0_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 480,
+    "stop": 512,
+    "stl": "assets/grippers/dex_hand/meshes/skin_4_0_p.STL"
+  },
+  {
+    "patch": "skin_4_1_p",
+    "rows": 4,
+    "cols": 8,
+    "start": 512,
+    "stop": 544,
+    "stl": "assets/grippers/dex_hand/meshes/skin_4_1_p.STL"
+  },
+  {
+    "patch": "skin_4_2_p",
+    "rows": 7,
+    "cols": 8,
+    "start": 544,
+    "stop": 600,
+    "stl": "assets/grippers/dex_hand/meshes/skin_4_2_p.STL"
+  },
+  {
+    "patch": "skin_palm_p",
+    "rows": 7,
+    "cols": 16,
+    "start": 600,
+    "stop": 712,
+    "stl": "assets/grippers/dex_hand/meshes/skin_palm_p.STL"
+  }
+]

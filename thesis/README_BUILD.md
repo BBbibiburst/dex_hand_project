@@ -1,6 +1,6 @@
 # 当前论文源码编译
 
-主入口为thesis.tex，当前最新版为2026-12-02，113页。使用XeLaTeX、BibTeX和latexmk；依赖与原hithesis工程一致。
+主入口为thesis.tex，当前最新版为2026-12-02创新点一冻结版，124页。使用XeLaTeX、BibTeX和latexmk；依赖与原hithesis工程一致。
 
 ## 字体
 
@@ -11,7 +11,7 @@ format_review_settings.tex默认只读/mnt/c/Windows/Fonts/。需要合法取得
 本机工程可执行bash scripts/build.sh。解压源码包后，确保编译工具在PATH，在thesis目录执行：
 
 ```bash
-mkdir -p build/body/ch03_sections build/body/ch05_sections build/body/ch06_sections build/body/ch07_sections build/front build/back
+mkdir -p build/body/ch02_sections build/body/ch03_sections build/body/ch05_sections build/body/ch06_sections build/body/ch07_sections build/front build/back
 latexmk -norc -r latexmkrc -r latexmk.projectrc -pdf -halt-on-error -outdir=build thesis.tex
 ```
 
