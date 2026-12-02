@@ -1,0 +1,84 @@
+{
+  "cutoff": "2026-12-01固定基线",
+  "scope": "已保存的全量元信息及既有verification统计；不含后续独立补采，不把元信息复核称全量数组重新认证",
+  "source": "docs/data_audits/collection_1000h_2026-12-01/episode_metadata_census.csv",
+  "source_sha256": "dbd07652b495363923771f1bbf73d3eabb3499f4608b6a2ab0057b257e07bcbd",
+  "rows_excluded": [],
+  "task_statistics": [
+    {
+      "task": "lift",
+      "records": 37226,
+      "success_records": 37157,
+      "failed_records": 69,
+      "objects": 63,
+      "seconds": 720425.6000000249,
+      "hours": 200.11822222222915,
+      "success_hours": 199.75304166667357,
+      "frames": 14408512,
+      "hours_from_20hz_frames": 200.11822222222222,
+      "difference_seconds_from_frames": 2.491287887096405e-08
+    },
+    {
+      "task": "pick_place",
+      "records": 22799,
+      "success_records": 22690,
+      "failed_records": 109,
+      "objects": 85,
+      "seconds": 720272.9000003219,
+      "hours": 200.07580555564496,
+      "success_hours": 199.26159722231137,
+      "frames": 14405458,
+      "hours_from_20hz_frames": 200.07580555555558,
+      "difference_seconds_from_frames": 3.2188836485147476e-07
+    },
+    {
+      "task": "stack",
+      "records": 37377,
+      "success_records": 36673,
+      "failed_records": 704,
+      "objects": 41,
+      "seconds": 720219.4000000212,
+      "hours": 200.06094444445034,
+      "success_hours": 196.1979722222279,
+      "frames": 14404388,
+      "hours_from_20hz_frames": 200.06094444444446,
+      "difference_seconds_from_frames": 2.1187588572502136e-08
+    },
+    {
+      "task": "push",
+      "records": 23201,
+      "success_records": 22930,
+      "failed_records": 271,
+      "objects": 80,
+      "seconds": 720175.3000003009,
+      "hours": 200.04869444452802,
+      "success_hours": 197.44920833341635,
+      "frames": 14403506,
+      "hours_from_20hz_frames": 200.04869444444446,
+      "difference_seconds_from_frames": 3.0081719160079956e-07
+    },
+    {
+      "task": "nut_assembly",
+      "records": 21744,
+      "success_records": 21161,
+      "failed_records": 583,
+      "objects": 1,
+      "seconds": 720360.6000002464,
+      "hours": 200.1001666667351,
+      "success_hours": 193.5096805556247,
+      "frames": 14407212,
+      "hours_from_20hz_frames": 200.10016666666667,
+      "difference_seconds_from_frames": 2.46451236307621e-07
+    }
+  ],
+  "total": {
+    "records": 142347,
+    "success_records": 140611,
+    "failed_records": 1736,
+    "objects": 101,
+    "seconds": 3601453.8000009153,
+    "hours": 1000.4038333335876,
+    "success_hours": 986.1715000002539
+  },
+  "time_basis": "verification.duration_seconds；原统计脚本验证每段与frames*0.05一致。本轮以保存的秒数复算并用20Hz帧计数交叉核验，未重新读取全部轨迹数组。"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "stage": "before",
+    "sentences": 1239,
+    "D_raw": 62,
+    "review": "2",
+    "info": 398,
+    "SRI": "0.69",
+    "CV": "0.4617",
+    "delta": "18.099",
+    "coverage": "58.92"
+  },
+  {
+    "stage": "after",
+    "sentences": 1251,
+    "D_raw": 40,
+    "review": "1",
+    "info": 396,
+    "SRI": "0.42",
+    "CV": "0.4579",
+    "delta": "17.982",
+    "coverage": "58.67"
+  }
+]

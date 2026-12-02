@@ -19,8 +19,8 @@
 3. 论文题目与日期,中文内页日期,2026年12月,cdate；不要默认与组会或当前日期相同
 3. 论文题目与日期,英文内页日期,2026年12月,edate；与相应中文日期一致
 4. 分类与保密信息,密级,公开,statesecrets；以实际要求为准，不自行填“公开”
-3. 论文题目与日期,最终中文题目,灵巧手仿真示教数据构建与触觉跨域重建方法研究,2026-11-27用户确认；ctitlecover、ctitle统一使用
-3. 论文题目与日期,最终英文题目,Simulation-Based Demonstration Data Construction and Cross-Domain Tactile Reconstruction for Dexterous Hands,对应已确认中文题目的英文译题，本轮起草待审核；etitle
+3. 论文题目与日期,最终中文题目,灵巧手仿真示教数据生成与触觉跨域重建方法研究,2026-12-02按用户与导师意见确认；ctitlecover、ctitle统一使用
+3. 论文题目与日期,最终英文题目,Simulation-Based Demonstration Data Generation and Cross-Domain Tactile Reconstruction for Dexterous Hands,2026-12-02与最新中文题目同步；etitle
 5. 需要本人提供或审核的其他内容,中文关键词,灵巧手；机器人仿真；专家示教；多模态数据质量；触觉跨域重建,依据七章正文起草，待审核；ckeywords
 5. 需要本人提供或审核的其他内容,英文关键词,dexterous hand; robot simulation; expert demonstrations; multimodal data quality; cross-domain tactile reconstruction,与中文关键词逐项对应，待审核；ekeywords
 封面信息,国内图书分类号,TP301.6,用户明确要求沿用师兄中文封面的分类号，中英文页统一。

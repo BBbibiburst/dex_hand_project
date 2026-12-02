@@ -1,0 +1,210 @@
+% !TeX root = ../thesis.tex
+\label{chap:multimodal_data}
+
+\subsection{多模态数据表示与组织方式}
+\label{sec:data_representation}
+
+机器人示教以连续执行过程为基础。每一步控制都由当前观测和动作命令共同定义，视觉与触觉则提供不同时间尺度的环境及接触信息。若这些数据缺少统一字段和时间索引，即使轨迹已经完成任务，也难以直接用于模仿学习或跨域分析。面向多任务示教的数据表示据此建立，将机器人状态、控制命令、物体状态和传感器观测组织为可追溯的执行序列。
+
+一次完整任务执行称为Episode。其中每一行对应一个控制周期，称为Frame；由同一源执行派生的窗口、后缀和格式转换结果归入来源组（Root），真实触觉数据则按采集会话（Session）组织。训练划分需要以来源分组，保证同一源执行的相邻窗口留在同一数据子集中。
+
+策略状态采用39维向量，依次包含13维执行器位置、13维执行器速度和13维上一周期的位置命令。各组按机械臂七个关节通道及灵巧手六个腱驱动通道排列，机械臂坐标以弧度表示，手部腱坐标则采用模型长度单位。该定义与机器人控制接口对应，记录的是策略能够获得的执行器信息。
+
+数据集中保留两类十三维动作。position\_action记录机械臂七个关节及手部六个执行器的位置目标；ik\_action记录末端三维位置、四元数姿态及六维手部命令。两者维度相同，但分别对应关节空间控制和末端空间控制，使用时按各自的控制语义解析。触觉观测sensor\_tactile按第二章定义为16个Patch的712维处理后响应；object\_state保存物体或目标参考点的位置与四元数，完整仿真状态qpos和qvel则用于需要物理状态恢复的场景。主要字段及语义见表\ref{tab:ch04_fields}。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{示教数据的主要字段及其语义}
+ \label{tab:ch04_fields}
+ \begin{tabular}{p{0.23\textwidth}p{0.19\textwidth}p{0.46\textwidth}}
+ \toprule
+ 字段 & 维度与类型 & 记录内容\\
+ \midrule
+ state & $[T,39]$，float32 & 执行器位置、速度及上一周期的位置命令\\
+ position\_action & $[T,13]$，float32 & 机械臂关节与手部腱驱动的位置目标\\
+ ik\_action & $[T,13]$，float32 & 末端位置、四元数姿态及手部命令\\
+ sensor\_tactile & $[T,712]$，float32 & 16个Patch组成的处理后触觉响应\\
+ object\_state & $[T,N,7]$，float32 & 物体或目标参考点的位置与四元数\\
+ qpos、qvel & 随模型变化 & 仿真广义位置与速度，用于状态恢复和连续性检查\\
+ timestamp & $[T]$ & 控制周期对应的仿真时刻\\
+ RGB & 图像序列 & 场景视觉观测，按采样时间与控制行关联\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+原始记录以NPZ（NumPy压缩数组文件）保存，Manifest记录任务、资产、来源和采集配置，modalities定义各模态字段的名称、形状与数据类型，LeRobot格式则将观测、动作和图像组织为策略训练可读取的数据集。图\ref{fig:ch04_independent_data_flows}展示示教数据从原始记录到训练数据的转换关系，以及触觉跨域研究所使用的独立窗口数据路径。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},
+  block/.style={draw,rounded corners=2pt,text width=.24\linewidth,minimum height=1.05cm},
+  flow/.style={->,thick}]
+\node[block,fill=blue!8] (raw) at (0,0) {机器人任务执行\\状态、动作、视觉与触觉};
+\node[block,fill=blue!8] (record) at (.32\linewidth,0) {原始数据与来源清单\\NPZ、Manifest、modalities};
+\node[block,fill=blue!8] (lerobot) at (.64\linewidth,0) {统一数据集\\LeRobot观测与动作};
+\draw[flow] (raw)--(record); \draw[flow] (record)--(lerobot);
+\node[block,fill=teal!8] (domains) at (0,-1.8) {独立触觉窗口\\Real、Natural Sim、Paired Sim};
+\node[block,fill=teal!8] (split) at (.32\linewidth,-1.8) {窗口清单与分组\\Session、Root及数据划分};
+\node[block,fill=teal!8] (model) at (.64\linewidth,-1.8) {跨域重建\\双域表示与潜变量映射};
+\draw[flow] (domains)--(split); \draw[flow] (split)--(model);
+\draw[dashed] (raw)--node[fill=white,inner sep=2pt]{共用仿真触觉定义} (domains);
+\end{tikzpicture}
+\caption{示教数据组织与触觉跨域重建的数据路径}
+\label{fig:ch04_independent_data_flows}
+\end{figure}
+
+\subsection{示教数据采集与关联机制}
+\label{sec:data_recording_alignment}
+
+多任务数据采集由任务配置、仿真执行、模态记录和质量检查组成。任务配置确定物体、初始条件和目标；仿真环境按控制周期执行动作；记录器保存执行前观测、实际控制命令和执行后状态；质量检查再核对数组结构、时间关系和任务结果。这样的组织使批量采集与单条轨迹的来源记录保持一致，也便于将任务执行结果与后续训练样本对应起来。
+
+观测与动作的时间配对决定了策略学习的因果关系。设$u_i$为第$i$个控制周期施加的动作，$o_i^{-}$为动作执行前的观测，$o_i^{+}$为动作执行后的观测。在线记录采用
+\begin{equation}
+ \mathcal D_{\mathrm{online}}=\{(o_i^{-},u_i)\},
+ \label{eq:ch04_causal_pairing}
+\end{equation}
+即使用当前观测预测当前动作。对于仅保存执行后观测的历史记录，在连续执行且未发生重置或额外推进时，可通过前一行建立对应关系：
+\begin{equation}
+ \mathcal D_{\mathrm{shift}}=\{(o_{i-1}^{+},u_i)\}.
+\end{equation}
+这一索引关系将动作与其施加前的状态相连，使训练样本保持与实际控制过程一致的时间顺序。
+
+在线记录器以物理推进为界关联观测和动作：推进前读取仿真时钟、策略状态、触觉及物体姿态，推进后保存实际控制命令和下一时刻时间戳。对于先写控制缓冲区、后推进物理状态的低层接口，执行前状态应在提交命令之前保存。state因而保留上一周期命令的原有定义，实际控制量也能与对应观测配对。
+
+设$t_i$为第$i$条记录的执行前时刻，$t_i^{+}$为该控制步结束时刻，控制周期为$\Delta t_c$。本文仿真控制频率为20~Hz，对应$\Delta t_c=0.05$~s，连续记录满足
+\begin{equation}
+ t_i^{+}-t_i\simeq\Delta t_c,\qquad
+ t_{i+1}-t_i\simeq\Delta t_c.
+ \label{eq:ch04_time_interval}
+\end{equation}
+时间戳用于核对控制步是否连续，也为图像和触觉采样建立共同时间轴。对于低频视觉记录，保留图像对应的控制行索引，控制周期之间的动作仍完整保存。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/revision_20261127/ch04_timing.pdf}
+  \caption{执行前观测、控制命令与执行后状态的时间关系}
+  \label{fig:ch04_timing}
+\end{figure}
+
+视觉与控制状态可以采用不同采样频率，默认图像采样配置为1920$\times$1080、20~Hz，也支持640$\times$360、5~Hz的低频配置；机器人状态和动作仍按20~Hz记录。低频图像通过时间戳和控制行索引关联到动作序列，从而在减少图像存储量的同时保留完整控制历史。图\ref{fig:ch04_multirate}示意了控制行与低频图像帧之间的对应关系。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/revision_20261127/ch04_multirate.pdf}
+  \caption{控制记录与不同频率视觉采样的对应关系}
+  \label{fig:ch04_multirate}
+\end{figure}
+
+在一条Sugar Box抬升记录中，视频解码得到447帧，与同次执行保存的447行控制观测在帧数上相符。将视频显示时间戳（Presentation Timestamp，PTS）和仿真时间分别减去首帧时刻后，最大绝对偏差约为$4.3\times10^{-12}$~s，表明两条保存时间轴具有良好的数值一致性。该案例用于说明时间戳和控制索引的关联方式。
+
+\subsection{数据格式转换与统一存储}
+\label{sec:data_conversion}
+
+不同采集程序输出的数据结构并不完全相同。为便于统一使用，本文将原始字段映射到规范数据包：position\_action映射为训练动作，state保留执行前策略状态，sensor\_tactile映射为触觉观测，物体姿态和时间戳作为辅助信息随包保存。NPZ保留数值数组，Manifest记录其来源和配置，LeRobot进一步按特征定义组织Episode、Frame及图像数据。
+
+转换过程中，首先依据控制语义确定动作来源，再依据时间索引确定观测配对。历史记录中的末端IK目标与实际低层控制命令均可能为十三维，转换时需根据动作定义选择相应字段。若源记录保存的是执行后观测，当前动作与前一行观测配对。动作语义和时间索引分别核验，确保导出样本与原始执行过程保持一致。
+
+转换一致性通过同一字段在源记录和目标数据中的逐元素误差评价。设源字段为$\boldsymbol x_i$，转换后字段为$\hat{\boldsymbol x}_i$，则最大绝对误差为
+\begin{equation}
+ E_{\max}=\max_{i,j}\left|\hat{x}_{i,j}-x_{i,j}\right|.
+ \label{eq:ch04_mapping_error}
+\end{equation}
+该指标用于核对数值字段在索引映射后的保存一致性。
+
+指定Sugar Box源记录包含477行，修复后导出340帧。配对时动作取当前源行，state末13维命令区与触觉取前一源行；三项字段的最大绝对误差均为0。结果见表\ref{tab:ch04_sugarbox_export_check}。
+
+\begin{table}[htbp]
+\centering\small
+\caption{Sugar Box修复导出的340行字段映射核验}
+\label{tab:ch04_sugarbox_export_check}
+\begin{tabular}{llrr}
+\toprule
+导出字段 & 对照的源字段 & 源行索引 & 最大绝对误差\\
+\midrule
+动作（13维） & 控制命令\texttt{ctrl} & 137--476 & 0\\
+状态末13维命令区 & 控制命令\texttt{ctrl} & 136--475 & 0\\
+触觉（712维） & 触觉\texttt{tactile} & 136--475 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+五类任务的代表数据包共包含2727行。逐行核对后，动作、39维状态、712维触觉和时间戳分别与源记录对应字段一致，最大绝对误差均为0。该结果说明所选样本的规范数据包保留了源记录中的数值信息。对于需要完整物理状态恢复的任务，另外保存积分状态和实际控制命令，以支持回放与连续性检查。
+
+\subsection{轨迹质量审计与数据清洗}
+\label{sec:data_quality_control}
+
+数据质量检查围绕任务结果、字段结构、动作语义、时间连续性和来源关系展开。任务结果反映操作是否完成，严格回放评价轨迹的承载与尾段稳定性；字段检查确保数组具有预期维度和数值类型；时间检查核对观测与动作的配对；来源检查则识别同一执行派生的窗口和重复记录。各项检查共同决定数据适合用于何种分析或训练任务。表\ref{tab:ch04_quality_gates}归纳了主要检查内容。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{示教数据质量检查的主要内容}
+ \label{tab:ch04_quality_gates}
+ \begin{tabular}{p{0.18\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+ \toprule
+ 检查层次 & 检查对象 & 主要用途\\
+ \midrule
+ 任务结果 & 任务成功状态、严格回放指标 & 评价轨迹是否完成目标并保持稳定\\
+ 字段结构 & shape、dtype、finite、触觉非负性 & 核对数据格式和数值有效性\\
+ 动作语义 & 关节目标、末端目标及实际控制命令 & 保证动作字段与控制接口一致\\
+ 时间连续性 & 时间间隔、上一命令及状态转移 & 核对观测与动作的时间关系\\
+ 来源关系 & Episode、Root、Session及派生索引 & 组织训练划分并识别重复数据\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+主要字段的结构检查包括state、position\_action、ik\_action和sensor\_tactile，涉及数组形状、数据类型、有限性及触觉非负性；状态和动作的维度也须符合各自定义。物体姿态以位置和四元数表示。若字段缺失，则保留缺失状态，再根据任务与用途决定是否纳入后续数据集。
+
+动作连续性检查将state中的上一周期命令与前一行实际动作比较，并在保存了完整积分状态时核对相邻控制步的qpos和qvel。部分历史搬移放置记录中，有373个相邻转移的命令差超过$10^{-6}$容差，最大差约为0.1；部分历史堆叠记录则缺少执行前关节位置和速度，无法进行相同的连续性核验。这些记录在数据整理时单独标记，以便与字段和时间关系完整的样本区分。
+
+同一执行可能派生多个窗口、后缀及格式转换结果，因而需要保留来源关系。Manifest保存任务与源记录标识。仿真侧将同一初态及其派生窗口归入Root，真实侧按Session组织采集批次；比较两域触觉窗口时，真实与仿真数据也分别以Session和Root为分组单位。训练划分据此进行，使同一源执行的派生数据保持在同一子集中。
+
+数据清洗保留失败轨迹及其失败阶段信息。成功轨迹用于构建正向示教，失败轨迹则可用于定位候选筛选、接触建立和任务执行中的问题。训练集的构建依据任务目标选择相应记录，并在划分前完成来源归并和重复检查。
+
+\subsection{数据集统计与质量验证}
+\label{sec:dataset_quality_validation}
+
+依托灵巧手仿真数据合作项目，采集程序将五类任务的执行轨迹持续保存为多模态记录。研究对象包括100个公开物体，以及装配历史示教中56种不同截面、尺寸的自由插销配置；插销与孔座组合形成100种有成功执行记录的配合变体。表\ref{tab:ch04_production_progress}给出截至2026年12月1日已核验元信息的固定生产批次统计，共142347条唯一执行记录，包含101个批次资产标识。成功与失败轨迹分别统计，便于按任务结果选择后续训练和分析样本。
+
+\begin{table}[htbp]
+ \centering\small
+ \setlength{\tabcolsep}{3pt}
+ \caption{五类任务仿真数据采集统计（截至2026年12月1日）}
+ \label{tab:ch04_production_progress}
+ \begin{tabular}{lrrrrrr}
+ \toprule
+ 任务 & 记录数 & 成功记录 & 失败记录 & 资产数 & 总时长（h） & 成功时长（h）\\
+ \midrule
+ 抬升 & 37226 & 37157 & 69 & 63 & 200.118222 & 199.753042\\
+ 搬移放置 & 22799 & 22690 & 109 & 85 & 200.075806 & 199.261597\\
+ 堆叠 & 37377 & 36673 & 704 & 41 & 200.060944 & 196.197972\\
+ 推动 & 23201 & 22930 & 271 & 80 & 200.048694 & 197.449208\\
+ 装配 & 21744 & 21161 & 583 & 1 & 200.100167 & 193.509681\\
+ \midrule
+ 合计 & 142347 & 140611 & 1736 & 101 & 1000.403833 & 986.171500\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+时长按各条验证记录保存的仿真持续时间累加，累计3601453.800001秒，其中成功轨迹为986.171500小时。以记录帧数及20~Hz采样周期交叉核对，各任务秒数差均小于百万分之一秒。表中资产数按各任务资产标识去重，合计为跨任务并集；同一资产多次执行只计一次。本生产批次使用1个装配资产，历史装配示教另覆盖56种插销几何配置和100种配合变体，见图\ref{fig:ch03_nut_historical_variants}及表\ref{tab:ch03_nut_archival_gaps}。该统计采用同一固定批次，后续独立补采与其他导出数据另列，避免重复计入。元信息复核覆盖全部记录，数组与视频质量检查采用已保存的分层抽样结果。
+
+已有示教数据按任务执行记录和导出数据分别组织。三组LeRobot数据的Episode和Frame规模见表\ref{tab:ch04_lerobot_inventory}。其中，早期导出用于检查历史动作与观测字段，修复后的Sugar Box数据用于核对动作、状态命令区和触觉的源行映射。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{示教数据导出的Episode与Frame规模}
+ \label{tab:ch04_lerobot_inventory}
+ \begin{tabular}{lrrp{0.27\textwidth}}
+ \toprule
+ 数据集 & Episode & Frame & 主要用途\\
+ \midrule
+ 基础五任务导出 & 5 & 1550 & 历史字段与动作语义检查\\
+ 扩展示教导出 & 30 & 14310 & 多任务记录组织与格式检查\\
+ Sugar Box修复导出 & 1 & 340 & 动作与观测源行映射核验\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+三组数据的触觉非零比例分别约为12.73\%、9.40\%和11.10\%，反映各自记录中触觉响应的稀疏程度。不同任务的接触位置、持续时间和操作阶段会改变激活范围，因此触觉非零比例可用于描述数据特征，并与空间热图结合分析。导出数据中的task\_index区分物体或任务配置，具体物理任务由Episode对应的任务记录确定。
+
+除示教数据外，第四章还使用独立组织的真实与仿真触觉窗口。真实触觉训练集包含5153个窗口、32个Session，验证集包含780个窗口、4个Session；自然任务仿真训练集包含4049个窗口、50个Root，验证集包含905个窗口、10个Root。连接两域潜变量表示所需的统计伪配对数据包括1200个训练窗口和240个验证窗口。三类窗口的用途和划分见表\ref{tab:tactile_domain_roles}。这组触觉数据与LeRobot示教数据分别组织，后续跨域模型直接按触觉窗口清单读取。
+

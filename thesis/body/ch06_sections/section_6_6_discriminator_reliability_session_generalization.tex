@@ -1,4 +1,4 @@
-\section{多视角判别器的真实域校准与跨会话稳定性}
+\subsection{多视角判别器的真实域校准与跨会话稳定性}
 \label{sec:ch06_discriminator_reliability}
 
 多视角判别器需要同时识别真实触觉的全局响应、Patch分布和帧间变化。为评价其真实域校准情况，本节分别统计真实采集Session的Joint接受率，并通过留一Session实验考察分数包络在不同采集会话之间的稳定性。判别器固定Real=1、Sim=0的类别方向和0.5概率阈值；Joint接受要求Global、Spatial和Temporal三个分支同时判为Real。

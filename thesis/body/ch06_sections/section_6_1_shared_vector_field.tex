@@ -1,10 +1,10 @@
 % Active section fragment; included through body/ch06_adversarial_evaluation.tex.
-\section{共享参数向量场迁移方法}
+\subsection{共享参数向量场迁移方法}
 \label{sec:ch06_shared_vector_field}
 
-第五章的Translator以一次前向计算直接预测Real域潜变量。本章进一步研究潜变量迁移路径的连续参数化方式：在保留双域VAE和Real Decoder的基础上，将直接映射扩展为源条件共享参数向量场，并通过数值积分逐步更新潜状态。该结构使映射结果由初始状态、源域条件和积分过程共同决定，为后续对抗优化及输入保持约束提供可调整的路径。
+前述Translator以一次前向计算直接预测Real域潜变量。本章进一步研究潜变量迁移路径的连续参数化方式：在保留双域VAE和Real Decoder的基础上，将直接映射扩展为源条件共享参数向量场，并通过数值积分逐步更新潜状态。该结构使映射结果由初始状态、源域条件和积分过程共同决定，为后续对抗优化及输入保持约束提供可调整的路径。
 
-连续向量场方法为这一设计提供了理论背景。Neural ODE以神经网络表示状态变化率，借助数值求解器获得状态演化。Flow Matching及条件流匹配回归概率路径上的目标速度场，用以训练连续归一化流；Rectified Flow关注源、目标样本之间的直线路径及其传输性质\cite{chen2018neuralode,lipman2023flowmatching,tong2024otcfm,liu2023rectifiedflow,pooladian2023multisample}。所构建的向量场固定源条件，初始积分状态取零。基础映射由第五章Translator权重初始化，随后进行伪配对初始化，并结合对抗目标与输入保持约束优化。多个积分步共享更新潜状态的参数，形成面向当前触觉映射任务的条件积分模型。
+连续向量场方法为这一设计提供了理论背景。Neural ODE以神经网络表示状态变化率，借助数值求解器获得状态演化。Flow Matching及条件流匹配回归概率路径上的目标速度场，用以训练连续归一化流；Rectified Flow关注源、目标样本之间的直线路径及其传输性质\cite{chen2018neuralode,lipman2023flowmatching,tong2024otcfm,liu2023rectifiedflow,pooladian2023multisample}。所构建的向量场固定源条件，初始积分状态取零。基础映射由原始Translator权重初始化，随后进行伪配对初始化，并结合对抗目标与输入保持约束优化。多个积分步共享更新潜状态的参数，形成面向当前触觉映射任务的条件积分模型。
 
 记Natural Sim输入为$X_s\in\mathbb R_{\ge0}^{4\times712}$，冻结Sim Encoder输出的后验均值为$Z_s=\mu_s(X_s)\in\mathbb R^{4\times64}$。积分状态$H(\tau)$也具有$4\times64$形状，位于Real Decoder接收的潜变量坐标中。向量场同时接收源条件、当前积分状态和归一化积分坐标，其形式为
 \begin{equation}
@@ -47,7 +47,7 @@
 
 训练时每轮将$[1,2,4,8]$重复16次并随机打乱，使每种积分步数均参与更新。前两轮用于判别器预热，随后18轮交替更新生成器和判别器。不同积分步数由同一模型处理，因此实验比较的是同一参数化向量场在不同离散精度下的输出。
 
-初始化载入第五章双域VAE和原始Translator权重。修正项末层权重与偏置置零，使初始向量场保留原直接映射；训练后修正项随目标函数更新。完整生成器约含2.49M参数，其中约0.306M为向量场可训练参数。双域VAE保持冻结，Real Decoder在生成器更新时传递输入梯度。训练目标由对抗损失、输入保持项和修正场约束组成，初期另加入原映射输出的蒸馏项，具体权重见表\ref{tab:initial_field_objectives}。
+初始化载入原始双域VAE和原始Translator权重。修正项末层权重与偏置置零，使初始向量场保留原直接映射；训练后修正项随目标函数更新。完整生成器约含2.49M参数，其中约0.306M为向量场可训练参数。双域VAE保持冻结，Real Decoder在生成器更新时传递输入梯度。训练目标由对抗损失、输入保持项和修正场约束组成，初期另加入原映射输出的蒸馏项，具体权重见表\ref{tab:initial_field_objectives}。
 
 \begin{table}[htbp]
  \centering\small
@@ -55,7 +55,7 @@
  \label{tab:ch06_mapping_comparison}
  \begin{tabular}{p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}p{0.40\textwidth}}
  \toprule
- 比较维度 & 第五章直接映射 & 共享参数向量场\\
+ 比较维度 & 直接潜变量映射 & 共享参数向量场\\
  \midrule
  映射形式 & 直接预测目标潜变量 & 积分更新目标潜状态\\
  映射输入 & Sim后验均值 & Sim后验均值、积分状态及坐标\\
@@ -66,7 +66,7 @@
  \end{tabular}
 \end{table}
 
-表\ref{tab:initial_field_objectives}汇总初始训练目标。部署时，Natural Sim窗口依次经过Sim Encoder、共享向量场积分和Real Decoder，得到完整四帧Real域风格触觉。该结构将第五章的一步映射扩展为可调节积分步数的连续潜状态更新，下一节进一步说明判别器输入和梯度优化机制。
+表\ref{tab:initial_field_objectives}汇总初始训练目标。部署时，Natural Sim窗口依次经过Sim Encoder、共享向量场积分和Real Decoder，得到完整四帧Real域风格触觉。该结构将一步潜变量映射扩展为可调节积分步数的连续潜状态更新，下一节进一步说明判别器输入和梯度优化机制。
 
 \begin{table}[htbp]
 \centering\small

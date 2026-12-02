@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "source": "/home/zmy/dex_hand_project/论文书写范例.pdf",
+  "archived": "/home/zmy/dex_hand_project/thesis/docs/standards/2026-12-02_writing_example/论文书写范例.pdf",
+  "sha256": "8a517b5b6072b74e95b6d13e74b996e5f6560563cb88ca29f6cde3dd144c3e31",
+  "archive_matches": true,
+  "user_designation": "用户指定为目前论文书写标准",
+  "standard_pages": 22,
+  "paper_modified": false,
+  "comparison_pdf": "docs/thesis_revision_v5_import_2026-12-01/thesis_revision_v5.pdf",
+  "comparison_pdf_sha256": "f3466a2db3f83d19f4456f4293111e020bb7878e61cb23ea1d963d383535d856"
+}

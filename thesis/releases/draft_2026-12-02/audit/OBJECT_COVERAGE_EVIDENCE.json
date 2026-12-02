@@ -1,0 +1,2348 @@
+{
+  "source": "historical saved best_trajectory manifests, not current regenerated parameters",
+  "successful_variants": 100,
+  "unique_assembly_pair_configs": 100,
+  "unique_shaft_section_radius_configs": 56,
+  "shape_classes": 10,
+  "deduplication": "polygon_sides + peg_radius rounded to 1e-10 m; pair uses all saved geometric parameters excluding index",
+  "shaft_groups": [
+    {
+      "polygon_sides": 0,
+      "peg_radius": 0.02,
+      "variant_indices": [
+        0,
+        60
+      ]
+    },
+    {
+      "polygon_sides": 4,
+      "peg_radius": 0.0282842712,
+      "variant_indices": [
+        1,
+        61
+      ]
+    },
+    {
+      "polygon_sides": 3,
+      "peg_radius": 0.04,
+      "variant_indices": [
+        2,
+        12,
+        22,
+        32,
+        42,
+        62,
+        72,
+        82,
+        92
+      ]
+    },
+    {
+      "polygon_sides": 5,
+      "peg_radius": 0.0247213595,
+      "variant_indices": [
+        3,
+        63
+      ]
+    },
+    {
+      "polygon_sides": 6,
+      "peg_radius": 0.0230940108,
+      "variant_indices": [
+        4,
+        64
+      ]
+    },
+    {
+      "polygon_sides": 7,
+      "peg_radius": 0.0221983253,
+      "variant_indices": [
+        5,
+        65
+      ]
+    },
+    {
+      "polygon_sides": 8,
+      "peg_radius": 0.021647844,
+      "variant_indices": [
+        6,
+        66
+      ]
+    },
+    {
+      "polygon_sides": 10,
+      "peg_radius": 0.0210292445,
+      "variant_indices": [
+        7,
+        67
+      ]
+    },
+    {
+      "polygon_sides": 12,
+      "peg_radius": 0.0207055236,
+      "variant_indices": [
+        8,
+        68
+      ]
+    },
+    {
+      "polygon_sides": 16,
+      "peg_radius": 0.0203918232,
+      "variant_indices": [
+        9,
+        69
+      ]
+    },
+    {
+      "polygon_sides": 0,
+      "peg_radius": 0.021,
+      "variant_indices": [
+        10,
+        70
+      ]
+    },
+    {
+      "polygon_sides": 4,
+      "peg_radius": 0.0296984848,
+      "variant_indices": [
+        11,
+        71
+      ]
+    },
+    {
+      "polygon_sides": 5,
+      "peg_radius": 0.0259574275,
+      "variant_indices": [
+        13,
+        73
+      ]
+    },
+    {
+      "polygon_sides": 6,
+      "peg_radius": 0.0242487113,
+      "variant_indices": [
+        14,
+        74
+      ]
+    },
+    {
+      "polygon_sides": 7,
+      "peg_radius": 0.0233082415,
+      "variant_indices": [
+        15,
+        75
+      ]
+    },
+    {
+      "polygon_sides": 8,
+      "peg_radius": 0.0227302362,
+      "variant_indices": [
+        16,
+        76
+      ]
+    },
+    {
+      "polygon_sides": 10,
+      "peg_radius": 0.0220807067,
+      "variant_indices": [
+        17,
+        77
+      ]
+    },
+    {
+      "polygon_sides": 12,
+      "peg_radius": 0.0217407998,
+      "variant_indices": [
+        18,
+        78
+      ]
+    },
+    {
+      "polygon_sides": 16,
+      "peg_radius": 0.0214114143,
+      "variant_indices": [
+        19,
+        79
+      ]
+    },
+    {
+      "polygon_sides": 0,
+      "peg_radius": 0.022,
+      "variant_indices": [
+        20,
+        80
+      ]
+    },
+    {
+      "polygon_sides": 4,
+      "peg_radius": 0.0311126984,
+      "variant_indices": [
+        21,
+        81
+      ]
+    },
+    {
+      "polygon_sides": 5,
+      "peg_radius": 0.0271934955,
+      "variant_indices": [
+        23,
+        83
+      ]
+    },
+    {
+      "polygon_sides": 6,
+      "peg_radius": 0.0254034118,
+      "variant_indices": [
+        24,
+        84
+      ]
+    },
+    {
+      "polygon_sides": 7,
+      "peg_radius": 0.0244181578,
+      "variant_indices": [
+        25,
+        85
+      ]
+    },
+    {
+      "polygon_sides": 8,
+      "peg_radius": 0.0238126284,
+      "variant_indices": [
+        26,
+        86
+      ]
+    },
+    {
+      "polygon_sides": 10,
+      "peg_radius": 0.0231321689,
+      "variant_indices": [
+        27,
+        87
+      ]
+    },
+    {
+      "polygon_sides": 12,
+      "peg_radius": 0.022776076,
+      "variant_indices": [
+        28,
+        88
+      ]
+    },
+    {
+      "polygon_sides": 16,
+      "peg_radius": 0.0224310055,
+      "variant_indices": [
+        29,
+        89
+      ]
+    },
+    {
+      "polygon_sides": 0,
+      "peg_radius": 0.023,
+      "variant_indices": [
+        30,
+        90
+      ]
+    },
+    {
+      "polygon_sides": 4,
+      "peg_radius": 0.0325269119,
+      "variant_indices": [
+        31,
+        91
+      ]
+    },
+    {
+      "polygon_sides": 5,
+      "peg_radius": 0.0284295635,
+      "variant_indices": [
+        33,
+        93
+      ]
+    },
+    {
+      "polygon_sides": 6,
+      "peg_radius": 0.0265581124,
+      "variant_indices": [
+        34,
+        94
+      ]
+    },
+    {
+      "polygon_sides": 7,
+      "peg_radius": 0.0255280741,
+      "variant_indices": [
+        35,
+        95
+      ]
+    },
+    {
+      "polygon_sides": 8,
+      "peg_radius": 0.0248950206,
+      "variant_indices": [
+        36,
+        96
+      ]
+    },
+    {
+      "polygon_sides": 10,
+      "peg_radius": 0.0241836312,
+      "variant_indices": [
+        37,
+        97
+      ]
+    },
+    {
+      "polygon_sides": 12,
+      "peg_radius": 0.0238113521,
+      "variant_indices": [
+        38,
+        98
+      ]
+    },
+    {
+      "polygon_sides": 16,
+      "peg_radius": 0.0234505966,
+      "variant_indices": [
+        39,
+        99
+      ]
+    },
+    {
+      "polygon_sides": 0,
+      "peg_radius": 0.024,
+      "variant_indices": [
+        40
+      ]
+    },
+    {
+      "polygon_sides": 4,
+      "peg_radius": 0.0339411255,
+      "variant_indices": [
+        41
+      ]
+    },
+    {
+      "polygon_sides": 5,
+      "peg_radius": 0.0296656315,
+      "variant_indices": [
+        43
+      ]
+    },
+    {
+      "polygon_sides": 6,
+      "peg_radius": 0.0277128129,
+      "variant_indices": [
+        44
+      ]
+    },
+    {
+      "polygon_sides": 7,
+      "peg_radius": 0.0266379903,
+      "variant_indices": [
+        45
+      ]
+    },
+    {
+      "polygon_sides": 8,
+      "peg_radius": 0.0259774128,
+      "variant_indices": [
+        46
+      ]
+    },
+    {
+      "polygon_sides": 10,
+      "peg_radius": 0.0252350934,
+      "variant_indices": [
+        47
+      ]
+    },
+    {
+      "polygon_sides": 12,
+      "peg_radius": 0.0248466283,
+      "variant_indices": [
+        48
+      ]
+    },
+    {
+      "polygon_sides": 16,
+      "peg_radius": 0.0244701878,
+      "variant_indices": [
+        49
+      ]
+    },
+    {
+      "polygon_sides": 0,
+      "peg_radius": 0.019,
+      "variant_indices": [
+        50
+      ]
+    },
+    {
+      "polygon_sides": 4,
+      "peg_radius": 0.0268700577,
+      "variant_indices": [
+        51
+      ]
+    },
+    {
+      "polygon_sides": 3,
+      "peg_radius": 0.038,
+      "variant_indices": [
+        52
+      ]
+    },
+    {
+      "polygon_sides": 5,
+      "peg_radius": 0.0234852916,
+      "variant_indices": [
+        53
+      ]
+    },
+    {
+      "polygon_sides": 6,
+      "peg_radius": 0.0219393102,
+      "variant_indices": [
+        54
+      ]
+    },
+    {
+      "polygon_sides": 7,
+      "peg_radius": 0.021088409,
+      "variant_indices": [
+        55
+      ]
+    },
+    {
+      "polygon_sides": 8,
+      "peg_radius": 0.0205654518,
+      "variant_indices": [
+        56
+      ]
+    },
+    {
+      "polygon_sides": 10,
+      "peg_radius": 0.0199777823,
+      "variant_indices": [
+        57
+      ]
+    },
+    {
+      "polygon_sides": 12,
+      "peg_radius": 0.0196702474,
+      "variant_indices": [
+        58
+      ]
+    },
+    {
+      "polygon_sides": 16,
+      "peg_radius": 0.019372232,
+      "variant_indices": [
+        59
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "variant": 0,
+      "object_id": "procedural_bolt:000",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_000/best_trajectory/manifest.json",
+      "sha256": "cdbc911ffd66e8ced0d109a896445ec16ef885b97a2c87e15b197b3e19030cfd",
+      "parameters": {
+        "index": 0,
+        "polygon_sides": 0,
+        "ring_radius": 0.042,
+        "tube_radius": 0.008,
+        "peg_radius": 0.020000000000000004,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_000/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 1,
+      "object_id": "procedural_bolt:001",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_001/best_trajectory/manifest.json",
+      "sha256": "ff0cde538be4e2451ce321294aa4ce9f3a1648ab1c63f71e873b6d7f3bd2eb99",
+      "parameters": {
+        "index": 1,
+        "polygon_sides": 4,
+        "ring_radius": 0.05939696961966999,
+        "tube_radius": 0.008,
+        "peg_radius": 0.028284271247461905,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_001/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 2,
+      "object_id": "procedural_bolt:002",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_002/best_trajectory/manifest.json",
+      "sha256": "12f295b2b0a3008a9d4f29b0b1fcaaf2c8b18da1e32c1c689318b441847b4514",
+      "parameters": {
+        "index": 2,
+        "polygon_sides": 3,
+        "ring_radius": 0.08399999999999999,
+        "tube_radius": 0.008,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_002/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 3,
+      "object_id": "procedural_bolt:003",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_003/best_trajectory/manifest.json",
+      "sha256": "ed9e78a5bc31f8601d8b0175d174f305f583ce0b33f23f0e08ce050f0c8a6d62",
+      "parameters": {
+        "index": 3,
+        "polygon_sides": 5,
+        "ring_radius": 0.05191485505499117,
+        "tube_radius": 0.008,
+        "peg_radius": 0.024721359549995797,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_003/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 4,
+      "object_id": "procedural_bolt:004",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_004/best_trajectory/manifest.json",
+      "sha256": "9930ace380b13b3453f80ef3672520555205bbe65cfd72e66d8b8ef82639d85e",
+      "parameters": {
+        "index": 4,
+        "polygon_sides": 6,
+        "ring_radius": 0.04849742261192856,
+        "tube_radius": 0.008,
+        "peg_radius": 0.023094010767585032,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_004/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 5,
+      "object_id": "procedural_bolt:005",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_005/best_trajectory/manifest.json",
+      "sha256": "d305bb4ab10d46562aa00736f3ed2cf57298c80deb44ebb1f9c529831ed469bf",
+      "parameters": {
+        "index": 5,
+        "polygon_sides": 7,
+        "ring_radius": 0.04661648309533918,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02219832528349485,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_005/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 6,
+      "object_id": "procedural_bolt:006",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_006/best_trajectory/manifest.json",
+      "sha256": "dfcbc7f8c834a8f1721e0d293306028f76b165fc729bf1768c74117bc2f5a7eb",
+      "parameters": {
+        "index": 6,
+        "polygon_sides": 8,
+        "ring_radius": 0.04546047241228055,
+        "tube_radius": 0.008,
+        "peg_radius": 0.021647844005847884,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_006/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 7,
+      "object_id": "procedural_bolt:007",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_007/best_trajectory/manifest.json",
+      "sha256": "0a89c1e171b4cc4a6519d35093b71559007ee04f26fc1f1c5175f5d79d8bacf1",
+      "parameters": {
+        "index": 7,
+        "polygon_sides": 10,
+        "ring_radius": 0.04416141341800723,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02102924448476535,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_007/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 805
+    },
+    {
+      "variant": 8,
+      "object_id": "procedural_bolt:008",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_008/best_trajectory/manifest.json",
+      "sha256": "81344a12d510f5dcf5151e03b1d69cdd27984e9b4cfe957cfa8769c2f4577e08",
+      "parameters": {
+        "index": 8,
+        "polygon_sides": 12,
+        "ring_radius": 0.04348159957722349,
+        "tube_radius": 0.008,
+        "peg_radius": 0.020705523608201666,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_008/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 9,
+      "object_id": "procedural_bolt:009",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_009/best_trajectory/manifest.json",
+      "sha256": "20513053460ae0692a4f8a962617fdac1a0f92add86f5210894bcfb7a197ff07",
+      "parameters": {
+        "index": 9,
+        "polygon_sides": 16,
+        "ring_radius": 0.04282282864474937,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02039182316416637,
+        "hole_apothem": 0.034,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_009/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 10,
+      "object_id": "procedural_bolt:010",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_010/best_trajectory/manifest.json",
+      "sha256": "82652cc137f42976c9bfa3c2bb2e133ce2a5988fbbffdea5d67193e77fd730c2",
+      "parameters": {
+        "index": 10,
+        "polygon_sides": 0,
+        "ring_radius": 0.043500000000000004,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.021000000000000005,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_010/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 11,
+      "object_id": "procedural_bolt:011",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_011/best_trajectory/manifest.json",
+      "sha256": "d9f0c4d254018a1ac7329d79d989995faa5d09b533c73cfd8c1596adfec545fb",
+      "parameters": {
+        "index": 11,
+        "polygon_sides": 4,
+        "ring_radius": 0.06151828996322964,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.029698484809835002,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_011/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 12,
+      "object_id": "procedural_bolt:012",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_012/best_trajectory/manifest.json",
+      "sha256": "ad7b1ead30b9a8082d90c775e9b0d3003dd426043b8a96d5eaea413d70f5b1bf",
+      "parameters": {
+        "index": 12,
+        "polygon_sides": 3,
+        "ring_radius": 0.087,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_012/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 13,
+      "object_id": "procedural_bolt:013",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_013/best_trajectory/manifest.json",
+      "sha256": "655d1aeacfd229931fad73847264d405463d2a2da31bd7bff131e11a79c62bd4",
+      "parameters": {
+        "index": 13,
+        "polygon_sides": 5,
+        "ring_radius": 0.053768957021240855,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.025957427527495587,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_013/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 14,
+      "object_id": "procedural_bolt:014",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_014/best_trajectory/manifest.json",
+      "sha256": "7dc09ff58cac4a5518ddf8c448688e2b020fbfcabe0d76587eb0bca231835bad",
+      "parameters": {
+        "index": 14,
+        "polygon_sides": 6,
+        "ring_radius": 0.05022947341949744,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.024248711305964284,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_014/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 15,
+      "object_id": "procedural_bolt:015",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_015/best_trajectory/manifest.json",
+      "sha256": "0ce22ce8834f31f79a0a8dcf974c913a611e91b97a24055107fef2ddc52d0650",
+      "parameters": {
+        "index": 15,
+        "polygon_sides": 7,
+        "ring_radius": 0.0482813574916013,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.023308241547669594,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_015/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 16,
+      "object_id": "procedural_bolt:016",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_016/best_trajectory/manifest.json",
+      "sha256": "5d58d41ec3589498bbf290379264e6023db082d6978a03bbb12d25e49c8af1b8",
+      "parameters": {
+        "index": 16,
+        "polygon_sides": 8,
+        "ring_radius": 0.047084060712719145,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02273023620614028,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_016/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 17,
+      "object_id": "procedural_bolt:017",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_017/best_trajectory/manifest.json",
+      "sha256": "4fe6d0961d84cc451f658e7059fc99449819ae8aff044550728d24cbd93741c0",
+      "parameters": {
+        "index": 17,
+        "polygon_sides": 10,
+        "ring_radius": 0.04573860675436463,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.022080706709003618,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_017/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 18,
+      "object_id": "procedural_bolt:018",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_018/best_trajectory/manifest.json",
+      "sha256": "f10a88909264703e937b28d7644d2ba5781cbde271bb9af495dc044cdc322be6",
+      "parameters": {
+        "index": 18,
+        "polygon_sides": 12,
+        "ring_radius": 0.04503451384783862,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.021740799788611747,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_018/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 805
+    },
+    {
+      "variant": 19,
+      "object_id": "procedural_bolt:019",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_019/best_trajectory/manifest.json",
+      "sha256": "f8745300da72d8c86e8f2ff2a72703640a25dcc9654c6c2c6ce65f68cea79125",
+      "parameters": {
+        "index": 19,
+        "polygon_sides": 16,
+        "ring_radius": 0.044352215382061855,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02141141432237469,
+        "hole_apothem": 0.035,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_019/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 20,
+      "object_id": "procedural_bolt:020",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_020/best_trajectory/manifest.json",
+      "sha256": "430dffdc74b0d1382e51764d5e405876f6cc0f0f81ca844256bfad6c3925289d",
+      "parameters": {
+        "index": 20,
+        "polygon_sides": 0,
+        "ring_radius": 0.045000000000000005,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.022000000000000006,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_020/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 21,
+      "object_id": "procedural_bolt:021",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_021/best_trajectory/manifest.json",
+      "sha256": "ff9adf145ba57123f2710334b7b750d73773a3ceba7160b8d8c09b6a846ef138",
+      "parameters": {
+        "index": 21,
+        "polygon_sides": 4,
+        "ring_radius": 0.06363961030678927,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.031112698372208095,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_021/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 739
+    },
+    {
+      "variant": 22,
+      "object_id": "procedural_bolt:022",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_022/best_trajectory/manifest.json",
+      "sha256": "26eca3403f89688a4e88614e7f5b3724cc6eef1dd104f2f2865c5cebc70aa7e7",
+      "parameters": {
+        "index": 22,
+        "polygon_sides": 3,
+        "ring_radius": 0.09,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_022/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 23,
+      "object_id": "procedural_bolt:023",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_023/best_trajectory/manifest.json",
+      "sha256": "8b4b127ab42d58ed9921fd31546c258d824038df013703652299a9f4b6e7b85d",
+      "parameters": {
+        "index": 23,
+        "polygon_sides": 5,
+        "ring_radius": 0.055623058987490544,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.02719349550499538,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_023/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 24,
+      "object_id": "procedural_bolt:024",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_024/best_trajectory/manifest.json",
+      "sha256": "f64d405e917c7b4e6db8a5c66a2f5ceed2a1e6d7ab01afc3c9df7a0b3c4021d0",
+      "parameters": {
+        "index": 24,
+        "polygon_sides": 6,
+        "ring_radius": 0.05196152422706632,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.025403411844343537,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_024/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 798
+    },
+    {
+      "variant": 25,
+      "object_id": "procedural_bolt:025",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_025/best_trajectory/manifest.json",
+      "sha256": "4678d44e97c41d7afdd91da95970c189c1f7d4f2d2d1b4d315ab3a575dee2041",
+      "parameters": {
+        "index": 25,
+        "polygon_sides": 7,
+        "ring_radius": 0.049946231887863415,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.024418157811844338,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_025/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 26,
+      "object_id": "procedural_bolt:026",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_026/best_trajectory/manifest.json",
+      "sha256": "8ef6683592f15b3ba06dc1d5c6eb6d2a68e9c6b202ced9635222fff94edc0192",
+      "parameters": {
+        "index": 26,
+        "polygon_sides": 8,
+        "ring_radius": 0.04870764901315774,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.023812628406432675,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_026/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 762
+    },
+    {
+      "variant": 27,
+      "object_id": "procedural_bolt:027",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_027/best_trajectory/manifest.json",
+      "sha256": "fe9be45116fe0124a98b97be225c3f1afd60338f588727cec9d87183ea28ae2a",
+      "parameters": {
+        "index": 27,
+        "polygon_sides": 10,
+        "ring_radius": 0.04731580009072203,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.023132168933241885,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_027/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 28,
+      "object_id": "procedural_bolt:028",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_028/best_trajectory/manifest.json",
+      "sha256": "f91e516813684cfacf9526d224af5146dfa83feb34c9a6c11c1b6d50ac8945cb",
+      "parameters": {
+        "index": 28,
+        "polygon_sides": 12,
+        "ring_radius": 0.04658742811845374,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.02277607596902183,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_028/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 29,
+      "object_id": "procedural_bolt:029",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_029/best_trajectory/manifest.json",
+      "sha256": "3134fa5ca51dbf4593b46545666f1ffa79fc196af70003622dce1343d2246f8b",
+      "parameters": {
+        "index": 29,
+        "polygon_sides": 16,
+        "ring_radius": 0.04588160211937433,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.02243100548058301,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_029/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 30,
+      "object_id": "procedural_bolt:030",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_030/best_trajectory/manifest.json",
+      "sha256": "fec5174bdc32d465d8abf94e7f7b1946efded0ff4def6a16d78ce18796a70757",
+      "parameters": {
+        "index": 30,
+        "polygon_sides": 0,
+        "ring_radius": 0.04650000000000001,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.023000000000000007,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_030/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 31,
+      "object_id": "procedural_bolt:031",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_031/best_trajectory/manifest.json",
+      "sha256": "7540e435bfbbb00d624f1741966153bdcfb664b56c740ae348a2de47222fbc5b",
+      "parameters": {
+        "index": 31,
+        "polygon_sides": 4,
+        "ring_radius": 0.06576093065034892,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.032526911934581196,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_031/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 32,
+      "object_id": "procedural_bolt:032",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_032/best_trajectory/manifest.json",
+      "sha256": "ecfe40669dc753974f4bfac7f196f45189544d8cac9f73ad321df8b5f8b2ab16",
+      "parameters": {
+        "index": 32,
+        "polygon_sides": 3,
+        "ring_radius": 0.093,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_032/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 33,
+      "object_id": "procedural_bolt:033",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_033/best_trajectory/manifest.json",
+      "sha256": "7b1c9222913457d4fbee94146ab9440c81616bb5791c377841155b521b941b05",
+      "parameters": {
+        "index": 33,
+        "polygon_sides": 5,
+        "ring_radius": 0.057477160953740225,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02842956348249517,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_033/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 34,
+      "object_id": "procedural_bolt:034",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_034/best_trajectory/manifest.json",
+      "sha256": "4d700cae606452d38263380dd41fbecdeafce8caf6c3a3ff7849009cc06d8b07",
+      "parameters": {
+        "index": 34,
+        "polygon_sides": 6,
+        "ring_radius": 0.0536935750346352,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02655811238272279,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_034/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 739
+    },
+    {
+      "variant": 35,
+      "object_id": "procedural_bolt:035",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_035/best_trajectory/manifest.json",
+      "sha256": "790008139ea338628a58dda4a408954f0f5907e9b4bff5eafa6fdc799b8cd590",
+      "parameters": {
+        "index": 35,
+        "polygon_sides": 7,
+        "ring_radius": 0.051611106284125526,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02552807407601908,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_035/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 36,
+      "object_id": "procedural_bolt:036",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_036/best_trajectory/manifest.json",
+      "sha256": "2bf333319ff2038ce0e97ba78327460833fadafaa09e77b242a9527219ac63de",
+      "parameters": {
+        "index": 36,
+        "polygon_sides": 8,
+        "ring_radius": 0.05033123731359633,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02489502060672507,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_036/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 37,
+      "object_id": "procedural_bolt:037",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_037/best_trajectory/manifest.json",
+      "sha256": "c42a7af95dc5f22c056e88709779cda64e837ac2e2213dcb312418db07d58446",
+      "parameters": {
+        "index": 37,
+        "polygon_sides": 10,
+        "ring_radius": 0.04889299342707944,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.024183631157480154,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_037/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 38,
+      "object_id": "procedural_bolt:038",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_038/best_trajectory/manifest.json",
+      "sha256": "f9f35ffa3cb470149a51566745e03e0fa7d5d7f8ad2fe08639402564bd305e2b",
+      "parameters": {
+        "index": 38,
+        "polygon_sides": 12,
+        "ring_radius": 0.04814034238906887,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.023811352149431916,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_038/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 778
+    },
+    {
+      "variant": 39,
+      "object_id": "procedural_bolt:039",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_039/best_trajectory/manifest.json",
+      "sha256": "75cd87c5b644e7ce1b0be62fbb994db46664e57f85bf3cf50fd9bffae61919a6",
+      "parameters": {
+        "index": 39,
+        "polygon_sides": 16,
+        "ring_radius": 0.04741098885668681,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02345059663879133,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_039/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 40,
+      "object_id": "procedural_bolt:040",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_040/best_trajectory/manifest.json",
+      "sha256": "6c02bcdbf6225d32c707334dc266d5259a0d9a73822fee8ec8e0c68a9acf2c72",
+      "parameters": {
+        "index": 40,
+        "polygon_sides": 0,
+        "ring_radius": 0.046000000000000006,
+        "tube_radius": 0.008,
+        "peg_radius": 0.024000000000000007,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_040/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 41,
+      "object_id": "procedural_bolt:041",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_041/best_trajectory/manifest.json",
+      "sha256": "e1ea9c81d38e58f35ea86174a757f8051d6d5f306602764bdad4be18814c61ce",
+      "parameters": {
+        "index": 41,
+        "polygon_sides": 4,
+        "ring_radius": 0.06505382386916238,
+        "tube_radius": 0.008,
+        "peg_radius": 0.03394112549695429,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_041/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 739
+    },
+    {
+      "variant": 42,
+      "object_id": "procedural_bolt:042",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_042/best_trajectory/manifest.json",
+      "sha256": "ffb547508d93d94adf16576426b4eed2e6f61b002b6b47d6b316f1b44f4f8c43",
+      "parameters": {
+        "index": 42,
+        "polygon_sides": 3,
+        "ring_radius": 0.092,
+        "tube_radius": 0.008,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_042/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 43,
+      "object_id": "procedural_bolt:043",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_043/best_trajectory/manifest.json",
+      "sha256": "8c2c0c43948699ba6c5708d5b90b969ae8b76ae23e68a1aee9150cd3447a873a",
+      "parameters": {
+        "index": 43,
+        "polygon_sides": 5,
+        "ring_radius": 0.056859126964990334,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02966563145999496,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_043/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 44,
+      "object_id": "procedural_bolt:044",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_044/best_trajectory/manifest.json",
+      "sha256": "fd2ef414a6e48a255b8385ccb61ce200680772cbaa847951467b6420b4f0892c",
+      "parameters": {
+        "index": 44,
+        "polygon_sides": 6,
+        "ring_radius": 0.05311622476544557,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02771281292110204,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_044/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 885
+    },
+    {
+      "variant": 45,
+      "object_id": "procedural_bolt:045",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_045/best_trajectory/manifest.json",
+      "sha256": "c495fa534b262b6f737f04cc05ba19a4eca898f492dbab07e39dfe1129a32710",
+      "parameters": {
+        "index": 45,
+        "polygon_sides": 7,
+        "ring_radius": 0.051056148152038155,
+        "tube_radius": 0.008,
+        "peg_radius": 0.026637990340193825,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_045/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 46,
+      "object_id": "procedural_bolt:046",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_046/best_trajectory/manifest.json",
+      "sha256": "033fb4f718d7ad3ceacf24a94f317178bb9e9a48f83bbdff75df1bc737cad5ab",
+      "parameters": {
+        "index": 46,
+        "polygon_sides": 8,
+        "ring_radius": 0.04979004121345013,
+        "tube_radius": 0.008,
+        "peg_radius": 0.025977412807017465,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_046/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 775
+    },
+    {
+      "variant": 47,
+      "object_id": "procedural_bolt:047",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_047/best_trajectory/manifest.json",
+      "sha256": "7d75215927d613bf88f61cec0bc0d5ab7cdcc63351beba0bed2ef779a997c924",
+      "parameters": {
+        "index": 47,
+        "polygon_sides": 10,
+        "ring_radius": 0.0483672623149603,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02523509338171842,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_047/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 48,
+      "object_id": "procedural_bolt:048",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_048/best_trajectory/manifest.json",
+      "sha256": "d8e760db4dbc1b68997a6ef4a6f151636b94c8c6176508883882bc10988e65de",
+      "parameters": {
+        "index": 48,
+        "polygon_sides": 12,
+        "ring_radius": 0.047622704298863824,
+        "tube_radius": 0.008,
+        "peg_radius": 0.024846628329842,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_048/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 49,
+      "object_id": "procedural_bolt:049",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_049/best_trajectory/manifest.json",
+      "sha256": "d1ee2a7a26c76cef3aac3cbe6de8e117411c06e817b14b08fb974407349bf2f4",
+      "parameters": {
+        "index": 49,
+        "polygon_sides": 16,
+        "ring_radius": 0.04690119327758265,
+        "tube_radius": 0.008,
+        "peg_radius": 0.024470187796999648,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.014
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_049/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 768
+    },
+    {
+      "variant": 50,
+      "object_id": "procedural_bolt:050",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_050/best_trajectory/manifest.json",
+      "sha256": "6b27cedd73e5ce889a11b47c1b64ee93dce6776278b4489daed8f071994dec97",
+      "parameters": {
+        "index": 50,
+        "polygon_sides": 0,
+        "ring_radius": 0.0425,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.019000000000000003,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_050/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 51,
+      "object_id": "procedural_bolt:051",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_051/best_trajectory/manifest.json",
+      "sha256": "0231f3c2ed61f856587543766dce57765d7a26bf01b647a898f15005956cf9f4",
+      "parameters": {
+        "index": 51,
+        "polygon_sides": 4,
+        "ring_radius": 0.06010407640085654,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.026870057685088808,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_051/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 52,
+      "object_id": "procedural_bolt:052",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_052/best_trajectory/manifest.json",
+      "sha256": "46393b25cb91dc3295757c6e1b910d3ac6c74bbbd8f8e4a5475d270b4982b9b7",
+      "parameters": {
+        "index": 52,
+        "polygon_sides": 3,
+        "ring_radius": 0.08499999999999999,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.038,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_052/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 985
+    },
+    {
+      "variant": 53,
+      "object_id": "procedural_bolt:053",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_053/best_trajectory/manifest.json",
+      "sha256": "f9742951f08c1251218fa3feb40998f8705ccbd26590d18d07249b397736ce3c",
+      "parameters": {
+        "index": 53,
+        "polygon_sides": 5,
+        "ring_radius": 0.052532889043741066,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.023485291572496007,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_053/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 749
+    },
+    {
+      "variant": 54,
+      "object_id": "procedural_bolt:054",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_054/best_trajectory/manifest.json",
+      "sha256": "7489cb6c91a5c621acfa9a888cb2c67f542943ba719f9e7b6864fea8128aa0e6",
+      "parameters": {
+        "index": 54,
+        "polygon_sides": 6,
+        "ring_radius": 0.04907477288111819,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02193931022920578,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_054/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 805
+    },
+    {
+      "variant": 55,
+      "object_id": "procedural_bolt:055",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_055/best_trajectory/manifest.json",
+      "sha256": "2db20f45405449d11218c242863e9d620cec6b318392cbf8efb3eecd499fe66a",
+      "parameters": {
+        "index": 55,
+        "polygon_sides": 7,
+        "ring_radius": 0.04717144122742655,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.021088409019320107,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_055/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 805
+    },
+    {
+      "variant": 56,
+      "object_id": "procedural_bolt:056",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_056/best_trajectory/manifest.json",
+      "sha256": "5a214fbfe95f22831b09232667a7591403cb4014d0e8f778f46143e455af183c",
+      "parameters": {
+        "index": 56,
+        "polygon_sides": 8,
+        "ring_radius": 0.04600166851242675,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02056545180555549,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_056/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 57,
+      "object_id": "procedural_bolt:057",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_057/best_trajectory/manifest.json",
+      "sha256": "8323f9e01b2c2023d51d318427ed3303162e16cd1df188b2229c7af1ca6133cf",
+      "parameters": {
+        "index": 57,
+        "polygon_sides": 10,
+        "ring_radius": 0.044687144530126365,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.019977782260527082,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_057/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 775
+    },
+    {
+      "variant": 58,
+      "object_id": "procedural_bolt:058",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_058/best_trajectory/manifest.json",
+      "sha256": "86a94fd77c60fd86aaf09fc4501353d2b06af1dcb5424d622dd34ec71467f127",
+      "parameters": {
+        "index": 58,
+        "polygon_sides": 12,
+        "ring_radius": 0.04399923766742853,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.019670247427791582,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_058/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 775
+    },
+    {
+      "variant": 59,
+      "object_id": "procedural_bolt:059",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_059/best_trajectory/manifest.json",
+      "sha256": "56053df3b98137c0ed0738e2234eb011bbbaa9a754afc6ac1894a595fc1df4ca",
+      "parameters": {
+        "index": 59,
+        "polygon_sides": 16,
+        "ring_radius": 0.04333262422385353,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.019372232005958053,
+        "hole_apothem": 0.034,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_059/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 60,
+      "object_id": "procedural_bolt:060",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_060/best_trajectory/manifest.json",
+      "sha256": "d2280d8b392ee6671f0170fd9326161fa0ab5b798ffa07d0c223a1267213ea55",
+      "parameters": {
+        "index": 60,
+        "polygon_sides": 0,
+        "ring_radius": 0.044000000000000004,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.020000000000000004,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_060/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 61,
+      "object_id": "procedural_bolt:061",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_061/best_trajectory/manifest.json",
+      "sha256": "2dcb3fe1745518fd610962e37ab1183e11c6afc2f2f1e9b5dd26812d6b24e033",
+      "parameters": {
+        "index": 61,
+        "polygon_sides": 4,
+        "ring_radius": 0.062225396744416184,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.028284271247461905,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_061/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 62,
+      "object_id": "procedural_bolt:062",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_062/best_trajectory/manifest.json",
+      "sha256": "e6060c71a8243bcbf8bef6330fc4833ad2d1d15768f1274c4d735ab91a6684f8",
+      "parameters": {
+        "index": 62,
+        "polygon_sides": 3,
+        "ring_radius": 0.088,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_062/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 63,
+      "object_id": "procedural_bolt:063",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_063/best_trajectory/manifest.json",
+      "sha256": "e78fad1160a6700c0c6e93d44a0489670bd147988b4117e96b1ddc1e059b2135",
+      "parameters": {
+        "index": 63,
+        "polygon_sides": 5,
+        "ring_radius": 0.05438699100999075,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.024721359549995797,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_063/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 64,
+      "object_id": "procedural_bolt:064",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_064/best_trajectory/manifest.json",
+      "sha256": "5555bf2a3aef2b1708ea48f8d1785855ea31e12729e644c19e1f374c6434372a",
+      "parameters": {
+        "index": 64,
+        "polygon_sides": 6,
+        "ring_radius": 0.05080682368868707,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.023094010767585032,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_064/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 65,
+      "object_id": "procedural_bolt:065",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_065/best_trajectory/manifest.json",
+      "sha256": "c545758adc742c0eafc743226000983c3649fea9a775c30af236babffa263e37",
+      "parameters": {
+        "index": 65,
+        "polygon_sides": 7,
+        "ring_radius": 0.04883631562368867,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.02219832528349485,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_065/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 66,
+      "object_id": "procedural_bolt:066",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_066/best_trajectory/manifest.json",
+      "sha256": "4125c57716811caa6cb2ba2d90fbf1ebc90d7c91587c0d5d7f38c24dee2f2243",
+      "parameters": {
+        "index": 66,
+        "polygon_sides": 8,
+        "ring_radius": 0.04762525681286534,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.021647844005847884,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_066/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 67,
+      "object_id": "procedural_bolt:067",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_067/best_trajectory/manifest.json",
+      "sha256": "4b485fee5097a08b6815392e38cc3a02908d42468a40dfce1f2260ff4ab525c5",
+      "parameters": {
+        "index": 67,
+        "polygon_sides": 10,
+        "ring_radius": 0.04626433786648376,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.02102924448476535,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_067/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 805
+    },
+    {
+      "variant": 68,
+      "object_id": "procedural_bolt:068",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_068/best_trajectory/manifest.json",
+      "sha256": "dcff295024baf6aad246cde9e4b5b2cce58ee429a9b3f9bdfb9bfcb260ed5106",
+      "parameters": {
+        "index": 68,
+        "polygon_sides": 12,
+        "ring_radius": 0.045552151938043656,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.020705523608201666,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_068/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 69,
+      "object_id": "procedural_bolt:069",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_069/best_trajectory/manifest.json",
+      "sha256": "0d5583c8d3535e3c013e3fb573750cf6850f9b07a2fe18a694d5e30d5e81d6ce",
+      "parameters": {
+        "index": 69,
+        "polygon_sides": 16,
+        "ring_radius": 0.044862010961166016,
+        "tube_radius": 0.009000000000000001,
+        "peg_radius": 0.02039182316416637,
+        "hole_apothem": 0.035,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_069/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 70,
+      "object_id": "procedural_bolt:070",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_070/best_trajectory/manifest.json",
+      "sha256": "2dc41cb4e3af1d709d2ad0e1803db26f6e4092aad7a83e2dc6fd67d01a5ce394",
+      "parameters": {
+        "index": 70,
+        "polygon_sides": 0,
+        "ring_radius": 0.045500000000000006,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.021000000000000005,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_070/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 875
+    },
+    {
+      "variant": 71,
+      "object_id": "procedural_bolt:071",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_071/best_trajectory/manifest.json",
+      "sha256": "a67116d675df704cfd2eeecb0aa83449713dd0c544ea2c75fa505085b92c9d18",
+      "parameters": {
+        "index": 71,
+        "polygon_sides": 4,
+        "ring_radius": 0.06434671708797583,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.029698484809835002,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_071/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 72,
+      "object_id": "procedural_bolt:072",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_072/best_trajectory/manifest.json",
+      "sha256": "d9404db86a962170f960c7afed05c1ee104da5a630cc25bdaf7aae2394702834",
+      "parameters": {
+        "index": 72,
+        "polygon_sides": 3,
+        "ring_radius": 0.091,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_072/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 73,
+      "object_id": "procedural_bolt:073",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_073/best_trajectory/manifest.json",
+      "sha256": "53dc233de7cc11487b103a79cff190476d72263e2aac68a88830545df327c5d1",
+      "parameters": {
+        "index": 73,
+        "polygon_sides": 5,
+        "ring_radius": 0.056241092976240435,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.025957427527495587,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_073/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 74,
+      "object_id": "procedural_bolt:074",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_074/best_trajectory/manifest.json",
+      "sha256": "0055a1962119e8cd35d5ddd5d2a4c20313bd93557034afc6e9f8744531036734",
+      "parameters": {
+        "index": 74,
+        "polygon_sides": 6,
+        "ring_radius": 0.052538874496255945,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.024248711305964284,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_074/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 75,
+      "object_id": "procedural_bolt:075",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_075/best_trajectory/manifest.json",
+      "sha256": "f4f94e92028babf1dcb802ccca3b89836f17f89e41579798aa4ee251f783d8cc",
+      "parameters": {
+        "index": 75,
+        "polygon_sides": 7,
+        "ring_radius": 0.050501190019950785,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.023308241547669594,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_075/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 76,
+      "object_id": "procedural_bolt:076",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_076/best_trajectory/manifest.json",
+      "sha256": "33d7d66920ff0b04e1783688d077d7095f939bafdbb1de4fcce5c8e2994341bd",
+      "parameters": {
+        "index": 76,
+        "polygon_sides": 8,
+        "ring_radius": 0.049248845113303935,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02273023620614028,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_076/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 77,
+      "object_id": "procedural_bolt:077",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_077/best_trajectory/manifest.json",
+      "sha256": "5d20c3390551a9ad5ac1c000eee6294b29a7d4dbdacb239edd79f25797c6b047",
+      "parameters": {
+        "index": 77,
+        "polygon_sides": 10,
+        "ring_radius": 0.04784153120284117,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.022080706709003618,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_077/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 78,
+      "object_id": "procedural_bolt:078",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_078/best_trajectory/manifest.json",
+      "sha256": "0502518d7f984935b20549f4466e9ddfac218a3b5a17ba36afbdd18ac6ee05a2",
+      "parameters": {
+        "index": 78,
+        "polygon_sides": 12,
+        "ring_radius": 0.047105066208658786,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.021740799788611747,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_078/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 805
+    },
+    {
+      "variant": 79,
+      "object_id": "procedural_bolt:079",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_079/best_trajectory/manifest.json",
+      "sha256": "356e372084a11e4c85b8fd876dc44c3cff94d88d008e373b26980ecd230b3958",
+      "parameters": {
+        "index": 79,
+        "polygon_sides": 16,
+        "ring_radius": 0.04639139769847849,
+        "tube_radius": 0.0095,
+        "peg_radius": 0.02141141432237469,
+        "hole_apothem": 0.036000000000000004,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_079/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 80,
+      "object_id": "procedural_bolt:080",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_080/best_trajectory/manifest.json",
+      "sha256": "7267d7b2f5894f40bbda9bb2b2682acd3403dacf66ad858dad75d789a5e35bbb",
+      "parameters": {
+        "index": 80,
+        "polygon_sides": 0,
+        "ring_radius": 0.045000000000000005,
+        "tube_radius": 0.008,
+        "peg_radius": 0.022000000000000006,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_080/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 825
+    },
+    {
+      "variant": 81,
+      "object_id": "procedural_bolt:081",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_081/best_trajectory/manifest.json",
+      "sha256": "e57eb4455c059406cf4a9d5e3b429184363037aecd0710d7e5db67179db112db",
+      "parameters": {
+        "index": 81,
+        "polygon_sides": 4,
+        "ring_radius": 0.06363961030678927,
+        "tube_radius": 0.008,
+        "peg_radius": 0.031112698372208095,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_081/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 739
+    },
+    {
+      "variant": 82,
+      "object_id": "procedural_bolt:082",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_082/best_trajectory/manifest.json",
+      "sha256": "2fa73d4d61412ffdf1c5fe6f861c818a0142e12de3822d719f21f141d11a3f56",
+      "parameters": {
+        "index": 82,
+        "polygon_sides": 3,
+        "ring_radius": 0.09,
+        "tube_radius": 0.008,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_082/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 83,
+      "object_id": "procedural_bolt:083",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_083/best_trajectory/manifest.json",
+      "sha256": "89909d5766c6fe52b8600ed742254f86de0a14569b13d758dcdecada133b9b4f",
+      "parameters": {
+        "index": 83,
+        "polygon_sides": 5,
+        "ring_radius": 0.055623058987490544,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02719349550499538,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_083/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 84,
+      "object_id": "procedural_bolt:084",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_084/best_trajectory/manifest.json",
+      "sha256": "93e1cbaba3443a17cba4f2d3a35ff0acf4a56c2e01e34acc801edefb23a5f6bf",
+      "parameters": {
+        "index": 84,
+        "polygon_sides": 6,
+        "ring_radius": 0.05196152422706632,
+        "tube_radius": 0.008,
+        "peg_radius": 0.025403411844343537,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_084/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 798
+    },
+    {
+      "variant": 85,
+      "object_id": "procedural_bolt:085",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_085/best_trajectory/manifest.json",
+      "sha256": "af0753f60f5622dd37722f2ef83dba45475f11209737c3d9ffc05fbd2a4f4906",
+      "parameters": {
+        "index": 85,
+        "polygon_sides": 7,
+        "ring_radius": 0.049946231887863415,
+        "tube_radius": 0.008,
+        "peg_radius": 0.024418157811844338,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_085/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 86,
+      "object_id": "procedural_bolt:086",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_086/best_trajectory/manifest.json",
+      "sha256": "098405290ff0f6541611cc87628b4368ca6f1d827d7b09db81c17b40d63cc7b5",
+      "parameters": {
+        "index": 86,
+        "polygon_sides": 8,
+        "ring_radius": 0.04870764901315774,
+        "tube_radius": 0.008,
+        "peg_radius": 0.023812628406432675,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_086/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 762
+    },
+    {
+      "variant": 87,
+      "object_id": "procedural_bolt:087",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_087/best_trajectory/manifest.json",
+      "sha256": "7459e6131c0dd573739fa5aeb5096ce3db5b4a5ac11cb50a85051279f0d07c78",
+      "parameters": {
+        "index": 87,
+        "polygon_sides": 10,
+        "ring_radius": 0.04731580009072203,
+        "tube_radius": 0.008,
+        "peg_radius": 0.023132168933241885,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_087/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 88,
+      "object_id": "procedural_bolt:088",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_088/best_trajectory/manifest.json",
+      "sha256": "46c2b5326f72ec884e839c133c2fdf02abd7078493105f4b429ecda093de7582",
+      "parameters": {
+        "index": 88,
+        "polygon_sides": 12,
+        "ring_radius": 0.04658742811845374,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02277607596902183,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_088/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 89,
+      "object_id": "procedural_bolt:089",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_089/best_trajectory/manifest.json",
+      "sha256": "ece7d6838de9f1633a82bf5f77ca7ec42f0ab9b3f729efb9f5a3ddc872fb37af",
+      "parameters": {
+        "index": 89,
+        "polygon_sides": 16,
+        "ring_radius": 0.04588160211937433,
+        "tube_radius": 0.008,
+        "peg_radius": 0.02243100548058301,
+        "hole_apothem": 0.037000000000000005,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_089/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 90,
+      "object_id": "procedural_bolt:090",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_090/best_trajectory/manifest.json",
+      "sha256": "ecb94ea09ab7673d773517416a119e12332874d2140ae6d766b4eed1aaa83ee1",
+      "parameters": {
+        "index": 90,
+        "polygon_sides": 0,
+        "ring_radius": 0.04650000000000001,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.023000000000000007,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_090/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 91,
+      "object_id": "procedural_bolt:091",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_091/best_trajectory/manifest.json",
+      "sha256": "0ba502130770f1a40bfb0b199241ba1c78e37f05ad22892369db384e2356ccc0",
+      "parameters": {
+        "index": 91,
+        "polygon_sides": 4,
+        "ring_radius": 0.06576093065034892,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.032526911934581196,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_091/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 92,
+      "object_id": "procedural_bolt:092",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_092/best_trajectory/manifest.json",
+      "sha256": "78b6fc675f2558f5ff6c5a97bf1ab7b77057822f1a4ab41d327474bed300dd31",
+      "parameters": {
+        "index": 92,
+        "polygon_sides": 3,
+        "ring_radius": 0.093,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.04,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_092/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 93,
+      "object_id": "procedural_bolt:093",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_093/best_trajectory/manifest.json",
+      "sha256": "0680a54dc5392874533d8a1b94154f866a7ccd8f634bfb19cb561f4fac451ab1",
+      "parameters": {
+        "index": 93,
+        "polygon_sides": 5,
+        "ring_radius": 0.057477160953740225,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02842956348249517,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_093/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 745
+    },
+    {
+      "variant": 94,
+      "object_id": "procedural_bolt:094",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_094/best_trajectory/manifest.json",
+      "sha256": "8b89aeebad118fd4134d781740353ca4241a0e66f40742980f2baf5432aa6808",
+      "parameters": {
+        "index": 94,
+        "polygon_sides": 6,
+        "ring_radius": 0.0536935750346352,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02655811238272279,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_094/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 939
+    },
+    {
+      "variant": 95,
+      "object_id": "procedural_bolt:095",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_095/best_trajectory/manifest.json",
+      "sha256": "299f7c8d8633e391cd7f2f21f7931ef08ade4e8afc695a9d6cde93dcc548c9e9",
+      "parameters": {
+        "index": 95,
+        "polygon_sides": 7,
+        "ring_radius": 0.051611106284125526,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02552807407601908,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_095/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    },
+    {
+      "variant": 96,
+      "object_id": "procedural_bolt:096",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_096/best_trajectory/manifest.json",
+      "sha256": "ac421039e0bba94cc5ba88f6fe6a5a8d0ae26f3318d7a8c3f3e61104321b3957",
+      "parameters": {
+        "index": 96,
+        "polygon_sides": 8,
+        "ring_radius": 0.05033123731359633,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02489502060672507,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_096/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 755
+    },
+    {
+      "variant": 97,
+      "object_id": "procedural_bolt:097",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_097/best_trajectory/manifest.json",
+      "sha256": "d5c223985e11b95759ba90aeb7abe827f08a05ec1db92ec2067eaa25918ac1ed",
+      "parameters": {
+        "index": 97,
+        "polygon_sides": 10,
+        "ring_radius": 0.04889299342707944,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.024183631157480154,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_097/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 795
+    },
+    {
+      "variant": 98,
+      "object_id": "procedural_bolt:098",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_098/best_trajectory/manifest.json",
+      "sha256": "d4e103a5f9fb587cae1ab0e8bbf16d9f920d51a60cbb424385406c9dcbfc6d40",
+      "parameters": {
+        "index": 98,
+        "polygon_sides": 12,
+        "ring_radius": 0.04814034238906887,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.023811352149431916,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_098/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 778
+    },
+    {
+      "variant": 99,
+      "object_id": "procedural_bolt:099",
+      "success": true,
+      "source": "outputs/nut_assembly_top100_final/variant_099/best_trajectory/manifest.json",
+      "sha256": "ea62c620f00929145fdcfe0c5ea71274284fb237d143eb68c83214d24b260511",
+      "parameters": {
+        "index": 99,
+        "polygon_sides": 16,
+        "ring_radius": 0.04741098885668681,
+        "tube_radius": 0.0085,
+        "peg_radius": 0.02345059663879133,
+        "hole_apothem": 0.038000000000000006,
+        "clearance": 0.015
+      },
+      "trajectory_file": "outputs/nut_assembly_top100_final/variant_099/best_trajectory/episode.npz",
+      "trajectory_exists": true,
+      "frames": 765
+    }
+  ]
+}

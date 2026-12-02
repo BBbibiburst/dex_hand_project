@@ -1,0 +1,50 @@
+[
+  {
+    "file": "front/abstract.tex",
+    "before": "累计保存覆盖101个资产标识的仿真轨迹1000.40小时，其中成功轨迹986.17小时。",
+    "after": "操作对象包括100个公开物体和56种程序化插销几何配置，装配配合覆盖100种变体。固定生产批次保存仿真轨迹1000.40小时，其中成功轨迹986.17小时。",
+    "reason": "将装配实际执行的几何配置纳入对象覆盖，时长仍对应原固定生产批次"
+  },
+  {
+    "file": "front/abstract.tex",
+    "before": "The collected simulation trajectories cover 101 asset identifiers and total 1000.40 hours, including 986.17 hours from successful episodes.",
+    "after": "The manipulated objects include 100 public object models and 56 procedural pin geometries, with 100 variants of pin--socket assemblies. The fixed production batch totals 1000.40 simulation hours, including 986.17 hours from successful episodes.",
+    "reason": "英文摘要同步覆盖及时间口径"
+  },
+  {
+    "file": "body/ch03_sections/grasp_generation.tex",
+    "before": "历史批次将10种截面形状与10个尺寸族组合，形成100种配合变体；",
+    "after": "历史批次将10种截面形状与10个尺寸族组合，形成100种配合变体。按自由插销的截面形状与轴半径去重，这些变体包含56种插销几何配置，同一插销可与不同孔座配合；",
+    "reason": "按保存manifest几何参数去重，区分配合件与自由物体"
+  },
+  {
+    "file": "body/ch03_sections/data_quality.tex",
+    "before": "表\\ref{tab:ch04_production_progress}给出截至2026年12月1日已核验元信息的固定批次统计，共142347条唯一执行记录，覆盖101个资产标识。",
+    "after": "研究对象包括100个公开物体，以及装配历史示教中56种不同截面、尺寸的自由插销配置；插销与孔座组合形成100种有成功执行记录的配合变体。表\\ref{tab:ch04_production_progress}给出截至2026年12月1日已核验元信息的固定生产批次统计，共142347条唯一执行记录，包含101个批次资产标识。",
+    "reason": "补充装配覆盖；区分整体研究对象与固定批次资产计数"
+  },
+  {
+    "file": "body/ch03_sections/data_quality.tex",
+    "before": "任务 & 记录数 & 成功记录 & 失败记录 & 对象数 & 总时长（h） & 成功时长（h）",
+    "after": "任务 & 记录数 & 成功记录 & 失败记录 & 资产数 & 总时长（h） & 成功时长（h）",
+    "reason": "表头准确对应固定批次asset计数，不将不同历史变体虚加到时长表"
+  },
+  {
+    "file": "body/ch03_sections/data_quality.tex",
+    "before": "对象数按各任务资产标识去重，合计为跨任务并集；同一对象多次执行只计一种。装配历史测试中的100种参数变体与本生产批次的1个装配资产分别组织。",
+    "after": "表中资产数按各任务资产标识去重，合计为跨任务并集；同一资产多次执行只计一次。本生产批次使用1个装配资产，历史装配示教另覆盖56种插销几何配置和100种配合变体，见图\\ref{fig:ch03_nut_historical_variants}及表\\ref{tab:ch03_nut_archival_gaps}。",
+    "reason": "用同一章节引用明确56/100与1两种统计单位"
+  },
+  {
+    "file": "body/ch03_demonstration_generation.tex",
+    "before": "截至2026年12月1日，固定采集批次保存142347条执行记录，覆盖101个资产标识；",
+    "after": "研究对象覆盖100个公开物体及56种插销几何配置，装配示教包含100种配合变体。截至2026年12月1日，固定生产批次保存142347条执行记录，包含101个批次资产标识；",
+    "reason": "章小结同步研究覆盖与生产统计不同范围"
+  },
+  {
+    "file": "body/ch07_sections/section_7_1_research_work_summary.tex",
+    "before": "批量采集将这一流程用于五类任务的轨迹保存，任务结果、对象及来源标识随数据关联，研究者可据此选择示教样本并追溯对应执行过程。",
+    "after": "研究对象包括100个公开物体和56种插销几何配置，插销与孔座组合形成100种装配配合变体。批量采集将数据流程用于五类任务的轨迹保存，任务结果、对象及来源标识随数据关联，便于选择示教样本并追溯执行过程。",
+    "reason": "总结中体现装配覆盖，避免只报101生产资产"
+  }
+]

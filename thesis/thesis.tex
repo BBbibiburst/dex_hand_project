@@ -1,19 +1,11 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-% 已接入审核中的第一至第七章初稿；未完成章节不冒充正式正文。
+% 独立定向修订稿：四章主体与不编号结论，等待作者审阅。
 \documentclass[fontset=fandol,type=master,campus=harbin]{hithesisbook}
 \usepackage{hithesis}
 \usepackage{float}
-% 字体按论文书写范例配置：中文正文采用宋体风格，标题采用黑体风格；
-% 英文与数字采用Times兼容字体。当前Linux编译环境以Noto/Liberation字体替代。
-\setsansfont{Liberation Sans}
-\setmonofont{Liberation Mono}
-\setCJKmainfont{Noto Serif CJK SC}
-\setCJKsansfont{Noto Sans CJK SC}
-\setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
-\setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
-\setCJKfamilyfont{zhkai}{Noto Serif CJK SC}
-\setCJKfamilyfont{zhfs}{Noto Serif CJK SC}
+% 审阅副本：字体与书写范例设置独立维护。
+\input{format_review_settings}
 \graphicspath{{figures/}{figures/framework/}{figures/network/}{figures/experiments/}}
 \begin{document}
 \frontmatter
@@ -25,10 +17,8 @@
 \mainmatter
 \include{body/ch01_introduction}
 \include{body/ch02_simulation_platform}
-\include{body/ch03_grasp_demonstrations}
-\include{body/ch04_multimodal_data}
-\include{body/ch05_dual_domain_reconstruction}
-\include{body/ch06_adversarial_evaluation}
+\include{body/ch03_demonstration_generation}
+\include{body/ch04_tactile_reconstruction}
 \include{body/ch07_conclusion}
 % 旧总结占位文件保留，不重复引入。
 % \include{body/ch06_conclusion}

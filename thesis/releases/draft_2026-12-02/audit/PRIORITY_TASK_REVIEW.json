@@ -1,0 +1,332 @@
+{
+  "selection": "工作台priority>=4的31段均逐项复核；这是一轮编辑注意预算，不是检测阈值变更",
+  "tasks": [
+    {
+      "task_id": "7f46d0e6f4900cb8",
+      "priority": 4.3,
+      "file": "body/ch01_introduction.tex",
+      "line": 18,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "观测—动作时序定义与引用关系清楚，保留多模态信息组成。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "f186b536f03d605e",
+      "priority": 4.3,
+      "file": "body/ch01_introduction.tex",
+      "line": 60,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "三种数据集的模态与场景职责有具体引用，保留综述比较而非抽象删减。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "0e32170fbf0dc4b1",
+      "priority": 5.7,
+      "file": "body/ch01_introduction.tex",
+      "line": 66,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "5Hz及三源系统的分组、标定语义属于文献事实，列举服务不同来源比较。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "3f0309b069675b35",
+      "priority": 14.0,
+      "file": "body/ch01_introduction.tex",
+      "line": 75,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        6,
+        30
+      ],
+      "review_complete": true
+    },
+    {
+      "task_id": "3a1ac706f7932a2c",
+      "priority": 7.35,
+      "file": "body/ch01_introduction.tex",
+      "line": 111,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "四个研究问题按同一枚举形式平行陈述，保留必要对称性。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "e31e8bcb44bf46fd",
+      "priority": 6.05,
+      "file": "body/ch01_introduction.tex",
+      "line": 126,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "340行及三个字段零差为具体成果，本轮数据统计另补充，原结果保持。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "b26a70ffe0b8858e",
+      "priority": 5.35,
+      "file": "body/ch01_introduction.tex",
+      "line": 133,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "新四章结构及不同数据清单的分工已与目录逐项对应。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "539ba5ce1bb94e9d",
+      "priority": 5.35,
+      "file": "body/ch02_simulation_platform.tex",
+      "line": 10,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "资产、运行组件和环境接口为架构定义，保留完整层次。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "d162ab0c07c8a387",
+      "priority": 7.85,
+      "file": "body/ch02_simulation_platform.tex",
+      "line": 38,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "复位、步进及结果返回定义连续执行顺序；具体时序需保留。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "c432c33f1e4df31a",
+      "priority": 4.15,
+      "file": "body/ch02_simulation_platform.tex",
+      "line": 212,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        9
+      ],
+      "review_complete": true
+    },
+    {
+      "task_id": "4f4f10c32ae1adcb",
+      "priority": 4.5,
+      "file": "body/ch02_simulation_platform.tex",
+      "line": 308,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "局部坐标轴构造及正交化说明对应图和代码，保留几何定义。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "e7cc299c219a7e6f",
+      "priority": 4.85,
+      "file": "body/ch02_simulation_platform.tex",
+      "line": 456,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "五条数组的shape和来源为观测实验对象，不删减复现信息。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "3032ed979099fe49",
+      "priority": 4.7,
+      "file": "body/ch03_demonstration_generation.tex",
+      "line": 20,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        18
+      ],
+      "review_complete": true
+    },
+    {
+      "task_id": "67a5a879e2845dac",
+      "priority": 6.5,
+      "file": "body/ch03_sections/data_quality.tex",
+      "line": 59,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "执行前后观测与控制量保存顺序是时序合同，保留。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "bc72342ae318aef8",
+      "priority": 10.2,
+      "file": "body/ch03_sections/data_quality.tex",
+      "line": 136,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "数据包完整性及字段映射用于质量检验，保留必要检查对象。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "0d10e7451a06d046",
+      "priority": 6.85,
+      "file": "body/ch03_sections/data_quality.tex",
+      "line": 157,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "373个命令差异常和状态缺项是历史数据观察，保留具体范围。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "e0a7f6231a6f048e",
+      "priority": 4.2,
+      "file": "body/ch03_sections/data_quality.tex",
+      "line": 187,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        16
+      ],
+      "review_complete": true
+    },
+    {
+      "task_id": "33fdee9ca23d3add",
+      "priority": 4.15,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 113,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "16代49.656463与2条编辑路径属于特定执行记录，保留比较来源。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "824552bfc6144db5",
+      "priority": 4.15,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 129,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "预抓取0.09m及IK目标执行顺序是算法条件，保留。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "4a3011672eba18a9",
+      "priority": 4.65,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 153,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "39个编辑、18个通过与12模板为不同计数对象，需完整区分。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "8739b3ae84760c8c",
+      "priority": 4.35,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 208,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "阶段字段与共用时间轴是图的解释，保留指代。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "cdf61187cf7943f0",
+      "priority": 7.15,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 217,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "447-137+12=322的索引推导与静态重建范围是必要技术事实。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "fbef305b4c778052",
+      "priority": 5.5,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 244,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "action与ctrl虽同维但控制语义不同，不能削弱字段定义。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "ac59b7deda2f61af",
+      "priority": 4.15,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 303,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "物体实际位移和接触反馈是Push判据，保留机制。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "9cb28fff259b13ef",
+      "priority": 6.35,
+      "file": "body/ch03_sections/grasp_generation.tex",
+      "line": 345,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "100种变体与104次尝试不等价，保留批次分母和失败统计。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "584efb6184296221",
+      "priority": 5.65,
+      "file": "body/ch05_sections/section_5_1.tex",
+      "line": 17,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "P10等为分位数而非内部编号；数值及4×5幅值定义保持。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "a0b543dd954e55a2",
+      "priority": 7.0,
+      "file": "body/ch05_sections/section_5_2.tex",
+      "line": 6,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "三类数据分别承担表示学习、部署输入及伪配对监督，保留角色定义。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "8394ffbbc5253f46",
+      "priority": 4.15,
+      "file": "body/ch05_sections/section_5_4.tex",
+      "line": 73,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        34
+      ],
+      "review_complete": true
+    },
+    {
+      "task_id": "9fac19d5b92eaa0a",
+      "priority": 4.15,
+      "file": "body/ch06_sections/section_6_1_shared_vector_field.tex",
+      "line": 19,
+      "decision": "RETAIN_AFTER_REVIEW",
+      "reason": "132维输入、128维GRU及每次Euler调用初态是实际架构，保留。",
+      "edit_indices": [],
+      "review_complete": true
+    },
+    {
+      "task_id": "a2a5c39e9bf287bb",
+      "priority": 4.15,
+      "file": "body/ch06_sections/section_6_4_multiview_residual_refiner.tex",
+      "line": 26,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        23
+      ],
+      "review_complete": true
+    },
+    {
+      "task_id": "6c48fb16c22a3ce0",
+      "priority": 7.0,
+      "file": "body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex",
+      "line": 47,
+      "decision": "REVISED",
+      "reason": "原段涉及实际改写，完整理由和保义对照见TEXT_EDITS。",
+      "edit_indices": [
+        32
+      ],
+      "review_complete": true
+    }
+  ],
+  "completed": 31,
+  "unreviewed": 0
+}

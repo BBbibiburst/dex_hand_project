@@ -1,0 +1,13 @@
+{
+  "pages": 113,
+  "warnings": {
+    "overfull": 0,
+    "missing": 0,
+    "undefined": 0,
+    "duplicate_labels": 0
+  },
+  "original_hours_unchanged": true,
+  "history_success_manifests": 100,
+  "pin_geometric_configs": 56,
+  "assembly_pair_configs": 100
+}

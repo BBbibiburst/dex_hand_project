@@ -1,4 +1,4 @@
-\section{多视角判别与残差重建探索}
+\subsection{多视角判别与残差重建探索}
 \label{sec:ch06_multiview_residual_refiner}
 
 上一节显示，判别器接受率提高并未带来固定分布距离的同步下降。为扩大判别器对触觉结构的关注范围，本节引入多视角判别器和条件残差修正器。完整窗口、Patch区域统计与相邻帧变化构成多视角判别器的输入，Refiner则根据基础生成结果和源潜变量调整输出响应。实验以共享向量场单步模型为起点，固定双域VAE，联合训练向量场与Refiner。
@@ -23,7 +23,7 @@ Refiner逐帧拼接$\log(1+Y_0)$与$z_s$，输入776维，经Linear投影至64�
 
 图\ref{fig:ch06_multiview_refiner_architecture}中的判别输入均由归一化log响应构造，不含二值Mask。Global将完整窗口展平，维数为2848。Spatial汇集每帧16个Patch的均值、二阶矩和最大值，共192维，其中二阶矩取归一化log响应的$\operatorname{mean}(l^2)$，与方差及标准差有别。Temporal使用三组相邻帧差，共2136维。Global、Spatial和Temporal分别描述整体响应、Patch内幅值分布和相邻帧变化。各分支均由线性层、LayerNorm、LeakyReLU和单logit输出组成，三项BCE等权组合。只有三个分支均判为Real时，样本才计为Joint接受；连续Joint分数取三个分支logit的最小值。
 
-D训练10个Epoch、660步后冻结，G训练20个Epoch、1280步，固定取第20轮终点。采样采用全窗打乱、短域循环及全局组权重损失，并非每批严格组均衡。图\ref{fig:ch06_multiview_gradient_training}展示各轮训练首步的分支梯度范数。Global、Spatial和Temporal三条分支均向共享场和Refiner传递了非零梯度，表明三类特征都参与了生成器更新。生成器更新时判别器参数固定，梯度经Real Decoder传回潜变量映射。
+D训练10个Epoch、660步后冻结，G训练20个Epoch、1280步，固定取第20轮终点。训练将全窗打乱，较短的数据域循环访问，并通过全局组权重计算损失；组权重作用于损失统计。图\ref{fig:ch06_multiview_gradient_training}展示各轮训练首步的分支梯度范数。Global、Spatial和Temporal三条分支均向共享场和Refiner传递了非零梯度，表明三类特征都参与了生成器更新。生成器更新时判别器参数固定，梯度经Real Decoder传回潜变量映射。
 
 \begin{figure}[htbp]
 \centering
@@ -66,4 +66,4 @@ D训练10个Epoch、660步后冻结，G训练20个Epoch、1280步，固定取第
 \label{fig:refiner_scale_diagnostic}
 \end{figure}
 
-多视角判别与残差修正为生成器提供了更丰富的空间和时序优化信号，但本次终点的分布距离高于初始单步输出。该结果说明，多视角结构能改变生成样本在判别器中的表现，其重建质量仍需结合边际分布、邻域覆盖和输入依赖评价。下一节据此比较不同生成阶段的完整输出特征。
+多视角判别把全局、空间及时序特征纳入优化，条件残差则增加了基础输出的修正路径。当前终点的分布距离高于初始单步输出。下面将不同生成阶段置于同一评价协议中，进一步比较邻域覆盖和输入依赖，分析这种差异对应的输出性质。

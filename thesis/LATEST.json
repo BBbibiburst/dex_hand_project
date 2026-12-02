@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-02",
+  "title": "灵巧手仿真示教数据生成与触觉跨域重建方法研究",
+  "pages": 113,
+  "entry": "thesis.tex",
+  "pdf": "releases/draft_2026-12-02/thesis_latest.pdf",
+  "source_zip": "releases/draft_2026-12-02/thesis_source.zip",
+  "manifest": "releases/draft_2026-12-02/SOURCE_MANIFEST.json",
+  "pdf_sha256": "38d7bc12c9f452d8311fbf156b3158f2bce9a49d92cd1053671663d65a09928a",
+  "source_zip_sha256": "7c1cc7c90e0f5fee9c8eeb6e7b8f7cda5ee182913a0aa89df9711b4448cdc082",
+  "structure": "四章主体与不编号结论",
+  "approved_by": "用户2026-12-02明确要求设为最新版并push"
+}

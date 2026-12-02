@@ -1,0 +1,21 @@
+{
+  "before": {
+    "figures": 47,
+    "tables": 39,
+    "algorithms": 5,
+    "labels": 175,
+    "captions": 91,
+    "old_mentions": [
+      "第五、六章",
+      "预留最终汇总位置"
+    ]
+  },
+  "after": {
+    "figures": 47,
+    "tables": 39,
+    "algorithms": 5,
+    "labels": 175,
+    "captions": 91,
+    "old_mentions": []
+  }
+}

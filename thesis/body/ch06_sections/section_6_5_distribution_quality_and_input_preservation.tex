@@ -1,4 +1,4 @@
-\section{触觉分布质量与输入保持评价}
+\subsection{触觉分布质量与输入保持评价}
 \label{sec:ch06_distribution_quality_input_preservation}
 
 生成样本的判别器接受率、边际分布和输入依赖分别反映不同性质。本节沿用固定Validation划分和训练集确定的预处理参数，从分布距离、局部邻域覆盖及输入依赖三个方面评价各阶段输出。
@@ -30,6 +30,7 @@
 \centering\small
 \caption{共同评价协议下的分布、邻域与输入依赖指标}
 \label{tab:ch06_quality_dependency_comparison}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
 输出 & SWD & MMD & 精确率 & 召回率 & 密度 & 覆盖率 & HSIC\\
@@ -43,7 +44,7 @@
 \end{tabular}
 \end{table}
 
-局部邻域的相互覆盖以精确率、召回率、密度和覆盖率四项指标（Precision、Recall、Density、Coverage，PRDC）衡量。精确率关注生成点落入真实样本邻域的比例，召回率考察相反方向，即真实点落入生成样本邻域的比例；密度统计生成点覆盖的真实邻域数量，覆盖率则衡量最近生成邻居位于真实样本邻域内的比例。邻域规模取$k=3,5,10,20$，表\ref{tab:ch06_quality_dependency_comparison}列出$k=5$的结果。初始单步输出的SWD最低，但PRDC各项仍低于未转换输入，边际分布改善与样本覆盖并未同步提高。
+局部邻域的相互覆盖以精确率、召回率、密度和覆盖率四项指标（Precision、Recall、Density、Coverage，PRDC）衡量。精确率关注生成点落入真实样本邻域的比例，召回率考察相反方向，即真实点落入生成样本邻域的比例；密度统计生成点覆盖的真实邻域数量，覆盖率则衡量最近生成邻居位于真实样本邻域内的比例。邻域规模取$k=3,5,10,20$，表\ref{tab:ch06_quality_dependency_comparison}列出$k=5$的结果。初始单步输出的SWD最低；与未转换输入相比，Precision、Recall和Density较低，Coverage略高，反映边际距离与不同邻域指标的变化有所区别。
 
 为分析评价指标对不同退化形式的响应，本文构造三类同源负对照：Constant将所有输入映射为固定输出，RealDonor从真实样本中抽取输出，PairShuffle则打乱源输入与输出的配对关系。三类对照的结果见表\ref{tab:ch06_quality_negative_controls}。
 
@@ -62,8 +63,8 @@ PairShuffle & 1.000000 & 4.247227 & 0.312631 & 未通过\\
 \end{tabular}
 \end{table}
 
-Constant展示了固定输出在部分分布指标上的表现，RealDonor保留真实域边际分布但不保留原输入对应关系，PairShuffle则保持输出集合不变、改变输入与输出之间的配对。三种对照分别检验输出变化、输入来源和对应关系对评价结果的影响。PairShuffle的SWD不变而HSIC下降，说明单独比较边际分布无法识别配对关系被打乱的情况，需要结合输入依赖指标。
+Constant展示了固定输出在部分分布指标上的表现，RealDonor保留真实域边际分布但不保留原输入对应关系，PairShuffle则保持输出集合不变、改变输入与输出之间的配对。三种对照分别检验输出变化、输入来源和对应关系对评价结果的影响。PairShuffle保持边际样本集合，因此SWD不变；HSIC下降则反映输入与输出配对的变化。两项指标分别对应分布与输入依赖。
 
 综合评价以共享向量场单步输出为参照，指标涵盖SWD、MMD、PRDC、HSIC、跨窗口响应变化及空间和时序结构误差。距离和结构误差设置相对变化范围，HSIC则要求保留一定比例的输入依赖；同时检查响应标准差、唯一窗口数量和最大幅值，避免输出集中到少数模式。表\ref{tab:ch06_quality_dependency_comparison}列出各生成阶段在这一评价体系下的表现。
 
-初始单步输出的SWD有明显改善，第三轮终点和多视角残差终点的分布距离则升高，邻域覆盖也出现下降。不同生成阶段的输入依赖仍在一定程度上保留，这可由HSIC结果观察。分布距离、局部覆盖与输入依赖提供互补信息。下一节考察多视角判别器在不同真实采集Session上的接受率和分数稳定性。
+初始单步输出缩小了SWD，而第三轮终点与多视角残差终点的分布距离升高，邻域覆盖也随之下降。HSIC结果则显示，不同生成阶段仍保留一定的输入依赖。三类指标对应不同性质，需结合分布、覆盖和输入关系评价重建效果。下面进一步检查多视角判别器在不同真实采集Session上的接受率与分数稳定性。

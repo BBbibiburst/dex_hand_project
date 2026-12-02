@@ -1,5 +1,5 @@
 % Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
-\section{GMM统计先验引导的仿真触觉伪配对构建}
+\subsection{GMM统计先验引导的仿真触觉伪配对构建}
 \label{sec:ch05_gmm_pseudopairs}
 
 真实触觉在不同Patch中呈现出具有空间聚集和多峰特征的响应分布。本文以Real Train数据拟合高斯混合模型（Gaussian Mixture Model，GMM），提取各Patch内激活位置相对响应质心的偏移分布，再利用该统计先验选择仿真球形探针的接触位置和加载深度。探针在MuJoCo中执行后，通过原生触觉传感器和既有处理流程得到Sim触觉窗口，从而建立Real窗口与仿真探针结果之间的统计伪配对。图\ref{fig:ch05_gmm_physical_pipeline}展示Real响应、GMM分量及探针加载记录。

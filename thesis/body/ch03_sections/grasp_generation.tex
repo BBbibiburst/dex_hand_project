@@ -1,0 +1,451 @@
+% !TeX root = ../thesis.tex
+\label{chap:grasp_demonstrations}
+
+\subsection{抓取任务定义与总体流程}
+\label{sec:grasp_task_pipeline}
+
+第二章建立了机器人执行与触觉观测的仿真基础。本节将物体几何上的抓取候选逐步转化为机器人能够执行的操作轨迹。为此，流程依次处理候选生成、机械臂可达性筛选、分阶段轨迹执行和示教质量验收，使手部构型、机器人运动与物体承载状态形成连续的评价链条。
+
+图\ref{fig:grasp_to_demonstration_overview}概括候选如何进入执行。候选阶段提供手物构型，机器人筛选阶段确定可求解的两端目标，执行与回放分别给出任务结果和示教验收结果。预检逐个处理候选，每次从保存的机器人状态重新开始。执行和验收阶段的失败按发生阶段登记，供后续定位。物理反馈驱动的候选更新发生在细化环节内部。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={align=center,font=\small},
+  graspstage/.style={draw,rounded corners=2pt,text width=.235\linewidth,minimum height=1cm},
+  flow/.style={->,thick}]
+\node[graspstage] (input) at (0,0) {物体模型与任务初态};
+\node[graspstage,fill=blue!10] (metric) at (.31\linewidth,0) {GraspQP指标适配\\六驱动手部候选};
+\node[graspstage,fill=blue!10] (search) at (.62\linewidth,0) {参考DexEvolve设计\\物理反馈更新候选档案};
+\node[graspstage,fill=teal!10] (wrist) at (.62\linewidth,-1.55) {腕部姿态格点扩展\\逐候选预检两端目标};
+\node[graspstage,fill=teal!10] (run) at (.31\linewidth,-1.55) {分阶段轨迹执行\\记录状态与接触};
+\node[graspstage,fill=teal!10] (check) at (0,-1.55) {任务评价与严格回放\\示教验收、失败分类};
+\draw[flow] (input)--(metric); \draw[flow] (metric)--(search);
+\draw[flow] (search)--(wrist); \draw[flow] (wrist)--(run); \draw[flow] (run)--(check);
+\end{tikzpicture}
+\caption{从抓取候选到专家示教的总体流程。蓝色为已有方法的指标适配与搜索实现，绿色为面向本机器人的筛选、执行及验收环节}
+\label{fig:grasp_to_demonstration_overview}
+\end{figure}
+
+项目要求在多类日常物体上检验抓取候选生成与执行流程，因此本文将候选对象规模设为100种，并从公开物体库中按尺寸、形状和网格完整性进行筛选。资产来自Google Scanned Objects（GSO）、Yale--CMU--Berkeley（YCB）物体集和Evolved Grasping Analysis Dataset（EGAD）：GSO与YCB提供日常物品扫描模型，EGAD补充几何复杂度不同的生成形状\cite{downs2022gso,calli2015ycb,morrison2020egad}。具体筛选标准将在本节后文说明。最终候选名单包含75个GSO、20个YCB和5个EGAD模型，图\ref{fig:ch03_object_catalog}按名单顺序展示其几何外形；各模型独立归一化显示，便于比较轮廓。
+
+\begin{figure}[p]
+ \centering
+ \includegraphics[width=0.98\textwidth,height=0.86\textheight,keepaspectratio]{figures/ch05_revision_20261129/object_catalog_current_100.pdf}
+ \caption{来自公开物体库的当前百物体候选名单：编号按配置顺序，G、Y、E分别标记GSO、YCB与EGAD}
+ \label{fig:ch03_object_catalog}
+\end{figure}
+
+欠驱动手的六个驱动通道通过固定腱同时控制多个关节，手指无法像全驱动手那样独立调整每个关节以适应任意物体。因此，物体筛选首先考虑当前手型能够形成包络接触的几何范围，优先保留尺寸适中、横向尺度均衡且不过度细长的对象。程序将网格转换到米制单位，在凸包表面采样并建立主轴坐标，以三个方向的跨度描述尺寸和细长程度。设排序后的跨度为$d_1\le d_2\le d_3$。有效抓持跨度取$\sqrt{d_1d_2}$，反映手指需要包覆的横向尺度；长宽比取$d_3/d_1$，据此限制过度细长的对象。几何门槛包括抓持跨度25--100~mm、最小跨度至少18~mm、最大跨度不超过240~mm及长宽比不超过5；尺寸适配分数在35--80~mm区间取较高值。形状规则性结合凸包球形度与长宽比适配，包络适合度综合尺寸、两横向跨度的均衡性和凸度，旋转对称性则根据主轴半周旋转后的近邻误差估计。上述量用于提前排除明显不适合当前手型的几何，而实际抓持仍由后续执行评价。
+
+候选按几何先验评分排序，并结合圆柱、盒状、容器、球状、规则和边界形状等类别配额组织，避免相似扫描模型过度集中。评分由形状规则性、包络适合度、尺寸和旋转对称性四项组成，权重分别为0.26、0.26、0.30和0.18。最终名单包含100种物体，覆盖不同尺寸与几何类别。图\ref{fig:ch03_object_selection_stats}展示对象来源、抓持跨度和登记评分。几何筛选用于缩小搜索范围，候选能否适配欠驱动手仍需通过后续接触评价和物理执行确定。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.98\textwidth]{figures/ch05_revision_20261129/object_selection_statistics.pdf}
+ \caption{百物体候选集的公开来源、抓持跨度与几何筛选评分}
+ \label{fig:ch03_object_selection_stats}
+\end{figure}
+
+抓取输入包括物体标识、表面采样及法向、初始位姿与任务条件。候选以物体坐标系下的手部平移、旋转和六维驱动比例表示，可记为
+\begin{equation}
+ \mathcal G=(\boldsymbol t_{oh},\boldsymbol R_{oh},\boldsymbol f,\mathcal C,\boldsymbol m),
+ \qquad \boldsymbol f\in[0,1]^6,
+ \label{eq:ch03_candidate}
+\end{equation}
+其中，$\boldsymbol t_{oh}\in\mathbb R^3$和$\boldsymbol R_{oh}\in SO(3)$描述物体坐标系下的手部目标，$\mathcal C$存储接触点、法向及距离，$\boldsymbol m$为候选质量和来源指标。六维驱动比例分别映射到六个固定腱执行器的控制范围，由腱传动关系共同决定十二个关节的运动。候选格式检查确保位姿、旋转矩阵和驱动比例能够被后续评价器解析，接触位置及其稳定性则由几何评价和仿真执行进一步计算。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/grasp_cases_20261129/four_grasp_cases.pdf}
+  \caption{四个保存抓取案例的手物几何、候选接触点与末端接近路径重建}
+ \label{fig:ch03_overall_pipeline}
+\end{figure}
+
+图\ref{fig:ch03_overall_pipeline}展示Sugar Box、Tomato Soup Can、Mustard Bottle和Apple四条保存记录。各例主图将保持阶段末帧的手部网格、物体几何与候选接触点放入同一物体坐标系，并根据保存的关节状态重建接近路径。图\ref{fig:ch03_recorded_grasp_signals}给出对应执行中的物体高度和接触数量。三个成功案例在末段保持了高于初始位置的物体高度；Apple案例则在抬升后出现回落，显示接触建立与持续承载之间存在差异。该组案例将几何候选、执行反馈和任务结果联系起来，为后续筛选与轨迹验收提供依据。机器人约束筛选将物体坐标系下的手部目标转换为机械臂末端目标，轨迹执行依次完成接近、闭合、保持和任务操作。不同任务共享候选与记录接口，但根据目标分别设置控制阶段和成功判据。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth]{figures/grasp_cases_20261129/four_grasp_recorded_signals.pdf}
+ \caption{四个几何案例对应执行的实际记录。蓝线为物体相对初帧的高度，橙线为机器人与物体的接触数，灰线标出后四个阶段的起始步}
+ \label{fig:ch03_recorded_grasp_signals}
+\end{figure}
+
+
+\subsection{多来源抓取候选生成}
+\label{sec:grasp_candidate_generation}
+
+欠驱动手的关节运动受驱动耦合约束。若直接优化全部关节角，所得构型可能超出实际可执行范围，因而选择六个驱动比例作为手部参数，以仿真采样拟合的皮肤点轨迹代理联系驱动和接触几何。该代理将六维驱动参数映射为可微的接触几何评价，为候选优化给出连续搜索方向。优化后的候选进入物理仿真，再依据接触状态和物体运动反馈筛选。
+
+GraspQP通过可微抓取质量评价支持候选优化\cite{zurbrugg2025graspqp}。本文参考其官方评价指标定义，使用物体表面点、法向和手部代理构造接触集合。物体表面采样点的均值作为质心参考输入。优化变量包括三维平移、六维旋转参数及六个驱动比例的logit，驱动比例通过sigmoid限制在有效区间。旋转参数在评价时恢复为旋转矩阵，从而避免直接优化九个任意矩阵元素。物体采样和手部皮肤点变换到同一坐标下后，程序按手指接触点组计算到物体的距离，并以软权重构造接触位置和法向。由此得到的接触集合输入抓取质量指标，用于计算候选的几何抓持得分；最近点距离则作为接触位置构造的一部分。
+
+单独优化抓取指标可能得到难以执行的构型，因此目标还加入接触距离、穿透、桌面距离、平移漂移和驱动耦合约束。接触距离项鼓励手部采样点接近物体；穿透和桌面项限制明显不合理的几何关系；漂移项抑制手部偏离初始种子过远；驱动耦合项约束部分手指比例的离散程度。各项具有不同归一化尺度与权重，其数值意义应结合实际实现解释。表\ref{tab:ch03_candidate_parameters}列出变量和约束的职责。这一适配使官方抓取指标能够作用于六驱动手的构型变量，后续仿真反馈进一步评价加载后的接触保持。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{GraspQP官方评价、手部适配与附加优化项}
+ \label{tab:ch03_candidate_parameters}
+ \begin{tabular}{p{.17\linewidth}p{.32\linewidth}p{.40\linewidth}}
+ \toprule
+ 来源 & 输入或变量 & 计算与作用\\
+ \midrule
+ 官方指标 & 候选接触点、内向法向、质心参考 & 由官方指标工厂 \texttt{GraspSpan\allowbreak MetricFactory} 创建GRASPQP指标，摩擦锥使用四个方向\\
+ 本文手部适配 & 平移、六维旋转参数、六个驱动比例 & 用可微代理生成手部采样点，以软权重构造接触点和法向\\
+ 本文附加项 & 软接触距离、凸面穿透、桌面干涉 & 分别约束靠近物体、手物穿透和桌面高度，权重为3、8、10\\
+ 本文附加项 & 平移漂移、四指驱动比例的离散程度 & 平移以0.04~m定标，漂移和驱动离散项权重分别为0.08和0.03\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+几何评分得到的候选还需检验加载后的接触。本文借鉴DexEvolve以候选群体和仿真反馈进行进化细化的思路\cite{zurbrugg2026dexevolve}，将构型表示替换为本平台的手部位姿与六个驱动比例，并接入本平台的抓取执行器。执行前，可对候选进行接触修正和去穿透处理。每代从档案随机抽取若干项，按适应度除以局部密度（分母下限为1）后的分数选出父代，提高稀疏邻域的选择机会。交叉从两个候选分别取手部位姿和驱动向量。变异则对平移、欧拉角与六个驱动比例加高斯扰动，并将驱动比例限制在$[0,1]$。
+
+子代经仿真执行后，根据接触保持、物体相对漂移和扰动响应等记录评分。保持阶段内，统计拇指与至少一个其他手指同时接触物体的最长连续时段，以评价对向接触的持续性。新候选若落在已有构型的新颖性邻域内，仅在分数更高时替换最近档案项，超出邻域则加入。同一配置按预设代数终止，随后按适应度输出供腕姿筛选的候选。这种适配使进化搜索能使用本平台的驱动与执行反馈，档案所记录的是该任务条件下的候选质量和构型差异。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/candidate_geometry_sugar.pdf}
+  \caption{Sugar Box的代表候选、进化档案与保存的腕姿模板}
+ \label{fig:ch03_candidate_sources}
+\end{figure}
+
+腕部姿态格点扩展（Wrist Lattice）用于搜索源候选附近更容易被机械臂到达的手腕位姿。它在源候选附近改变腕部平移和朝向，再以机器人逆运动学残差排序，保留可进一步执行的模板。当前默认集合包含39个格点，平移基本尺度为0.01~m，旋转基本尺度为$15^\circ$，并包含若干倍尺度的单轴旋转以及平移、旋转耦合编辑。这一离散邻域以源候选为中心，沿有限尺度试探其他腕部目标，减少重新搜索手部构型的需求。编辑后的接触状态仍由后续执行检查。格点编辑沿用源候选的六维驱动比例，仅改变腕部位姿，因此能够在保留手部接触构型的同时搜索机械臂更易到达的目标。
+
+
+图\ref{fig:ch03_candidate_sources}展示同次运行保存的几何候选、进化代表候选和档案最优适应度。图中的接触点与法向来自候选文件，六维驱动比例反映不同抓持配置。对于腕姿格点搜索后仍未解决的部分候选，MJWarp引入近端策略优化（Proximal Policy Optimization，PPO），从已有抓取模板出发调整手部驱动比例，其作用是局部候选编辑。几何优化与物理反馈搜索仍是前序环节。Sugar Box的保存运行中，16代最优适应度均为49.656463，候选排序在该次运行中未继续变化；历史Top100记录中有2条强化学习编辑路径获得成功。由此形成多来源候选生成过程：可微抓取指标确定几何搜索方向，进化反馈根据接触和物体运动细化候选，机械臂可达目标经腕姿格点扩展后，PPO可继续对部分剩余模板作局部编辑。
+
+\subsection{基于可达性约束的抓取筛选}
+\label{sec:grasp_reachability}
+
+对象相对抓取先转换为机器人末端目标，再检查机械臂的执行可行性。设物体世界位姿为$(\boldsymbol R_{wo},\boldsymbol p_{wo})$，候选定义的手部目标为$(\boldsymbol R_{oh},\boldsymbol t_{oh})$，则目标手部姿态与末端姿态满足
+\begin{equation}
+ \begin{aligned}
+ \boldsymbol p_{wh}&=\boldsymbol p_{wo}+\boldsymbol R_{wo}\boldsymbol t_{oh},\\
+ \boldsymbol R_{wh}&=\boldsymbol R_{wo}\boldsymbol R_{oh},\qquad
+ \boldsymbol R_{we}=\boldsymbol R_{wh}\boldsymbol R_{eh}^{\mathsf T}.
+ \end{aligned}
+ \label{eq:ch03_target_transform}
+\end{equation}
+其中，$\boldsymbol R_{eh}$为末端坐标系到手部参考坐标系的安装旋转，$w,o,h,e$分别表示世界、物体、手部参考与机械臂末端坐标系。$\boldsymbol t_{oh}$表示物体坐标系下的手部参考点位置，$\boldsymbol R_{oh}$表示手部参考姿态；先将二者变换到世界坐标系，再利用固定安装关系求得末端目标。本文使用模型与执行接口共同定义的手部参考点，保证候选生成、手部网格和机械臂目标采用同一坐标约定。
+
+预抓取目标沿候选手部局部方向向外退让，默认距离为0.09~m；抓取目标对应候选位置本身。筛选器按预抓取、抓取的顺序调用实际机械臂IK，后一个目标沿用前一求解结果作为起点，并记录位置残差、旋转残差和末端行程，以辨别几何合理但机器人难以到达的候选。为保持真正执行的起点，筛选过程中保存并恢复环境状态、执行器控制量及控制器历史目标。
+
+当前排序器采用如下评分：
+\begin{equation}
+ S_{\mathrm{reach}}=20e_p^{\max}+0.6e_R^{\max}+0.08\ell,
+ \label{eq:ch03_reachability_score}
+\end{equation}
+其中，$e_p^{\max}$（米）与$e_R^{\max}$（弧度）分别是预抓取和抓取两目标上的最大位置、旋转残差；$\ell$（米）是从当前末端位置经预抓取位置到抓取位置的两段直线距离之和。评分综合考虑目标误差与末端运动距离，用于排列候选执行顺序。可行性另按位置和旋转各自的容差判定，预检范围为预抓取与抓取两目标。中间状态和接触稳定性由后续执行检查。
+
+模板构建依据执行配置保留位置误差不超过0.025~m、旋转误差不超过0.22~rad的候选。位置和旋转容差用于控制候选目标的静态可达性；在满足容差的候选中，再结合腕部编辑幅度、轨迹跟踪误差和候选评分确定执行顺序。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/wrist_recorded_targets.pdf}
+  \caption{腕姿模板的保存目标、预检残差与历史执行结果。位置残差由米换算为毫米，展示范围约为0.01至0.08~mm，预检容差为25~mm}
+ \label{fig:ch03_reachability}
+\end{figure}
+
+图\ref{fig:ch03_reachability}给出预抓取与抓取两个目标的逆运动学预检结果。通过预检的候选进入分阶段执行，执行阶段继续记录末端跟踪误差、接触建立和物体运动。该安排将静态可达性与动态操作表现结合起来，使候选筛选能够在执行前排除明显不可达目标，并在执行后依据真实状态评价抓持效果。
+
+候选优化、可达性筛选和轨迹执行分别处理不同约束。候选优化通过接触距离、穿透和桌面距离项改善初始几何；预抓取与抓取目标的逆运动学检验机械臂是否能够到达；分阶段执行则检查接近误差、对向接触和抬升稳定性。由此，失败可以定位为候选几何不合适、目标不可达、接近跟踪偏差、闭合后接触不足或抬升阶段失稳，为后续候选调整提供明确方向。
+
+为提高批量搜索效率，模板构建先按可达性评分排序，再对排名靠前的候选执行完整轨迹。已有成功源轨迹也可作为参考，减少重复搜索。该策略将计算资源集中在较有希望的候选上，并通过执行与严格回放确定最终示教。
+
+图\ref{fig:ch03_reachability}将腕姿编辑与已保存的预检结果对应。同次日志登记39个编辑中18个通过预抓取及抓取两目标检查，模板索引保存其中12个执行或复用模板。零偏移项复用一条成功源轨迹，11个非零偏移模板中9个登记为执行成功。该例说明在源候选附近进行有限腕姿编辑，可以得到多种可供机械臂执行的抓取目标。图中的残差为预抓取与抓取两个目标误差的最大值；部分残差较小的模板在实际执行中仍未形成稳定抓持，说明腕姿可达性需要与后续接触保持和任务执行共同评价。
+
+\subsection{连续逆运动学与轨迹验证}
+\label{sec:grasp_trajectory_verification}
+
+通过静态筛选后，候选还需要变成从机器人当前状态出发的连续命令。执行器将目标分解为稳定初态、过渡、预抓取、接近、闭合、保持、抬升和验证等阶段，每个阶段具有目标末端位姿、手部命令和控制步数。接触建立前后的控制目标不同，因而需要划分执行阶段，同时保留阶段边界上的误差和接触信息。上一阶段的实际执行状态即为下一阶段的起点，阶段边界处记录末端误差与接触状态。
+
+对单段执行，位置和手部控制量在起点与终点之间插值，姿态采用球面线性插值（Spherical Linear Interpolation，SLERP），沿单位四元数球面生成两端姿态之间的连续旋转。当启用平滑选项时，归一化进度经过三次映射后再用于插值：
+\begin{equation}
+ \begin{aligned}
+ \bar u&=3u^2-2u^3,\qquad u\in[0,1],\\
+ \boldsymbol p(u)&=(1-\bar u)\boldsymbol p_0+\bar u\boldsymbol p_1,\\
+ \boldsymbol a_h(u)&=(1-\bar u)\boldsymbol a_{h,0}+\bar u\boldsymbol a_{h,1}.
+ \end{aligned}
+ \label{eq:ch03_segment_interpolation}
+\end{equation}
+其中，$\boldsymbol a_h$为六个手部执行器的位置命令；关闭平滑时直接使用$u$。该映射使参数曲线在起点和终点处的斜率为零，从而减缓相邻阶段目标速度的突变。实际运动还受到接触力、手部加载和关节伺服影响，因此轨迹平滑与抓持稳定分别通过控制记录和物理执行评价。
+
+图\ref{fig:ch03_nominal_progress}对照两种名义进度。三次映射在两端减缓变化，在中段加快，以便在相同区间内到达相同终点。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=5.5cm,y=2.5cm,font=\small]
+\draw[->] (0,0) -- (1.1,0) node[right] {$u$};
+\draw[->] (0,0) -- (0,1.15) node[above] {插值进度};
+\draw[gray!40,densely dotted] (0,1) -- (1,1) -- (1,0);
+\node[below] at (0,0) {0};
+\node[below] at (1,0) {1};
+\node[left] at (0,1) {1};
+\draw[orange!80!black,dashed,thick] (0,0) -- (1,1);
+\draw[teal!80!black,very thick,samples=60,domain=0:1] plot (\x,{3*\x*\x-2*\x*\x*\x});
+\draw[orange!80!black,dashed,thick] (1.23,.75) -- (1.37,.75) node[right,black] {线性 $u$};
+\draw[teal!80!black,very thick] (1.23,.43) -- (1.37,.43) node[right,black] {三次 $3u^2-2u^3$};
+\end{tikzpicture}
+\caption{分段目标的线性与三次平滑进度}
+\label{fig:ch03_nominal_progress}
+\end{figure}
+
+上层轨迹给出末端目标位姿。第二章所述IK控制器按控制周期接收目标，参考已有目标和状态进行后续求解，同时限制关节更新及目标速度；实际关节状态由受限逆运动学求解、执行器伺服和物理推进共同确定。执行时保存接近位置与旋转残差，建立接触后则检查拇指对向接触、物体抬升和保持状态。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/recorded_tracking_strict_cn.pdf}
+  \par\smallskip
+  \begin{tikzpicture}[every node/.style={font=\footnotesize,align=center},
+    replaybox/.style={draw,rounded corners=2pt,minimum height=.75cm,text width=.245\linewidth}]
+  \node[replaybox] (src) at (0,0) {源记录447行\\索引0--446};
+  \node[replaybox,fill=blue!8] (suffix) at (.32\linewidth,0) {取源控制行137--446\\对应回放步0--309};
+  \node[replaybox,fill=teal!10] (hold) at (.64\linewidth,0) {重复末条控制12步\\对应回放步310--321};
+  \draw[->,thick] (src)--(suffix); \draw[->,thick] (suffix)--(hold);
+  \end{tikzpicture}
+  \caption{保存状态的末端跟踪重建与同源严格回放。下方索引表示控制行的截取与续接}
+ \label{fig:ch03_strict_replay}
+\end{figure}
+
+图\ref{fig:ch03_recorded_trajectory}给出一条Sugar Box历史抬升记录中的命令与执行反馈。阶段边界直接取自保存的stage字段，三幅图共用记录时间轴。关节位置命令给出控制器要求，物体高度和接触数反映实际执行过程。闭合与保持阶段建立接触，抬升阶段物体高度随之变化。同一时间轴上的记录便于检查操作阶段与物体运动的衔接，也可定位接触建立或丢失的时刻。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/annotation_batch2/historical_lift_trajectory.pdf}
+  \caption{Sugar Box历史抬升示教的位置命令、物体高度与接触反馈}
+  \label{fig:ch03_recorded_trajectory}
+\end{figure}
+
+图\ref{fig:ch03_strict_replay}进一步利用另一条开发记录保存的模型快照与447帧关节状态，作静态正运动学重建。位置差为步末末端位置与同一行保存IK目标之差的范数，朝向差取四元数对应的最短旋转角；它们包含目标滤波、伺服和动力学跟踪影响，区别于IK求解器内部残差。关键阶段画面恢复的是保存姿态。同源历史记录登记322帧严格回放通过。按零基索引，源序列从接近阶段第137行起，控制行137--446对应回放步0--309；回放步310--321重复末条控制命令，故帧数为$447-137+12=322$。控制命令由上述索引截取并续接，回放状态则由物理引擎重新推进。
+
+为评价轨迹能否作为稳定的抬升示教，本文在普通任务结果检查之外增加严格轨迹回放。回放时重新加载对应模型和初态，按记录的低层控制命令推进仿真，并在抬升与尾段保持阶段检查物体高度、线速度、角速度、皮肤接触和环境碰撞。各项阈值见表\ref{tab:ch03_strict_thresholds}。该评价把任务是否完成与轨迹是否具备稳定承载能力区分开来。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{当前最终配置的严格轨迹回放验收条件}
+ \label{tab:ch03_strict_thresholds}
+ \begin{tabular}{p{0.39\textwidth}p{0.17\textwidth}p{0.30\textwidth}}
+ \hline
+ 指标 & 阈值 & 判定范围\\
+ \hline
+ 最终及尾段最小抬升 & $\geq0.055$~m & 二者均需满足\\
+ 物体线速度 & $\leq0.10$~m/s & 尾段最大值\\
+ 物体角速度 & $\leq0.10$~rad/s & 尾段最大值\\
+ 皮肤接触、抓持比例 & 均$\geq0.80$ & 尾段统计\\
+ 机器人与桌面接触比例 & $\leq0$ & 尾段统计\\
+ 最大穿透 & $\leq0.003$~m & 尾段最大值\\
+ 验证尾段、额外保持 & 20步、12步 & 当前配置参数\\
+ \hline
+ \end{tabular}
+\end{table}
+
+严格回放通过有效指面与物体的接触检查抓持状态。判定依据涵盖尾段最大穿透、最终及尾段最小抬升、物体线速度和角速度、皮肤接触比例与桌面接触。这些条件共同检查抬升后的持续承载，并排除桌面支撑造成的虚假抬升。
+
+最终配置按表\ref{tab:ch03_strict_thresholds}输出严格回放的判定结果。这些条件用于抬升示教质量验收。搬移、堆叠、推动和装配仍按各自的任务结果判定。
+
+轨迹回放以实际施加的低层控制命令为输入。历史记录中的\texttt{action}可能保存末端IK目标，\texttt{ctrl}则保存机械臂七通道与手部六通道位置命令。两个字段维度相同，控制语义有别。结合关节状态和物体姿态，可重建执行过程。第\ref{sec:merged_data_quality}节进一步说明动作与观测的时序配对。
+
+算法\ref{alg:grasp_demonstration_pipeline}概括候选筛选、任务执行与示教验收之间的数据流。
+\begin{algorithm}[htbp]
+\small
+\caption{抓取候选筛选与专家示教验证流程}\label{alg:grasp_demonstration_pipeline}
+\KwIn{物体与资产版本、初始条件、候选来源及任务配置}
+\KwOut{示教记录、任务结果及适用的验证状态}
+利用已有候选来源获得几何候选，保留来源与评分\;
+\ForEach{有限预算内的候选及局部腕姿编辑}{
+将物体相对目标转换至机器人末端目标，补偿安装变换\;
+求解预抓取与抓取目标IK，检查残差和关节条件\;
+\If{未通过当前层的筛选}{登记失败类别，继续下一候选\;}
+按任务配置构造分段目标并执行，记录状态、低层命令与结果\;
+对要求独立严格回放检查的轨迹，依据对应配置执行回放与联合检查\;
+分别登记任务结果和验证状态，保留失败记录及来源\;
+}
+按任务专属条件整理专家示教，并保留任务结果与严格回放状态\;
+\end{algorithm}
+
+\subsection{多任务专家示教生成}
+\label{sec:multitask_demonstration}
+
+各任务示教采用统一的数据字段定义，涵盖候选来源、控制序列、对象状态和阶段信息，控制逻辑则随任务目标而变化。Lift提供基本抓持案例，其他任务依据操作目标构造后续过程，并以实际物体状态而非执行器目标判断结果。主要阶段见表\ref{tab:ch03_task_stages}。
+
+Lift执行从稳定初态开始，经过过渡和预抓取接近，在close阶段逐步建立手部闭合命令，在hold阶段检查和维持接触，然后抬升并进入verify。接近阶段需要机械臂跟踪手部目标，接触阶段则要求驱动命令与物体几何形成有效加载；两阶段分别由末端跟踪误差和接触保持情况评价。完整阶段记录将接近、接触建立和承载过程区分开来，也为其他任务选择抓持前缀提供依据。
+
+PickPlace以源抓持为基础，增加抬高避让、横向运输、下降、释放、撤离及任务验证。转移时需要保留物体初态与抓持目标之间的相对关系，并为手部和桌面留出运动余量。实现既支持从复位状态重新执行，也支持恢复已验证的Lift终态并复用抓持前缀。采用后一方式时，原始抓持段与新生成的运输后缀分别保存来源和衔接状态，使完整任务轨迹能够追溯到各自的执行记录。
+
+在线记录器在复用抓持前缀时继续采集当前执行的观测和控制命令，使运输与释放阶段的数据对应实际物理推进。示教生成由任务控制决定，数据记录则负责保留每一步的观测、动作和来源，二者通过统一执行索引衔接。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{五类示教任务的执行阶段及失败诊断}
+ \label{tab:ch03_task_stages}
+ \begin{tabular}{p{.13\linewidth}p{.25\linewidth}p{.25\linewidth}p{.25\linewidth}}
+ \toprule
+ 任务 & 关键执行阶段 & 控制与成功检查 & 失败定位时查看的阶段\\
+ \midrule
+ 抬升 & 接近、闭合、保持、抬升 & 末端目标与腱命令；检查物体抬升和尾段持握 & 接近目标偏离、闭合后接触不足、抬升中脱落\\
+ 搬移放置 & 抓持、避让、运输、释放 & 末端路径与手部开合；检查物体入目标区及手部撤离 & 运输中丢失抓持、下降干涉、释放后偏离目标\\
+ 堆叠 & 定位支撑面、下降、释放 & 依据被操作物和支撑物确定下降目标；检查接触与稳定 & 下降偏移、释放后滑落或倾倒\\
+ 推动 & 接触接近、反馈推动 & 随物体状态更新推动目标；检查目标区域与平面速度 & 尚未接触、推动中接触中断、物体未到目标\\
+ 螺母装配 & 抓持、姿态调整、运输、插入 & 手部抓持命令与对准姿态；检查插入深度与稳定 & 运输中失载、对准偏差或插入受阻\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Stack除被操作物之外还需要支撑物的状态。源抓持能够提供手与物体的相对关系，但堆叠目标必须根据支撑物位置、物体尺寸和下降范围进一步确定。任务后缀通过运输、下降和释放形成支撑关系，再检查物体是否稳定放置。堆叠任务只在几何尺寸和支撑关系满足定义的对象上执行，实验统计以筛选后的有效对象集为范围。
+
+图\ref{fig:ch03_task_transfer}按各源序列保存的阶段选取中点画面。表\ref{tab:ch03_task_stages}中的失败项为检查位置，历史案例的实际失败原因以各自记录为准。Lift展示抓持前缀与抬升，PickPlace展示抓持后的运输和释放；Stack所示记录从已有抓持状态后的运输阶段开始，支撑物贯穿下降和释放过程。推动与装配分别展示持续接触和抓持后姿态调整、下降的不同操作要求。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/five_task_phase_records.pdf}
+  \caption{五类历史专家示教的实际阶段画面（每任务三个阶段中点，箭头表示时间顺序）}
+ \label{fig:ch03_task_transfer}
+\end{figure}
+
+推动阶段的关键在于建立推动接触。利用手掌或手指几何与物体建立接触后，根据物体当前状态和目标位置的偏差反馈推进；执行验证同时考察接触建立情况与物体的实际位移，触觉记录描述推动中的接触响应。图\ref{fig:ch03_task_transfer}以接触接近、推动和任务验证的历史画面展示桌面支撑下的持续接触控制。
+
+装配任务另使用程序化配合件，与第\ref{sec:grasp_task_pipeline}节的公开百物体名单分别组织。为系统考察插入配合对抓持与姿态控制的影响，NutAssembly采用程序化几何生成固定孔座和自由插销。历史批次将10种截面形状与10个尺寸族组合，形成100种配合变体。按自由插销的截面形状与轴半径去重，这些变体包含56种插销几何配置，同一插销可与不同孔座配合；截面依次为圆形、方形及三、五、六、七、八、十、十二、十六边形。每个编号中的固定孔座与自由插销采用对应截面，通过尺寸差保留间隙。自由件上部设置抓持把手和肩部，下部为待插入轴；机器人先建立可保持的抓持，再运输、调整朝向并下降插入。因此，抓持部位与决定装配约束的轴截面承担不同作用，如图\ref{fig:ch03_nut_mating_roles}所示。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.97\textwidth]{figures/nut_assembly_20261129/nut_mating_and_task_roles.pdf}
+ \caption{程序化装配件的截面配合参数与任务构型示意}
+ \label{fig:ch03_nut_mating_roles}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/nut_assembly_20261129/nut_100_historical_sections.pdf}
+\caption{100种程序化装配变体的截面与尺寸分组}
+\label{fig:ch03_nut_historical_variants}
+\end{figure}
+
+图\ref{fig:ch03_nut_historical_variants}展示100种装配变体的截面和尺寸。孔内切直径取68、70、72、74和76~mm，并在两个尺寸组中重复；对应的标称间隙分别为14和15~mm。对于正$n$边形，若孔内切半径为$a$、插销外接半径为$r$，则插销边到孔边的法向间隙为$c=a-r\cos(\pi/n)$。三角形插销受40~mm外接半径上限约束，部分变体的实际法向间隙增至18~mm。不同截面的旋转对称性也决定了对准角度的周期：正$n$边形的等价朝向间隔为$2\pi/n$，圆形截面则不受平面旋转角限制。
+
+\begin{table}[htbp]
+\centering\small
+\caption{历史装配变体的配合间隙与归档尝试}
+\label{tab:ch03_nut_archival_gaps}
+\begin{tabular}{lccc}
+\toprule
+截面 & 法向间隙范围（mm） & 有成功记录的变体 / 总数 & 成功尝试 / 归档尝试 \\
+\midrule
+圆形 & 14--15 & 10/10 & 10/12 \\
+3边形 & 14--18 & 10/10 & 10/11 \\
+方形 & 14--15 & 10/10 & 10/10 \\
+5边形 & 14--15 & 10/10 & 10/10 \\
+6边形 & 14--15 & 10/10 & 10/11 \\
+7边形 & 14--15 & 10/10 & 10/10 \\
+8边形 & 14--15 & 10/10 & 10/10 \\
+10边形 & 14--15 & 10/10 & 10/10 \\
+12边形 & 14--15 & 10/10 & 10/10 \\
+16边形 & 14--15 & 10/10 & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:ch03_nut_archival_gaps}按截面汇总历史装配结果。100种变体均保留至少一条成功记录；历史批次共登记104次尝试，其中100次成功、4次失败。圆形、三角形和六边形的成功尝试数分别为10/12、10/11和10/11。图\ref{fig:ch03_nut_archival_keyframes}展示一条代表性仿真执行中的保持、运输和插入过程。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/annotation_R2/nut_archival_keyframes.pdf}
+\caption{历史装配执行的保持、运输和任务核验画面}
+\label{fig:ch03_nut_archival_keyframes}
+\end{figure}
+
+100种变体通过改变截面和尺寸，构成装配任务的结构化测试对象。机器人需要先抓持自由插销，再调整其姿态并沿孔轴方向插入；不同截面对应不同的旋转对称性和配合间隙，因此会对对准精度与接触控制提出不同要求。表\ref{tab:ch03_nut_archival_gaps}汇总了历史记录中的成功变体与尝试情况。
+
+NutAssembly包括自由插销抓持、姿态调整、平移运输、沿孔轴下降和装配结果评价。历史案例显示，保持抓持命令能够延长手物接触持续时间，使自由插销在进入对准和插入阶段前保持承载。抓持控制与几何配合共同决定装配过程的可执行性。
+
+上述流程将抓取候选、运动规划和任务反馈结合起来，形成面向多任务的自动示教生成方式\cite{mandlekar2022demonstrations,mandlekar2023mimicgen}。轨迹同时保存任务条件、控制过程、执行结果和回放评价，为后续的数据组织与质量控制提供输入。
+
+\subsection{抓取及示教质量实验}
+\label{sec:grasp_quality_experiments}
+
+本节分别检验任务覆盖和轨迹质量。历史汇总包含100个抬升对象标识、搬移放置与推动各100条成功记录、48条有效对象堆叠记录中的43条成功记录，以及100种装配参数变体各一条成功记录，详见表\ref{tab:ch03_historical_batches}。局部扰动和历史生成批次进一步检查严格回放质量，其统计单位见表\ref{tab:ch03_execution_evidence_units}。搬移放置和推动汇总分别复用了100条、98条已有缓存记录，以下将其作为历史结果报告。
+
+\begin{table}[htbp]
+\centering\small
+\caption{五类任务的历史示教记录规模}
+\label{tab:ch03_historical_batches}
+\begin{tabular}{llp{.47\linewidth}}
+\toprule
+任务 & 记录规模 & 结果概况\\
+\midrule
+抬升 & 100个对象标识 & 覆盖格点搜索与强化学习候选编辑\\
+搬移放置 & 100条记录 & 100条成功记录\\
+堆叠 & 48条记录 & 43条成功、5条未成功\\
+推动 & 100条记录 & 100条成功记录\\
+螺母装配 & 100种变体 & 每种变体均有一条成功记录\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{有明确分母的历史执行与验收证据}
+\label{tab:ch03_execution_evidence_units}
+\begin{tabular}{p{.24\linewidth}p{.24\linewidth}p{.39\linewidth}}
+\toprule
+验证对象 & 执行单位 & 结果及判定口径\\
+\midrule
+Sugar Box局部扰动 & 10条带源记录的轨迹 & 10条均通过历史严格回放，限定于同一物体及相近源抓取\\
+历史抬升扰动批次 & 90次尝试 & 登记接受46次，严格回放不稳定18次，未成功抬升26次\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表中90次尝试对应历史抬升扰动批次，10条通过轨迹对应Sugar Box局部扰动批次，两批结果各按自身单位统计。
+
+局部扰动实验以Sugar Box为对象，在同一源抓取附近改变物体初始位置，生成10条独立执行记录。10条轨迹均通过严格回放，最终抬升和尾段角速度见表\ref{tab:ch03_sugar_strict}。各初始位置之间的距离为0.707--2.828~mm，说明该抓取在小范围初态变化下仍能保持承载和尾段稳定。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Sugar Box局部初态扰动下的严格回放结果}
+ \label{tab:ch03_sugar_strict}
+ \begin{tabular}{rrrrl}
+ \hline
+ 序号 & seed & 最终抬升（m） & 尾段最大角速度（rad/s） & 验收状态\\
+ \hline
+ 1 & 18011 & 0.06431 & 0.04049 & 通过\\
+ 2 & 18012 & 0.06304 & 0.00324 & 通过\\
+ 3 & 18013 & 0.06304 & 0.00303 & 通过\\
+ 4 & 18014 & 0.06299 & 0.00311 & 通过\\
+ 5 & 18015 & 0.06115 & 0.05234 & 通过\\
+ 6 & 18016 & 0.06387 & 0.04748 & 通过\\
+ 7 & 18017 & 0.06265 & 0.00602 & 通过\\
+ 8 & 18018 & 0.06420 & 0.00428 & 通过\\
+ 9 & 18019 & 0.06400 & 0.04943 & 通过\\
+ 10 & 18020 & 0.06304 & 0.00346 & 通过\\
+ \hline
+ \end{tabular}
+\end{table}
+
+在所设置的小范围初态扰动下，源抓取保持稳定承载，10条序列均满足严格回放条件。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{历史90次扰动尝试的汇总分类}
+ \label{tab:ch03_generation_failures}
+ \begin{tabular}{lrp{0.51\textwidth}}
+ \hline
+ 汇总类别 & 次数 & 统计解释\\
+ \hline
+ 接受 & 46 & 历史生成汇总中的接受结果\\
+ 严格回放不稳定 & 18 & 进入严格检查后未满足稳定条件\\
+ Lift失败 & 26 & 未形成相应成功抬升轨迹\\
+ \hline
+ \end{tabular}
+\end{table}
+
+90次历史扰动尝试中，46条进入接受集合，18条在严格回放阶段因尾段速度、角速度或接触条件未达到要求而被剔除，另有26条未完成成功抬升。结果显示，候选筛选与任务执行决定能否建立承载，严格回放则进一步评价承载状态能否持续保持。
+
+典型Lift案例在严格回放中的最终抬升为0.0609~m，尾段接触和抓持比例均为1，对应指定条件下的持续承载状态。装配案例则用于比较不同抓持命令对后续运输和插入的影响。图\ref{fig:ch03_examples}对照原抓持命令、降低抓点，以及降低抓点并在后续阶段保留抓持命令的三条历史记录。三条记录在保持阶段的30个保存时刻均有手物接触。进入运输后，前两条记录的250帧均未保持接触，物体高度最高约0.530~m；保留抓持命令的记录在运输阶段104帧均有接触，物体最高约0.648~m，并最终完成装配。三条轨迹在进入对准与插入之前已出现明显分化，表明运输阶段的抓持保持是装配执行的重要条件。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/annotation_R2/assembly_failure_records.pdf}
+\caption{装配历史成功与失败记录的物体高度、接触反馈和阶段对照}
+\label{fig:ch03_examples}
+\end{figure}
+
+综合上述结果，候选生成、机械臂可达性筛选、分阶段执行和严格回放构成了从几何抓取到专家示教的完整流程。Sugar Box局部扰动和程序化装配案例分别展示了该流程在抬升承载与任务后缀执行中的作用。
+

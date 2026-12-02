@@ -1,4 +1,4 @@
-\section{真实与仿真触觉差异分析}
+\subsection{真实与仿真触觉差异分析}
 \label{sec:ch05_real_sim_difference}
 
 真实与仿真触觉均按16个Patch组织为四帧窗口，每帧包含712个标量通道。仿真侧的原生读数由MuJoCo touch传感器获得，随后经过死区、幅值压缩、时间滤波和Patch内邻域扩散，形成processed观测；真实侧则来自灵巧手传感器的采集与处理流程。两域数据具有相同的数组结构，便于建立统一的模型输入，具体响应仍呈现不同的空间分布和幅值范围。
@@ -16,7 +16,7 @@
 
 幅值统计以$X>0$的响应为对象。真实触觉的正值中位数约为0.0050025，未转换仿真触觉约为$1.04\times10^{-5}$；两者的正值第95百分位依次约为1.501和0.459。可见真实触觉的典型正响应幅值较高，高响应尾部也更宽。取每帧正值响应的P10、P25、P50、P75和P90五个分位数，四帧共同构成$4\times5$的时序幅值摘要。该摘要保留各帧响应幅值的统计变化，与完整712维响应共同用于后续诊断。
 
-表\ref{tab:ch05_domain_feature_difference}比较Mask、幅值分位数和完整响应三种表示的域判别结果。Probe由Logistic、$k$近邻分类器（$k$-Nearest Neighbors，kNN）、多层感知机（Multilayer Perceptron，MLP）、门控循环单元网络（Gated Recurrent Unit，GRU）和Transformer组成，共11个实例。平衡准确率（Balanced Accuracy，BA）是两类召回率的平均值；ROC曲线下面积（Area Under the Receiver Operating Characteristic Curve，AUC）评价分类分数的排序能力。定义$D=1-2|\mathrm{BA}-0.5|$，用于描述BA接近0.5的程度。表中三种表示的最小$D$均低于0.90，说明不同摘要保留的域判别信息有所差异，Mask和幅值分位数也无法单独描述完整触觉窗口。
+表\ref{tab:ch05_domain_feature_difference}比较Mask、幅值分位数和完整响应三种表示的域判别结果。Probe由Logistic、$k$近邻分类器（$k$-Nearest Neighbors，kNN）、多层感知机（Multilayer Perceptron，MLP）、门控循环单元网络（Gated Recurrent Unit，GRU）和Transformer组成，共11个实例。平衡准确率（Balanced Accuracy，BA）是两类召回率的平均值；ROC曲线下面积（Area Under the Receiver Operating Characteristic Curve，AUC）评价分类分数的排序能力。定义$D=1-2|\mathrm{BA}-0.5|$，用于描述BA接近0.5的程度。表中三种表示的最小$D$均低于0.90，即至少存在一个Probe未满足固定阈值下的BA等价门槛；连续分数的排序判别能力由AUC另行评价。Mask与幅值分位数分别描述支持和幅值摘要，完整窗口还包含通道组合及跨帧关系。
 
 \begin{table}[htbp]
  \centering\small
