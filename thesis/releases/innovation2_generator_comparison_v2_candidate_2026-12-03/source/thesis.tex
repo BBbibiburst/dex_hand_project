@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 独立定向修订稿：四章主体与不编号结论，等待作者审阅。
+\documentclass[fontset=fandol,type=master,campus=harbin]{hithesisbook}
+\usepackage{hithesis}
+\usepackage{float}
+% 审阅副本：字体与书写范例设置独立维护。
+\input{format_review_settings}
+\graphicspath{{figures/}{figures/framework/}{figures/network/}{figures/experiments/}}
+\begin{document}
+\frontmatter
+\input{front/cover}
+\input{front/abstract}
+\makecover
+% 有经核实的符号表时启用：\input{front/denotation}
+\tableofcontents
+\mainmatter
+\include{body/ch01_introduction}
+\include{body/ch02_simulation_platform}
+\include{body/ch03_demonstration_generation}
+\include{body/ch04_tactile_reconstruction}
+\include{body/ch07_conclusion}
+% 旧总结占位文件保留，不重复引入。
+% \include{body/ch06_conclusion}
+\backmatter
+\bibliographystyle{hithesis}
+% 复用已核验参考文献库。
+\bibliography{reference}
+% 本科、硕士、博士后置顺序不同；当前不引入博士答辩决议/博士个人简历。
+% \include{back/publications}
+\authorization
+\include{back/acknowledgements}
+\end{document}

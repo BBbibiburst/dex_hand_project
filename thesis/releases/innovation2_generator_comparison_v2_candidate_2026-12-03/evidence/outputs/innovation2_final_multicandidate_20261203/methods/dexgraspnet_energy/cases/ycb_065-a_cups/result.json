@@ -1,0 +1,43 @@
+{
+  "object_id": "ycb:065-a_cups",
+  "method": "dexgraspnet_energy",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "cb82b9fef94c1c8b13731bbcdd1974f20defbf777099db607ff7c6a900481b1b",
+  "selected_seed_count": 1,
+  "seed_execution_successes": 1,
+  "dexevolve_success": true,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 8.368903153997962,
+    "seed_and_evolution_wall_s": 431.61435032899317,
+    "setup_and_graspqp": 0.11635902200214332,
+    "seed_execution": 2.552371931997186,
+    "dexevolve": 419.7826328299925,
+    "mujoco_archive_revalidation": 1.106777539011091,
+    "strict_reachability": 0.5342281199991703,
+    "strict_execution": 2.624438211991219,
+    "total": 426.72815485799947,
+    "final_strict_wall_s": 18.27573008199397,
+    "total_pipeline_wall_s": 449.92240985200624
+  },
+  "phase_errors": [],
+  "evolve_exit_code": 0,
+  "ik_reachable_count": 1,
+  "selected_seed_indices": [
+    15
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 1,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "exit_stage": "dexevolve",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_065-a_cups/manifest.json"
+}

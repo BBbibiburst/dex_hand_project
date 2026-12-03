@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "both_manuscript_tables_match": true,
+  "final_docx_matches_lint_input": true,
+  "published_five_file_zip_matches": true,
+  "source_archive_matches_workspace": true,
+  "innovation2_comparison_unchanged": true,
+  "failed_hours_excluded_from_success_hours": true,
+  "successful_hours": 1000.0909027780355,
+  "new_training_or_simulation": false,
+  "git_commit_or_push": false,
+  "delivery_sha256": {
+    "paper_pdf": "f7c906a5be7b797acfbc930cf015b42c43b4f26e013a2159caf048b3b9966674",
+    "paper_source": "533fc4c49c2a3ad454c9b00c07a9946240fa209e928fbf79c254be5bd14fb212",
+    "acceptance_zip": "06ea8544ddeea82a3d594166094707b83e7e74fa37fa8c135f67eb12cebb19ed"
+  }
+}

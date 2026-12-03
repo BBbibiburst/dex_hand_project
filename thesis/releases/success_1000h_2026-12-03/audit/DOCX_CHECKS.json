@@ -1,0 +1,72 @@
+[
+  {
+    "document": "测试记录_具身智能数据集覆盖操作物种类.docx",
+    "sha256": "74d68d88f1c10bb83b7574dda0dd7f46bcde5e3c403929acfdbc71ffe51142dd",
+    "sentences": 47,
+    "defensive_findings_all_severities": 0,
+    "core_review_findings": 0,
+    "unresolved_info": [],
+    "raw_info_count": 2,
+    "pages": 21,
+    "images": 17,
+    "empty_pages": [],
+    "text_outside_paper_pages": [],
+    "findings": []
+  },
+  {
+    "document": "测试记录_机器人仿真系统支持任务类型.docx",
+    "sha256": "3a1b643935f6004cfab4160d54f0bec3375eb078a4b391101afa77b81d444daf",
+    "sentences": 39,
+    "defensive_findings_all_severities": 0,
+    "core_review_findings": 0,
+    "unresolved_info": [],
+    "raw_info_count": 3,
+    "pages": 3,
+    "images": 9,
+    "empty_pages": [],
+    "text_outside_paper_pages": [],
+    "findings": []
+  },
+  {
+    "document": "研究内容二第二点新增测试用例.docx",
+    "sha256": "a9f5304ac069bb36d493756506abe74e0fe37cf2dd38fe9a9db6a320c5f5b794",
+    "sentences": 39,
+    "defensive_findings_all_severities": 0,
+    "core_review_findings": 0,
+    "unresolved_info": [],
+    "raw_info_count": 0,
+    "pages": 1,
+    "images": 0,
+    "empty_pages": [],
+    "text_outside_paper_pages": [],
+    "findings": []
+  },
+  {
+    "document": "研究报告1_第四章4.1及第六章.docx",
+    "sha256": "5feea16e377047dcce855f056708e4869d6b73cbf0a55df1985fbec25354c9c2",
+    "sentences": 385,
+    "defensive_findings_all_severities": 0,
+    "core_review_findings": 0,
+    "unresolved_info": [],
+    "raw_info_count": 0,
+    "pages": 26,
+    "images": 22,
+    "empty_pages": [],
+    "text_outside_paper_pages": [],
+    "findings": []
+  },
+  {
+    "document": "研究报告2_第三章3.3.docx",
+    "sha256": "b2ca53d6af9f4427cebe8f6eb0ae913a0dddbfbc506f9f879ec22d38b3d21709",
+    "sentences": 112,
+    "defensive_findings_all_severities": 0,
+    "core_review_findings": 0,
+    "unresolved_info": [],
+    "raw_info_count": 1,
+    "pages": 6,
+    "images": 4,
+    "empty_pages": [],
+    "text_outside_paper_pages": [],
+    "findings": []
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "object_id": "egad:E0",
+  "method": "gendex_contact",
+  "status": "NO_SUCCESSFUL_FINAL_TRAJECTORY",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "f5f7d3cd26648cc725438949bd7384fec099234531fa2d3af164f387231ba107",
+  "selected_seed_count": 1,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": false,
+  "final_strict_success": null,
+  "times": {
+    "candidate_preparation_wall_s": 3.0532713950015022,
+    "seed_and_evolution_wall_s": 283.495684671012,
+    "default_lattice_wall_s": 0.014394526995602064,
+    "recovery_wall_s": 0.012526899998192675,
+    "total_pipeline_wall_s": 283.5585658320051
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "RuntimeError: DexEvolve archive has no strict execution with sustained thumb-opposed contact."
+    },
+    {
+      "phase": "default",
+      "error": "No full GraspQP + DexEvolve attempts found for egad:E0."
+    },
+    {
+      "phase": "recovery",
+      "error": "No full GraspQP + DexEvolve attempts found for egad:E0."
+    },
+    {
+      "phase": "ppo",
+      "error": "No valid complete reachable template; not executed"
+    }
+  ],
+  "evolve_exit_code": 1,
+  "ik_reachable_count": 1,
+  "selected_seed_indices": [
+    11
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 1,
+  "evolution_completed": true,
+  "full_source_count": 0,
+  "candidate_generation_failed": false,
+  "default_templates": 0,
+  "recovery_templates": 0,
+  "ppo_triggered": false,
+  "failure_category": "physical_optimization_or_recovery"
+}

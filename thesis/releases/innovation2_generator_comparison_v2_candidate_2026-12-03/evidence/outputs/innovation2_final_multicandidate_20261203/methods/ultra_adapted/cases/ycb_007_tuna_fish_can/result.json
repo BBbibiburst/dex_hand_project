@@ -1,0 +1,54 @@
+{
+  "object_id": "ycb:007_tuna_fish_can",
+  "method": "ultra_adapted",
+  "status": "NO_SUCCESSFUL_FINAL_TRAJECTORY",
+  "native_count": 55,
+  "legal_count": 55,
+  "pool_sha256": "c8f253e4505e853e0c346199dec14731d37bfb556ffe658c477517ed8429a0e2",
+  "selected_seed_count": 9,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": false,
+  "final_strict_success": null,
+  "times": {
+    "candidate_preparation_wall_s": 8.951889955998922,
+    "seed_and_evolution_wall_s": 579.5950876310017,
+    "default_lattice_wall_s": 23.773996153999178,
+    "recovery_wall_s": 30.727758020999318,
+    "ppo_wall_s": 506.9391837860021,
+    "total_pipeline_wall_s": 1141.0678983820035
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "RuntimeError: DexEvolve archive has no strict execution with sustained thumb-opposed contact."
+    }
+  ],
+  "evolve_exit_code": 1,
+  "ik_reachable_count": 9,
+  "selected_seed_indices": [
+    19,
+    11,
+    20,
+    8,
+    10,
+    23,
+    22,
+    9,
+    21
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 9,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "recovery_templates": 12,
+  "ppo_triggered": true,
+  "ppo_exit_code": 2,
+  "failure_category": "physical_optimization_or_recovery"
+}

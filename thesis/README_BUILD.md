@@ -1,6 +1,6 @@
 # 当前论文源码编译
 
-主入口为thesis.tex，当前最新版为2026-12-02创新点一冻结版，124页。使用XeLaTeX、BibTeX和latexmk；依赖与原hithesis工程一致。
+主入口为thesis.tex，当前最新版为2026-12-03成功1000小时数据更新版，124页；创新点一冻结内容保持原样。使用XeLaTeX、BibTeX和latexmk；依赖与原hithesis工程一致。
 
 ## 字体
 

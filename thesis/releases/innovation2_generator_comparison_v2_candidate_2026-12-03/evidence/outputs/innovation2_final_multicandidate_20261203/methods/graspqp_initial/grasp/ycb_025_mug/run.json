@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "object_id": "ycb:025_mug",
+  "success": true,
+  "manifest": "manifest.json",
+  "evolution_manifest": "dexevolve_best/manifest.json",
+  "best_fitness": 49.61378681780047,
+  "history": [
+    {
+      "generation": 1.0,
+      "archive_size": 30.0,
+      "best_fitness": 49.423778241501545,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 0.9916666666666667,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.006179268761395722,
+      "penetration_energy": 0.002457176747092969
+    },
+    {
+      "generation": 2.0,
+      "archive_size": 34.0,
+      "best_fitness": 49.50825252939539,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.00586437969625533,
+      "penetration_energy": 0.0025717228275439854
+    },
+    {
+      "generation": 3.0,
+      "archive_size": 38.0,
+      "best_fitness": 49.50825252939539,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.00586437969625533,
+      "penetration_energy": 0.0025717228275439854
+    },
+    {
+      "generation": 4.0,
+      "archive_size": 43.0,
+      "best_fitness": 49.50825252939539,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.00586437969625533,
+      "penetration_energy": 0.0025717228275439854
+    },
+    {
+      "generation": 5.0,
+      "archive_size": 44.0,
+      "best_fitness": 49.50825252939539,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.00586437969625533,
+      "penetration_energy": 0.0025717228275439854
+    },
+    {
+      "generation": 6.0,
+      "archive_size": 49.0,
+      "best_fitness": 49.50825252939539,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.00586437969625533,
+      "penetration_energy": 0.0025717228275439854
+    },
+    {
+      "generation": 7.0,
+      "archive_size": 53.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 8.0,
+      "archive_size": 60.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 9.0,
+      "archive_size": 63.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 10.0,
+      "archive_size": 69.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 11.0,
+      "archive_size": 70.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 12.0,
+      "archive_size": 74.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 13.0,
+      "archive_size": 80.0,
+      "best_fitness": 49.61378681780047,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.004327318210510884,
+      "penetration_energy": 0.002131204537790986
+    },
+    {
+      "generation": 14.0,
+      "archive_size": 83.0,
+      "best_fitness": 49.70858254615489,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.005448122558636453,
+      "penetration_energy": 0.0007349255149965304
+    },
+    {
+      "generation": 15.0,
+      "archive_size": 87.0,
+      "best_fitness": 49.70858254615489,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.005448122558636453,
+      "penetration_energy": 0.0007349255149965304
+    },
+    {
+      "generation": 16.0,
+      "archive_size": 88.0,
+      "best_fitness": 49.70858254615489,
+      "best_success": 1.0,
+      "lifetime": 1.0,
+      "transport_contact_fraction": 1.0,
+      "verify_contact_fraction": 1.0,
+      "distance_energy": 0.005448122558636453,
+      "penetration_energy": 0.0007349255149965304
+    }
+  ],
+  "lifetime_evaluator": {
+    "backend": "mujoco-warp",
+    "device": "cuda:0",
+    "maximum_worlds": 24.0,
+    "completed_worlds": 195.0,
+    "evaluation_seconds": 21.836640850975527,
+    "worlds_per_second": 8.929944918304072
+  },
+  "best_mujoco_lifetime": 1.0,
+  "strict_reachable_count": 58,
+  "strict_execution_attempts": 1,
+  "exported_archive": [
+    "seed_0000/manifest.json",
+    "seed_0001/manifest.json",
+    "seed_0002/manifest.json",
+    "seed_0003/manifest.json",
+    "seed_0004/manifest.json",
+    "seed_0005/manifest.json"
+  ],
+  "timings": {
+    "setup_and_graspqp": 0.1805871070100693,
+    "seed_execution": 33.42243575998873,
+    "dexevolve": 557.058300151999,
+    "mujoco_archive_revalidation": 1.8620542350108735,
+    "strict_reachability": 1.5380037619906943,
+    "strict_execution": 4.0479886590037495,
+    "total": 598.1338552630041
+  }
+}

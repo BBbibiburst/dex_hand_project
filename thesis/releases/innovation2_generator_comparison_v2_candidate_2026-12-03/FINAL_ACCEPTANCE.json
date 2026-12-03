@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "tasks": {
+    "dual_denominator_statistics": "PASS",
+    "evolution_stage_attribution": "PASS",
+    "representative_table_note": "PASS",
+    "abstract_intro_conclusions_future_sync": "PASS"
+  },
+  "original_experiment_files_modified": 0,
+  "new_experiments": 0,
+  "experiment_parameter_changes": 0,
+  "unverified_numbers": 0,
+  "new_table_data_errors": 0,
+  "undefined_references": 0,
+  "compile_errors": 0,
+  "new_cross_reference_errors": 0,
+  "out_of_scope_content_changes": 0,
+  "formal_thesis_overwritten": false,
+  "v1_overwritten": false,
+  "source_files_modified": [
+    "body/ch03_sections/generator_comparison.tex",
+    "front/abstract.tex",
+    "body/ch01_introduction.tex",
+    "body/ch07_sections/section_7_1_research_work_summary.tex",
+    "body/ch07_sections/section_7_3_limitations_and_future_work.tex"
+  ],
+  "protected_files_checked": 608,
+  "reviewed_pdf_pages": [
+    4,
+    5,
+    6,
+    20,
+    21,
+    72,
+    73,
+    75,
+    78,
+    119,
+    120,
+    121
+  ],
+  "source_archive": {
+    "file": "thesis_source_v2.zip",
+    "sha256": "c95a3572568a722edb6d2d9328c16553b07b7520cb3fee78a23b57fa9167f543"
+  },
+  "new_stage_or_threshold": false,
+  "commit_push": false
+}

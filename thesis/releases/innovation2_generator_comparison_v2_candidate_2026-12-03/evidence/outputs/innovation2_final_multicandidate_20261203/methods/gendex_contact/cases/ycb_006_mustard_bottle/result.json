@@ -1,0 +1,52 @@
+{
+  "object_id": "ycb:006_mustard_bottle",
+  "method": "gendex_contact",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "7bbf7c0fe402295f74a621181319dbfb6835e963a878ce12c0b5b15e1dac4515",
+  "selected_seed_count": 3,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 3.0324185649951687,
+    "seed_and_evolution_wall_s": 406.51627585100505,
+    "setup_and_graspqp": 0.07435160200111568,
+    "seed_execution": 6.725150405996828,
+    "dexevolve": 388.40562010899885,
+    "mujoco_archive_revalidation": 1.3519016089994693,
+    "strict_reachability": 1.134150228004728,
+    "strict_execution": 4.105700214000535,
+    "total": 401.807257622997,
+    "default_lattice_wall_s": 22.632775908998156,
+    "final_strict_wall_s": 17.9997216710035,
+    "total_pipeline_wall_s": 447.1720572599952
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=48.860 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_006_mustard_bottle/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 3,
+  "selected_seed_indices": [
+    10,
+    15,
+    14
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 3,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_006_mustard_bottle/seed_0002/manifest.json"
+}

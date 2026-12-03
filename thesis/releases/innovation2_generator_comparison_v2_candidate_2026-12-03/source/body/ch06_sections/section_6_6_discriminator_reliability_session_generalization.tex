@@ -1,0 +1,71 @@
+\subsection{多视角判别器的真实域校准与跨会话稳定性}
+\label{sec:ch06_discriminator_reliability}
+
+多视角判别器需要同时识别真实触觉的全局响应、Patch分布和帧间变化。为评价其真实域校准情况，本节分别统计真实采集Session的Joint接受率，并通过留一Session实验考察分数包络在不同采集会话之间的稳定性。判别器固定Real=1、Sim=0的类别方向和0.5概率阈值；Joint接受要求Global、Spatial和Temporal三个分支同时判为Real。
+
+判别器训练采用24个Real Session、4217个窗口。另取8个Session、936个窗口进行分数包络校准。评价阶段采用4个Real Session、780个窗口及10个Sim Root、905个窗口，数据按Session和Root分组，以分别计算真实域接受率和生成样本分数。
+
+真实域Joint接受率按Session计算，对各Session等权平均后得到68.08\%的宏平均值。按4个Session有放回重采样1000次得到的95\%区间为48.67\%至87.50\%。四个Session的接受率分别为87.50\%、87.50\%、50.67\%和46.67\%，见表\ref{tab:ch06_real_session_reliability}。若合并780个Real窗口，则有566个被接受、214个被拒绝，窗口加权接受率为72.56\%。Session宏平均与窗口加权结果的差异反映了不同采集会话的样本数量和接受率分布。
+
+\begin{table}[htbp]
+\centering
+\caption{四个真实采集Session的Joint接受率}
+\label{tab:ch06_real_session_reliability}
+\begin{tabular}{lrr}
+\toprule
+真实采集Session & 窗口数 & Joint接受率\\
+\midrule
+Session 1 & 240 & 87.50\%\\
+Session 2 & 240 & 87.50\%\\
+Session 3 & 150 & 50.67\%\\
+Session 4 & 150 & 46.67\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+多视角残差生成终点的Joint FR为100\%，即905个生成窗口均被判为Real；其AUC为0.0273，显示真实样本与生成样本的连续分数排序出现明显反向。相应混淆矩阵为
+\[
+\begin{bmatrix}
+0&905\\
+214&566
+\end{bmatrix},
+\]
+行依次表示Sim和Real，列依次表示预测为Sim和Real。矩阵显示，生成窗口全部进入Real类别，同时214个真实窗口被拒绝。由此可见，生成样本跨过分类阈值，并未带来真实与生成分数分布的重合。
+
+为分析判别器分数在不同Session之间的变化，本文使用留一采集会话（Leave-One-Session-Out，LOSO）方式构建经验分数包络。每次使用7个校准Session估计Global、Spatial、Temporal及Joint分数的2.5\%和97.5\%加权分位数，再在留出的Session上计算包络覆盖率；8个Session依次作为留出组。该过程能够评价分数范围对不同采集会话的适应程度。
+
+\begin{table}[htbp]
+\centering
+\caption{各判别分支的LOSO包络覆盖率}
+\label{tab:ch06_loso_envelope_coverage}
+\begin{tabular}{lrr}
+\toprule
+分支 & 平均覆盖率 & 最低覆盖率\\
+\midrule
+Global & 77.08\% & 4.17\%\\
+Spatial & 81.12\% & 20.42\%\\
+Temporal & 94.71\% & 80.00\%\\
+Joint & 85.57\% & 12.92\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{真实域校准分数包络与生成样本上界超出比例}
+\label{tab:ch06_score_envelope_diagnostic}
+\begin{tabular}{lrrr}
+\toprule
+分支 & logit下界 & logit上界 & 生成终点高于上界\\
+\midrule
+Global & -3.8711 & 3.6677 & 95.70\%\\
+Spatial & -1.9045 & 3.8505 & 97.91\%\\
+Temporal & -0.5731 & 1.8273 & 84.43\%\\
+Joint & -3.8711 & 1.8254 & 84.99\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:ch06_loso_envelope_coverage}显示，Temporal分支的平均包络覆盖率最高，达到94.71\%；Global和Spatial的平均覆盖率分别为77.08\%和81.12\%，Joint最低覆盖率为12.92\%。表\ref{tab:ch06_score_envelope_diagnostic}进一步显示，多视角残差生成终点在四个分支上均有较高比例的分数超过真实域包络上界，其中Global、Spatial、Temporal和Joint分别为95.70\%、97.91\%、84.43\%和84.99\%。这说明生成样本虽然在阈值上被判为Real，其分数仍明显偏离真实采集数据的经验范围。
+
+综合真实域接受率、AUC和LOSO包络覆盖率，多视角判别器的真实域校准呈现明显Session差异，生成终点的高接受率与真实域分数包络仍存在差距。SWD、MMD、PRDC和输入依赖可与上述分类器评价结合，从阈值接受、分布相似及跨会话稳定性等角度考察生成结果。

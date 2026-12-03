@@ -1,0 +1,116 @@
+--- v1/body/ch03_sections/generator_comparison.tex
++++ v2/body/ch03_sections/generator_comparison.tex
+@@ -8,7 +8,7 @@
+ 
+ 欠驱动灵巧手的抓取生成既受驱动耦合约束，也受机械臂运动范围和实际接触过程影响。手物几何构型给出接触的初步安排，稳定承载则需要通过动力学执行检验。本文据此构建分级抓取生成与执行框架，将初始候选生成、物理反馈优化、腕部搜索和困难对象恢复组织为共享下游流程。初始生成器按式\ref{eq:ch03_candidate}的物体相对手根位姿与六维驱动配置输出候选，后续模块通过这一接口接收不同来源的抓取构型。
+ 
+-图\ref{fig:ch03_gencomp_1}给出了框架的执行关系。候选先接受合法性检查和逆运动学预检，按统一评分选择最多12条可达种子。每条种子均进行实际执行，入选种子随后共同参与基于物理反馈的进化优化。档案经扰动复验与重新评分后，再接受输出可达性检查和实际执行。本文参考DexEvolve的进化搜索机制，结合接触、扰动承载及几何约束评价候选，并更新抓取档案。腕部格点搜索进一步处理静态预检与动态执行之间的差异；默认搜索仍未完成任务时，恢复搜索扩大既有执行配置的适用范围，近端策略优化（Proximal Policy Optimization，PPO）则对有可用模板的困难对象进行局部编辑。
++图\ref{fig:ch03_gencomp_1}给出了框架的执行关系。候选先接受合法性检查和逆运动学预检，按统一评分选择最多12条可达种子。每条种子均进行实际执行，入选种子随后共同参与基于物理反馈的进化优化。档案经扰动复验与重新评分后，再接受输出可达性检查和实际执行。 档案扰动复验属于进化阶段的内部验证，输出可达性检查承担该阶段的输出筛选。表\ref{tab:ch03_gencomp_3}中的进化成功对象数按该阶段最终实际任务执行的成功结果统计。本文参考DexEvolve的进化搜索机制，结合接触、扰动承载及几何约束评价候选，并更新抓取档案。腕部格点搜索进一步处理静态预检与动态执行之间的差异；默认搜索仍未完成任务时，恢复搜索扩大既有执行配置的适用范围，近端策略优化（Proximal Policy Optimization，PPO）则对有可用模板的困难对象进行局部编辑。
+ 
+ 本轮对照按阶段任务结果触发后续处理。历史百物体批次统一进行默认格点预检并允许零偏移轨迹复用，本轮则在进化阶段成功后直接进入严格终验，前序失败才依次触发默认搜索、恢复搜索和PPO。获得任务成功轨迹的对象退出后续恢复，所选轨迹再接受统一严格回放。因此，分级处理回答的是能否形成任务轨迹，严格回放进一步检验轨迹的持续承载质量。本文将任务覆盖与严格结果并列统计，以观察候选构造、执行搜索与示教质量之间的关系。
+ 
+@@ -103,20 +103,22 @@
+ 
+ \begin{table}[htbp]
+ \centering\small
+-\setlength{\tabcolsep}{4pt}
++\setlength{\tabcolsep}{3pt}
+ \caption{分级处理的任务覆盖与最终严格结果}
+ \label{tab:ch03_gencomp_3}
+-\begin{tabular}{p{.22\linewidth}rrrrrr}
+-\toprule
+-路线 & \shortstack{进化\\成功} & \shortstack{默认\\新增} & \shortstack{恢复\\新增} & \shortstack{PPO\\新增} & \shortstack{任务\\覆盖} & \shortstack{严格\\通过}\\
+-\midrule
+-GraspQP & 10 & 3 & 2 & 0 & 15/15 & 0/15\\
+-Ultra-style适配 & 8 & 4 & 1 & 0 & 13/15 & 2/15\\
+-DexGraspNet适配 & 5 & 4 & 0 & 1 & 10/15 & 4/15\\
+-GenDexGrasp适配 & 5 & 4 & 1 & 0 & 10/15 & 1/15\\
+-\bottomrule
+-\end{tabular}
+-\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize 阶段新增按对象互斥计数。严格结果评价本轮路由选定轨迹；48组实际回放，12组未执行，各路线通过率分母固定为15。\end{minipage}
++\begin{tabular}{p{.23\linewidth}rrrrrrp{.16\linewidth}}
++\toprule
++路线 & \shortstack{进化\\成功} & \shortstack{默认\\新增} & \shortstack{恢复\\新增} & \shortstack{PPO\\新增} & \shortstack{任务\\覆盖} & \shortstack{严格\\通过} & \shortstack{已执行轨迹\\严格回放\\通过率}\\
++\midrule
++GraspQP & 10 & 3 & 2 & 0 & 15/15 & 0/15 & \shortstack{0/15\\0.00\%}\\
++Ultra-style适配 & 8 & 4 & 1 & 0 & 13/15 & 2/15 & \shortstack{2/13\\15.38\%}\\
++DexGraspNet适配 & 5 & 4 & 0 & 1 & 10/15 & 4/15 & \shortstack{4/10\\40.00\%}\\
++GenDexGrasp适配 & 5 & 4 & 1 & 0 & 10/15 & 1/15 & \shortstack{1/10\\10.00\%}\\
++\midrule
++总体 & -- & -- & -- & -- & -- & -- & \shortstack{7/48\\14.58\%}\\
++\bottomrule
++\end{tabular}
++\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize 阶段新增按对象互斥计数。严格通过列以每路线15个固定物体为分母，是主要指标；末列以实际回放轨迹数为分母，作为补充指标。48组实际回放、7组通过，另12组未执行。\end{minipage}
+ \end{table}
+ 
+ 
+@@ -139,7 +141,7 @@
+ 
+ 进化及格点轨迹沿用普通抬升任务判定：物体高度超过桌面顶面与底部偏移所确定的参考高度40 mm，验证阶段末帧成功，且该阶段成功帧比例至少为0.80。PPO采用局部恢复自身的末段任务条件。统一严格回放另行检查最终及尾段最低抬升、物体运动、抓持接触和环境碰撞。高度要求为55 mm，尾段最大线速度与角速度分别为0.10 m/s和0.10 rad/s；接触与有效对握帧比例均至少为0.80，尾段机器人与桌面接触比例为0，最大穿透为3 mm。对握判定沿用原实现中0.25的接触法向对向程度，与表\ref{tab:ch03_strict_thresholds}的有效抓持条件一致。上述条件共同约束抬升后的持续承载状态。
+ 
+-任务成功覆盖与严格通过采用同一组15个对象作为分母。GraspQP、Ultra、DexGraspNet和GenDexGrasp分别形成15、13、10和10条供终验的轨迹，最终严格通过为0、2、4和1个，对应0\%、13.33\%、26.67\%和6.67\%。60组中共有48组实际执行严格回放、7组满足全部条件；其余12组未形成终验轨迹，记录为未执行并保留在固定15对象分母中。图\ref{fig:ch03_gencomp_5}给出四条路线的最终结果。
++任务成功覆盖与严格通过采用同一组15个对象作为分母。GraspQP、Ultra、DexGraspNet和GenDexGrasp分别形成15、13、10和10条供终验的轨迹，最终严格通过为0、2、4和1个，对应0\%、13.33\%、26.67\%和6.67\%。60组中共有48组实际执行严格回放、7组满足全部条件；其余12组未形成终验轨迹，记录为未执行并保留在固定15对象分母中。图\ref{fig:ch03_gencomp_5}给出四条路线的最终结果。 主要指标以15个物体为分母，衡量完整测试集上的严格覆盖；补充指标以实际回放数为分母，评价已形成轨迹的持续承载质量。四条路线的补充结果分别为0.00\%、15.38\%、40.00\%和10.00\%，总体为7/48，即14.58\%。
+ 
+ 本次严格回放中，DexGraspNet能量适配有4/15条轨迹满足全部判据，为四条路线中的最高比例，对象为Tomato Soup Can、Stacking Ring、Mug和EGAD F2。其成功案例同时满足高度、末段运动和接触要求，表明该能量适配与后续共享处理可以共同产生合格轨迹。Ultra适配在EGAD F2和Lego Duplo上通过，GenDexGrasp接触图适配则在Tomato Soup Can上通过。各路线的成功对象分布不同，反映了初始构型及其后续搜索结果对执行质量的影响。
+ 
+@@ -170,6 +172,7 @@
+ Tuna Fish Can，DexGraspNet（PPO恢复） & 68.60 & 0.1053 & 角速度未达要求\\
+ \bottomrule
+ \end{tabular}
++\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize 表中列出代表性执行指标，严格回放通过状态依据本节及表\ref{tab:ch03_strict_thresholds}列出的全部判据综合判定。\end{minipage}
+ \end{table}
+ 
+ 
+--- v1/front/abstract.tex
++++ v2/front/abstract.tex
+@@ -3,7 +3,7 @@
+ \begingroup\setlength{\baselineskip}{18.7pt}
+ 灵巧手仿真示教数据生成涉及抓取候选的机器人执行、连续轨迹记录及多模态数据质量；触觉跨域重建则研究仿真与真实响应之间的分布差异。本文围绕这两个方向，在可控仿真环境中将几何抓取候选转化为专家示教，建立状态、动作和触觉观测的记录与转换方法，并利用独立组织的真实与仿真触觉窗口研究统计监督和连续潜变量映射。
+ 
+-构建睿尔曼智能RM75B机械臂与途见科技自研欠驱动灵巧手的多任务仿真平台，集成控制、任务执行与传感器记录。根据指节、指尖和手掌的几何差异构建曲面阵列，获得16个触觉区域、712维处理后观测，通过五类任务各一条代表记录检查观测接口，核对触觉数组的维度、有限性和非负性。在此基础上，将GraspQP官方评价指标适配到六驱动手部代理，参考DexEvolve设计实现进化搜索，并以腕姿格点扩展扩大可供执行检查的腕部目标范围。预抓取与抓取目标先经逆运动学预检，再检查碰撞约束与轨迹连续性，分阶段执行；严格回放复核抬升及尾段稳定。面向多种物体及装配变体生成五类任务示教，并通过任务状态和严格回放分层评价执行质量。
++构建睿尔曼智能RM75B机械臂与途见科技自研欠驱动灵巧手的多任务仿真平台，集成控制、任务执行与传感器记录。根据指节、指尖和手掌的几何差异构建曲面阵列，获得16个触觉区域、712维处理后观测，通过五类任务各一条代表记录检查观测接口，核对触觉数组的维度、有限性和非负性。在此基础上，将GraspQP官方评价指标适配到六驱动手部代理，参考DexEvolve设计实现进化搜索，并以腕姿格点扩展扩大可供执行检查的腕部目标范围。预抓取与抓取目标先经逆运动学预检，再检查碰撞约束与轨迹连续性，分阶段执行；严格回放复核抬升及尾段稳定。面向多种物体及装配变体生成五类任务示教，并通过任务状态和严格回放分层评价执行质量。以四种初始生成路线在15个固定物体上开展统一分级执行与严格回放对照。
+ 
+ 针对多模态示教的记录与使用，建立状态和动作的字段定义、执行前后观测的时序配对及数据转换流程，并从来源追踪、数值有效性、时间连续性和重复关系等方面开展质量控制。指定示教记录用于核对动作语义、状态字段与时序关联。操作对象包括100个公开物体和56种程序化插销几何配置，装配配合覆盖100种变体。原批次与补采数据合计形成1000.09小时成功仿真轨迹，五类任务的成功时长均超过200小时。
+ 
+@@ -17,7 +17,7 @@
+ \begingroup\setlength{\baselineskip}{18.7pt}
+ Simulation-based demonstration generation for dexterous hands requires executable grasps, continuous trajectory recording, and consistent multimodal data. Cross-domain tactile reconstruction addresses the distribution differences between simulated and real responses. This thesis studies both directions: converting geometric grasp candidates into expert demonstrations in a controlled simulation environment, defining recording and conversion procedures for states, actions, and tactile observations, and learning statistical supervision and continuous latent mappings from separately organized real and simulated tactile windows.
+ 
+-A multi-task platform integrates an RM75B manipulator from RealMAN and an underactuated dexterous hand developed by Tachin-Tech, including control, task execution, and sensor recording. Curved arrays adapted to the finger segments, fingertips, and palm provide 16 sensing patches and 712 processed channels. One historical record from each of five tasks passes tactile dimension, finiteness, and non-negativity checks. Official GraspQP metrics are adapted to a six-drive hand surrogate, and evolutionary search is implemented with reference to DexEvolve. A wrist-pose lattice supplies alternative targets. Inverse kinematics checks reachability at pre-grasp and grasp, followed by collision and trajectory-continuity checks and staged execution. Strict replay checks lifting and terminal stability. Demonstrations for five task types are generated across multiple objects and assembly variants, with task outcomes and strict replay used for layered evaluation of execution quality.
++A multi-task platform integrates an RM75B manipulator from RealMAN and an underactuated dexterous hand developed by Tachin-Tech, including control, task execution, and sensor recording. Curved arrays adapted to the finger segments, fingertips, and palm provide 16 sensing patches and 712 processed channels. One historical record from each of five tasks passes tactile dimension, finiteness, and non-negativity checks. Official GraspQP metrics are adapted to a six-drive hand surrogate, and evolutionary search is implemented with reference to DexEvolve. A wrist-pose lattice supplies alternative targets. Inverse kinematics checks reachability at pre-grasp and grasp, followed by collision and trajectory-continuity checks and staged execution. Strict replay checks lifting and terminal stability. Demonstrations for five task types are generated across multiple objects and assembly variants, with task outcomes and strict replay used for layered evaluation of execution quality. Four initial-generation routes are compared on 15 fixed objects through shared staged execution and strict replay.
+ 
+ Multimodal recording defines state and action fields, temporal pairing between observations and commands, and a conversion procedure. Quality control examines provenance, numerical validity, temporal continuity, and duplication. Checks of the demonstration records distinguish action semantics, command continuity, and state-field availability. The manipulated objects include 100 public object models and 56 procedural pin geometries, with 100 variants of pin--socket assemblies. The original batch and supplementary collection together provide 1000.09 hours of successful simulation trajectories, with more than 200 successful hours for each of the five task types.
+ 
+--- v1/body/ch01_introduction.tex
++++ v2/body/ch01_introduction.tex
+@@ -121,7 +121,7 @@
+ 
+ 平台与触觉建模以MuJoCo的动力学和接触求解机制为基础，组合RM75B机械臂与途见科技自研欠驱动灵巧手，在操作流程中统筹任务环境、控制接口与曲面触觉阵列。感知单元的空间布局是触觉建模的起点。经原生触觉读取和信号处理得到712维标量观测，并在抓取抬升、抓取放置、堆叠、推动和螺母装配任务中形成开发验证记录。上述工作将机器人运动、局部接触观测与任务记录联系起来，为各操作阶段提供一致的仿真接口；五类任务的代表观测记录用于验证模型接口和观测记录的一致性。
+ 
+-在抓取与专家示教方面，将GraspQP的评价指标适配到六驱动手部代理，参考DexEvolve设计进化搜索，并用腕姿格点扩展寻找机械臂可到达的抓取目标。满足预检条件的候选进入分阶段执行，抬升轨迹还需接受严格回放检验。Sugar Box的10条局部初态扰动记录均通过严格回放，检验了同一物体与相近源抓取下的流程稳定性。
++在抓取与专家示教方面，将GraspQP的评价指标适配到六驱动手部代理，参考DexEvolve设计进化搜索，并用腕姿格点扩展寻找机械臂可到达的抓取目标。满足预检条件的候选进入分阶段执行，抬升轨迹还需接受严格回放检验。进一步将不同初始生成方法适配到目标手，经统一候选接口接入共享分级执行流程，在15个固定物体上对照任务覆盖与严格回放结果。Sugar Box的10条局部初态扰动记录均通过严格回放，检验了同一物体与相近源抓取下的流程稳定性。
+ 
+ 示教数据按统一规范记录动作、状态、视觉及触觉，执行前观测与动作的配对则通过源索引核验。指定修复版包含340行导出记录，其中动作、状态命令区和触觉三个字段相对于对应源行的最大绝对差均为零。除转换数值外，质量检查还追踪历史记录的连续性与来源，以识别命令断点和状态缺项。
+ 
+--- v1/body/ch07_sections/section_7_1_research_work_summary.tex
++++ v2/body/ch07_sections/section_7_1_research_work_summary.tex
+@@ -6,7 +6,7 @@
+ 
+ 仿真平台以睿尔曼智能RM75B机械臂与途见科技自研欠驱动灵巧手为操作对象。基于MuJoCo建立机械臂、固定腱传动和物体接触的物理模型，配套机器人控制、任务执行及多模态记录，支持多任务操作。触觉建模从指节、指尖和手掌的曲面形态出发，生成16个触觉Patch，形成712维处理后触觉观测。五类任务的代表记录验证范围涵盖观测接口和触觉数据结构。
+ 
+-在平台基础上，抓取候选生成与专家示教生成面向六驱动欠驱动机构展开。将GraspQP评价指标适配至六驱动手部代理，参考DexEvolve的物理反馈思路细化候选，并通过腕姿格点扩展、逆运动学筛选和分阶段执行连接手部构型与机械臂运动。任务执行和严格回放分别评价任务完成情况及抬升后的承载稳定性。Sugar Box指定源抓取附近的10条局部初态扰动轨迹均满足严格回放条件，程序化装配数据则为运输阶段抓持保持的分析提供依据。
++在平台基础上，抓取候选生成与专家示教生成面向六驱动欠驱动机构展开。将GraspQP评价指标适配至六驱动手部代理，参考DexEvolve的物理反馈思路细化候选，并通过腕姿格点扩展、逆运动学筛选和分阶段执行连接手部构型与机械臂运动。任务执行和严格回放分别评价任务完成情况及抬升后的承载稳定性。在15物体对照中，GraspQP、Ultra-style、DexGraspNet和GenDexGrasp适配路线分别覆盖15、13、10和10个物体，严格回放通过0、2、4和1个。四条路线经目标手适配后共享下游执行，其中DexGraspNet适配的合格比例最高，展示了统一框架接纳不同生成先验的作用。Sugar Box指定源抓取附近的10条局部初态扰动轨迹均满足严格回放条件，程序化装配数据则为运输阶段抓持保持的分析提供依据。
+ 
+ 多源示教数据的表示与质量控制流程明确39维状态、十三维动作、712维触觉及物体状态等字段的语义，按照控制周期关联动作与观测，并利用Manifest记录任务和来源信息。指定Sugar Box修复导出及五类任务代表数据包的字段映射核验结果表明，规范转换能够保留源记录中的数值信息。研究对象包括100个公开物体和56种插销几何配置，插销与孔座组合形成100种装配配合变体。批量采集将数据流程用于五类任务的轨迹保存，任务结果、对象及来源标识随数据关联，便于选择示教样本并追溯执行过程。
+ 
+--- v1/body/ch07_sections/section_7_3_limitations_and_future_work.tex
++++ v2/body/ch07_sections/section_7_3_limitations_and_future_work.tex
+@@ -4,7 +4,7 @@
+ 
+ 后续研究首先需要建立仿真触觉与实机触觉之间可重复的物理对应。可根据真实传感单元的位置、朝向和响应范围完善曲面阵列标定，并在实机上测量不同接触位置、载荷和材料条件下的触觉响应。在此基础上，可选取具有明确几何模型的物体，在仿真与实机中复现同一接触过程，统一物体初态、手部接近方向、接触位置、加载轨迹和采样时序。随后记录两域的接触区域、响应幅值及帧间变化。通过逐步对齐相同接触事件，可以更准确地分析仿真触觉与真实触觉之间的差异，并为跨域重建提供具有物理意义的监督。
+ 
+-抓取候选生成方面，后续可在统一手型、搜索预算、物理参数及评价标准下引入更多外部方法，比较候选质量、机械臂可达率、严格回放通过率和最终任务成功率。实验对象可从指定物体扩展到更多独立物体与初态，以分析几何类别、驱动耦合和机械臂约束对抓取生成效果的影响。
++抓取候选生成方面，可在已完成的四路线对照基础上扩大生成器种类、物体范围和初态覆盖。在统一手型、搜索预算、物理参数及评价标准下，进一步比较候选质量、机械臂可达率、严格回放通过率和最终任务成功率，分析几何类别、驱动耦合和机械臂约束对生成与执行的影响。
+ 
+ 数据生成方面，可按物体、初态及来源组分层检查现有轨迹，将数值、时序和回放检查逐步覆盖到更多记录。Episode、Root和Session之间的来源关系还需与派生窗口关联，便于按独立来源划分训练与评价数据。
+ 

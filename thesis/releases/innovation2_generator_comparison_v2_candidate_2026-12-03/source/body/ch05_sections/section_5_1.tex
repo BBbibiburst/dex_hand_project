@@ -1,0 +1,36 @@
+\subsection{真实与仿真触觉差异分析}
+\label{sec:ch05_real_sim_difference}
+
+真实与仿真触觉均按16个Patch组织为四帧窗口，每帧包含712个标量通道。仿真侧的原生读数由MuJoCo touch传感器获得，随后经过死区、幅值压缩、时间滤波和Patch内邻域扩散，形成processed观测；真实侧则来自灵巧手传感器的采集与处理流程。两域数据具有相同的数组结构，便于建立统一的模型输入，具体响应仍呈现不同的空间分布和幅值范围。
+
+令$X_{tj}$表示第$t$帧第$j$个通道的响应，定义激活掩码（Mask）为$M_{tj}=\mathbf1[X_{tj}>0]$。Mask记录每帧712个通道中出现正响应的位置，可用于描述局部阵列的激活范围及其随时间的变化。在差异分析样本中，真实触觉与未转换仿真触觉的激活比例分别约为17.60\%和13.31\%，说明两域在响应支持范围上存在差异。
+
+图\ref{fig:tactile_domain_patch_description}将全局统计分解到16个Patch。各区域的正值占比描述激活范围，正值分位数描述已激活Taxel的响应幅值。不同Patch的统计差异体现了区域结构的重要性，跨域重建既需考虑全局响应分布，也需保持各感知区域的结构。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/ch05_revision_20261129/domain_patch_description.pdf}
+\caption{真实与未转换仿真触觉在16个Patch上的激活范围和正值幅值分布。正值分位数采用对数坐标，散点按真实采集Session和仿真来源组汇总}
+\label{fig:tactile_domain_patch_description}
+\end{figure}
+
+幅值统计以$X>0$的响应为对象。真实触觉的正值中位数约为0.0050025，未转换仿真触觉约为$1.04\times10^{-5}$；两者的正值第95百分位依次约为1.501和0.459。可见真实触觉的典型正响应幅值较高，高响应尾部也更宽。取每帧正值响应的P10、P25、P50、P75和P90五个分位数，四帧共同构成$4\times5$的时序幅值摘要。该摘要保留各帧响应幅值的统计变化，与完整712维响应共同用于后续诊断。
+
+表\ref{tab:ch05_domain_feature_difference}比较Mask、幅值分位数和完整响应三种表示的域判别结果。Probe由Logistic、$k$近邻分类器（$k$-Nearest Neighbors，kNN）、多层感知机（Multilayer Perceptron，MLP）、门控循环单元网络（Gated Recurrent Unit，GRU）和Transformer组成，共11个实例。平衡准确率（Balanced Accuracy，BA）是两类召回率的平均值；ROC曲线下面积（Area Under the Receiver Operating Characteristic Curve，AUC）评价分类分数的排序能力。定义$D=1-2|\mathrm{BA}-0.5|$，用于描述BA接近0.5的程度。表中三种表示的最小$D$均低于0.90，即至少存在一个Probe未满足固定阈值下的BA等价门槛；连续分数的排序判别能力由AUC另行评价。Mask与幅值分位数分别描述支持和幅值摘要，完整窗口还包含通道组合及跨帧关系。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{三种触觉表示的域判别诊断}
+ \label{tab:ch05_domain_feature_difference}
+ \begin{tabular}{llc}
+ \toprule
+ 表示 & 输入内容 & 11个Probe实例中的最小$D$\\
+ \midrule
+ Mask & $4\times712$激活位置 & 0.0272\\
+ Amplitude & $4\times5$正值分位数 & 0.1494\\
+ Full & $4\times712$完整响应 & 0.0573\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+四帧窗口还记录接触响应的出现、持续和消失，其中真实数据的相邻帧Mask变化比例约为1.7154\%，未转换仿真数据约为0.0958\%。相较之下，仿真响应较平稳，真实触觉的激活位置变化更频繁。结合幅值统计可以看出，真实与仿真触觉在激活支持、正值幅度和帧间变化三个方面均存在差异。后续重建因此采用完整四帧712维窗口作为目标表示，并分别评价输出分布与输入结构。

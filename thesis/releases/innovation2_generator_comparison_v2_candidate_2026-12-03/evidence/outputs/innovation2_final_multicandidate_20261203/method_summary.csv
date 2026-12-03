@@ -1,0 +1,5 @@
+method,planned_objects,completed_objects,program_errors,native_candidates_total,legal_candidates_total,reachable_candidates_total,selected_seeds_total,seed_execution_successes_total,dexevolve_success_objects,default_added_objects,recovery_added_objects,ppo_added_objects,final_strict_executed,final_strict_pass,final_success_rate_over15
+graspqp_initial,15,15,0,960,960,162,157,29,10,3,2,0,15,0,0.0
+ultra_adapted,15,15,0,833,833,130,130,12,8,4,1,0,13,2,0.13333333333333333
+dexgraspnet_energy,15,15,0,240,240,42,42,8,5,4,0,1,10,4,0.26666666666666666
+gendex_contact,15,15,0,240,240,38,38,1,5,4,1,0,10,1,0.06666666666666667

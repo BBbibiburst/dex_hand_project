@@ -1,0 +1,511 @@
+% !TeX root = ../thesis.tex
+\chapter{机器人仿真平台与触觉建模}
+\label{chap:simulation_platform}
+
+\section{系统需求与总体架构}
+\label{sec:platform_architecture}
+
+多任务灵巧手操作要求机器人在同一场景中完成接近、接触、抓持和物体运动等连续过程。机械臂决定手部能够到达的位置与姿态，欠驱动灵巧手通过有限驱动通道形成接触，触觉观测则记录接触发生后的局部响应。为分析这些环节之间的关系，本文搭建RM75B机械臂与途见科技灵巧手仿真平台，将机器人模型、控制接口、触觉阵列、任务逻辑和数据记录组织到统一执行流程中。平台以MuJoCo为动力学与接触计算核心\cite{todorov2012mujoco}，在此基础上补充机器人模型装配、欠驱动控制、触觉阵列生成和任务状态管理。图\ref{fig:ch02_architecture}展示从模型配置到任务执行和数据导出的整体结构，后文依次说明各模块的实现依据与接口关系。
+
+为使机器人模型能够服务于不同操作任务，平台将资产装配、运行组件和环境接口分开组织，如图\ref{fig:ch02_architecture}所示。资产层保存MuJoCo模型描述（MuJoCo Modeling Format，MJCF）、三角网格和配置文件；装配层读取机器人型号、底座和末端执行器描述，将不同部件组合为统一模型；运行层提供机械臂与手部控制器、触觉传感器和任务对象；环境接口负责复位、控制推进、观测读取和任务评价；应用侧调用环境接口执行脚本任务或批量采集。表\ref{tab:ch02_modules}进一步归纳各模块的输入输出。该结构将机器人本体与任务逻辑分离，使同一控制和触觉接口能够用于不同物体及操作任务。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/collection_architecture_20261129/platform_interfaces_cn.pdf}
+  \caption[机器人仿真平台的配置装配、运行组件与环境接口]{机器人仿真平台的配置装配、运行组件与环境接口。深蓝标示控制与模型连接，绿色标示观测，橙色标示在线记录，灰色虚线标示离线转换。MJCF为MuJoCo模型描述格式，STL为立体光刻三角网格文件格式（Stereolithography），IK为逆运动学（Inverse Kinematics）}
+  \label{fig:ch02_architecture}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{仿真平台主要模块与功能}
+  \label{tab:ch02_modules}
+  \begin{tabular}{p{0.15\textwidth}p{0.32\textwidth}p{0.39\textwidth}}
+    \hline
+    模块 & 主要组成 & 接口职责\\
+    \hline
+    模型层 & 模型描述、资产与组合构建器 & 确定关节、执行器、几何及安装关系\\
+    控制层 & 机械臂与手部位置控制器 & 将动作转换为执行器控制量\\
+    感知层 & 曲面阵列与信号处理器 & 绑定传感器地址并输出有序观测\\
+    任务层 & 场景、任务状态与评价器 & 设置任务条件并评价执行状态\\
+    记录层 & 在线记录及合同检查 & 保存关联记录并检查数组合法性\\
+    \hline
+  \end{tabular}
+\end{table}
+
+模型装配首先解决不同资产如何连接的问题。机器人配置以名称选择已登记的机械臂、手部与底座，描述符进一步提供XML路径、安装位置、名称前缀、控制器工厂和触觉工厂。构建器通过MuJoCo的可编辑模型描述接口MjSpec加载部件，将机械臂安装到底座、将手部安装到指定末端刚体，并施加相应坐标变换。任务对象随后向同一模型描述加入桌面、物体、目标区域及相机等场景元素，触觉模块加入采样区域和传感器定义，最后编译为运行模型。名称前缀和描述符中的地址约定用于建立部件、执行器和传感器之间的对应，避免上层程序依赖手工拼接后的固定数组下标。
+
+运行阶段采用Gymnasium风格的环境接口。复位时分别重置控制器、触觉处理状态和任务初态，再构造初始观测；执行一步时，组合控制器先将动作转换为机械臂与手部执行器目标，环境推进配置数量的MuJoCo物理子步，再读取关节、末端、触觉及任务对象观测。任务对象依据当前观测与仿真状态给出奖励、任务终止和成功信息，环境另外按步数上限给出截断标记。奖励、成功和超时截断由此保留不同含义，记录程序可以分别保存它们，后续质量检查也能够追溯结束原因。
+
+控制与感知通过部件接口连接。机械臂与手部命令由组合控制器统一接收，再分发至各自控制分支。触觉对象在模型编译后绑定传感器地址，复位时清除内部时间状态。环境将各类读数汇集为观测，其中控制目标、策略状态与实际物理状态仍具有各自的定义。动作前后的数据及RGB采样关系由执行接口外侧的记录适配器保存，第\ref{sec:merged_data_quality}节介绍具体时序。这种接口组织使任务执行、记录及格式转换可以独立修改，传感器后处理也无需写入任务成功判定。
+
+平台设有抬升、搬移放置、堆叠、推动和装配五类任务接口，对象和场景由任务工厂选择。主要执行路径为脚本策略与批量采集，交互显示则便于观察执行和定位失败。扩展任务时，主要修改场景、初态、对象观测与评价逻辑；对于新的机器人部件，还需补充资产、描述符和对应的控制或感知工厂。第三章将介绍利用这些接口生成专家轨迹的方法，并说明多个执行实例的调度、记录与数据组织。
+
+\section{机器人模型与仿真环境搭建}
+\label{sec:robot_model}
+
+机器人组合模型选用与实验室设备型号对应的RM75B机械臂及途见科技自研欠驱动灵巧手，并通过底座和末端安装变换完成组合。当前构建器加载MJCF及其网格资产。MJCF采用XML语法。机构层级和安装关系由刚体（\texttt{body}）定义，关节（\texttt{joint}）规定相对运动，几何（\texttt{geom}）描述形状和碰撞属性；腱（\texttt{tendon}）与执行器（\texttt{actuator}）则规定传动和控制对象。STL（Stereolithography，立体光刻三角网格）文件保存连杆和皮肤表面的三角面片几何，URDF（Unified Robot Description Format）文件保留机构描述供参考。实机型号、手部关节拓扑及名义安装关系构成模型的依据，几何尺寸、动力学和触觉响应的实机标定尚属后续工作。该模型定义七个串联转动关节，依次命名为joint1至joint7，其位置目标分别由pos\_joint1至pos\_joint7执行器接收。各关节的轴、范围与连杆变换由XML给定，控制器依据执行器关联关系查询实际关节地址，因此能够按模型定义定位各关节。七自由度结构为末端位姿调节提供冗余自由度，控制器可根据目标函数和求解约束利用这些自由度调整关节配置。
+
+机械臂各级连杆通过局部位置和四元数描述相对变换，机械臂末端定义安装体\texttt{right\_hand}和末端参考点\texttt{right\_hand\_site}。安装体用于连接灵巧手，末端参考点用于读取末端位姿并计算逆运动学目标。手部安装时，构建器将其局部坐标通过父刚体变换和安装补偿旋转转换到机械臂末端坐标系，触觉采样点也采用相同的坐标变换。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/revision_20261127/robot_model_annotated.pdf}
+  \caption{当前XML/STL模型的MuJoCo静态渲染。左图标出机械臂七个关节，J1至J7按底座向腕部的顺序编号；右图为灵巧手局部（关节零位）}
+  \label{fig:ch02_robot_model}
+\end{figure}
+
+当前途见科技灵巧手模型包含十二个转动关节，由六个固定腱和六个位置执行器驱动。四个手指各有两个转动关节，同一屈曲腱同时作用于这两个关节；拇指包含一个对掌关节和三个屈曲关节，分别由一个对掌腱和一个屈曲腱驱动。每个手指布置三个触觉区域，部分皮肤几何附着于同一指节刚体。
+
+该机构属于欠驱动灵巧手。全驱动手通常为每个主动关节配置独立驱动通道，控制器可以分别指定各关节目标；欠驱动手的驱动通道少于主动关节数，多个关节通过腱、连杆或差动机构耦合。本文模型为十二个转动关节配置六个驱动通道，控制量作用于固定腱长度，手指接触物体后，各关节在共同驱动、被动弹簧和接触约束作用下形成相应姿态。该结构能够利用物体几何产生被动适应，但也限制了可独立指定的手型范围。
+
+固定腱（fixed tendon）将所关联关节的位置按系数组合为一个腱长坐标。一个位置执行器调节该坐标时，可以同时带动多个关节，因此平台的控制输入由七个机械臂关节目标及六个手部腱目标组成。腱长写为
+\begin{equation}
+  l_t=\sum_{j\in\mathcal J_t}c_{tj}q_j,
+  \label{eq:ch02_tendon}
+\end{equation}
+其中，$q_j$为第$j$个关节角，$\mathcal J_t$为第$t$个固定腱关联的关节集合，$c_{tj}$为XML中给定的传动系数。四指屈曲腱对两个关节均使用0.003的系数。拇指的对掌系数为0.0085，屈曲腱的三个系数依次为0.0035、0.004和0.004。按模型的长度约定，控制目标是腱坐标，而非各关节的独立角度。仿真据原厂模型配置建立名义传动关系；在实际机构中，推杆尺寸公差、腱预紧、装配偏差和材料变形均会影响传动。实机传动系数的标定需逐关节测量输入位移和关节响应，推杆尺寸则需由实际几何测量确定。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/joint_tendon_geometry_annotated.pdf}
+  \caption{MuJoCo模型关节位置及固定腱系数。同色手部关节由同一固定腱耦合，执行器名称见表\ref{tab:ch02_tendon_actuator_map}}
+  \label{fig:ch02_drive}
+\end{figure}
+
+图\ref{fig:ch02_drive}中的T1至T6按模型固定腱顺序编号。表\ref{tab:ch02_tendon_actuator_map}列出执行器名称、所关联关节及腱长公式中的系数，以便逐项查阅。
+
+\begin{table}[htbp]
+\centering\small
+\caption{固定腱、位置执行器及关节传动系数}
+\label{tab:ch02_tendon_actuator_map}
+\begin{tabular}{lp{.34\linewidth}p{.49\linewidth}}
+\toprule
+腱编号 & 执行器 & 关节（传动系数）\\
+\midrule
+T1 & \texttt{act\_\allowbreak{}push\_\allowbreak{}0\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}0\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}0\_\allowbreak{}j}（0.003）\\
+T2 & \texttt{act\_\allowbreak{}push\_\allowbreak{}1\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}1\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}1\_\allowbreak{}j}（0.003）\\
+T3 & \texttt{act\_\allowbreak{}push\_\allowbreak{}2\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}2\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}2\_\allowbreak{}j}（0.003）\\
+T4 & \texttt{act\_\allowbreak{}push\_\allowbreak{}3\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}3\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}3\_\allowbreak{}j}（0.003）\\
+T5 & \texttt{thumb\_\allowbreak{}rotate\_\allowbreak{}act\_\allowbreak{}push\_\allowbreak{}j} & \texttt{thumb\_\allowbreak{}rotate\_\allowbreak{}j}（0.0085）\\
+T6 & \texttt{thumb\_\allowbreak{}grasp\_\allowbreak{}act\_\allowbreak{}push\_\allowbreak{}j} & \texttt{thumb\_\allowbreak{}first\_\allowbreak{}j}（0.0035）\newline \texttt{thumb\_\allowbreak{}second\_\allowbreak{}j}（0.004）\newline \texttt{thumb\_\allowbreak{}third\_\allowbreak{}j}（0.004）\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{机械臂及灵巧手执行器配置}
+  \label{tab:ch02_actuators}
+  \begin{tabular}{p{0.26\textwidth}p{0.23\textwidth}p{0.24\textwidth}p{0.13\textwidth}}
+    \hline
+    执行器或通道 & 控制坐标范围 & 比例增益$k_p$ & 输出限幅\\
+    \hline
+    pos\_joint1 & $[-3.1,3.1]$ rad & 5000 & $\pm60$ N$\cdot$m\\
+    pos\_joint2 & $[-2.268,2.268]$ rad & 5000 & $\pm60$ N$\cdot$m\\
+    pos\_joint3 & $[-3.1,3.1]$ rad & 3000 & $\pm30$ N$\cdot$m\\
+    pos\_joint4 & $[-2.355,2.355]$ rad & 3000 & $\pm30$ N$\cdot$m\\
+    pos\_joint5 & $[-3.1,3.1]$ rad & 2000 & $\pm10$ N$\cdot$m\\
+    pos\_joint6 & $[-2.233,2.233]$ rad & 2000 & $\pm10$ N$\cdot$m\\
+    pos\_joint7 & $[-6.28,6.28]$ rad & 1000 & $\pm10$ N$\cdot$m\\
+    四指屈曲，各1通道 & $[0,0.01]$ m & 10000 & $\pm20$ N\\
+    拇指对掌 & $[-0.0069,0.004]$ m & 4000 & $\pm20$ N\\
+    拇指屈曲 & $[0,0.01]$ m & 4000 & $\pm20$ N\\
+    \hline
+  \end{tabular}
+\end{table}
+
+手部关节还配置被动弹簧及阻尼。驱动腱提供整体屈曲作用，物体接触对不同关节形成局部约束，其余关节则在弹簧、摩擦和驱动作用下继续调整，由此形成欠驱动手的被动适应行为。表\ref{tab:ch02_actuators}采用模型的SI单位约定：机械臂$k_p$单位为N$\cdot$m/rad，腱执行器$k_p$单位为N/m。这些参数用于定义仿真中的名义驱动响应，腱力与关节力矩的关系由固定腱传动系数确定。
+
+手部采用刚体关节与固定腱传动描述欠驱动耦合，执行器通过腱长坐标同时作用于关联关节。模型的机构、安装变换和皮肤几何分别保存在XML、URDF与STL资产中。图\ref{fig:ch02_robot_model}展示安装后的组合模型与手部局部，图\ref{fig:ch02_drive}给出执行器、固定腱和关节之间的传动关系。
+
+\section{灵巧手接触建模与控制方法}
+\label{sec:contact_control}
+
+本文实现组合位置控制器，将机械臂目标解释与手部腱驱动控制连接到MuJoCo执行器。MuJoCo提供底层位置执行器和动力学求解，但不包含面向本文RM75B与欠驱动手的整套机器人控制接口；关节目标解析、末端逆运动学和七维关节命令生成由本文控制器实现。关节模式直接接收位置目标，末端模式先求解逆运动学，两者最终均输出七维机械臂关节目标；手部另接收六维腱位置目标。由此，同一套执行器接口可以服务于关节轨迹和末端轨迹，手部控制也保留其欠驱动传动关系。MuJoCo负责约束下的状态推进\cite{todorov2012mujoco,mujoco2026computation}，组合构建器统一采用Newton求解器、100次迭代上限、椭圆摩擦锥与0.001~s物理步长。
+
+手部皮肤采用参与碰撞的网格几何，默认接触类为\texttt{padgeom}。表\ref{tab:ch02_pad_contact}列出该类的局部参数。接触组合由MuJoCo的碰撞配对规则决定，部分自碰撞组合另有显式配对，物体和桌面也各有配置\cite{mujoco2026xml}。皮肤网格参与接触求解，感知区域则由同一资产派生的采样点布置。默认四维模型启用滑动与扭转摩擦；表中滚动摩擦系数在实际配对使用六维接触时才参与求解。
+
+\begin{table}[htbp]
+\centering\small
+\caption{手部皮肤默认接触类的参数及作用}
+\label{tab:ch02_pad_contact}
+\begin{tabular}{p{.21\linewidth}p{.18\linewidth}p{.48\linewidth}}
+\toprule
+参数 & 模型取值 & 作用\\
+\midrule
+接触维数 \texttt{condim} & 4 & 求解法向约束、两个切向滑动方向及绕接触法向的扭转方向\\
+滑动摩擦 & 1.3 & 抑制沿接触切平面的相对滑动\\
+扭转摩擦 & 0.02 & 抑制绕接触法向的相对转动\\
+滚动摩擦 & 0.0002 & 用于六维接触，抑制绕切平面轴线的相对滚动\\
+接触参考 \texttt{solref} & $(0.01,1)$ & 正值格式给出0.01~s时间常数及阻尼比1。前者设定约束误差恢复的时间尺度，后者设定参考响应的阻尼特性\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+本文的机械臂position模式将七维动作解释为关节位置目标，经合法范围约束后写入MuJoCo位置执行器的控制数组；该模式是本文定义的机器人动作接口，底层伺服由MJCF执行器实现。IK模式则接受末端位置与四元数组成的七维目标，在临时状态上迭代求解关节配置。设机械臂关节向量为$\boldsymbol q\in\mathbb R^7$，位置误差为$\boldsymbol e_p\in\mathbb R^3$，四元数误差转换得到的旋转向量为$\boldsymbol e_r\in\mathbb R^3$。代码分别调用末端site的位置与旋转雅可比矩阵（Jacobian），将关节微小变化映射为末端位置及姿态变化，按权重组成$\boldsymbol J_w$及$\boldsymbol e_w$。这里的旋转误差不是欧拉角逐分量相减，位置与旋转权重则用于调整两类误差在数值求解中的相对作用。
+
+控制器对加权雅可比矩阵作奇异值分解（Singular Value Decomposition，SVD）。较小的奇异值对应末端运动响应较弱的方向，直接求逆会放大这些方向上的关节更新。阻尼最小二乘（Damped Least Squares，DLS）通过平滑奇异值的逆响应计算主任务修正；启用零空间选项时，再利用冗余自由度将关节姿态向参考配置调整：
+\begin{equation}
+ \begin{aligned}
+  \boldsymbol J_w&=\boldsymbol U\boldsymbol\Sigma\boldsymbol V^{\mathsf T},\qquad
+  \boldsymbol J_{\lambda}^{+}=\boldsymbol V\,
+  \operatorname{diag}\!\left(\frac{\sigma_i}{\sigma_i^2+\lambda^2}\right)
+  \boldsymbol U^{\mathsf T},\\
+  \Delta\boldsymbol q&=\boldsymbol J_{\lambda}^{+}\boldsymbol e_w+
+  \left(\boldsymbol I-\boldsymbol J_{\lambda}^{+}\boldsymbol J_w\right)
+  k_n(\boldsymbol q_0-\boldsymbol q).
+ \end{aligned}
+ \label{eq:ch02_ik}
+\end{equation}
+其中，$\sigma_i$为奇异值，$\lambda$为阻尼系数，$k_n$为姿态调节增益。默认开启零空间项且$k_n=0.1$；未显式指定时，$\boldsymbol q_0$取各关节执行器控制上下限的中点，当前机械臂对应七维零向量。阻尼能够限制小奇异值对应的更新放大，代码还依据奇异值和条件数调整阻尼。开启零空间选项时启用式\ref{eq:ch02_ik}的第二项。阻尼伪逆构成的投影为近似零空间投影，姿态调节仍可能影响主任务。另一个参数posture\_weight控制在误差与Jacobian中追加加权姿态残差，其默认值0仅关闭该附加残差，不关闭上述零空间项。式\ref{eq:ch02_ik}对应默认设置下SVD成功的路径；SVD失败时退回阻尼最小二乘求解，该分支不叠加零空间项。迭代达到位姿容差后可提前退出，所得目标还需进行关节限幅及速度平滑。指定profile采用position模式，不调用该IK求解路径。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/annotation_batch2/control_implementation.pdf}
+  \caption{组合控制器的目标求解、执行器接口及多速率执行}
+  \label{fig:ch02_control}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{主要控制与物理参数及其适用范围}
+  \label{tab:ch02_control_parameters}
+  \begin{tabular}{p{0.28\textwidth}p{0.23\textwidth}p{0.35\textwidth}}
+    \hline
+    参数 & 取值 & 配置层级\\
+    \hline
+    物理步长、求解器 & 0.001~s，Newton & 组合构建器覆盖值\\
+    求解迭代上限、摩擦锥 & 100，椭圆锥 & 组合构建器覆盖值\\
+    控制周期 & 0.05~s & 指定机器人profile\\
+    IK迭代上限、初始阻尼 & 80，$10^{-3}$ & 控制器构造默认值\\
+    位置、旋转误差权重 & 1，0.35 & 控制器构造默认值\\
+    位置、旋转误差容差 & $10^{-4}$~m，$10^{-3}$~rad & 控制器构造默认值\\
+    单次关节修正上限 & 0.15~rad & 控制器构造默认值\\
+    目标关节速度上限 & 2~rad/s & 控制器构造默认值\\
+    零空间调节增益 & 0.1 & 默认开启，可由调用方配置\\
+    附加姿态残差权重 & 0 & 不影响零空间项的默认开关\\
+    \hline
+  \end{tabular}
+\end{table}
+
+图\ref{fig:ch02_control}给出两种机械臂模式及手部控制的汇合关系。已有抓取轨迹以末端位姿描述接近和抬升目标，由逆运动学模式求解；严格回放则重放保存的低层位置命令。逆运动学每次迭代先计算位姿误差，再用雅可比矩阵求阻尼更新。奇异值分解抛出数值异常时，代码改求 $(\boldsymbol J_w\boldsymbol J_w^{\mathsf T}+\lambda_0^2\boldsymbol I)\boldsymbol y=\boldsymbol e_w$，并取 $\Delta\boldsymbol q=\boldsymbol J_w^{\mathsf T}\boldsymbol y$，其中 $\lambda_0$ 为配置的基础阻尼。更新增量和关节位置分别限幅，之后再平滑最终目标。IK求解在临时状态中迭代，以上一关节目标作连续求解初值，并在输出前进行速度滤波和限幅；实际仿真状态在随后的物理推进中更新。手部控制器接收六个位置通道，并根据执行器的传动类型读取坐标。固定腱执行器的位置由其关联关节的加权组合确定，控制器据此读取腱传动坐标，并与目标腱长比较。底层伺服直接由MJCF位置执行器及其阻尼设置完成\cite{mujoco2026xml}。表\ref{tab:ch02_control_parameters}列出控制器的默认参数，具体任务可在构造时覆盖。
+
+指定profile的控制周期为0.05~s，环境按其与物理步长之比确定每周期50个子步，对应20~Hz控制和1000~Hz物理积分。图\ref{fig:ch02_control}中，动作只在控制周期开始时更新，执行器目标在子步内保持，环境完成物理推进后读取观测。物理积分频率决定状态推进间隔，观测采样频率决定保存时刻。接触在物理子步内持续更新，20~Hz观测则记录控制周期边界处的响应，因此触觉时序反映的是控制周期尺度上的接触变化。
+
+\section{复杂曲面触觉阵列建模}
+\label{sec:curved_tactile_array}
+
+灵巧手指节和指尖具有不同曲率，直接在固定平面上均匀放置感知区域容易造成区域偏离表面、朝向不一致或局部重复覆盖。平台按实验室灵巧手的指节、指尖和手掌感知区域组织阵列，由相应皮肤STL派生采样点，再将局部位置与朝向安装到所属指节刚体。该建模过程使仿真感知区域随机构运动，并保留区域与通道的对应。与以图像合成为主要输出的视觉触觉模拟器\cite{wang2022tacto,si2022taxim}不同，本平台在曲面附近布置原生touch感知区域，输出有序标量阵列。
+
+感知区域（Patch）指指节、指尖或手掌上的一片连续曲面，区域内按阵列布置离散触觉单元（Taxel）。每个触觉单元对应一个观察局部接触响应的通道。每个手指设置近端、另一指节区域和指尖三个Patch，前两者为$4\times8$，指尖为$7\times8$；手掌设置$7\times16$阵列。五指共600个单元，手掌112个单元，总计16个Patch、712个感知单元。图\ref{fig:ch02_patch_order}按仿真索引展示布局组织，具体区间见表\ref{tab:ch02_patch_layout}。各区域的采样点分别由所属STL计算，以适应指节、指尖与手掌的曲率差异。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/revision_20261127/tactile_layout.pdf}
+\caption{当前MuJoCo模型中的16个感知区域与712个盒形触觉单元（颜色区分局部阵列）}
+\label{fig:ch02_patch_order}
+\end{figure}
+
+三类感知区域因几何差异而采用不同的参数化方式。指节皮肤沿主轴延伸，适于逐截面组织采样；指尖外壳向末端收拢，则需处理截面向极点过渡时的采样分布。手掌的情况不同。其覆盖范围较宽、外轮廓不规则，适合在二维投影域中安排阵列，再把采样点插回三角网格。三种策略均从对应部件的STL出发，输出网格局部坐标中的单元中心及安装方向。
+
+segment策略面向指节皮肤。实现时先对三角网格加密采样，以主成分分析确定局部轴向与截面方向，再根据三角面朝向及径向分布筛选外表面。PCA主成分方向表征网格点云的主要几何变化，也是曲面参数化的局部轴向。依据截面拟合结果及有效角度范围构造连续外壳样本，再组织成规则参数网格。与直接按原网格顶点布点相比，规则参数网格能够减弱三角网格局部密度差异对阵列索引分布的直接影响；实际点间距则随曲面几何尺度变化。
+
+对规则外壳样本，程序拟合张量积Bezier曲面。设参数$u,v\in[0,1]$，控制点为$\boldsymbol C_{ij}\in\mathbb R^3$，曲面及其拟合关系为
+\begin{equation}
+ \begin{aligned}
+  \boldsymbol S(u,v)&=\sum_{i=0}^{d_u}\sum_{j=0}^{d_v}
+    B_i^{d_u}(u)B_j^{d_v}(v)\boldsymbol C_{ij},\\
+  (\boldsymbol A^{\mathsf T}\boldsymbol W\boldsymbol A+\rho\boldsymbol I)\boldsymbol C
+    &=\boldsymbol A^{\mathsf T}\boldsymbol W\boldsymbol P.
+ \end{aligned}
+ \label{eq:ch02_bezier}
+\end{equation}
+其中，$B_i^{d_u}$和$B_j^{d_v}$为Bernstein基函数，$\boldsymbol A$为采样参数对应的设计矩阵，$\boldsymbol P$存储三维样本，$\boldsymbol W$为样本权重。正则强度$\rho$由配置系数与加权设计矩阵的平均对角尺度共同确定，因此会随拟合样本的尺度变化。曲面坐标沿用网格的长度单位，参数坐标本身无量纲。Taxel统一布置在各参数单元中心，由此避开相邻单元共享的参数边界。
+
+扫掠外壳（swept-shell）是沿指尖主轴逐截面提取的外侧包络面，用于描述指尖从基部到末端逐渐收拢的几何形状。指尖策略在配置文件中的名称为\texttt{fingertip-ellipsoid}，该名称沿用早期资产配置。实际采样依据指尖网格的扫掠外壳（swept-shell）生成：程序沿指尖主轴进行切片，提取各截面的外侧边界并组合为连续外包络，再对规则样本拟合Bezier曲面。指尖拟合使用更高的轴向次数及边界权重，以表达末端弯曲和封闭区域；最终轴向参数在$[0.06,1]$范围内分格，并取各格中心。这样能够避免指尖极点附近多列采样重合。
+
+
+
+手掌采用\texttt{mesh-uv}策略，其中$u,v$表示网格表面的二维参数坐标。程序将网格顶点投影到由PCA确定的局部二维平面，在该参数域内设置规则采样位置，再通过投影三角形的重心坐标插值恢复三维点。当多个表面投影重叠时，需要选择对应外表面；当采样位置落在投影缺口或边界之外时，使用实现中的最近三角形回退。该方法保留了采样点与网格的关系。由于二维投影的局部面积和回退区域不同，曲面上的实际采样间距会随网格形态变化。表\ref{tab:ch02_layout_parameters}列出三类布局的关键差异。
+
+三类采样策略的代表形状见图\ref{fig:ch02_fingertip}。两个指节区域采用segment，指尖采用swept-shell外壳识别与Bezier拟合，手掌则采用mesh-uv。各子图由相应STL和实际采样函数生成，灰色表示原始网格，橙色表示采样中心，连线的含义限于阵列行列邻接关系。图中沿用网格的局部坐标系，轴单位由米换算为毫米，各子图独立取尺度，以便观察采样点与局部曲面的关系。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/revision_20261127/surface_layout_strategies.pdf}
+  \caption{三类曲面采样策略在指节、指尖和手掌代表网格上的布局（网格局部坐标）}
+  \label{fig:ch02_fingertip}
+\end{figure}
+
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{不同曲面布局方法的关键实现参数}
+  \label{tab:ch02_layout_parameters}
+  \begin{tabular}{p{0.18\textwidth}p{0.29\textwidth}p{0.39\textwidth}}
+    \hline
+    配置策略 & 外壳或参数域构造 & 拟合及最终采样\\
+    \hline
+    segment & PCA轴向、截面及外壳筛选 & Bezier次数$(5,7)$；正则系数$5\times10^{-5}$；参数单元中心\\
+    指尖策略 & swept-shell外包络 & Bezier次数$(6,7)$；正则系数$8\times10^{-6}$；边界权重10\\
+    mesh-uv & PCA二维投影 & 三角形重心插值；外侧选择与缺口回退\\
+    \hline
+  \end{tabular}
+\end{table}
+
+三种布局针对不同的几何问题。指节近似沿主轴延伸的长条曲面，沿轴向组织截面有助于让行索引按近端至远端排列。指尖包含末端弯曲外壳，需要在扫掠外包络中组织样点，减少末端附近的采样退化。手掌范围较大且边界不规则，采用投影参数域与分片三角形插值，以保留局部网格起伏。
+
+图\ref{fig:ch02_sampling_steps}给出从实际STL到阵列中心的中间输出。指节和指尖先获取密集外壳样本，再按各自的Bézier模型拟合并取参数单元中心。手掌先在主成分分析得到的二维参数域设置格点，通过三角形重心插值恢复三维位置，重叠处按外侧表面选择，缺口按实现回退。最终点均在几何局部坐标中生成，其安装位置与方向由后述刚体变换和相邻点差分确定。图示给出算法从输入到输出的几何关系，第\ref{sec:surface_array_comparison}节进一步比较通用参数化方法的阵列完整性、点距分布与实际接触响应。
+
+\begin{figure}[p]
+ \centering
+ \includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{figures/annotation_R2/sampling_processes.pdf}
+ \caption{三类曲面采样的实际中间输出：STL与局部轴、外壳或参数域、最终采样中心}
+ \label{fig:ch02_sampling_steps}
+\end{figure}
+
+对图中三个代表区域，最终采样点最近邻距离的最小值与中位数分别为：指节3.609/3.910~mm，指尖1.504/3.034~mm，手掌4.820/4.866~mm。距离按各点到其余采样点的最小欧氏距离计算，描述本次几何布局中的间距变化；曲率、感知区尺寸及接触覆盖还需结合各自模型分析。
+
+网格采样点还需安装到正确的刚体上。程序先应用skin geom的局部旋转和平移，再根据行列相邻点差分构造切线。列方向归一化为$\boldsymbol e_x$，行方向经Gram--Schmidt正交化得到$\boldsymbol e_y$，法向由两者叉乘确定，局部方向矩阵为$[\boldsymbol e_x,\boldsymbol e_y,\boldsymbol n]$。外向修正以刚体原点到采样点的向量作参考，长度小于$10^{-8}$时改用感知区域中心到采样点的向量。参考方向有效且与法向点积为负时，同时反转行切线和法向，保持坐标系右手性。该步骤根据刚体外向参考统一感知区朝向，为触觉阵列生成一致的局部坐标系。图\ref{fig:ch02_frame}展示差分构造及触发翻转时的轴向变化。按当前网格与刚体局部变换静态复算，拇指的两个指节区域各有32个单元翻转，手掌112个单元均翻转，其余区域未触发，共176/712。该计数描述当前构造规则对模型朝向的调整。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={font=\footnotesize},
+    panel/.style={draw,rounded corners=2pt,minimum width=6.1cm,minimum height=4.0cm}]
+  \begin{scope}[shift={(0,0)}]
+    \node[panel] at (2.8,1.45) {};
+    \node[font=\small\bfseries] at (2.8,3.15) {(a) 外向修正前};
+    \fill[blue!5] (0.65,0.35)--(4.7,0.75)--(4.25,2.45)--(0.2,2.05)--cycle;
+    \foreach \x in {0.8,1.8,2.8,3.8,4.4}
+      \foreach \y in {0.65,1.25,1.85}
+        \fill[gray!65] ({\x-0.12*\y},{\y}) circle (1.5pt);
+    \fill[black] (2.55,1.35) circle (2pt);
+    \draw[->,very thick,blue] (2.55,1.35)--(3.75,1.47) node[right] {$\boldsymbol e_x$};
+    \draw[->,very thick,teal] (2.55,1.35)--(1.85,2.10) node[above] {$\boldsymbol e_y$};
+    \draw[->,very thick,orange] (2.55,1.35)--(2.55,0.55) node[below] {$\boldsymbol n$};
+    \draw[->,thick,dashed] (3.35,1.45)--(3.35,2.55) node[above] {参考外向};
+    \node[align=center] at (2.8,-0.1) {$\boldsymbol n\cdot\boldsymbol d_{\rm out}<0$};
+  \end{scope}
+  \begin{scope}[shift={(6.4,0)}]
+    \node[panel] at (2.8,1.45) {};
+    \node[font=\small\bfseries] at (2.8,3.15) {(b) 同时翻转行轴与法向};
+    \fill[blue!5] (0.65,0.35)--(4.7,0.75)--(4.25,2.45)--(0.2,2.05)--cycle;
+    \foreach \x in {0.8,1.8,2.8,3.8,4.4}
+      \foreach \y in {0.65,1.25,1.85}
+        \fill[gray!65] ({\x-0.12*\y},{\y}) circle (1.5pt);
+    \fill[black] (2.55,1.35) circle (2pt);
+    \draw[->,very thick,blue] (2.55,1.35)--(3.75,1.47) node[right] {$\boldsymbol e_x$};
+    \draw[->,very thick,teal] (2.55,1.35)--(3.25,0.60) node[below] {$-\boldsymbol e_y$};
+    \draw[->,very thick,orange] (2.55,1.35)--(2.55,2.15) node[above] {$-\boldsymbol n$};
+    \draw[->,thick,dashed] (3.35,1.45)--(3.35,2.55) node[above] {参考外向};
+    \node[align=center] at (2.8,-0.1) {$\boldsymbol e_x\times(-\boldsymbol e_y)=-\boldsymbol n$};
+  \end{scope}
+  \end{tikzpicture}
+  \caption{由相邻采样点构造局部坐标及外向修正。蓝色为列方向切线，绿色为行方向切线，橙色为法向；当法向背离参考外向时，同时翻转行切线和法向，以保持右手坐标系}
+  \label{fig:ch02_frame}
+\end{figure}
+
+每个采样点对应一个定向box site。site的局部坐标系决定感知区域的长、宽和法向厚度，图\ref{fig:ch02_frame}展示了由相邻采样点构造坐标轴的过程：先由行列差分得到两条切线，再以叉积确定法向，最后利用采样点到刚体参考位置的方向判断法向朝向。若法向背离参考外向，则同时翻转行切线和法向，使坐标系保持右手性。其切向半宽分别依据列、行相邻距离设置：
+\begin{equation}
+ h_x=\max\!\left(h_{\min},\frac{\gamma d_c}{2}\right),\qquad
+ h_y=\max\!\left(h_{\min},\frac{\gamma d_r}{2}\right).
+ \label{eq:ch02_site_size}
+\end{equation}
+其中，$d_c,d_r$为对应方向可用相邻距离的最小值，$\gamma$为overlap系数，$h_{\min}$为最小半宽；法向半厚度$h_z$单独配置。指定profile取$\gamma=1.25$、$h_{\min}=0.0005$~m、$h_z=0.004$~m，而传感器类默认厚度和overlap分别为0.0015~m和1.0。二者必须按具体配置区分。box site用于指定有体积的感知区域，碰撞仍由皮肤几何参与计算；相邻感知区域允许重叠，以减少采样间隙。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{16个Patch的阵列规格与712维索引区间}
+  \label{tab:ch02_patch_layout}
+  \begin{tabular}{llll}
+    \hline
+    Patch名称 & 行$\times$列 & 零基右开区间 & 布局类别\\
+    \hline
+    skin\_0\_0\_p & $4\times8$ & $[0,32)$ & segment\\
+    skin\_0\_1\_p & $4\times8$ & $[32,64)$ & segment\\
+    skin\_0\_2\_p & $7\times8$ & $[64,120)$ & 指尖策略\\
+    skin\_1\_0\_p & $4\times8$ & $[120,152)$ & segment\\
+    skin\_1\_1\_p & $4\times8$ & $[152,184)$ & segment\\
+    skin\_1\_2\_p & $7\times8$ & $[184,240)$ & 指尖策略\\
+    skin\_2\_0\_p & $4\times8$ & $[240,272)$ & segment\\
+    skin\_2\_1\_p & $4\times8$ & $[272,304)$ & segment\\
+    skin\_2\_2\_p & $7\times8$ & $[304,360)$ & 指尖策略\\
+    skin\_3\_0\_p & $4\times8$ & $[360,392)$ & segment\\
+    skin\_3\_1\_p & $4\times8$ & $[392,424)$ & segment\\
+    skin\_3\_2\_p & $7\times8$ & $[424,480)$ & 指尖策略\\
+    skin\_4\_0\_p & $4\times8$ & $[480,512)$ & segment\\
+    skin\_4\_1\_p & $4\times8$ & $[512,544)$ & segment\\
+    skin\_4\_2\_p & $7\times8$ & $[544,600)$ & 指尖策略\\
+    skin\_palm\_p & $7\times16$ & $[600,712)$ & mesh-uv\\
+    \hline
+  \end{tabular}
+\end{table}
+
+阵列索引按手指0至4、每指Patch 0至2、最后手掌的顺序连接，各Patch内部采用行主序。该顺序同时用于传感器命名、观测展开和后处理还原，保证曲面位置与数组通道之间具有固定对应。
+
+曲面阵列的构建步骤归纳为算法\ref{alg:curved_tactile_build}，输出包括模型内的感知区域、touch传感器及其有序索引。
+\begin{algorithm}[htbp]
+\small
+\caption{曲面触觉阵列构建}\label{alg:curved_tactile_build}
+\KwIn{皮肤网格、所属刚体变换、16个Patch布局与尺寸配置}
+\KwOut{712个box site、touch传感器及有序地址映射}
+\ForEach{按既定顺序遍历的Patch $p$}{
+读取对应STL及行列数，按配置布局策略计算曲面采样点\;
+将网格坐标转换至所属刚体局部坐标，核对点数\;
+\ForEach{按行主序遍历的采样点}{
+由相邻差分构造切线并正交化，确定朝外局部坐标系\;
+由邻域间距、overlap及最小半宽计算site尺寸\;
+向所属刚体添加box site，并关联原生touch传感器\;
+}
+}
+编译模型，绑定传感器地址并登记Patch索引区间\;
+\end{algorithm}
+
+\FloatBarrier
+\input{body/ch02_sections/section_surface_array_comparison}
+\FloatBarrier
+
+\section{712维触觉观测及处理流程}
+\label{sec:tactile_processing}
+
+曲面布局确定感知区域的位置，触觉读出决定各区域记录的物理量。手部组合前，构建器调用传感器的augment\_spec接口，为每个采样点添加box site与一个MuJoCo原生mjSENS\_TOUCH传感器。site是附着于刚体的局部参考几何，可定义位置、方向或传感区域，其中box site用长方体体积描述单个触觉单元的感知范围。mjSENS\_TOUCH在指定site附近累加满足传感条件的接触法向力，输出一个标量。模型构建完毕，bind按名称查找传感器编号，检查输出维数为1并保存sensor\_adr指示的数据地址。编号与地址需要区分：不同类型的传感器可能占据不同长度的sensordata区间。read\_raw据绑定地址读取712个值，转换为float32副本，避免后续物理更新改变已返回的数组。
+
+原生touch传感器在指定body和site范围内累加接触法向力，输出非负标量\cite{mujoco2026xml}。按模型SI单位约定，单个原生读数的单位为N，对应模拟法向力。运行时，程序按感知区域及区域内Taxel顺序查找传感器编号，根据\texttt{sensor\_adr}从\texttt{sensordata}中读取标量，组成712维原生向量；再经死区、幅值变换、时间滤波和邻域扩散，得到供任务与跨域模型使用的处理后观测。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[every node/.style={font=\footnotesize,align=center},
+    tactilebox/.style={draw,rounded corners=2pt,text width=.25\linewidth,minimum height=.84cm}]
+  \node[tactilebox,fill=blue!8] (raw) at (0,0) {原生接触读数\\712维};
+  \node[tactilebox,fill=blue!8] (amp) at (.32\linewidth,0) {死区、限幅与幂响应（712维）\\$d=0.002,\ s=1,\ p=0.7$};
+  \node[tactilebox,fill=blue!8] (iir) at (.64\linewidth,0) {逐通道时间滤波（712维）\\$\alpha=0.45$};
+  \node[tactilebox,fill=teal!9] (patch) at (.64\linewidth,-1.2) {恢复16个局部阵列\\邻域扩散 $c=0.12$};
+  \node[tactilebox,fill=teal!9] (scale) at (.32\linewidth,-1.2) {展平、限幅并除以$s$\\712维处理后读出};
+  \node[tactilebox,fill=teal!9] (view) at (0,-1.2) {按通道排列观测\\热图用于显示};
+  \draw[->,thick] (raw)--(amp); \draw[->,thick] (amp)--(iir);
+  \draw[->,thick] (iir)--(patch); \draw[->,thick] (patch)--(scale); \draw[->,thick] (scale)--(view);
+  \end{tikzpicture}\par\smallskip
+  \includegraphics[width=0.90\textwidth]{figures/annotation_batch2/tactile_processing_operators.pdf}
+  \caption{触觉处理的实际调用顺序及幅值、时间和邻域算子。当前配置关闭高斯滤波与随机噪声}
+  \label{fig:ch02_processing}
+\end{figure}
+
+原始数组进入TactileSignalProcessor后，按图\ref{fig:ch02_processing}处理。设原始读数为$r_{t,j}$，死区为$d$，饱和尺度为$s$，幂指数为$p$，低通系数为$\alpha$，主要幅值处理写为
+\begin{equation}
+ \begin{aligned}
+ a_{t,j}&=\operatorname{clip}(r_{t,j}-d,0,s),\qquad
+ b_{t,j}=s(a_{t,j}/s)^p,\\
+ v_{t,j}&=\alpha b_{t,j}+(1-\alpha)v_{t-1,j},\\
+ \boldsymbol y_t&=\operatorname{float32}\!\left(
+ \frac{\operatorname{clip}(\mathcal C_c(\boldsymbol v_t),0,s)}{s}\right).
+ \end{aligned}
+ \label{eq:ch02_processing}
+\end{equation}
+其中，$t$为连续调用的观测索引，$\mathcal C_c$为下述Patch内邻域扩散算子，$\boldsymbol y_t$为processed向量。末行适用于当前关闭高斯滤波和噪声、开启归一化的profile：先完成邻域扩散及范围限制，再除以饱和尺度$s$，最后转换为float32。每个Episode开始时由处理器reset路径初始化滤波状态，保证独立执行记录采用一致的起始条件。指定profile使用$d=0.002$、$s=1$、$p=0.7$、$\alpha=0.45$，并开启归一化。死区将低于阈值的弱响应置零，饱和上界限制高端幅值。幂指数小于1时会提高弱正值相对上界的占比。无限冲激响应（Infinite Impulse Response，IIR）低通滤波将上一周期的滤波状态与本周期读数相加权，减缓相邻周期的突变。归一化将饱和上界映射到1。
+
+邻域扩散以每个Patch恢复的二维阵列为单位。源单元的分配权重如图\ref{fig:ch02_processing}(c)所示，系数$c=0.12$决定局部响应的保留及扩散比例：保留$1-c$，剩余部分按可用的8邻域数量平均分配。内部单元按八邻域均匀分配，边界处以实际可用邻居数为准。各Patch独立计算，跨Patch单元即使数组索引相邻也不交换响应。当前profile的gaussian\_sigma与noise\_std均为0，对应高斯滤波和随机噪声两项可选处理均未启用。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{触觉观测各阶段的输出与语义}
+  \label{tab:ch02_signal_stages}
+  \begin{tabular}{p{0.20\textwidth}p{0.27\textwidth}p{0.39\textwidth}}
+    \hline
+    阶段 & 维度或数据组织 & 处理及适用解释\\
+    \hline
+    空间布局 & 16个Patch、712个site & 定义感知位置、方向和体积\\
+    原生touch & 每site一个非负标量 & 累加满足感知条件的接触法向力\\
+    原始读取 & 712维float32副本 & 按sensor\_adr读取，顺序固定\\
+    信号处理 & Patch方阵及时间状态 & 死区、截断、幂响应、IIR及邻域扩散\\
+    processed输出 & 712维float32 & 指定profile归一化，无量纲响应\\
+    \hline
+  \end{tabular}
+\end{table}
+
+表\ref{tab:ch02_signal_stages}区分了几何采样、原生传感器值和后处理观测。最终向量保持表\ref{tab:ch02_patch_layout}的通道顺序，可按各Patch的行列规格还原为局部热图。指定profile将处理后响应归一化至$[0,1]$，形成无量纲数值；该数值用于描述仿真触觉响应的相对强弱，并作为第四章跨域重建的输入。
+
+\section{任务接口与代表记录检查}
+\label{sec:platform_validation}
+
+为覆盖灵巧手操作中常见的抓持、运输、环境接触和几何配合过程，平台设置抬升、搬移放置、堆叠、推动和螺母装配五类任务。各任务根据物体几何、初始位姿、手部配置及目标条件建立场景。代表记录分别选取Sugar Box抬升、Tomato Soup Can搬移与推动、Stacking Ring堆叠，以及抓持命令贯穿运输和插入阶段的装配过程。表\ref{tab:ch02_task_contracts}归纳各任务的控制阶段与成功判据。
+
+\begin{table}[htbp]
+\centering\small
+\caption{五类仿真任务的目标、执行阶段与观测检查}
+\label{tab:ch02_task_contracts}
+\begin{tabular}{p{.13\linewidth}p{.19\linewidth}p{.26\linewidth}p{.29\linewidth}}
+\toprule
+任务 & 实验场景与目标 & 关键控制阶段 & 成功检查与主要观测\\
+\midrule
+抬升 & 桌面物体离开支撑面 & 接近、闭合、保持、抬升 & 检查物体抬升高度。严格回放另查尾段稳定性与接触\\
+搬移放置 & 物体进入目标区域 & 抓持、运输、下降、释放 & 检查物体是否进入目标，以及释放后手部是否离开\\
+堆叠 & 目标物体落在支撑物上 & 抓持、搬移至支撑面、释放 & 检查物体间接触及释放后的稳定性\\
+推动 & 沿桌面推动至目标区域 & 建立手物接触、反馈推动 & 检查物体位置、竖直范围与平面速度\\
+螺母装配 & 操作件与固定结构配合 & 抓持、对姿、运输、下降 & 按几何版本检查相对姿态、插入深度及稳定性\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这五类任务分别对应垂直承载、空间搬运、物体间支撑关系、持续接触推动和受几何约束的插入操作。图\ref{fig:ch02_historical_scenes}从代表记录的视频中提取起始与结束画面，展示不同任务中的物体、机械臂和灵巧手配置。各任务的轨迹构建与执行条件将在第三章展开。
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.83\textheight,keepaspectratio]{figures/annotation_r2/historical_five_task_scenes.pdf}
+  \caption{五任务历史仿真场景的记录起点与终点（原始视频帧）}
+  \label{fig:ch02_historical_scenes}
+\end{figure}
+
+平台验证围绕模型接口、触觉读出和任务记录展开。控制接口包含七个机械臂位置通道和六个手部腱驱动通道，触觉地址按传感器名称绑定。组合环境依次写入动作、推进物理状态、读取观测并评价任务。以下以五条保存的任务记录为例。触觉数组的形状、数值范围、采样时间和激活分布构成检查内容，原始视频则用于说明操作场景。这样既能检验记录是否符合观测定义，也能观察接触响应在不同操作过程中的变化。
+
+历史观测检查选择五任务开发记录中的五条代表性Episode，分别对应Lift、PickPlace、Stack、Push和NutAssembly。所读取对象为各案例source\_episode目录中的NPZ文件，并结合其manifest与结果记录确认任务来源。统计字段固定为sensor\_tactile，核查覆盖完整保存数组，包含其中的全部时刻。设单条记录含$T$帧，触觉数组的规定形状为$T\times712$，数据类型为float32；质量检查涉及元素有限性、非负性和全零情况。整条数组的非零比例反映保存响应的稀疏程度。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{五条历史开发Episode的触觉观测核查结果}
+  \label{tab:ch02_episode_validation}
+  \begin{tabular}{lrrrr}
+    \hline
+    任务 & 帧数$T$ & 通道数 & 非零比例（\%） & 历史成功状态\\
+    \hline
+    Lift & 447 & 712 & 8.405 & 是\\
+    PickPlace & 638 & 712 & 15.296 & 是\\
+    Stack & 376 & 712 & 18.263 & 是\\
+    Push & 605 & 712 & 0.495 & 是\\
+    NutAssembly & 599 & 712 & 12.718 & 是\\
+    \hline
+  \end{tabular}
+\end{table}
+
+图\ref{fig:ch02_historical_heatmaps}展示同一批记录的完整触觉序列。横向保留712个通道的原始顺序，纵向为记录帧索引，白线分隔16个感知区域。五条记录采用相同色标，能够同时观察响应出现在哪些通道、持续多少帧及其幅值变化。例如，推动记录的响应集中于少量通道，堆叠记录的激活范围更广；具体非零比例见表\ref{tab:ch02_episode_validation}。此处热图使用保存的处理后仿真响应，坐标为通道索引与帧索引。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/annotation_r2/historical_tactile_heatmaps.pdf}
+  \caption{五条历史任务记录的处理后触觉热图（共用数值色标）}
+  \label{fig:ch02_historical_heatmaps}
+\end{figure}
+
+图\ref{fig:ch02_lift_patch_zoom}将同一抬升记录的四个代表帧还原为局部阵列。四帧采用共同的线性色标，显示范围固定为0--1，不对单帧单独归一化；弱响应因此保留其相对于其他帧的实际显示比例。第167帧仅手指3出现非零响应，第187帧扩展到四指，第200帧可见拇指与其余四指同时响应。各指列从上至下依次为Patch 0、1和2，白线分隔相邻区域。第167帧的仿真接触计数涉及两指，处理后单指响应与几何接触的范围因而有所区别。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/annotation_r2/lift_patch_zoom.pdf}
+  \caption{同一抬升记录四个代表帧的局部触觉阵列（零基帧号；四帧共用0--1显示范围，色标表示处理后响应值）}
+  \label{fig:ch02_lift_patch_zoom}
+\end{figure}
+
+
+表\ref{tab:ch02_episode_validation}中的五条触觉数组均满足$T\times712$的形状要求，类型为float32，元素全部有限、非负且存在非零响应。float64时间戳的相邻增量为0.05~s（浮点误差范围内），符合20~Hz采样要求。由此可按记录索引观察接触响应的出现、持续及变化。
+
+Push记录的非零比例为0.495\%，Stack为18.263\%。热图显示，推动记录的响应集中于少量通道和时刻，堆叠记录则呈现更广的激活范围和更长的持续阶段。这反映了不同操作过程在接触位置和持续时间上的差异。
+
+五份NPZ同时保存tactile和sensor\_tactile，二者数值存在差异。非零比例统一按sensor\_tactile字段计算。当前生产记录器在控制执行前读取环境观测中的tactile，将读数拷贝至sensor\_tactile。现存执行器代码中的\texttt{tactile}字段也接收传入观测的触觉。对五条历史数组分别检查同索引及前后各移一行，两个字段均未完全一致。两条历史写入路径的逐次对应关系尚缺少可追溯资料，本节的统计对象为已指定的\texttt{sensor\_tactile}。
+
+本节使用五条历史任务记录展示触觉观测的基本特征。各记录的任务状态和Lift严格回放结果来自对应保存文件，触觉统计则基于记录中的sensor\_tactile数组。
+
+\section{本章小结}
+\label{sec:platform_summary}
+
+本章将RM75B机械臂、六通道欠驱动灵巧手、控制器与五类操作任务接入同一仿真环境。控制器在指定配置下以20~Hz更新目标，物理引擎以1000~Hz积分。触觉阵列按指节、指尖与手掌的几何特征布局，并经原生读出和信号处理形成16个感知区域、712维无量纲观测。曲面阵列对照中，分区域方法完整生成712个单元；指定中心接触实验进一步检查了单元位置与响应通道的对应。
+
+五类任务各取一条历史记录，用于检查触觉数组形状、数值有效性与记录间隔，验证范围限定在这些接口和案例。实机标定属于后续工作。下一章将利用该平台生成并验证专家示教，再讨论轨迹的数据组织和质量控制。

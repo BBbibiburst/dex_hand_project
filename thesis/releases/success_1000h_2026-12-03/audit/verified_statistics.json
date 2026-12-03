@@ -1,0 +1,56 @@
+{
+  "lift": {
+    "records": 37273,
+    "success_records": 37204,
+    "failed_records": 69,
+    "assets": 63,
+    "all_hours": 200.37084722222914,
+    "success_hours": 200.0056666666736,
+    "failure_hours": 0.36518055555556816
+  },
+  "pick_place": {
+    "records": 22884,
+    "success_records": 22775,
+    "failed_records": 109,
+    "assets": 85,
+    "all_hours": 200.83016666675644,
+    "success_hours": 200.01595833342284,
+    "failure_hours": 0.814208333333601
+  },
+  "stack": {
+    "records": 38108,
+    "success_records": 37404,
+    "failed_records": 704,
+    "assets": 41,
+    "all_hours": 203.88509722222813,
+    "success_hours": 200.02212500000567,
+    "failure_hours": 3.86297222222245
+  },
+  "push": {
+    "records": 23525,
+    "success_records": 23227,
+    "failed_records": 298,
+    "assets": 80,
+    "all_hours": 202.86027777786262,
+    "success_hours": 200.01930555563976,
+    "failure_hours": 2.8409722222228706
+  },
+  "nut_assembly": {
+    "records": 22472,
+    "success_records": 21873,
+    "failed_records": 599,
+    "assets": 1,
+    "all_hours": 206.79929166673745,
+    "success_hours": 200.0278472222937,
+    "failure_hours": 6.7714444444437545
+  },
+  "total": {
+    "records": 144262,
+    "success_records": 142483,
+    "failed_records": 1779,
+    "assets": 101,
+    "all_hours": 1014.7456805558138,
+    "success_hours": 1000.0909027780355,
+    "failure_hours": 14.654777777778245
+  }
+}

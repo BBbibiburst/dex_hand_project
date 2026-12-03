@@ -1,0 +1,26 @@
+{
+  "formal": {
+    "pages": 124,
+    "statistics_pdf_pages": [
+      4,
+      5,
+      77,
+      78,
+      79
+    ],
+    "overfull": 0,
+    "undefined_references": false
+  },
+  "innovation2_review": {
+    "pages": 132,
+    "statistics_pdf_pages": [
+      4,
+      5,
+      85,
+      86,
+      87
+    ],
+    "overfull": 0,
+    "undefined_references": false
+  }
+}

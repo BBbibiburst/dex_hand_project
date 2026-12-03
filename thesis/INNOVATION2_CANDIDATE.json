@@ -1,0 +1,18 @@
+{
+  "status": "freeze_candidate",
+  "date": "2026-12-03",
+  "scope": "创新点二V2：四生成器、15物体、统一分级执行与双分母严格回放统计",
+  "pdf": "releases/innovation2_generator_comparison_v2_candidate_2026-12-03/thesis_innovation2_integrated_preview_v2.pdf",
+  "source_zip": "releases/innovation2_generator_comparison_v2_candidate_2026-12-03/thesis_source_v2.zip",
+  "report": "releases/innovation2_generator_comparison_v2_candidate_2026-12-03/REVISION_REVIEW.md",
+  "pages": 132,
+  "chapter3_pages": 35,
+  "formal_thesis_entry_replaced": false,
+  "experimental_counts": {
+    "cases": 60,
+    "strict_executed": 48,
+    "strict_pass": 7,
+    "strict_unexecuted": 12
+  },
+  "next_action": "保留候选版本，转向其他创新点与全文检查；后续修改按用户明确指示执行"
+}

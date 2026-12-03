@@ -1,0 +1,43 @@
+{
+  "object_id": "ycb:073-b_lego_duplo",
+  "method": "dexgraspnet_energy",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "5df7d89e9c113c293a9cd9aae0aaa84ad8f29735d6718d0169a1273bd3d27c3d",
+  "selected_seed_count": 1,
+  "seed_execution_successes": 0,
+  "dexevolve_success": true,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 8.907602130995656,
+    "seed_and_evolution_wall_s": 422.17725050500303,
+    "setup_and_graspqp": 0.15894117900461424,
+    "seed_execution": 2.76637594299973,
+    "dexevolve": 409.913735316004,
+    "mujoco_archive_revalidation": 0.6655246659938712,
+    "strict_reachability": 0.5905933570029447,
+    "strict_execution": 3.1062984120071633,
+    "total": 417.2136383800098,
+    "final_strict_wall_s": 17.794673843993223,
+    "total_pipeline_wall_s": 440.03630291699665
+  },
+  "phase_errors": [],
+  "evolve_exit_code": 0,
+  "ik_reachable_count": 1,
+  "selected_seed_indices": [
+    15
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 1,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "exit_stage": "dexevolve",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_073-b_lego_duplo/manifest.json"
+}

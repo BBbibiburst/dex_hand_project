@@ -1,0 +1,54 @@
+{
+  "object_id": "ycb:077_rubiks_cube",
+  "method": "gendex_contact",
+  "status": "NO_SUCCESSFUL_FINAL_TRAJECTORY",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "27a0878eff4dc78545ecfafce56bc4fa257fe6c6fdd8c37cca3b529e26662476",
+  "selected_seed_count": 0,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": false,
+  "final_strict_success": null,
+  "times": {
+    "candidate_preparation_wall_s": 2.9094127119969926,
+    "seed_and_evolution_wall_s": 5.131330811003863,
+    "default_lattice_wall_s": 5.768000119132921e-05,
+    "recovery_wall_s": 3.4354998206254095e-05,
+    "total_pipeline_wall_s": 5.132558653996966
+  },
+  "phase_errors": [
+    {
+      "phase": "seed_reachability",
+      "error": "RuntimeError: GraspQP produced no RM75B-reachable candidates."
+    },
+    {
+      "phase": "default",
+      "error": "No full GraspQP + DexEvolve attempts found for ycb:077_rubiks_cube."
+    },
+    {
+      "phase": "recovery",
+      "error": "No full GraspQP + DexEvolve attempts found for ycb:077_rubiks_cube."
+    },
+    {
+      "phase": "ppo",
+      "error": "No valid complete reachable template; not executed"
+    }
+  ],
+  "evolve_exit_code": 1,
+  "ik_reachable_count": 0,
+  "selected_seed_indices": [],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 0,
+  "evolution_completed": false,
+  "full_source_count": 0,
+  "candidate_generation_failed": false,
+  "default_templates": 0,
+  "recovery_templates": 0,
+  "ppo_triggered": false,
+  "failure_category": "mechanical_arm_reachability"
+}

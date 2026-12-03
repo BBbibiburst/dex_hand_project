@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-03",
+  "git_head": "819e4e68891af7d7fd7fdb4037448bad4072f8f9",
+  "objects_file": "docs/innovation2_formal_preparation_20261202/selected_objects.json",
+  "objects_sha256": "26079b0a697968ad5d2577ddaa619153cb226466d339fd8fd66dabd4bc96d916",
+  "cases": 60,
+  "max_selected_seeds": 12,
+  "seed": 0,
+  "evolution": {
+    "population": 24,
+    "offspring": 12,
+    "generations": 16,
+    "archive_candidates": 6
+  },
+  "lattice": {
+    "base_candidates": 3,
+    "max_templates": 12,
+    "max_executions": 32,
+    "translation_step_m": 0.01,
+    "rotation_step_deg": 15
+  },
+  "recovery": {
+    "lift_m": 0.085,
+    "hand_edit_fraction": 0.2
+  },
+  "default": {
+    "lift_m": 0.065,
+    "hand_edit_fraction": 0.35
+  },
+  "ppo": {
+    "num_envs": 64,
+    "updates": [
+      5,
+      10,
+      15
+    ],
+    "early_exit": "unchanged native adaptive logic"
+  },
+  "strict": "source.verification.strict_replay.strict_replay_manifest FINAL defaults; no overrides",
+  "stage_exit": "first native task-success stage exits recovery routing, then independent FINAL validation; no outcome retries",
+  "source_pool": "historical raw candidates restored with historical selected-seed provenance; external batch populations exported once",
+  "native_generation_budgets": {
+    "graspqp": [
+      64,
+      150
+    ],
+    "ultra": [
+      64,
+      220
+    ],
+    "dexgraspnet": [
+      16,
+      150
+    ],
+    "gendex": [
+      16,
+      150
+    ]
+  },
+  "old_top1_and_pilot_excluded": true
+}

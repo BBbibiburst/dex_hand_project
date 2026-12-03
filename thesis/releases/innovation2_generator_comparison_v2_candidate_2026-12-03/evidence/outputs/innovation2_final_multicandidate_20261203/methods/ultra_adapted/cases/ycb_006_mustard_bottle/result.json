@@ -1,0 +1,60 @@
+{
+  "object_id": "ycb:006_mustard_bottle",
+  "method": "ultra_adapted",
+  "status": "COMPLETED",
+  "native_count": 64,
+  "legal_count": 64,
+  "pool_sha256": "5d35915b42cd4bb14e9f7c1b895c722318e6cdbbfec615686910c926f2e81d5b",
+  "selected_seed_count": 11,
+  "seed_execution_successes": 1,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 8.799754170002416,
+    "seed_and_evolution_wall_s": 429.70469568200497,
+    "setup_and_graspqp": 0.0875977050018264,
+    "seed_execution": 20.1019297419989,
+    "dexevolve": 399.1049927819986,
+    "mujoco_archive_revalidation": 1.74999063800351,
+    "strict_reachability": 1.766885047996766,
+    "strict_execution": 2.0697318610036746,
+    "total": 424.8907553750032,
+    "default_lattice_wall_s": 30.90431214900309,
+    "final_strict_wall_s": 17.61832800800039,
+    "total_pipeline_wall_s": 478.25258778999705
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=49.668 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_006_mustard_bottle/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 11,
+  "selected_seed_indices": [
+    10,
+    17,
+    19,
+    9,
+    22,
+    20,
+    21,
+    12,
+    16,
+    15,
+    14
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 11,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_006_mustard_bottle/seed_0005/manifest.json"
+}

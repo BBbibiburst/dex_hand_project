@@ -1,0 +1,50 @@
+{
+  "object_id": "egad:G0",
+  "method": "ultra_adapted",
+  "status": "COMPLETED",
+  "native_count": 49,
+  "legal_count": 49,
+  "pool_sha256": "7c200af57960abea7094b257ee72a962b0e5f4e1366437db4e70165a2b31b7f8",
+  "selected_seed_count": 8,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 8.306539299999713,
+    "seed_and_evolution_wall_s": 403.70497330201033,
+    "default_lattice_wall_s": 29.74647590299719,
+    "final_strict_wall_s": 18.295827437003027,
+    "total_pipeline_wall_s": 451.7889037599962
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "RuntimeError: DexEvolve archive has no strict execution with sustained thumb-opposed contact."
+    }
+  ],
+  "evolve_exit_code": 1,
+  "ik_reachable_count": 8,
+  "selected_seed_indices": [
+    11,
+    8,
+    19,
+    23,
+    12,
+    22,
+    9,
+    21
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 8,
+  "evolution_completed": true,
+  "full_source_count": 1,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/lattice/egad_G0/b00_s009_xp000_yp000_zp010_rp000_pm015_wp000/manifest.json"
+}

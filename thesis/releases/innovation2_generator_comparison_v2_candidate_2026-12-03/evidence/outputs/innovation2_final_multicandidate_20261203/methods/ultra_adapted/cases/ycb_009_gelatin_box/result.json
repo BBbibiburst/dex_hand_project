@@ -1,0 +1,62 @@
+{
+  "object_id": "ycb:009_gelatin_box",
+  "method": "ultra_adapted",
+  "status": "NO_SUCCESSFUL_FINAL_TRAJECTORY",
+  "native_count": 53,
+  "legal_count": 53,
+  "pool_sha256": "d8e1541e1a464e456e0cacd117d6437395c576b6d34cb87e11ac6e07385cd14d",
+  "selected_seed_count": 10,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": false,
+  "final_strict_success": null,
+  "times": {
+    "candidate_preparation_wall_s": 8.781451170994842,
+    "seed_and_evolution_wall_s": 430.18839346800087,
+    "setup_and_graspqp": 0.0710300790015026,
+    "seed_execution": 21.00953255600325,
+    "dexevolve": 396.84879746099614,
+    "mujoco_archive_revalidation": 0.95108581900422,
+    "strict_reachability": 1.4642341209982987,
+    "strict_execution": 3.8384247430003597,
+    "total": 424.1941947880041,
+    "default_lattice_wall_s": 24.62938777999807,
+    "recovery_wall_s": 23.52855802799604,
+    "ppo_wall_s": 184.54101038699446,
+    "total_pipeline_wall_s": 662.9721687820056
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=48.549 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_009_gelatin_box/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 10,
+  "selected_seed_indices": [
+    52,
+    53,
+    19,
+    10,
+    9,
+    11,
+    7,
+    21,
+    22,
+    18
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 10,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "recovery_templates": 12,
+  "ppo_triggered": true,
+  "ppo_exit_code": 2,
+  "failure_category": "physical_optimization_or_recovery"
+}

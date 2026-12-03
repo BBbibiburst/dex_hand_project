@@ -1,0 +1,40 @@
+{
+  "methods": [
+    {
+      "method": "graspqp_initial",
+      "executed": 15,
+      "passed": 0,
+      "fixed_denominator": 15,
+      "fixed_percent": 0.0,
+      "executed_percent": 0.0
+    },
+    {
+      "method": "ultra_adapted",
+      "executed": 13,
+      "passed": 2,
+      "fixed_denominator": 15,
+      "fixed_percent": 13.333333333333334,
+      "executed_percent": 15.384615384615385
+    },
+    {
+      "method": "dexgraspnet_energy",
+      "executed": 10,
+      "passed": 4,
+      "fixed_denominator": 15,
+      "fixed_percent": 26.666666666666668,
+      "executed_percent": 40.0
+    },
+    {
+      "method": "gendex_contact",
+      "executed": 10,
+      "passed": 1,
+      "fixed_denominator": 15,
+      "fixed_percent": 6.666666666666667,
+      "executed_percent": 10.0
+    }
+  ],
+  "overall_passed": 7,
+  "overall_executed": 48,
+  "overall_percent": 14.583333333333334,
+  "unexecuted": 12
+}

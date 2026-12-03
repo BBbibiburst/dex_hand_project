@@ -1,0 +1,405 @@
+{
+  "passed": true,
+  "cases": 60,
+  "executed": 48,
+  "passed_strict": 7,
+  "unexecuted": 12,
+  "conditional_overall_percent": 14.583333333333334,
+  "methods": [
+    {
+      "method": "graspqp_initial",
+      "objects": 15,
+      "coverage": 15,
+      "executed": 15,
+      "passed": 0,
+      "fixed_percent": 0.0,
+      "executed_percent": 0.0
+    },
+    {
+      "method": "ultra_adapted",
+      "objects": 15,
+      "coverage": 13,
+      "executed": 13,
+      "passed": 2,
+      "fixed_percent": 13.333333333333334,
+      "executed_percent": 15.384615384615385
+    },
+    {
+      "method": "dexgraspnet_energy",
+      "objects": 15,
+      "coverage": 10,
+      "executed": 10,
+      "passed": 4,
+      "fixed_percent": 26.666666666666668,
+      "executed_percent": 40.0
+    },
+    {
+      "method": "gendex_contact",
+      "objects": 15,
+      "coverage": 10,
+      "executed": 10,
+      "passed": 1,
+      "fixed_percent": 6.666666666666667,
+      "executed_percent": 10.0
+    }
+  ],
+  "successful_evolution_phase_outputs_checked": 28,
+  "phase_evidence": [
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.7383132609975291,
+        "strict_reachability": 2.0273089640031685,
+        "strict_execution": 3.8229059239965864
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:004_sugar_box",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_004_sugar_box/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.4514221810022718,
+        "strict_reachability": 1.4450163419969613,
+        "strict_execution": 2.338159094004368
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:077_rubiks_cube",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_077_rubiks_cube/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.1774624460013001,
+        "strict_reachability": 1.2858005079979193,
+        "strict_execution": 2.4195829939999385
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:005_tomato_soup_can",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_005_tomato_soup_can/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.230165286004194,
+        "strict_reachability": 1.7418716779939132,
+        "strict_execution": 2.405870558002789
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:006_mustard_bottle",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_006_mustard_bottle/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 2.2840804520019446,
+        "strict_reachability": 1.6827580780009157,
+        "strict_execution": 4.544226537000213
+      },
+      "method": "graspqp_initial",
+      "object_id": "gso:STACKING_RING",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/gso_STACKING_RING/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.2038948629997321,
+        "strict_reachability": 1.2953210830019088,
+        "strict_execution": 2.3146703189995605
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:065-a_cups",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_065-a_cups/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.7301498400047421,
+        "strict_reachability": 1.5503827770007774,
+        "strict_execution": 2.9453171709901653
+      },
+      "method": "graspqp_initial",
+      "object_id": "egad:F2",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/egad_F2/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.8620542350108735,
+        "strict_reachability": 1.5380037619906943,
+        "strict_execution": 4.0479886590037495
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:025_mug",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_025_mug/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 0.8919847890065284,
+        "strict_reachability": 0.786458192000282,
+        "strict_execution": 4.166467770002782
+      },
+      "method": "graspqp_initial",
+      "object_id": "ycb:073-b_lego_duplo",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/ycb_073-b_lego_duplo/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.2027865110139828,
+        "strict_reachability": 1.185407947996282,
+        "strict_execution": 2.3617854109907057
+      },
+      "method": "graspqp_initial",
+      "object_id": "egad:E0",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/graspqp_initial/grasp/egad_E0/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.107567981001921,
+        "strict_reachability": 1.7326795490007498,
+        "strict_execution": 2.813353719000588
+      },
+      "method": "ultra_adapted",
+      "object_id": "ycb:004_sugar_box",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_004_sugar_box/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.5725915110015194,
+        "strict_reachability": 1.241038040992862,
+        "strict_execution": 2.512971951000509
+      },
+      "method": "ultra_adapted",
+      "object_id": "ycb:077_rubiks_cube",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_077_rubiks_cube/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.447415306000039,
+        "strict_reachability": 1.7916691700011143,
+        "strict_execution": 2.68795045799925
+      },
+      "method": "ultra_adapted",
+      "object_id": "ycb:005_tomato_soup_can",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_005_tomato_soup_can/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 2.19671886600554,
+        "strict_reachability": 1.4885959599996568,
+        "strict_execution": 3.6821224249943043
+      },
+      "method": "ultra_adapted",
+      "object_id": "gso:STACKING_RING",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/gso_STACKING_RING/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.0833498790016165,
+        "strict_reachability": 1.516312787993229,
+        "strict_execution": 3.3113010990055045
+      },
+      "method": "ultra_adapted",
+      "object_id": "ycb:065-a_cups",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_065-a_cups/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 0.9511229409981752,
+        "strict_reachability": 2.416795486002229,
+        "strict_execution": 3.0375339269958204
+      },
+      "method": "ultra_adapted",
+      "object_id": "egad:F2",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/egad_F2/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.8753045320045203,
+        "strict_reachability": 1.77835893399606,
+        "strict_execution": 3.360513626001193
+      },
+      "method": "ultra_adapted",
+      "object_id": "ycb:025_mug",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_025_mug/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.0856840199994622,
+        "strict_reachability": 1.0772887229977641,
+        "strict_execution": 3.342187564994674
+      },
+      "method": "ultra_adapted",
+      "object_id": "ycb:072-d_toy_airplane",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/ultra_adapted/grasp/ycb_072-d_toy_airplane/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 0.5913371470014681,
+        "strict_reachability": 1.3870601279995753,
+        "strict_execution": 2.7551537420004024
+      },
+      "method": "dexgraspnet_energy",
+      "object_id": "ycb:004_sugar_box",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_004_sugar_box/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.4821351069986122,
+        "strict_reachability": 1.9189753429964185,
+        "strict_execution": 4.8751681670037215
+      },
+      "method": "dexgraspnet_energy",
+      "object_id": "ycb:005_tomato_soup_can",
+      "actual_output_execution_attempts": 2,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_005_tomato_soup_can/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.0581672320040525,
+        "strict_reachability": 1.3805277129940805,
+        "strict_execution": 3.7277058260006015
+      },
+      "method": "dexgraspnet_energy",
+      "object_id": "ycb:006_mustard_bottle",
+      "actual_output_execution_attempts": 2,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_006_mustard_bottle/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.106777539011091,
+        "strict_reachability": 0.5342281199991703,
+        "strict_execution": 2.624438211991219
+      },
+      "method": "dexgraspnet_energy",
+      "object_id": "ycb:065-a_cups",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_065-a_cups/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 0.6655246659938712,
+        "strict_reachability": 0.5905933570029447,
+        "strict_execution": 3.1062984120071633
+      },
+      "method": "dexgraspnet_energy",
+      "object_id": "ycb:073-b_lego_duplo",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_073-b_lego_duplo/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.329416451000725,
+        "strict_reachability": 1.5347936309990473,
+        "strict_execution": 3.1089261079978314
+      },
+      "method": "gendex_contact",
+      "object_id": "ycb:004_sugar_box",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_004_sugar_box/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 0.7142061699996702,
+        "strict_reachability": 1.5374308149985154,
+        "strict_execution": 2.4883647070018924
+      },
+      "method": "gendex_contact",
+      "object_id": "ycb:005_tomato_soup_can",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_005_tomato_soup_can/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 0.5869531409989577,
+        "strict_reachability": 1.5861109670076985,
+        "strict_execution": 5.017960458993912
+      },
+      "method": "gendex_contact",
+      "object_id": "ycb:065-a_cups",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_065-a_cups/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.0031941989873303,
+        "strict_reachability": 2.0511386300058803,
+        "strict_execution": 3.67764747000183
+      },
+      "method": "gendex_contact",
+      "object_id": "egad:F2",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/egad_F2/run.json"
+    },
+    {
+      "phase_timings": {
+        "mujoco_archive_revalidation": 1.1290407729975414,
+        "strict_reachability": 1.6665789780090563,
+        "strict_execution": 2.6846504249988357
+      },
+      "method": "gendex_contact",
+      "object_id": "ycb:073-b_lego_duplo",
+      "actual_output_execution_attempts": 1,
+      "success": true,
+      "source": "outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_073-b_lego_duplo/run.json"
+    }
+  ],
+  "existing_table_numeric_bodies_unchanged": [
+    1,
+    2,
+    4
+  ],
+  "all_figure_assets_unchanged": 158,
+  "labels_captions_equations_unchanged": true,
+  "changed_source_files": [
+    "front/abstract.tex",
+    "body/ch01_introduction.tex",
+    "body/ch07_sections/section_7_1_research_work_summary.tex",
+    "body/ch07_sections/section_7_3_limitations_and_future_work.tex",
+    "body/ch03_sections/generator_comparison.tex"
+  ],
+  "protected_files_checked": 608,
+  "protected_files_changed": [],
+  "new_experiments": 0,
+  "changed_experiment_parameters": 0,
+  "formal_thesis_overwritten": false,
+  "unverified_numbers": 0
+}

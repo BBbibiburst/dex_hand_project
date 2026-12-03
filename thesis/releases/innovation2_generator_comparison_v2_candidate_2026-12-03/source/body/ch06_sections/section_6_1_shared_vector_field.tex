@@ -1,0 +1,102 @@
+% Active section fragment; included through body/ch06_adversarial_evaluation.tex.
+\subsection{共享参数向量场迁移方法}
+\label{sec:ch06_shared_vector_field}
+
+前述Translator以一次前向计算直接预测Real域潜变量。本章进一步研究潜变量迁移路径的连续参数化方式：在保留双域VAE和Real Decoder的基础上，将直接映射扩展为源条件共享参数向量场，并通过数值积分逐步更新潜状态。该结构使映射结果由初始状态、源域条件和积分过程共同决定，为后续对抗优化及输入保持约束提供可调整的路径。
+
+连续向量场方法为这一设计提供了理论背景。Neural ODE以神经网络表示状态变化率，借助数值求解器获得状态演化。Flow Matching及条件流匹配回归概率路径上的目标速度场，用以训练连续归一化流；Rectified Flow关注源、目标样本之间的直线路径及其传输性质\cite{chen2018neuralode,lipman2023flowmatching,tong2024otcfm,liu2023rectifiedflow,pooladian2023multisample}。所构建的向量场固定源条件，初始积分状态取零。基础映射由原始Translator权重初始化，随后进行伪配对初始化，并结合对抗目标与输入保持约束优化。多个积分步共享更新潜状态的参数，形成面向当前触觉映射任务的条件积分模型。
+
+记Natural Sim输入为$X_s\in\mathbb R_{\ge0}^{4\times712}$，冻结Sim Encoder输出的后验均值为$Z_s=\mu_s(X_s)\in\mathbb R^{4\times64}$。积分状态$H(\tau)$也具有$4\times64$形状，位于Real Decoder接收的潜变量坐标中。向量场同时接收源条件、当前积分状态和归一化积分坐标，其形式为
+\begin{equation}
+ \begin{aligned}
+ v_\theta(H,Z_s,\tau)&=T_{\theta_T}(Z_s)+c_{\theta_c}(H,Z_s,\tau),\\
+ \boldsymbol e(\tau)&=[\tau,1-\tau,\sin(\pi\tau),\cos(\pi\tau)].
+ \end{aligned}
+ \label{eq:ch06_vector_field}
+\end{equation}
+其中$T_{\theta_T}$为由Translator初始化的基础映射，$c_{\theta_c}$为状态相关修正项，$\theta=(\theta_T,\theta_c)$为共享参数集合。积分坐标$\tau\in[0,1]$控制计算路径的位置，四帧观测则由向量场内部的GRU提取时序信息。
+
+修正网络在每帧拼接64维源潜变量、64维当前状态和4维积分坐标特征，形成132维输入，经128维线性投影和高斯误差线性单元（Gaussian Error Linear Unit，GELU）激活后，送入隐藏维数为128的单层GRU，再以线性层输出64维修正。GELU提供平滑非线性变换，GRU则利用窗口内四帧的前后关系更新时序状态。每次向量场调用均从初始循环状态开始处理当前四帧，随后由积分状态承接不同Euler步之间的更新。
+
+向量场描述潜状态随积分坐标变化的方向。将其写为常微分方程并指定起点：
+\begin{equation}
+ \frac{\mathrm dH(\tau)}{\mathrm d\tau}
+ =v_\theta\bigl(H(\tau),Z_s,\tau\bigr),\qquad
+ H(0)=\boldsymbol0_{4\times64},\quad \tau\in[0,1].
+ \label{eq:ch06_continuous_state}
+\end{equation}
+本文采用显式Euler法（Explicit Euler Method）将积分区间离散为$K$步，每步根据当前向量场输出更新潜状态：
+\begin{equation}
+ \begin{aligned}
+ H_0&=\boldsymbol0_{4\times64},\qquad \Delta\tau=K^{-1},\\
+ H_{k+1}&=H_k+\frac1K
+ v_\theta\!\left(H_k,Z_s,\frac{k}{K}\right),
+ \quad k=0,\ldots,K-1,\\
+ \widehat X_r&=D_r(H_K).
+ \end{aligned}
+ \label{eq:ch06_euler_transfer}
+\end{equation}
+其中$D_r$为冻结的Real Decoder，输出保持完整$4\times712$形状。实验取$K\in\{1,2,4,8\}$，不同积分步数共享同一组向量场参数。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.98\textwidth,trim=0 4bp 0 26bp,clip]{figures/ch06/shared_vector_field.pdf}
+ \caption{共享参数向量场迁移框架。灰色模块为冻结的双域表示，蓝色模块为可训练向量场；积分展开在各步复用同一组参数}
+ \label{fig:ch06_shared_vector_field}
+\end{figure}
+
+训练时每轮将$[1,2,4,8]$重复16次并随机打乱，使每种积分步数均参与更新。前两轮用于判别器预热，随后18轮交替更新生成器和判别器。不同积分步数由同一模型处理，因此实验比较的是同一参数化向量场在不同离散精度下的输出。
+
+初始化载入原始双域VAE和原始Translator权重。修正项末层权重与偏置置零，使初始向量场保留原直接映射；训练后修正项随目标函数更新。完整生成器约含2.49M参数，其中约0.306M为向量场可训练参数。双域VAE保持冻结，Real Decoder在生成器更新时传递输入梯度。训练目标由对抗损失、输入保持项和修正场约束组成，初期另加入原映射输出的蒸馏项，具体权重见表\ref{tab:initial_field_objectives}。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{直接潜变量映射与共享参数向量场的结构比较}
+ \label{tab:ch06_mapping_comparison}
+ \begin{tabular}{p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}p{0.40\textwidth}}
+ \toprule
+ 比较维度 & 直接潜变量映射 & 共享参数向量场\\
+ \midrule
+ 映射形式 & 直接预测目标潜变量 & 积分更新目标潜状态\\
+ 映射输入 & Sim后验均值 & Sim后验均值、积分状态及坐标\\
+ 计算过程 & 一次Translator序列映射 & 同一向量场的Euler积分\\
+ 训练依据 & 伪配对Huber与条件NLL & 对抗、保持、场约束及初期蒸馏\\
+ 参数基础 & 双域VAE固定，训练Translator & 继承双域VAE，训练共享向量场\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+表\ref{tab:initial_field_objectives}汇总初始训练目标。部署时，Natural Sim窗口依次经过Sim Encoder、共享向量场积分和Real Decoder，得到完整四帧Real域风格触觉。该结构将一步潜变量映射扩展为可调节积分步数的连续潜状态更新，下一节进一步说明判别器输入和梯度优化机制。
+
+\begin{table}[htbp]
+\centering\small
+\caption{共享向量场初始训练的生成目标及启用条件}
+\label{tab:initial_field_objectives}
+\begin{tabular}{p{.13\linewidth}p{.36\linewidth}p{.39\linewidth}}
+\toprule
+目标项 & 作用 & 启用条件与权重\\
+\midrule
+对抗 & 使生成响应取得更高的真实域判别分数 & 判别器预热后进入生成器更新，系数为1\\
+输入保持 & 约束区域响应份额和相邻帧变化 & 用固定训练窗定标，权重约为0.53\\
+场修正 & 限制按训练潜变量尺度归一化的修正量 & 系数为0.001\\
+教师蒸馏 & 使初始输出接近原始直接映射 & 前六轮逐步衰减至0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+共享场推理过程归纳为算法\ref{alg:shared_field_inference}。
+\begin{algorithm}[htbp]
+\small
+\caption{共享参数向量场的潜变量积分与触觉读出}\label{alg:shared_field_inference}
+\KwIn{Natural Sim窗口$X_s$、冻结VAE、共享场参数及$K\in\{1,2,4,8\}$}
+\KwOut{Real域风格触觉窗口$\widehat X_r$}
+计算$Z_s=\mu_s(X_s)$，初始化$H_0=0$\;
+\For{$k=0,\ldots,K-1$}{
+令$\tau=k/K$，构造$[\tau,1-\tau,\sin(\pi\tau),\cos(\pi\tau)]$\;
+拼接$H_k$、$Z_s$与积分坐标特征，输入修正网络\;
+在本次调用内沿四帧运行GRU，计算修正项$C_k$\;
+计算$V_k=T_{\theta_T}(Z_s)+C_k$\;
+更新$H_{k+1}=H_k+V_k/K$，各步复用同一组参数\;
+}
+利用冻结Real Decoder读出$\widehat X_r=D_r(H_K)$\;
+\end{algorithm}

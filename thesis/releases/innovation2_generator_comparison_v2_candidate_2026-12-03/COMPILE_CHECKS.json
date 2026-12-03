@@ -1,0 +1,84 @@
+{
+  "compile_exit_code": 0,
+  "pdf_pages": 132,
+  "v1_pdf_pages": 132,
+  "chapter3_pdf_pages_1based": [
+    53,
+    87
+  ],
+  "chapter3_pages": 35,
+  "label_number_mapping": {
+    "tab:ch03_strict_thresholds": {
+      "number": "3-2",
+      "printed_page": 56
+    },
+    "tab:ch03_gencomp_1": {
+      "number": "3-9",
+      "printed_page": 65
+    },
+    "tab:ch03_gencomp_2": {
+      "number": "3-10",
+      "printed_page": 66
+    },
+    "tab:ch03_gencomp_3": {
+      "number": "3-11",
+      "printed_page": 66
+    },
+    "tab:ch03_gencomp_4": {
+      "number": "3-12",
+      "printed_page": 69
+    },
+    "fig:ch03_gencomp_1": {
+      "number": "3-16",
+      "printed_page": 64
+    },
+    "fig:ch03_gencomp_2": {
+      "number": "3-17",
+      "printed_page": 67
+    },
+    "fig:ch03_gencomp_3": {
+      "number": "3-18",
+      "printed_page": 67
+    },
+    "fig:ch03_gencomp_4": {
+      "number": "3-19",
+      "printed_page": 68
+    },
+    "fig:ch03_gencomp_5": {
+      "number": "3-20",
+      "printed_page": 69
+    },
+    "fig:ch03_gencomp_6": {
+      "number": "3-21",
+      "printed_page": 70
+    },
+    "fig:ch03_gencomp_7": {
+      "number": "3-22",
+      "printed_page": 71
+    }
+  },
+  "numbering_changes": 0,
+  "all_existing_aux_label_keys_retained": true,
+  "undefined_reference_warning": false,
+  "latex_errors": false,
+  "overfull_boxes": 0,
+  "zero_content_pages": [],
+  "outside_paper_text_pages": [],
+  "keyword_only_pages": [],
+  "bibtex_warning_count": 40,
+  "new_bibtex_warnings": [],
+  "rendered_review_pages": [
+    4,
+    5,
+    6,
+    20,
+    21,
+    72,
+    73,
+    75,
+    78,
+    119,
+    120,
+    121
+  ]
+}

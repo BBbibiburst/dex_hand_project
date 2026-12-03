@@ -1,0 +1,59 @@
+{
+  "object_id": "ycb:008_pudding_box",
+  "method": "gendex_contact",
+  "status": "NO_SUCCESSFUL_FINAL_TRAJECTORY",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "b1dfe68e7b5f33a75fceb909aad68248133b74c5f5bd6d59e7a5368f00a7b538",
+  "selected_seed_count": 4,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": false,
+  "final_strict_success": null,
+  "times": {
+    "candidate_preparation_wall_s": 3.410347303004528,
+    "seed_and_evolution_wall_s": 368.16299161200004,
+    "default_lattice_wall_s": 0.012620201996469405,
+    "recovery_wall_s": 0.012667271999816876,
+    "total_pipeline_wall_s": 368.22719136100204
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "RuntimeError: DexEvolve archive has no strict execution with sustained thumb-opposed contact."
+    },
+    {
+      "phase": "default",
+      "error": "No full GraspQP + DexEvolve attempts found for ycb:008_pudding_box."
+    },
+    {
+      "phase": "recovery",
+      "error": "No full GraspQP + DexEvolve attempts found for ycb:008_pudding_box."
+    },
+    {
+      "phase": "ppo",
+      "error": "No valid complete reachable template; not executed"
+    }
+  ],
+  "evolve_exit_code": 1,
+  "ik_reachable_count": 4,
+  "selected_seed_indices": [
+    13,
+    11,
+    10,
+    14
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 4,
+  "evolution_completed": true,
+  "full_source_count": 0,
+  "candidate_generation_failed": false,
+  "default_templates": 0,
+  "recovery_templates": 0,
+  "ppo_triggered": false,
+  "failure_category": "physical_optimization_or_recovery"
+}

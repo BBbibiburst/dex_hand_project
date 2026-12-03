@@ -1,0 +1,55 @@
+{
+  "object_id": "ycb:007_tuna_fish_can",
+  "method": "gendex_contact",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "38b0a91bcbfb1269d20b42ed92bbacc06526bbe82d7f76712328f890867b8be0",
+  "selected_seed_count": 4,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": true,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 3.0337300239989418,
+    "seed_and_evolution_wall_s": 416.3551343069994,
+    "setup_and_graspqp": 0.24946405799710192,
+    "seed_execution": 10.176283417997183,
+    "dexevolve": 394.92173442600324,
+    "mujoco_archive_revalidation": 0.5754228930018144,
+    "strict_reachability": 1.4479240369983017,
+    "strict_execution": 2.8858978770003887,
+    "total": 410.26643621199764,
+    "default_lattice_wall_s": 24.38605866900616,
+    "recovery_wall_s": 29.42656511200039,
+    "final_strict_wall_s": 18.07908326300094,
+    "total_pipeline_wall_s": 488.28347729000234
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=48.382 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_007_tuna_fish_can/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 4,
+  "selected_seed_indices": [
+    10,
+    15,
+    11,
+    14
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 4,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "recovery_templates": 12,
+  "exit_stage": "recovery",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/lattice/recovery_lift_085mm/ycb_007_tuna_fish_can/b00_s3000047_xp000_yp000_zp000_rp000_pp000_wp000/manifest.json"
+}

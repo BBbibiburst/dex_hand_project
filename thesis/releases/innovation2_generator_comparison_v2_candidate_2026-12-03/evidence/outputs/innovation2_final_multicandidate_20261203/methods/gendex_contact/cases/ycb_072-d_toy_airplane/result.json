@@ -1,0 +1,51 @@
+{
+  "object_id": "ycb:072-d_toy_airplane",
+  "method": "gendex_contact",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "b643bdf05822630bf99f0ac73c5301cf788608adba559febc656f7d497be0d7b",
+  "selected_seed_count": 2,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 2.764912197999365,
+    "seed_and_evolution_wall_s": 407.6167050090007,
+    "setup_and_graspqp": 0.16218735701113474,
+    "seed_execution": 8.130457405000925,
+    "dexevolve": 389.9205512419867,
+    "mujoco_archive_revalidation": 0.539053242013324,
+    "strict_reachability": 0.896763753000414,
+    "strict_execution": 3.2586214149923762,
+    "total": 402.91801574001147,
+    "default_lattice_wall_s": 32.61175576200185,
+    "final_strict_wall_s": 18.87813709198963,
+    "total_pipeline_wall_s": 459.1284146219987
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=49.022 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_072-d_toy_airplane/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 2,
+  "selected_seed_indices": [
+    15,
+    14
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 2,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/ycb_072-d_toy_airplane/seed_0001/manifest.json"
+}

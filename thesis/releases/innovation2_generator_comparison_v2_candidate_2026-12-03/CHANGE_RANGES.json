@@ -1,0 +1,127 @@
+[
+  {
+    "file": "body/ch03_sections/generator_comparison.tex",
+    "changed_ranges": [
+      {
+        "old_lines": [
+          11,
+          11
+        ],
+        "new_lines": [
+          11,
+          11
+        ]
+      },
+      {
+        "old_lines": [
+          106,
+          106
+        ],
+        "new_lines": [
+          106,
+          106
+        ]
+      },
+      {
+        "old_lines": [
+          109,
+          119
+        ],
+        "new_lines": [
+          109,
+          121
+        ]
+      },
+      {
+        "old_lines": [
+          142,
+          142
+        ],
+        "new_lines": [
+          144,
+          144
+        ]
+      },
+      {
+        "old_lines": [
+          173,
+          172
+        ],
+        "new_lines": [
+          175,
+          175
+        ]
+      }
+    ]
+  },
+  {
+    "file": "front/abstract.tex",
+    "changed_ranges": [
+      {
+        "old_lines": [
+          6,
+          6
+        ],
+        "new_lines": [
+          6,
+          6
+        ]
+      },
+      {
+        "old_lines": [
+          20,
+          20
+        ],
+        "new_lines": [
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "file": "body/ch01_introduction.tex",
+    "changed_ranges": [
+      {
+        "old_lines": [
+          124,
+          124
+        ],
+        "new_lines": [
+          124,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "file": "body/ch07_sections/section_7_1_research_work_summary.tex",
+    "changed_ranges": [
+      {
+        "old_lines": [
+          9,
+          9
+        ],
+        "new_lines": [
+          9,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "file": "body/ch07_sections/section_7_3_limitations_and_future_work.tex",
+    "changed_ranges": [
+      {
+        "old_lines": [
+          7,
+          7
+        ],
+        "new_lines": [
+          7,
+          7
+        ]
+      }
+    ]
+  }
+]

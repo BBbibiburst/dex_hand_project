@@ -1,0 +1,23 @@
+{
+  "success": false,
+  "profile": "final",
+  "verification_status": "FINAL_REJECTED",
+  "frames": 262,
+  "final_lift": 0.0440182839576585,
+  "max_lift": 0.047580893518368916,
+  "tail_min_lift": 0.0440182839576585,
+  "tail_mean_lift": 0.04469984601467089,
+  "tail_max_speed": 0.004772317631312853,
+  "tail_max_angular_speed": 0.058164331195241704,
+  "tail_contact_fraction": 1.0,
+  "tail_grasp_fraction": 1.0,
+  "tail_opposition_mean": 0.9953627336383224,
+  "robot_table_contacts": 0,
+  "tail_robot_table_contact_fraction": 0.0,
+  "tail_robot_table_max": 0,
+  "max_penetration": 0.00165936422928289,
+  "tail_max_penetration": 0.0005482944477297007,
+  "tail_robot_object_contact_mean": 7.9,
+  "tail_tactile_max": 0.8990430235862732,
+  "quality_score": 5.3685515355387645
+}

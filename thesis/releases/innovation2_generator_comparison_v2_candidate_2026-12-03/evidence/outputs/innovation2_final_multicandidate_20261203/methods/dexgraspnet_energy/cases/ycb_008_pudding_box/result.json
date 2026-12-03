@@ -1,0 +1,48 @@
+{
+  "object_id": "ycb:008_pudding_box",
+  "method": "dexgraspnet_energy",
+  "status": "NO_SUCCESSFUL_FINAL_TRAJECTORY",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "962ff7f116431dae1a00bfc2b7d39e953e9a8e97bdf118e4f08928aa429cd10d",
+  "selected_seed_count": 3,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": false,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": false,
+  "final_strict_success": null,
+  "times": {
+    "candidate_preparation_wall_s": 8.528582344995812,
+    "seed_and_evolution_wall_s": 430.49383736000163,
+    "default_lattice_wall_s": 21.456100370996865,
+    "recovery_wall_s": 26.732073729996046,
+    "ppo_wall_s": 172.76074818600318,
+    "total_pipeline_wall_s": 651.488911297005
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "RuntimeError: DexEvolve archive has no strict execution with sustained thumb-opposed contact."
+    }
+  ],
+  "evolve_exit_code": 1,
+  "ik_reachable_count": 3,
+  "selected_seed_indices": [
+    10,
+    15,
+    14
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 3,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "recovery_templates": 12,
+  "ppo_triggered": true,
+  "ppo_exit_code": 2,
+  "failure_category": "physical_optimization_or_recovery"
+}

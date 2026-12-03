@@ -1,0 +1,55 @@
+{
+  "object_id": "gso:STACKING_RING",
+  "method": "gendex_contact",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "591826af60ea96fbe9323f14297791d19b915d629a600272247819f0c58dec4d",
+  "selected_seed_count": 3,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": false,
+  "times": {
+    "candidate_preparation_wall_s": 3.1253565719962353,
+    "seed_and_evolution_wall_s": 391.9957988149981,
+    "setup_and_graspqp": 0.2131779110059142,
+    "seed_execution": 8.17917078199389,
+    "dexevolve": 372.06430851100595,
+    "mujoco_archive_revalidation": 1.1111784749955405,
+    "strict_reachability": 1.1973828039990622,
+    "strict_execution": 2.1110498160051065,
+    "total": 384.88711221999984,
+    "total_pipeline_wall_s": 477.9387159820035,
+    "default_lattice_wall_s": 24.547330386994872,
+    "final_strict_wall_s": 61.29662521199498,
+    "resume_downstream_wall_s": 85.8865152790022
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=49.657 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/gso_STACKING_RING/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 3,
+  "selected_seed_indices": [
+    13,
+    14,
+    15
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 3,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "resumed_after_evolution": true,
+  "evolution_reexecuted": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/gendex_contact/grasp/gso_STACKING_RING/seed_0001/manifest.json"
+}

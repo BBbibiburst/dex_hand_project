@@ -1,0 +1,55 @@
+{
+  "object_id": "gso:STACKING_RING",
+  "method": "dexgraspnet_energy",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "a46b99cd3c1b591afebd1ae004179010ae7f307579f9313b6be777f3ddd54257",
+  "selected_seed_count": 3,
+  "seed_execution_successes": 0,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": true,
+  "times": {
+    "candidate_preparation_wall_s": 8.90731683299964,
+    "seed_and_evolution_wall_s": 389.37749820899626,
+    "setup_and_graspqp": 0.1641580419964157,
+    "seed_execution": 6.3180457210037275,
+    "dexevolve": 372.3201685019958,
+    "mujoco_archive_revalidation": 1.0625288500013994,
+    "strict_reachability": 1.0776930040010484,
+    "strict_execution": 2.3305086129985284,
+    "total": 383.28308532400115,
+    "total_pipeline_wall_s": 478.6987276380023,
+    "default_lattice_wall_s": 30.946483081002953,
+    "final_strict_wall_s": 58.28257816500263,
+    "resume_downstream_wall_s": 89.26973238999926
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=49.095 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/gso_STACKING_RING/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 3,
+  "selected_seed_indices": [
+    11,
+    14,
+    15
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 3,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "resumed_after_evolution": true,
+  "evolution_reexecuted": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/gso_STACKING_RING/seed_0005/manifest.json"
+}

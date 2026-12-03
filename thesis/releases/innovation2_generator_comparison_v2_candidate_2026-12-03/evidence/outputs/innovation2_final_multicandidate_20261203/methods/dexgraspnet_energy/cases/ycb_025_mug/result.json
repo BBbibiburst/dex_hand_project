@@ -1,0 +1,52 @@
+{
+  "object_id": "ycb:025_mug",
+  "method": "dexgraspnet_energy",
+  "status": "COMPLETED",
+  "native_count": 16,
+  "legal_count": 16,
+  "pool_sha256": "7094b50f7b9ea593ebd15294a1cafd53e3d5de6e88edfcae56cd29ee4977ab2f",
+  "selected_seed_count": 3,
+  "seed_execution_successes": 1,
+  "dexevolve_success": false,
+  "default_new_success": true,
+  "recovery_new_success": false,
+  "ppo_new_success": false,
+  "final_strict_executed": true,
+  "final_strict_success": true,
+  "times": {
+    "candidate_preparation_wall_s": 8.76118605400552,
+    "seed_and_evolution_wall_s": 523.7477030779992,
+    "setup_and_graspqp": 0.1585166580043733,
+    "seed_execution": 8.954083667995292,
+    "dexevolve": 503.872671353005,
+    "mujoco_archive_revalidation": 1.2876753279997502,
+    "strict_reachability": 1.2879133870010264,
+    "strict_execution": 3.190565155004151,
+    "total": 518.7613135610009,
+    "default_lattice_wall_s": 29.081862872000784,
+    "final_strict_wall_s": 17.89118529300322,
+    "total_pipeline_wall_s": 570.7431996149971
+  },
+  "phase_errors": [
+    {
+      "phase": "evolution",
+      "error": "[done] success=False fitness=49.714 manifest=/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_025_mug/manifest.json"
+    }
+  ],
+  "evolve_exit_code": 2,
+  "ik_reachable_count": 3,
+  "selected_seed_indices": [
+    14,
+    15,
+    12
+  ],
+  "historical_selected_seed_indices": [],
+  "historical_selection_matches": null,
+  "seed_execution_count": 3,
+  "evolution_completed": true,
+  "full_source_count": 3,
+  "candidate_generation_failed": false,
+  "default_templates": 12,
+  "exit_stage": "default_lattice",
+  "final_manifest": "/home/zmy/dex_hand_project/outputs/innovation2_final_multicandidate_20261203/methods/dexgraspnet_energy/grasp/ycb_025_mug/seed_0002/manifest.json"
+}
