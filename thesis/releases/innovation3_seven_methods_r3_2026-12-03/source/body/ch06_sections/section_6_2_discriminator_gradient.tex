@@ -1,0 +1,62 @@
+% Active section fragment; included through body/ch06_adversarial_evaluation.tex.
+\subsection{判别器设计与梯度优化机制}
+\label{sec:ch06_discriminator_gradient}
+
+共享向量场通过判别器获得生成方向。触觉窗口同时包含激活位置和正值幅度，因此判别器分别读取二值Mask与连续响应。对于生成窗口$Y$，输入特征定义为
+\begin{equation}
+ \Phi(Y)=\left[\operatorname{vec}\!\left(\mathbf1[Y>0]\right),
+ \operatorname{vec}\!\left(\frac{\log(1+Y)}{s_R}\right)\right],
+ \label{eq:ch06_discriminator_features}
+\end{equation}
+其中$s_R=0.1412$由Real Train对数响应的总体标准差确定。两路输入各为2848维，拼接后为5696维，经192维线性层、层归一化（Layer Normalization，LayerNorm）和带泄漏整流线性单元（Leaky Rectified Linear Unit，LeakyReLU）处理，再经64维线性层及LeakyReLU得到单个logit。LayerNorm按样本归一化中间特征，LeakyReLU在负半轴保留斜率为0.2的响应，sigmoid将logit转换为Real类别分数。
+
+生成器内部和判别器输入端都使用Mask，但两处的梯度路径不同。Real Decoder根据Mask logit$a$生成硬激活结果，并通过直通估计器（Straight-Through Estimator，STE）在反向传播时使用sigmoid导数：
+\begin{equation}
+ m_{\rm hard}=\mathbf1[a\ge0],\qquad
+ m_{\rm ST}=m_{\rm hard}+\sigma(a)-\operatorname{sg}(\sigma(a)),
+ \label{eq:ch06_decoder_ste}
+\end{equation}
+其中$\operatorname{sg}$表示停止梯度。该机制保持前向硬Mask，同时为Decoder内部的Mask预测提供可用梯度。
+
+生成触觉进入判别器后，判别器再次依据$Y>0$计算二值Mask。连续幅值分支具有可导的反向路径，而硬阈值的梯度特性阻断了Mask分支判别损失向生成器的直接传递。为研究这一梯度路径，本文比较三种判别器输入配置，并在第三种配置中为判别器Mask支路加入STE：
+\begin{equation}
+ \begin{aligned}
+ q(Y)&=\sigma\!\left((Y-\epsilon)/\tau_m\right),\\
+ M_{\rm ST}&=\mathbf1[Y>0]+q(Y)-\operatorname{sg}(q(Y)).
+ \end{aligned}
+ \label{eq:ch06_discriminator_ste}
+\end{equation}
+其中$\epsilon=0$，代理温度$\tau_m=0.0050$取自Real Train正值响应的中位数。该配置前向仍使用硬Mask，反向则由平滑代理函数提供梯度。这一设计兼顾前向读出与反向优化，使判别器看到的激活位置与最终触觉输出一致，同时为生成器提供连续优化信号；全程采用软Mask会改变判别器的输入分布，因而本组对照保持前向硬Mask。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figures/ch06/mask_gradient_paths.pdf}
+ \caption{Decoder与判别器输入端的Mask梯度路径。实线表示前向计算，虚线表示生成器更新时的反向梯度}
+ \label{fig:ch06_mask_gradient_paths}
+\end{figure}
+
+\begin{table}[htbp]
+ \centering\small
+ \setlength{\tabcolsep}{4pt}
+ \caption{不同判别器输入配置及冻结评价器的联合结果}
+ \label{tab:ch06_discriminator_comparison}
+ \begin{tabular}{p{0.18\textwidth}p{0.18\textwidth}p{0.13\textwidth}p{0.24\textwidth}p{0.17\textwidth}}
+ \toprule
+ 输入配置 & 输入维度 & 参数量 & Mask实现 & 联合通过数\\
+ \midrule
+ 连续幅值 & 2848 & 0.560M & 无显式Mask & 1/0/0/0\\
+ 硬掩码+幅值 & 各2848 & 1.107M & 硬Mask & 1/1/1/1\\
+ 代理梯度掩码+幅值 & 各2848 & 1.107M & 硬前向、STE反向 & 0/1/1/1\\
+ \bottomrule
+ \end{tabular}
+ \par\smallskip
+ {\small 联合通过数依次对应$K=1,2,4,8$，每项分母均为11。}
+\end{table}
+
+三种配置采用相同的生成器初始权重。连续幅值配置仅保留幅值输入，硬掩码配置使用二值Mask与连续幅值，代理梯度配置则在保持硬前向的同时改变Mask支路的反向计算。硬掩码配置沿用共享向量场的既有训练结果，连续幅值与代理梯度配置则从相同生成器初始权重重新训练。表\ref{tab:ch06_discriminator_comparison}以完整判别器配置为比较单位，其中输入组成与参数量均发生变化。
+
+训练包含两轮判别器预热和18轮生成器、判别器交替更新。优化器采用Adam，学习率为$10^{-4}$，betas为$(0,0.99)$，梯度范数裁剪为5。Real与生成样本在判别器训练批次中各占一半，优化目标为二元交叉熵。惰性R1正则每16步施加一次，约束真实样本的输入梯度。生成器的对抗目标采用非饱和损失，其余约束包括权重约0.53的Patch份额与相邻帧变化保持项、权重0.001的修正场约束，以及前六轮逐步衰减至零的同源教师项。连续幅值与代理梯度配置均按固定训练终点保存模型。
+
+评价沿用前述11个固定分类器实例，以及相同的预处理、阈值和联合判据。BA/$D$门槛在三种配置下均为11/11；联合判据的通过数则随AUC变化。四种积分步数中，连续幅值配置和硬掩码配置最多有1个实例通过，代理梯度配置在$K=1$时未通过、在$K=2,4,8$时各有1个实例通过。该结果说明判别器Mask支路的梯度形式会影响生成器更新；本组配置中，每种形式最多有1个分类器实例满足联合条件。
+
+梯度诊断测量判别损失经Mask分支回传到生成触觉$Y$及向量场参数的范数。代理梯度配置在初始模型中的两项梯度L2分别为4.62和0.318，训练终点增至24.03和27.18；作为对照，硬Mask配置的该支路没有梯度。可见，判别器输入端STE将Mask分支的优化信号传递到了共享向量场。下一节沿用这一梯度设置，考察多轮对抗更新对分布指标的影响。

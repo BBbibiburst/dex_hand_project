@@ -1,0 +1,62 @@
+\subsection{非配对条件下的跨域触觉重建问题定义}
+\label{sec:ch05_unpaired_problem}
+
+研究对象为自然任务仿真产生的processed触觉，目标是将其转换为真实域风格的观测。每个输入窗口包含四帧、每帧712个通道，输出保持相同帧序和通道排列。重建目标为完整的$4\times712$非负响应，要求输出接近真实触觉的统计特征，同时保留输入的激活位置、幅值分布和短时序变化。
+
+跨域模型使用三类独立登记的数据。Real表示真实灵巧手采集的触觉窗口，用于真实域表示学习，并提供GMM统计先验及伪配对的目标侧信息；Natural Sim表示机器人在自然任务中产生的仿真触觉，是Sim域表示学习的重要数据来源，也是最终需要转换的输入；Paired Sim则由真实触觉统计先验引导仿真物理探针生成，并与相应Real窗口按统计匹配关系组成伪配对，为两域潜变量映射提供监督。三类数据的数量和用途见表\ref{tab:tactile_domain_roles}。
+
+\begin{table}[htbp]
+\centering\small
+\caption{触觉窗口划分及其在跨域重建中的作用}
+\label{tab:tactile_domain_roles}
+\begin{tabular}{lrrp{.43\linewidth}}
+\toprule
+来源 & 训练窗 & 验证窗 & 用途\\
+\midrule
+Real & 5153 & 780 & 真实域表示学习、统计先验及目标域评价\\
+Natural Sim & 4049 & 905 & 仿真域表示学习和最终转换输入\\
+Paired Sim & 1200 & 240 & 统计伪配对监督和映射模型选择\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图\ref{fig:tactile_data_roles}展示三类数据在模型训练和评价中的关系。Real和Natural Sim分别训练域内表示；Paired Sim连接两套潜变量空间；模型部署时输入Natural Sim窗口，经过Sim编码器、潜变量映射和Real解码器，生成Real域风格触觉。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},
+  block/.style={draw,rounded corners=2pt,text width=.235\linewidth,minimum height=1.12cm},
+  flow/.style={->,thick}]
+\node[block,fill=teal!10] (r) at (0,0) {真实触觉\\5153个训练窗口};
+\node[block,fill=teal!10] (s) at (0,-1.5) {自然任务仿真\\4049个训练窗口};
+\node[block,fill=teal!10] (p) at (0,-3) {统计伪配对\\1200组窗口};
+\node[block,fill=blue!8] (rv) at (.35\linewidth,0) {真实域表示\\VAE自重建};
+\node[block,fill=blue!8] (sv) at (.35\linewidth,-1.5) {仿真域表示\\VAE自重建};
+\node[block,fill=blue!8] (m) at (.35\linewidth,-3) {潜变量映射\\配对监督};
+\node[block,fill=orange!12] at (.70\linewidth,0) {真实验证\\780个窗口};
+\node[block,fill=orange!12] at (.70\linewidth,-1.5) {仿真验证\\905个窗口};
+\node[block,fill=orange!12] at (.70\linewidth,-3) {配对验证\\240组窗口};
+\draw[flow] (r)--(rv);
+\draw[flow] (s)--(sv);
+\draw[flow] (p)--(m);
+\draw[flow] (p.east)--node[font=\footnotesize,fill=white,inner sep=1pt]{仿真侧} (sv.west);
+\end{tikzpicture}
+\caption{真实、自然仿真与统计伪配对窗口在双域表示学习和潜变量映射中的作用}
+\label{fig:tactile_data_roles}
+\end{figure}
+
+记Natural Sim窗口为$X_S$，生成的真实域风格触觉为$\widehat X_R$，待学习映射为$F_\theta$，则重建任务写为
+\begin{equation}
+ \widehat X_R=F_\theta(X_S),\qquad
+ F_\theta:\mathbb R_{\geq0}^{4\times712}
+ \rightarrow\mathbb R_{\geq0}^{4\times712}.
+ \label{eq:ch05_unpaired_mapping}
+\end{equation}
+输出质量从三个方面评价：其一，完整触觉窗口的分布是否接近Real；其二，空间激活位置和正值幅值是否保留；其三，四帧之间的变化是否与输入保持合理关联。由于两域触觉来自不同采集过程，统计伪配对为潜变量映射提供训练关系，最终输出仍需在Natural Sim自由输入上评价。
+
+域判别评价沿用由Real Train和Natural Sim Train训练并冻结的11个分类器实例，包括Logistic、kNN各一个，以及MLP、GRU和Transformer各三个随机种子模型。迁移评价固定模型权重、Scaler、log1p预处理、通道顺序和分类阈值，标签方向为Real=1、Sim=0。每个实例同时检查BA、AUC和域混淆指标$D$：
+\begin{equation}
+ D=1-2|\mathrm{BA}-0.5|\geq0.90.
+ \label{eq:ch05_domain_confusion_target}
+\end{equation}
+BA需位于$[0.45,0.55]$，AUC需位于$[0.475,0.525]$，且11个实例全部满足才达到联合判据。$D$与BA门槛在数学上等价，AUC则补充评价连续分数的排序能力。评价集由780个Real Validation窗口和905个Natural Sim Validation窗口组成，其来源分别为4个真实Session和10个仿真Root。该协议用于比较不同重建方案在同一开发验证划分上的表现。

@@ -1,0 +1,25 @@
+{
+  "PDF_pages": 139,
+  "baseline_pages": 139,
+  "source_files_changed": [
+    "body/ch04_sections/seven_method_comparison.tex"
+  ],
+  "text_replacements": 2,
+  "numeric_tokens_unchanged": true,
+  "tables_figures_equations_unchanged": true,
+  "label_numbers_unchanged": true,
+  "compile_errors": 0,
+  "undefined_references": 0,
+  "overfull_boxes": 0,
+  "new_bibtex_warnings": 0,
+  "defensive_review": 0,
+  "modified_file_core_review": 0,
+  "inherited_review_items": 3,
+  "protected_files": 26891,
+  "protected_hash_changes": 0,
+  "baseline_R1_untouched": true,
+  "Git_and_HEAD_unchanged": true,
+  "rendered_review_PDF_pages": [
+    119
+  ]
+}

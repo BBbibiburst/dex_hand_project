@@ -1,0 +1,16 @@
+{
+  "status": "frozen",
+  "date": "2026-12-03",
+  "scope": "创新点三七方法对照整合R3；包含已整合创新点二V2的完整论文快照",
+  "approved_by": "用户明确指示：冻结push",
+  "pages": 139,
+  "pdf": "releases/innovation3_seven_methods_r3_2026-12-03/thesis_innovation3_r3_preview.pdf",
+  "source_zip": "releases/innovation3_seven_methods_r3_2026-12-03/thesis_innovation3_r3_source.zip",
+  "compile_exit": 0,
+  "undefined_references": 0,
+  "style_defensive_review": 0,
+  "style_remaining_review": 2,
+  "formal_source_replaced": false,
+  "note": "冻结独立交付版本，不自动覆盖正式论文入口；保留两项重复用词提示。",
+  "release_dir": "releases/innovation3_seven_methods_r3_2026-12-03"
+}

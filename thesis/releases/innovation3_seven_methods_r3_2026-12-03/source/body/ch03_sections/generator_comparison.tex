@@ -1,0 +1,215 @@
+% !TeX root = ../../thesis.tex
+\FloatBarrier
+\subsection{初始生成器替换与分级执行对照}
+\label{sec:ch03_generator_comparison}
+
+
+\subsubsection{分级抓取生成与执行框架}
+
+欠驱动灵巧手的抓取生成既受驱动耦合约束，也受机械臂运动范围和实际接触过程影响。手物几何构型给出接触的初步安排，稳定承载则需要通过动力学执行检验。本文据此构建分级抓取生成与执行框架，将初始候选生成、物理反馈优化、腕部搜索和困难对象恢复组织为共享下游流程。初始生成器按式\ref{eq:ch03_candidate}的物体相对手根位姿与六维驱动配置输出候选，后续模块通过这一接口接收不同来源的抓取构型。
+
+图\ref{fig:ch03_gencomp_1}给出了框架的执行关系。候选先接受合法性检查和逆运动学预检，按统一评分选择最多12条可达种子。每条种子均进行实际执行，入选种子随后共同参与基于物理反馈的进化优化。档案经扰动复验与重新评分后，再接受输出可达性检查和实际执行。 档案扰动复验属于进化阶段的内部验证，输出可达性检查承担该阶段的输出筛选。表\ref{tab:ch03_gencomp_3}中的进化成功对象数按该阶段最终实际任务执行的成功结果统计。本文参考DexEvolve的进化搜索机制，结合接触、扰动承载及几何约束评价候选，并更新抓取档案。腕部格点搜索进一步处理静态预检与动态执行之间的差异；默认搜索仍未完成任务时，恢复搜索扩大既有执行配置的适用范围，近端策略优化（Proximal Policy Optimization，PPO）则对有可用模板的困难对象进行局部编辑。
+
+本轮对照按阶段任务结果触发后续处理。历史百物体批次统一进行默认格点预检并允许零偏移轨迹复用，本轮则在进化阶段成功后直接进入严格终验，前序失败才依次触发默认搜索、恢复搜索和PPO。获得任务成功轨迹的对象退出后续恢复，所选轨迹再接受统一严格回放。因此，分级处理回答的是能否形成任务轨迹，严格回放进一步检验轨迹的持续承载质量。本文将任务覆盖与严格结果并列统计，以观察候选构造、执行搜索与示教质量之间的关系。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/innovation2_comparison/fig01_framework.png}
+\caption{本轮生成器替换实验的分级抓取生成与执行框架。 四种路线共享候选预检、种子执行和下游处理；恢复分支仅由前序任务失败触发，最终轨迹统一进行严格回放。}
+\label{fig:ch03_gencomp_1}
+\end{figure}
+
+
+
+\subsubsection{不同初始生成方法的目标手适配实验}
+
+实验采用第二章建立的RM75B机械臂与途见科技灵巧手仿真平台。手部模型包含12个转动关节和6个固定腱驱动通道，抓取配置直接作用于六维驱动空间。测试集由历史百物体集合中的14个对象和额外加入的Mug组成，共15个物体，包括4个规则盒状与凸面物体、3个圆柱及曲面物体、4个带孔、环状与凹面物体，以及4个不规则、细长与薄片物体，外形见图\ref{fig:ch03_gencomp_2}。四种路线使用相同的物体模型、实际尺度、初始条件和接触参数。
+
+GraspQP路线通过抓取二次规划指标联合优化腕位姿与六驱动配置，是本文大规模生成流程采用的主要初始实现。外部路线分别采用UltraDexGrasp-style目标手优化、DexGraspNet抓取能量适配，以及GenDexGrasp预训练接触图与构型拟合。Ultra路线采用本地重写的Ultra-style六驱动优化实现，借鉴其目标手抓取组织思路，区别于原论文的学习策略完整工程\cite{yang2026ultradexgrasp}。DexGraspNet路线复用原抓取能量，接入目标手几何代理与六驱动优化\cite{wang2023dexgraspnet}。GenDexGrasp路线使用预训练接触图模型和原接触拟合能量，结合目标手六驱动运动学求取配置\cite{li2022gendexgrasp}。三者分别提供不同的几何组织和接触先验，本节评价其在目标机器人上的适配实现。
+
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{初始候选来源与原生生成预算}
+\label{tab:ch03_gencomp_1}
+\begin{tabular}{p{.18\linewidth}p{.28\linewidth}p{.18\linewidth}p{.24\linewidth}}
+\toprule
+路线 & 候选构造 & 原生预算 & 候选池组织\\
+\midrule
+GraspQP & 腕位姿与六驱动联合优化 & 64初值、150步 & 14个历史池与Mug补充池\\
+Ultra-style适配 & 本地六驱动优化 & 64初值、220步 & 原实现返回的有效性与评分顺序\\
+DexGraspNet适配 & 原抓取能量与目标手代理 & 16初值、150步 & 全部最终优化候选\\
+GenDexGrasp适配 & 预训练接触图与构型拟合 & 16粒子、150步 & 全部接触拟合候选\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+共同筛选不依赖种子执行是否成功。所有合法候选均接受相同的场景预检和评分排序，最多选取12条，少于12条时保留实际数量。输入历史记录还用于核对候选来源及顺序；例如Sugar Box恢复的12条GraspQP种子与历史实际输入完全一致。GraspQP的14个候选池直接复用历史资产，Mug按原64初值、150步配置补充生成。四种路线的原生预算各自保留，共享流程从候选筛选开始采用统一规则。
+
+进化优化固定为24个体、每代12子代和16代，随机种子为0。默认腕部搜索最多采用3条源轨迹并保留至多12个模板，物理执行预算为32次；平移步长为10 mm，旋转步长为15°。默认抬升指令为65 mm，恢复搜索沿用85 mm抬升及原手部编辑配置。PPO使用64个并行环境，按5、10、15次更新的既定规则推进并提前退出。四条路线采用同一组物理模型、控制预载和成功判据，每个物体、每种生成器构成一组完整实验，共60组。
+
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.97\linewidth,height=.76\textheight,keepaspectratio]{figures/innovation2_comparison/fig02_objects.png}
+\caption{固定15物体测试集。 展示实际测试网格，外形分别归一化以便比较；实际仿真使用冻结尺度，图中尺寸用于显示。 测试对象由历史百物体中的14个与补充的Mug组成。}
+\label{fig:ch03_gencomp_2}
+\end{figure}
+
+
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{候选筛选与种子执行结果}
+\label{tab:ch03_gencomp_2}
+\begin{tabular}{p{.24\linewidth}rrrrr}
+\toprule
+路线 & \shortstack{原生\\候选} & \shortstack{合法\\候选} & \shortstack{IK可达\\候选} & \shortstack{入选\\种子} & \shortstack{执行成功\\种子}\\
+\midrule
+GraspQP & 960 & 960 & 162 & 157 & 29\\
+Ultra-style适配 & 833 & 833 & 130 & 130 & 12\\
+DexGraspNet适配 & 240 & 240 & 42 & 42 & 8\\
+GenDexGrasp适配 & 240 & 240 & 38 & 38 & 1\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize 入选种子受每物体最多12条限制；执行成功数按种子执行次数统计。\end{minipage}
+\end{table}
+
+
+
+合法性检查确认了四种路线输出的接口与驱动范围。机械臂约束随后显著缩小候选集合：四条路线的IK可达候选分别占本路线原生池的16.88\%、15.61\%、17.50\%和15.83\%。按每物体最多12条的共同限制，GraspQP的162条可达候选中有157条进入进化；Rubiks Cube、Lego Duplo B和EGAD G0分别由14、13、14条截为12条，共减少5条。Ultra适配选入130条，DexGraspNet与GenDexGrasp的种子数为42和38条。图\ref{fig:ch03_gencomp_3}同时标注数量与比例，保留了原生生成规模的差别。
+
+种子执行结果进一步区分静态可达与实际抓持。GraspQP在157条入选种子中获得29条成功记录，比例为18.47\%。DexGraspNet能量适配为8/42，即19.05\%；Ultra适配的记录为12/130，GenDexGrasp为1/38。较大的候选集合提供更多构型选择，单条候选的可执行性仍由接近、闭合和抬升过程决定。候选规模、可达数量与种子执行结果因而需要共同观察。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/innovation2_comparison/fig03_candidate_funnel.png}
+\caption{四种生成路线的候选筛选漏斗。 各子图以本路线原生候选数为100\%，同时标注实际数量；种子执行成功数以执行记录计，与后续对象覆盖分开统计。}
+\label{fig:ch03_gencomp_3}
+\end{figure}
+
+
+
+\subsubsection{分级处理对任务覆盖的影响}
+
+表\ref{tab:ch03_gencomp_3}按对象记录各阶段首次获得的任务成功结果。每个对象只计入一个阶段，四项相加得到该路线的任务成功覆盖。图\ref{fig:ch03_gencomp_4}展示了各阶段新增对象的组成。
+
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{分级处理的任务覆盖与最终严格结果}
+\label{tab:ch03_gencomp_3}
+\begin{tabular}{p{.23\linewidth}rrrrrrp{.16\linewidth}}
+\toprule
+路线 & \shortstack{进化\\成功} & \shortstack{默认\\新增} & \shortstack{恢复\\新增} & \shortstack{PPO\\新增} & \shortstack{任务\\覆盖} & \shortstack{严格\\通过} & \shortstack{已执行轨迹\\严格回放\\通过率}\\
+\midrule
+GraspQP & 10 & 3 & 2 & 0 & 15/15 & 0/15 & \shortstack{0/15\\0.00\%}\\
+Ultra-style适配 & 8 & 4 & 1 & 0 & 13/15 & 2/15 & \shortstack{2/13\\15.38\%}\\
+DexGraspNet适配 & 5 & 4 & 0 & 1 & 10/15 & 4/15 & \shortstack{4/10\\40.00\%}\\
+GenDexGrasp适配 & 5 & 4 & 1 & 0 & 10/15 & 1/15 & \shortstack{1/10\\10.00\%}\\
+\midrule
+总体 & -- & -- & -- & -- & -- & -- & \shortstack{7/48\\14.58\%}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize 阶段新增按对象互斥计数。严格通过列以每路线15个固定物体为分母，是主要指标；末列以实际回放轨迹数为分母，作为补充指标。48组实际回放、7组通过，另12组未执行。\end{minipage}
+\end{table}
+
+
+
+GraspQP在进化阶段完成10个物体，默认搜索和恢复搜索继续完成3个与2个，最终覆盖全部15个对象。Ultra适配由进化阶段的8个扩展到13个；两条其余路线均从5个扩展到10个。默认腕部搜索为四条路线新增3至4个成功对象，说明接近位姿和腕部执行条件的调整在不同初始构型上均发挥了作用。
+
+恢复环节表现出不同的作用范围。GraspQP的Gelatin Box和Toy Airplane由恢复搜索完成，Ultra适配与GenDexGrasp各增加1个成功对象。DexGraspNet路线的Tuna Fish Can经PPO局部编辑形成任务成功轨迹。恢复模块由前序执行结果触发，使主要计算集中在仍未完成的对象上；最终新增数量反映本次固定预算下的恢复结果，而非各模块独立重训后的消融成绩。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/innovation2_comparison/fig04_stage_coverage.png}
+\caption{不同生成器的分级任务覆盖。 色块为各阶段首次完成的对象数，每个对象只计一次，统一分母为15。}
+\label{fig:ch03_gencomp_4}
+\end{figure}
+
+
+
+\subsubsection{最终严格验证与典型案例}
+
+进化及格点轨迹沿用普通抬升任务判定：物体高度超过桌面顶面与底部偏移所确定的参考高度40 mm，验证阶段末帧成功，且该阶段成功帧比例至少为0.80。PPO采用局部恢复自身的末段任务条件。统一严格回放另行检查最终及尾段最低抬升、物体运动、抓持接触和环境碰撞。高度要求为55 mm，尾段最大线速度与角速度分别为0.10 m/s和0.10 rad/s；接触与有效对握帧比例均至少为0.80，尾段机器人与桌面接触比例为0，最大穿透为3 mm。对握判定沿用原实现中0.25的接触法向对向程度，与表\ref{tab:ch03_strict_thresholds}的有效抓持条件一致。上述条件共同约束抬升后的持续承载状态。
+
+任务成功覆盖与严格通过采用同一组15个对象作为分母。GraspQP、Ultra、DexGraspNet和GenDexGrasp分别形成15、13、10和10条供终验的轨迹，最终严格通过为0、2、4和1个，对应0\%、13.33\%、26.67\%和6.67\%。60组中共有48组实际执行严格回放、7组满足全部条件；其余12组未形成终验轨迹，记录为未执行并保留在固定15对象分母中。图\ref{fig:ch03_gencomp_5}给出四条路线的最终结果。 主要指标以15个物体为分母，衡量完整测试集上的严格覆盖；补充指标以实际回放数为分母，评价已形成轨迹的持续承载质量。四条路线的补充结果分别为0.00\%、15.38\%、40.00\%和10.00\%，总体为7/48，即14.58\%。
+
+本次严格回放中，DexGraspNet能量适配有4/15条轨迹满足全部判据，为四条路线中的最高比例，对象为Tomato Soup Can、Stacking Ring、Mug和EGAD F2。其成功案例同时满足高度、末段运动和接触要求，表明该能量适配与后续共享处理可以共同产生合格轨迹。Ultra适配在EGAD F2和Lego Duplo上通过，GenDexGrasp接触图适配则在Tomato Soup Can上通过。各路线的成功对象分布不同，反映了初始构型及其后续搜索结果对执行质量的影响。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/innovation2_comparison/fig05_final_strict.png}
+\caption{最终严格验证通过率。 四种生成器均以15个对象计，图中同时标注合格对象数与百分比。}
+\label{fig:ch03_gencomp_5}
+\end{figure}
+
+
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{代表性轨迹的严格回放结果}
+\label{tab:ch03_gencomp_4}
+\begin{tabular}{p{.37\linewidth}rrp{.21\linewidth}}
+\toprule
+对象与路线 & \shortstack{最终抬升\\/mm} & \shortstack{尾段最大角速度\\/（rad/s）} & 判定\\
+\midrule
+Sugar Box，GraspQP & 51.77 & 0.0055 & 高度未达要求\\
+Stacking Ring，GraspQP & 41.91 & 0.1030 & 高度及角速度未达要求\\
+Stacking Ring，DexGraspNet & 59.76 & 0.0531 & 通过\\
+EGAD F2，Ultra-style & 60.72 & 0.0065 & 通过\\
+Tomato Soup Can，GenDexGrasp & 55.80 & 0.0386 & 通过\\
+Tuna Fish Can，DexGraspNet（PPO恢复） & 68.60 & 0.1053 & 角速度未达要求\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize 表中列出代表性执行指标，严格回放通过状态依据本节及表\ref{tab:ch03_strict_thresholds}列出的全部判据综合判定。\end{minipage}
+\end{table}
+
+
+
+GraspQP的任务覆盖达到15/15，严格结果却为0/15。逐对象回放显示，其中14例的最终或尾段最低高度低于55 mm；Toy Airplane达到58.79 mm，但尾段最大角速度为17.05 rad/s。这里的差别来自不同评价层次：分级任务标记记录已完成的操作轨迹，严格回放在统一控制重放后对承载高度和尾段稳定性联合验收。GraspQP在候选供给和任务覆盖上表现充分，本轮路由选定的15条轨迹均未满足全部终验条件，结果对应所选轨迹而非方法生成的全部候选。
+
+Sugar Box的本轮GraspQP轨迹最终抬升为51.773665 mm，采用候选4000039、随机种子0、65 mm抬升指令、0.35/0.40预载和30步验证。其候选、初始位姿及控制配置与前述60.551939 mm历史示例和10条局部扰动分别登记，三类记录用于各自的验证目的。
+
+同物体对照更直观地体现了这种差异。Stacking Ring的GraspQP轨迹在严格回放中最终抬升41.91 mm，DexGraspNet适配为59.76 mm，后者还保持了0.0531 rad/s的尾段最大角速度。图\ref{fig:ch03_gencomp_6}给出四条路线保存的执行轨迹关键状态，展示接近、闭合保持和抬升后的手物构型；严格结果取自独立终验记录。Tuna Fish Can的PPO恢复轨迹则说明，高度达标后仍须检查尾段运动：其最终抬升68.60 mm，角速度0.1053 rad/s略高于0.10 rad/s要求。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth,height=.76\textheight,keepaspectratio]{figures/innovation2_comparison/fig06_saved_trajectory.png}
+\caption{Stacking Ring四种生成路线的保存轨迹关键状态。 各行依次为GraspQP、Ultra、DexGraspNet与GenDexGrasp适配，各列为接近末、闭合保持末、抬升末及尾段末。画面由实际保存的关节状态作静态正运动学重建；严格回放数值另见表\ref{tab:ch03_gencomp_4}。}
+\label{fig:ch03_gencomp_6}
+\end{figure}
+
+
+图\ref{fig:ch03_gencomp_7}将15个对象的结果逐项展开。DexGraspNet适配的整体任务覆盖为10/15，低于GraspQP的15/15，严格通过却增加到4/15。这一结果说明，候选的供给范围与最终被验收的执行质量体现不同侧面。本文分级框架以统一接口串联这两个侧面，使生成器差异能够在相同下游处理和终验条件下得到比较。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth,height=.76\textheight,keepaspectratio]{figures/innovation2_comparison/fig07_object_outcomes.png}
+\caption{逐对象任务覆盖与严格通过分布。 灰色表示未形成任务成功轨迹，金色表示任务成功但严格回放未通过，绿色表示严格通过。}
+\label{fig:ch03_gencomp_7}
+\end{figure}
+
+
+
+\subsubsection{生成器可替换性与主要实现路线的选择}
+
+三条外部路线均使用自身候选和进化档案完成后续处理。候选、格点模板、恢复轨迹及PPO输入的来源追踪表明，共享模块实际处理的是各路线自身资产；GenDexGrasp在Rubiks Cube上没有获得可达种子时，保留了该路线的失败记录。外部生成器的成功轨迹因此直接支持了本文框架的可替换接口设计，展示了不同接触先验经同一分级执行流程转化为任务轨迹的可行性。
+
+本次结果中，DexGraspNet能量适配在严格通过率上优于GraspQP。本文继续采用GraspQP作为大规模数据生成的主要入口，依据在于既有工程积累和候选供给方式。该实现已完成腕位姿与目标手六驱动的联合优化，与原有物体库、档案结构和批量执行接口兼容。本次14个对象可直接恢复既有64候选池，历史实际种子的来源与顺序也有完整记录。这些资产减少了数据生成流程迁移和重复准备的工作量。
+
+效率评价需结合原生预算与实际执行量。GraspQP与Ultra采用64初值，另外两条适配路线采用16初值，缓存恢复和新生成又具有不同的计时含义。本文据此将GraspQP定位为已完成集成并具备批量生成基础的主要实现，将外部替换结果用于检验框架接口和下游处理的适用性。候选生成规模、阶段任务覆盖与严格质量共同构成方法选择的依据。本次对比由此呈现了不同生成先验在目标机器人上的适配表现。
+
+\FloatBarrier

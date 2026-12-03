@@ -1,0 +1,22 @@
+{
+  "changed_files": [
+    "body/ch04_sections/seven_method_comparison.tex"
+  ],
+  "table_figure_equation_environments_identical": true,
+  "result_sections_4_6_2_and_4_6_3_identical": true,
+  "numeric_value_set_unchanged": true,
+  "seven_method_tables_verified": true,
+  "label_numbers_unchanged": true,
+  "compile_exit": 0,
+  "latex_errors": 0,
+  "undefined_references": 0,
+  "overfull_boxes": 0,
+  "new_bibtex_warnings": [],
+  "PDF_pages": 139,
+  "baseline_PDF_pages": 138,
+  "section_PDF_range": [
+    118,
+    124
+  ],
+  "blank_pages": []
+}

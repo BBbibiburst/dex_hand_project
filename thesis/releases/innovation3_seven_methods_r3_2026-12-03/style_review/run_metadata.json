@@ -1,0 +1,22 @@
+{
+  "version": "3.0.0",
+  "configuration_sha256": "dd31aa2b3ebeedb2d005d05a04516475bd409a5244e6a571fc004e747c3c9547",
+  "backends": {
+    "syntax": "rule_frame_proxy",
+    "redundancy": "character_4gram_proxy"
+  },
+  "model": null,
+  "enabled": [
+    "surface",
+    "local",
+    "syntax",
+    "redundancy",
+    "vague",
+    "discourse",
+    "evidence",
+    "broad_defense"
+  ],
+  "dependency_backend": null,
+  "feedback_sha256": null,
+  "source": "/home/zmy/dex_hand_project/outputs/innovation3_thesis_integration_20261203_r3/source"
+}

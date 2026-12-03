@@ -1,0 +1,77 @@
+% Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
+\subsection{基于双域变分自编码器的触觉表示学习}
+\label{sec:ch05_dual_vae_representation}
+
+统计伪配对为两域提供有限对应，但触觉窗口仍同时包含精确零值、正值幅度和跨帧变化。为在映射前提取两域触觉表示，本文采用变分自编码器（Variational Autoencoder，VAE）\cite{kingma2014vae}，分别建立Real VAE与Sim VAE，如图\ref{fig:ch05_dual_vae}所示。VAE由编码器（Encoder）和解码器（Decoder）组成：编码器将四帧触觉窗口映射为概率潜变量，解码器根据潜变量重建原始窗口。两套网络结构相同、参数独立，均输出$4\times64$潜变量。Real分支使用真实窗口训练，Sim分支使用Natural Sim和Paired Sim训练，分别完成本域表示学习。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.83\textheight,keepaspectratio]{figures/ch05_revision_20261129/dual_vae_temporal_conditional.pdf}
+  \caption{双域独立表示、时序编码与条件解码结构。自由读出用预测掩码递推并以当前预测掩码为幅值条件，幅值均值恢复至本域尺度}
+ \label{fig:ch05_dual_vae}
+\end{figure}
+
+记输入为$X\in\mathbb R_{\ge0}^{4\times712}$，相应的激活掩码（Mask）定义为$M_{tj}=\mathbf1[X_{tj}>0]$。拼接每帧的$M_t$与$\log(1+X_t)/s_{\rm enc}$，形成1424维输入。尺度$s_{\rm enc}$由本域训练池对数响应的总体标准差确定，下限取$10^{-3}$；归一化采用尺度除法，均值不作扣除。输入经过1424至128维线性层、高斯误差线性单元（Gaussian Error Linear Unit，GELU）激活和层归一化（Layer Normalization，LayerNorm），随后送入隐状态维数为128的单层单向GRU。GELU提供平滑非线性变换以增强特征表达；中间特征经LayerNorm归一化，减小不同样本及特征尺度变化对后续循环计算的影响。循环层的两路线性头分别给出每帧64维均值$\boldsymbol\mu_t$和对数方差$\boldsymbol\ell_t$，对数方差取值限制在$[-8,4]$。训练采用重参数化：
+\begin{equation}
+ \boldsymbol z_t=\boldsymbol\mu_t+
+ \exp\!\left(\tfrac12\boldsymbol\ell_t\right)\odot\boldsymbol\epsilon_t,
+ \qquad \boldsymbol\epsilon_t\sim\mathcal N(\boldsymbol0,\boldsymbol I).
+ \label{eq:ch05_vae_reparameterization}
+\end{equation}
+每个窗口独立初始化循环隐状态，四帧按采集顺序输入。
+
+Decoder以零隐状态开始，首帧使用可学习的32维序列起始向量（Beginning of Sequence，BOS）；后续将前帧Mask嵌入与64维潜变量拼接，输入128维门控循环单元细胞（Gated Recurrent Unit Cell，GRUCell），逐帧更新解码状态。Mask头输出712个logit，预测当前帧各Taxel是否激活。幅值头接收解码状态与当帧Mask嵌入，经线性层输出每个Taxel的两分量Gamma分布参数。混合权重$\omega_{tjk}$由softmax得到，形状参数$a_{tjk}$与率参数$b_{tjk}$经softplus变换并加入数值下限；单个Gamma分量的均值为$a/b$。下式省略时序状态和当帧Mask条件，$\operatorname{Gamma}(y;a,b)=b^a y^{a-1}e^{-by}/\Gamma(a)$。对正值$x$，条件密度为
+\begin{equation}
+ f_{tj}(x)=\frac1{s_{\rm pos}}\sum_{k=1}^{2}\omega_{tjk}
+ \operatorname{Gamma}\!\left(\frac{x}{s_{\rm pos}};a_{tjk},b_{tjk}\right),
+ \qquad x>0.
+ \label{eq:ch05_vae_gamma_mixture}
+\end{equation}
+其中$s_{\rm pos}$为训练池正值中位数，数值下限为$10^{-7}$。前帧信息经时序状态传递至后续预测，幅值头则根据当帧Mask获取当前激活区域。由图\ref{fig:ch05_positive_amplitude}可见，两域正值响应跨越多个数量级，故采用双分量Gamma混合描述弱响应和较大幅值。激活位置和激活后的响应幅度由不同部分建模，以Mask条件联系二者。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.92\linewidth]{figures/ch05_revision_20261129/positive_amplitude_train.pdf}
+  \caption{真实训练数据与未转换自然仿真训练数据的正值响应分布。两域共用80个等宽对数分箱，分别按本域正值条目数归一化}
+  \label{fig:ch05_positive_amplitude}
+\end{figure}
+
+
+令$N_+=\sum_{t,j}M_{tj}$，$l_{tj}$为Mask logit，$d$为潜变量维度索引。掩码损失采用带Logits输入的二元交叉熵（Binary Cross-Entropy with Logits，BCEWithLogits），直接在logit空间内稳定计算激活与否的分类误差。潜变量则由Kullback--Leibler散度（KL散度）正则化，使近似后验分布接近标准正态先验。单窗训练目标为
+\begin{equation}
+ \begin{aligned}
+ L_{\rm mask}&=\frac1{4\cdot712}\sum_{t,j}
+ \operatorname{BCEWithLogits}(l_{tj},M_{tj}),\\
+ L_{\rm amp}&=-\frac{\sum_{t,j}M_{tj}\log f_{tj}(X_{tj})}{\max(N_+,1)},\\
+ L_{\rm KL}&=\frac1{2\cdot4\cdot64}\sum_{t,d}
+ \bigl(\mu_{td}^{2}+e^{\ell_{td}}-1-\ell_{td}\bigr),\\
+ L&=L_{\rm mask}+L_{\rm amp}+0.001L_{\rm KL}.
+ \end{aligned}
+ \label{eq:ch05_vae_objective}
+\end{equation}
+批次损失取窗口均值。幅值项仅对正值Taxel计算，Mask损失负责学习激活位置，KL项则约束潜变量分布。训练时采用教师强制（Teacher Forcing），即使用真实前帧Mask更新时序状态，并用真实当帧Mask作为幅值条件；推理时采用自由递推，由模型预测的Mask作为后续帧的输入。输出幅值取Gamma混合均值$s_{\rm pos}\sum_k\omega_{tjk}a_{tjk}/b_{tjk}$，再与预测Mask相乘，得到非负触觉响应。
+
+表\ref{tab:vae_mask_context}区分两个掩码输入。前帧掩码用于更新时序隐状态，当帧掩码用于限制幅值读出。首帧采用同一个可学习起始向量。
+
+\begin{table}[htbp]
+\centering\small
+\caption{时序译码器训练与自由运行的掩码来源}
+\label{tab:vae_mask_context}
+\begin{tabular}{lll}
+\toprule
+信号及作用 & 训练 & 自由运行\\
+\midrule
+前帧掩码，更新时序状态 & 真实前帧掩码 & 上一步预测掩码\\
+当帧掩码，作为幅值条件 & 真实当帧掩码 & 当前预测掩码\\
+掩码头输出 & 以真实当帧掩码监督 & 对输出对数几率作零阈值判定\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Real训练集包含5153个窗口，Sim训练集包含4049个Natural Sim窗口和1200个Paired Sim窗口。Sim采用分层批次，每步分别从Natural Sim和Paired Sim抽取32个窗口，使两类来源在优化中具有相同批次权重。Real与Sim分别拟合输入尺度，得到约0.14118和0.04089；正值尺度分别约为0.0050025和$10^{-7}$。网络采用AdamW优化器（Adam with decoupled weight decay），将权重衰减与梯度更新解耦；学习率为$10^{-3}$，批量大小为64，两域各训练45轮，并依据第30至45轮的验证目标选择第30轮检查点。Real按域内重建与KL正则选择模型，Sim则综合Natural Sim和Paired Sim验证目标。
+
+域内自重建采用交并比（Intersection over Union，IoU）比较预测Mask与输入Mask的重合程度。按帧聚合所有验证窗口和通道，真实域与自然仿真的首帧IoU分别为0.528和0.406；自由递推至第四帧后分别为0.504和0.391。若解码器使用真实前帧Mask，第四帧IoU分别为0.541和0.544，说明前帧激活信息有助于时序Mask预测。进一步统计完整窗口的激活率，真实域自重建由16.57\%变为16.47\%，自然仿真自重建由13.94\%变为11.60\%。其中6个冻结分类器实例在真实域自重建读出上满足对应数值门槛，第\ref{sec:ch05_reconstruction_results}节将该读出诊断与跨域转换结果分列讨论。
+
+在Natural Sim验证集上，原始输入的正值中位数约为$3.70\times10^{-12}$，自由自重建输出的正值中位数约为$2.14\times10^{-3}$，正值第95百分位由0.182变为0.106。结果显示，当前Sim VAE在自由读出时会提高极弱响应的幅值，同时压低高响应尾部。
+
+上述结构构成基础双域模型。后续幅值条件修订在冻结编码器、Mask预测头和循环骨干的条件下，调整Real Decoder的当帧Mask嵌入与幅值头，并进一步加入时序幅值约束。两套VAE分别学习本域触觉表示，下一节利用统计伪配对训练Translator，将Sim潜变量映射到Real解码器所使用的表示空间。

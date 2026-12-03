@@ -1,0 +1,170 @@
+\section{不同跨域重建方法的统一对照}
+\label{sec:ch04_seven_method_comparison}
+
+\subsection{对照目的、方法设置与评价条件}
+\label{sec:ch04_seven_method_setting}
+
+前述实验分别考察了统计伪配对监督、潜变量映射与共享向量场的作用。本节将这些方法置于共同的输出评价条件下，并引入三种外部适配路线，比较线性投影、二阶统计对齐和共享潜空间生成对完整触觉窗口的影响。研究重点是潜变量转换方式如何改变响应分布、局部样本覆盖和输入关系。
+
+表\ref{tab:ch04_seven_method_setting}列出七种方法的转换方式、监督来源及本次比较采用的输出。原始仿真直接保留自然任务输入。线性投影借鉴Narang等的潜空间投影思路\cite{narang2021latentprojections}，冻结既有双域VAE，以逐帧共享的$64\times64$线性变换及偏置连接两域表示，再由Real Decoder恢复触觉。其4160个参数使用1200组统计伪配对训练，以240组配对验证损失选模；训练目标沿用潜变量Huber损失与0.1倍解码负对数似然，实际训练100轮、1900步。
+
+相关性对齐（CORrelation ALignment，CORAL）以二阶统计匹配源域和目标域特征\cite{sun2016coral}。本实验在冻结编码器的64维后验均值上拟合变换，按帧汇集训练窗口，采用
+\begin{equation}
+ z'= (z-\mu_s)(C_s+I)^{-1/2}(C_r+I)^{1/2}+\mu_r .
+ \label{eq:ch04_latent_coral}
+\end{equation}
+式中$\mu_s,\mu_r$和$C_s,C_r$分别为两域训练潜变量的均值与协方差，正则系数固定为1，矩阵平方根由对称特征值分解计算。变换后潜变量经Real Decoder形成非负窗口。该闭式拟合使用非配对训练数据，其编码器沿用已有预训练结果，包含此前统计伪配对仿真样本的表示学习经历。
+
+\begin{table}[htbp]
+\centering\small
+\caption{七种触觉跨域重建路线及其训练设置}
+\label{tab:ch04_seven_method_setting}
+\begin{tabular}{p{.22\linewidth}p{.39\linewidth}p{.28\linewidth}}
+\toprule
+方法 & 转换方式与监督 & 本次比较采用的输出\\
+\midrule
+原始仿真 & 自然任务触觉直接输入 & 未转换的完整窗口\\
+线性潜空间投影 & 冻结双VAE，统计伪配对监督线性层 & 配对验证选定的第100轮\\
+潜空间CORAL & 冻结双VAE，非配对潜变量统计拟合 & 正则系数为1的闭式变换\\
+双域GRU映射 & 统计伪配对监督两层GRU映射 & 既定映射模型的自由读出\\
+改进潜变量映射 & 加入自然任务覆盖、潜变量矩及源Patch份额约束 & 既定改进映射的自由读出\\
+共享参数向量场 & 源条件积分、对抗及输入保持约束 & 连续判别输入配置，单步积分\\
+UNIT时序适配 & 共享高层参数、双向重建、循环及对抗目标 & 固定第20轮的确定性输出\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+无监督图像转换网络（Unsupervised Image-to-Image Translation Networks，UNIT）通过共享潜空间与双向生成约束连接两域\cite{liu2017unit}。本实验将其适配为四帧时序模型：编码器GRU、潜变量均值与方差头以及解码器GRUCell共享同一组参数，域相关输入层、Mask头和Gamma幅值头分别保留。共享部分共202368个参数，生成器可训练参数共1986096个。
+
+该适配采用已有双域VAE初始化，其中Sim VAE预训练曾使用Paired Sim。UNIT正式联合训练使用Real Train与Natural Sim Train，不直接读取Paired Sim数组，属于基于既有表示的时序共享参数适配；其非配对学习针对联合训练阶段。外部对照由原论文的核心思路和本任务的观测结构共同确定，比较对象是这些具体适配实现。
+
+域内表示预训练与后续转换模型训练分别组织：Real VAE使用5153个Real Train窗口，Sim VAE使用4049个Natural Sim Train窗口及1200个Paired Sim窗口。
+
+线性投影与双域GRU映射以统计伪配对监督潜变量转换；改进映射在此基础上进一步结合自然任务输入、潜变量矩及源Patch份额约束。共享场使用真实与自然仿真训练数据及既有映射的教师信息。CORAL仅以非配对的Real Train和Natural Sim Train潜变量拟合统计变换，原始仿真参照直接采用未转换输入。
+
+所有方法均以相同的905个自然任务仿真验证窗口作为输入或参照，并与780个真实验证窗口比较；统计单位为10个仿真Root和4个真实Session。对于采用VAE编码的转换方法，推理使用后验均值；原始仿真基线则直接保留未转换的自然任务触觉。各方法输出均为$905\times4\times712$的有限非负数组，帧序、通道及窗口标识一致。线性投影与UNIT均使用随机种子4303，各运行一次，既定划分用于开发验证。
+
+评价指标沿用第\ref{sec:ch05_unpaired_problem}节及第\ref{sec:ch06_distribution_quality_input_preservation}节的定义。11个域分类器固定原Scaler、$\log(1+X)$预处理及0.5阈值，逐实例检查BA、AUC和$D$的联合条件。SWD采用1024个固定投影、Session及Root等权；MMD采用训练集确定的三尺度RBF核与带组权重V统计，报告非负平方根。PRDC保留$k=3,5,10,20$及100次共同子样本，主表展示$k=5$。归一化HSIC在Root内计算后取宏平均，并保留打乱输入对应关系的对照。分类判据、边际距离、局部覆盖和输入依赖分别报告。
+
+\subsection{分布距离、冻结分类与局部覆盖}
+\label{sec:ch04_seven_method_results}
+
+表\ref{tab:ch04_seven_method_distance}与图\ref{fig:ch04_seven_distances}给出共同评价下的边际距离。线性投影将SWD从0.411343降至0.297389，相对下降27.70\%，MMD略升至0.395957。线性层能够调整潜变量的整体位置与尺度，其输出距离出现改善；GRU映射进一步将SWD降至0.244539，但MMD为0.406257。两种距离的变化方向并不完全一致，反映了投影边际与核统计对输出分布的不同响应。
+
+\begin{table}[htbp]
+\centering\small
+\caption{七方法的边际分布距离与冻结分类器联合结果}
+\label{tab:ch04_seven_method_distance}
+\begin{tabular}{lrrc}
+\toprule
+方法 & SWD & MMD & 联合通过实例数\\
+\midrule
+原始仿真 & 0.411343 & 0.392554 & 0/11\\
+线性潜空间投影 & 0.297389 & 0.395957 & 0/11\\
+潜空间CORAL & 0.219525 & 0.388992 & 1/11\\
+双域GRU映射 & 0.244539 & 0.406257 & 1/11\\
+改进潜变量映射 & \textbf{0.203885} & \textbf{0.330963} & \textbf{2/11}\\
+共享参数向量场 & 0.206609 & 0.343678 & 1/11\\
+UNIT时序适配 & 4.516332 & 1.098900 & 0/11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/innovation3_comparison/seven_method_distances.pdf}
+\caption{七方法的SWD与MMD。两项距离均越低越好，采用相同预处理与组加权评价；保留UNIT完整距离范围}
+\label{fig:ch04_seven_distances}
+\end{figure}
+
+CORAL的SWD为0.219525，相对原始仿真下降46.63\%，MMD为0.388992。均值与协方差匹配缩小了部分边际差异，局部响应则由潜变量变换与Real Decoder共同确定。改进潜变量映射同时取得本组最低的SWD和MMD，分别为0.203885和0.330963。该路线在映射训练中结合自然任务输入、目标潜变量矩及源Patch份额，使输出约束覆盖到部署输入及源响应结构。自然任务覆盖、潜变量矩和Patch份额共同参与映射训练，这里比较的是这些约束组合后的整体表现。
+
+共享参数向量场的SWD为0.206609，MMD为0.343678。其源条件积分结构取得了接近改进映射的边际距离，与前述49.77\%的指定SWD下降结果一致。固定分类器的联合结果见图\ref{fig:ch04_seven_joint_counts}。改进映射的2/11为本组最高值，其余转换方法至多为1/11。图中以11个实例为共同分母，完整联合要求为11/11，BA与$D$仍按既有定义关联。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/innovation3_comparison/classifier_joint_counts.pdf}
+\caption{同时满足BA、AUC与D门槛的冻结分类器实例数。灰色背景对应全部11个实例，彩色条为联合条件达标数}
+\label{fig:ch04_seven_joint_counts}
+\end{figure}
+
+局部邻域指标揭示了边际距离以外的差异。表\ref{tab:ch04_seven_method_prdc}中，原始仿真Precision和Recall分别为0.181615和0.195821。线性投影的两项指标降至0.077090和0.004795；CORAL为0.065077和0.020167。两种轻量适配虽降低SWD，局部真实邻域的覆盖却随之收缩。GRU映射保留了0.178308的Precision，Recall为0.025808。相较逐帧线性映射，其输出有更高的局部邻域精度；这一差异与时序潜变量转换相伴出现，而训练目标和参数容量也存在区别。
+
+\begin{table}[htbp]
+\centering\small
+\caption{七方法的局部邻域指标，k=5}
+\label{tab:ch04_seven_method_prdc}
+\begin{tabular}{lrrrr}
+\toprule
+方法 & Precision & Recall & Density & Coverage\\
+\midrule
+原始仿真 & 0.181615 & 0.195821 & 0.303236 & 0.016667\\
+线性潜空间投影 & 0.077090 & 0.004795 & 0.064146 & 0.021692\\
+潜空间CORAL & 0.065077 & 0.020167 & 0.023826 & 0.004962\\
+双域GRU映射 & 0.178308 & 0.025808 & 0.110382 & 0.018910\\
+改进潜变量映射 & 0.175705 & 0.002615 & 0.238456 & 0.024295\\
+共享参数向量场 & 0.108859 & 0.039936 & 0.092431 & 0.022769\\
+UNIT时序适配 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/innovation3_comparison/prdc_precision_recall.pdf}
+\caption{七方法的邻域精确率与召回率，k=5。前者衡量生成样本落入真实邻域的比例，后者衡量真实样本落入生成邻域的比例}
+\label{fig:ch04_seven_prdc}
+\end{figure}
+
+改进映射的Precision为0.175705，Density为0.238456，Coverage为0.024295，而Recall仅为0.002615。其较低的整体分布距离与较高的局部密度，伴随着对真实样本范围的有限覆盖。共享向量场的Recall为0.039936，高于其余五种转换路线，Precision则低于GRU及改进映射。图\ref{fig:ch04_seven_prdc}展示了这一权衡：两类本文方法分别在整体距离和转换样本的局部覆盖上表现出不同特点。
+
+\subsection{输入依赖与UNIT共享潜空间结果}
+\label{sec:ch04_unit_result_analysis}
+
+图\ref{fig:ch04_seven_hsic}比较对应输入与置乱输入的归一化HSIC。线性投影、CORAL、GRU映射、改进映射和共享向量场分别为0.458815、0.513290、0.506478、0.498674和0.507147，均高于各自置乱结果。CORAL保留了较强的统计关联，其局部Recall仍偏低，说明输入依赖与真实邻域覆盖具有不同含义。原始仿真以输入与自身计算，故HSIC为1。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/innovation3_comparison/input_dependence_hsic.pdf}
+\caption{输入对应与置乱对应下的Root宏平均归一化HSIC。高值反映统计依赖；原始仿真一列为输入自比较}
+\label{fig:ch04_seven_hsic}
+\end{figure}
+
+UNIT适配已完成双向生成、共享参数和循环一致性训练，但共享初始化改变了Sim分支原有的解码条件。在相同两条训练窗口上采用确定性后验均值，原Sim VAE的归一化NLL约为$-3.05$，共享高层后增至13252.51；Real分支前后均约为$-5.60$。两域采用相同计算口径：Mask损失按全部单元平均，Gamma幅值NLL按每窗有效正值单元平均，再按窗口和Batch平均。差异由此定位到共享后的分布失配，而非归一化维数的遗漏。
+
+为固定优化量级，实验在各域64个训练窗口上计算初始共享参数梯度范数。对两个重建项、两个循环项及生成对抗项，分别以梯度范数的倒数作为固定系数；四个重建与循环项取平均，KL系数沿用0.001。记这四项集合为$\mathcal J$、共享参数为$\omega$，生成目标为
+\begin{equation}
+ \mathcal L_G=\frac14\sum_{j\in\mathcal J}w_j\mathcal L_j
+ +w_{\mathrm{adv}}\mathcal L_{\mathrm{adv}}+0.001\mathcal L_{\mathrm{KL}},
+ \qquad
+ w_j=\frac{1}{\max(\|\nabla_\omega\mathcal L_j^{(0)}\|_2,10^{-8})}.
+ \label{eq:ch04_unit_gradient_normalization}
+\end{equation}
+其中$\mathcal L_{\mathrm{adv}}$为两域生成BCE的平均，其系数采用相同的训练集梯度规则；KL对原输入及跨域重编码的四个后验求和。权重在训练前确定，全程保持固定。采用Adam、学习率$10^{-4}$、每域Batch为64，训练20轮，共执行1620次生成器更新及同数判别器更新。第20轮为正式输出，验证损失最小的检查点另行保留。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/innovation3_comparison/unit_training_losses.pdf}
+\caption{UNIT适配的20轮训练曲线。NLL保留原始分量归一化值，仿真域NLL与BCE使用对数纵轴；固定权重目标与验证目标分别展示}
+\label{fig:ch04_unit_losses}
+\end{figure}
+
+图\ref{fig:ch04_unit_losses}中，Sim平均重建NLL从149276.21降至805.17，循环NLL从145134.56降至187.04；生成BCE则从1.99升至11.45。重建和循环目标的下降没有同步带来输出分布改善。UNIT最终SWD为4.516332，MMD为1.098900，11个分类器联合条件均未达到，PRDC在四种邻域规模下的四项结果均为0。输入依赖仍为0.403163，高于置乱后的0.259771。
+
+自由读出中的幅值重尾进一步解释了质量退化的表现。正值P95为0.103892，最大响应达到864696.0625，帧间平均绝对变化约394.294735。图\ref{fig:ch04_unit_tail}保留全部幅值范围和最大值；训练使用真实Mask条件计算NLL，最终输出则采用生成Mask自回归读出，两个阶段对应不同的解码条件。初始梯度归一化平衡了起始更新量级，最终幅值和短时结构仍出现明显偏移。该结果限定于本次共享初始化与固定目标的时序适配。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/innovation3_comparison/unit_amplitude_tail.pdf}
+\caption{七方法正响应的尾部概率及幅值分位数。采用未加组权重的正值数组快照，尾部概率图采用双对数坐标，分位数图的纵轴采用对数坐标；最大响应完整保留，区别于主表的组加权分位统计}
+\label{fig:ch04_unit_tail}
+\end{figure}
+
+\subsection{方法比较与综合讨论}
+\label{sec:ch04_seven_method_discussion}
+
+七种方法的监督信息、网络容量和训练预算各有差异，本节评价各路线当前适配实现的综合表现。方法间的指标变化体现整套配置的作用，单个组件的独立效果需在控制其余条件后判断。
+
+七方法对照将触觉重建的性质分为三个层次。改进潜变量映射在整体距离与冻结分类条件上取得本组最佳结果；共享向量场在保持较低分布距离的同时，具有更高的转换样本邻域召回率。线性映射和CORAL表明，轻量潜变量变换能够改善部分边际统计，局部样本覆盖仍取决于输出在真实特征空间中的分布范围。UNIT结果则显示，共享参数、循环梯度和训练损失下降与最终分布质量之间存在明显差距。
+
+输入保持也具有独立的评价作用。若仅比较边际距离，容易忽略生成样本覆盖的真实范围；若仅比较HSIC，则难以辨别强输入依赖与异常幅值是否同时存在。结合PRDC、正值尾部及帧间变化，可以具体说明各条路线的收益与代价。本节据此将改进映射的距离优势与低Recall、共享场的覆盖表现、UNIT的幅值退化并列呈现，为后续扩大独立采集条件与任务级验证确定评价重点。

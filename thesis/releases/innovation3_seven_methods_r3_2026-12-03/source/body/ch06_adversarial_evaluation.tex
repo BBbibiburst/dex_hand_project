@@ -1,0 +1,16 @@
+% !TeX root = ../thesis.tex
+\chapter{共享参数向量场与对抗优化的触觉跨域重建方法研究}
+\label{chap:iterative_adversarial_evaluation}
+
+第五章利用统计伪配对，在分别训练的仿真域与真实域潜表示之间建立直接映射。本章研究映射过程的参数化方式：保留两域编码器和解码器，以共享参数向量场逐步更新潜状态来代替直接预测目标潜变量，每一步均根据源域条件和当前积分状态调整输出。该设计关注的是迁移路径的表达能力，而不是重新定义两域触觉的物理对应关系。
+
+在统一的切片Wasserstein距离评价下，共享参数向量场的单步输出将自然任务仿真输入与真实触觉之间的距离由0.411343降至0.206609，相对下降49.77\%，按采集会话和仿真来源组重采样得到的95\%区间为40.85\%至56.67\%。这一降幅反映了指定评价空间内边际分布距离的缩小。完整触觉重建质量还涉及响应结构与输入依赖，真实机器人任务迁移则需另行验证。
+
+初始分布距离的改善为多轮对抗优化提供了起点，后续实验考察这一改善能否延续，并探索多视角判别与条件残差修正。后两项实验用于分析生成样本接受率、分布质量和输入依赖之间的关系。实验结果显示，判别器接受率的提高并未稳定转化为分布质量改善，多视角残差终点也出现明显退化。后续分析以初始共享向量场结果为参照，结合固定分布指标与跨会话实验，讨论不同优化阶段的效果及评价条件。
+
+\input{body/ch06_sections/section_6_1_shared_vector_field}
+\input{body/ch06_sections/section_6_2_discriminator_gradient}
+\input{body/ch06_sections/section_6_3_multi_round_adversarial}
+\input{body/ch06_sections/section_6_4_multiview_residual_refiner}
+\input{body/ch06_sections/section_6_5_distribution_quality_and_input_preservation}
+\input{body/ch06_sections/section_6_6_discriminator_reliability_session_generalization}
