@@ -1,0 +1,41 @@
+--- before/front/abstract.tex
++++ after/front/abstract.tex
+@@ -7,7 +7,7 @@
+ 
+ 针对抓取候选难以直接转化为可执行专家示教的问题，将GraspQP抓取质量评价适配至六驱动欠驱动手，并结合物理反馈候选细化、腕姿格点扩展、逆运动学可达性筛选和分阶段任务执行，构建多任务专家示教生成流程。通过统一执行框架接入四种候选生成路线，在15个固定物体上分别覆盖15、13、10和10个对象，严格回放分别通过0、2、4和1个。在Sugar Box局部初态扰动实验中，10条独立轨迹均通过严格回放。进一步建立状态、动作、底层控制命令、视觉和触觉的统一数据表示，按照控制周期关联执行观测与控制记录，并利用来源清单实现轨迹及派生数据的追溯。最终形成覆盖抬升、搬移放置、堆叠、推动和螺母装配五类任务的数据集，包含142483条成功轨迹，成功仿真时长约1000小时。
+ 
+-针对真实与仿真触觉缺少直接配对监督的问题，利用真实触觉训练数据的高斯混合模型（Gaussian Mixture Model，GMM）统计先验引导仿真物理探针构建伪配对样本，分别训练真实域与仿真域变分自编码器，并通过门控循环单元（Gated Recurrent Unit，GRU）建立潜变量映射，使其能够作用于自然任务仿真触觉输入。在此基础上，引入共享参数向量场，将直接映射扩展为逐步积分更新，并进一步研究对抗优化、多视角判别和残差修正。实验结果表明，在指定评价条件下，共享向量场单步输出的切片Wasserstein距离（Sliced Wasserstein Distance，SWD）由0.4113降至0.2066，相对下降49.77\%。七种方法的统一对照中，改进潜变量映射取得最低的SWD和最大均值差异（Maximum Mean Discrepancy，MMD），分别为0.2039和0.3310；共享向量场在各转换方法中取得相对较高的局部邻域召回率。不同方法在分布距离、局部样本覆盖和输入依赖方面呈现不同表现，表明触觉跨域重建需要结合多维指标评价。
++针对真实与仿真触觉缺少直接配对监督的问题，利用真实触觉训练数据的高斯混合模型（Gaussian Mixture Model，GMM）统计先验引导仿真物理探针构建伪配对样本，分别训练真实域与仿真域变分自编码器，并通过门控循环单元（Gated Recurrent Unit，GRU）建立潜变量映射，使其能够作用于自然任务仿真触觉输入。在此基础上，引入共享参数向量场，将直接映射扩展为逐步积分更新，并进一步研究对抗优化、多视角判别和残差修正。实验结果表明，在指定评价条件下，共享向量场单步输出的切片Wasserstein距离（Sliced Wasserstein Distance，SWD）由0.4113降至0.2066，相对下降49.77\%。七种方法的统一对照中，改进潜变量映射的SWD和最大均值差异（Maximum Mean Discrepancy，MMD）均为最低值，分别为0.2039和0.3310；共享向量场在各转换方法中取得相对较高的局部邻域召回率。不同方法在分布距离、局部样本覆盖和输入依赖方面呈现不同表现，表明触觉跨域重建需要结合多维指标评价。
+ \par\endgroup
+ \end{cabstract}
+ 
+@@ -19,6 +19,6 @@
+ 
+ To convert grasp candidates into executable expert demonstrations, GraspQP grasp-quality evaluation is adapted to the six-actuator underactuated hand and combined with physical-feedback candidate refinement, wrist-pose lattice expansion, inverse-kinematics reachability screening, and staged task execution. Four candidate-generation routes are integrated into a unified execution framework and evaluated on 15 fixed objects. They achieve task coverage of 15, 13, 10, and 10 objects, with 0, 2, 4, and 1 strict-replay passes, respectively. In the Sugar Box experiment with local initial-state perturbations, all ten independently executed trajectories pass strict replay. A unified representation is further established for states, actions, low-level control commands, vision, and touch. Observations and control records are associated by control cycle, while provenance manifests link trajectories and derived data. The resulting dataset covers lifting, pick-and-place, stacking, pushing, and nut assembly, comprising 142,483 successful trajectories and approximately 1,000 hours of successful simulation time.
+ 
+-To address the lack of directly paired supervision between real and simulated touch, Gaussian mixture model (GMM) statistics extracted from real tactile training data guide simulated physical probes to construct pseudo-paired samples. Separate real-domain and simulation-domain variational autoencoders are trained, and a gated recurrent unit (GRU) learns a latent mapping applicable to tactile inputs from natural simulated tasks. A shared-parameter vector field extends direct mapping into incremental integration updates, followed by investigations of adversarial optimization, multi-view discrimination, and residual refinement. Under the specified evaluation conditions, the single-step vector-field output reduces the sliced Wasserstein distance (SWD) from 0.4113 to 0.2066, a relative reduction of 49.77\%. In the unified seven-method comparison, the improved latent mapping achieves the lowest SWD and maximum mean discrepancy (MMD), at 0.2039 and 0.3310, respectively. The shared vector field achieves relatively high local-neighborhood recall among the transformation methods. Differences in distribution distance, local sample coverage, and input dependence demonstrate the need for multidimensional evaluation of cross-domain tactile reconstruction.
++To address the lack of directly paired supervision between real and simulated touch, Gaussian mixture model (GMM) statistics extracted from real tactile training data guide simulated physical probes to construct pseudo-paired samples. Separate real-domain and simulation-domain variational autoencoders are trained, and a gated recurrent unit (GRU) learns a latent mapping applicable to tactile inputs from natural simulated tasks. A shared-parameter vector field extends direct mapping into incremental integration updates, followed by investigations of adversarial optimization, multi-view discrimination, and residual refinement. Under the specified evaluation conditions, the single-step vector-field output reduces the sliced Wasserstein distance (SWD) from 0.4113 to 0.2066, a relative reduction of 49.77\%. In the unified seven-method comparison, the improved latent mapping achieves the lowest values of both SWD and maximum mean discrepancy (MMD), at 0.2039 and 0.3310, respectively. The shared vector field achieves relatively high local-neighborhood recall among the transformation methods. Differences in distribution distance, local sample coverage, and input dependence demonstrate the need for multidimensional evaluation of cross-domain tactile reconstruction.
+ \par\endgroup
+ \end{eabstract}
+--- before/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex
++++ after/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex
+@@ -54,7 +54,7 @@
+ \label{tab:ch06_quality_negative_controls}
+ \begin{tabular}{lrrrl}
+ \toprule
+-对照 & Joint FR & SWD & HSIC & 完整护栏\\
++对照 & \shortstack{生成样本\\联合误接受率} & SWD & HSIC & 完整护栏\\
+ \midrule
+ Constant & 0 & 0.3328 & 0 & 未通过\\
+ RealDonor & 0.6651 & 0.2203 & 0.1162 & 未通过\\
+--- before/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex
++++ after/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex
+@@ -23,7 +23,7 @@
+ \end{tabular}
+ \end{table}
+ 
+-多视角残差生成终点的Joint FR为100\%，即905个生成窗口均被判为Real；其AUC为0.0273，显示真实样本与生成样本的连续分数排序出现明显反向。相应混淆矩阵为
++多视角残差生成终点的联合误接受率为100\%，即905个生成窗口均被三个判别分支同时判为Real；其AUC为0.0273，显示真实样本与生成样本的连续分数排序出现明显反向。相应混淆矩阵为
+ \[
+ \begin{bmatrix}
+ 0&905\\

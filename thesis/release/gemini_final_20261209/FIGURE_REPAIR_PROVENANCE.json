@@ -1,0 +1,90 @@
+[
+  {
+    "figure": "2-5",
+    "source": "thesis_audit/2026-11-27/figure_2_6_revision/skin_0_0_p_geometry.npz",
+    "sha256": "edf2b60f13b83a920cc65dc298bf187eb5a8344d452262735e9442348006778f",
+    "samples": 32,
+    "operation": "cached triangles and centers unchanged; only ticks/view/layout"
+  },
+  {
+    "figure": "2-5",
+    "source": "thesis_audit/2026-11-27/figure_2_6_revision/skin_0_1_p_geometry.npz",
+    "sha256": "7071f32ec16037691bde277ca1a7c6c420f1245e38d621ab3b91b0dde7fc7ce6",
+    "samples": 32,
+    "operation": "cached triangles and centers unchanged; only ticks/view/layout"
+  },
+  {
+    "figure": "2-5",
+    "source": "thesis_audit/2026-11-27/figure_2_6_revision/skin_0_2_p_geometry.npz",
+    "sha256": "98df3bb831e76a97b45bb5bbad2deb2cab5a162e28971d3f25ea918cc1ebd338",
+    "samples": 56,
+    "operation": "cached triangles and centers unchanged; only ticks/view/layout"
+  },
+  {
+    "figure": "2-5",
+    "source": "thesis_audit/2026-11-27/figure_2_6_revision/skin_palm_p_geometry.npz",
+    "sha256": "b7ecf61031755a4ae0a1d1e95df9e7f6d58698eefa0ec0ebbfc059cada8ac59d",
+    "samples": 112,
+    "operation": "cached triangles and centers unchanged; only ticks/view/layout"
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 13,
+    "pixel_sha256": "d31c9ee57a892ed7972b384fb3e80e15693331fbe3a31c712fed13b77e0e8959",
+    "frame": 0
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 14,
+    "pixel_sha256": "92e6001160a5355e8d3273426323eef94e199745d1eac77fe30e602c8da5fecc",
+    "frame": 446
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 15,
+    "pixel_sha256": "8592c169772f7e423003808c6e979177ac19217bbd93813635ba0af9d26107bc",
+    "frame": 0
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 16,
+    "pixel_sha256": "24e2b4cb1fc256c919d86d56720a8ef2c6d4699e37b6a6f4c813b28e08b2a02b",
+    "frame": 637
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 17,
+    "pixel_sha256": "850b7dc0d0f9e6469204855c932ef29b4fb67698c3409b7f8efcfd13e1f2d82b",
+    "frame": 0
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 18,
+    "pixel_sha256": "e137ca7ebd557b534ba0975f611ea5d21543cb3bedf695e9f54de1f28de9e51d",
+    "frame": 375
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 19,
+    "pixel_sha256": "5a9a20ed3fa7b7d543c1f59a1e77ed89dbb4993495370513da53d3b7a635f14e",
+    "frame": 0
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 20,
+    "pixel_sha256": "e71a88b7b073e4249124b90d72a0e745a70eb8735a947e1c6ad8dfeb897e2c94",
+    "frame": 604
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 21,
+    "pixel_sha256": "8de13cd3789273d8d50019206ca2e84a96cefca0934e88aefce67e1a431d44de",
+    "frame": 0
+  },
+  {
+    "figure": "2-14",
+    "embedded_image_xref": 22,
+    "pixel_sha256": "d4a86144f4eb170b304062f7153d451f4ba175cb683ec893d03bee131741a834",
+    "frame": 598
+  }
+]

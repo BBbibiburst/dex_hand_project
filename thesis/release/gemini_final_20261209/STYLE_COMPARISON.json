@@ -1,0 +1,26 @@
+{
+  "D_review_sentences": {
+    "before": "1",
+    "after": "0"
+  },
+  "E_review_sentences": {
+    "before": "0",
+    "after": "0"
+  },
+  "L_review_sentences": {
+    "before": "0",
+    "after": "0"
+  },
+  "S_review_sentences": {
+    "before": "0",
+    "after": "0"
+  },
+  "M_review_sentences": {
+    "before": "2",
+    "after": "2"
+  },
+  "review_sentences": {
+    "before": "3",
+    "after": "2"
+  }
+}

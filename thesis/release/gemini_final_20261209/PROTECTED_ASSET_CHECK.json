@@ -1,0 +1,1136 @@
+[
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/paired_manifest.csv",
+    "before": "1c305bca621a241a6fbe1a18318223f1a778928e244ac14aea30939a0f17adb3",
+    "after": "1c305bca621a241a6fbe1a18318223f1a778928e244ac14aea30939a0f17adb3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/dataset_offline_profile_20261203/object_summary.csv",
+    "before": "6efda6945d9e76b5ed103e3693d19eb88a2fbf9a6dc2d7755bdb4dc1347738ed",
+    "after": "6efda6945d9e76b5ed103e3693d19eb88a2fbf9a6dc2d7755bdb4dc1347738ed",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/dataset_offline_profile_20261203/task_summary.csv",
+    "before": "001b7f01d214a0e41f9d517ae48b8cd9b9e75e54fcec5117dfdac8623c807b26",
+    "after": "001b7f01d214a0e41f9d517ae48b8cd9b9e75e54fcec5117dfdac8623c807b26",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/physics.py",
+    "before": "45858289390179342b32b85bff1b7eaa6b6e069cc896f4f7a8b7607abd8f0fdd",
+    "after": "45858289390179342b32b85bff1b7eaa6b6e069cc896f4f7a8b7607abd8f0fdd",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/dictionary.py",
+    "before": "8f4a72edb2e5bd5f8a0e50292077f48a78b4d1ca77e1455b8a3922a03533d116",
+    "after": "8f4a72edb2e5bd5f8a0e50292077f48a78b4d1ca77e1455b8a3922a03533d116",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/inverse_physics.py",
+    "before": "96fcb5227e2387c66f84904c7d886d1d484a6912f797ca83e4a7cdd46625e33a",
+    "after": "96fcb5227e2387c66f84904c7d886d1d484a6912f797ca83e4a7cdd46625e33a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/inverse.py",
+    "before": "217a1aaa86588a873446733e8a789c1a4d5082ab7315ee5349bb9e92b939e565",
+    "after": "217a1aaa86588a873446733e8a789c1a4d5082ab7315ee5349bb9e92b939e565",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/code/verify_pairs.py",
+    "before": "2ba81c56fe95f3d878bccff2ee617ef1b76ac19a7b63a64ef6882880488470ab",
+    "after": "2ba81c56fe95f3d878bccff2ee617ef1b76ac19a7b63a64ef6882880488470ab",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/tactile_p43_c3_dictionary_inverse_c0_2026-11-16/paired_split_audit.json",
+    "before": "2733bf1d0d6afd8209a0c95f4463732db9f195ab3e0350441a6d4e2ccabc3f51",
+    "after": "2733bf1d0d6afd8209a0c95f4463732db9f195ab3e0350441a6d4e2ccabc3f51",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/dataset_offline_profile_20261203/SUMMARY.json",
+    "before": "58e996d50d708784f42ba11059bbf15cb788e91a6d4d1f214a411f6299ab7b38",
+    "after": "58e996d50d708784f42ba11059bbf15cb788e91a6d4d1f214a411f6299ab7b38",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation2_final_multicandidate_20261203/FINAL_REPORT.md",
+    "before": "c858e8ed4b2648785616b96a2ccee8ada1242e875f607826192589ae34091819",
+    "after": "c858e8ed4b2648785616b96a2ccee8ada1242e875f607826192589ae34091819",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/method_summary.csv",
+    "before": "3c37af1bb0ffed87a60b775f2c781eae2b939347142cf27e68af2028ea2757f1",
+    "after": "3c37af1bb0ffed87a60b775f2c781eae2b939347142cf27e68af2028ea2757f1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/classifier_results.csv",
+    "before": "7d475d71340d889ba78b1a46b28404b5898c6b9353819f508865c666c5b32e83",
+    "after": "7d475d71340d889ba78b1a46b28404b5898c6b9353819f508865c666c5b32e83",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/distribution_metrics.csv",
+    "before": "491e5f4e38f08def8e564f719b737a3a406f8ef0d587efec1f68f6fd05905b90",
+    "after": "491e5f4e38f08def8e564f719b737a3a406f8ef0d587efec1f68f6fd05905b90",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/patch_metrics.csv",
+    "before": "15ac945a13cbf017982f8196bb03f3d745d481d8bfd8fe2e900b1af2b2fc3aaf",
+    "after": "15ac945a13cbf017982f8196bb03f3d745d481d8bfd8fe2e900b1af2b2fc3aaf",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/structure_metrics.csv",
+    "before": "d3f97030a9cd7e3b2fc903035fe44b7163aa4ec2886c349d4c74a91a775d99c8",
+    "after": "d3f97030a9cd7e3b2fc903035fe44b7163aa4ec2886c349d4c74a91a775d99c8",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/completion.json",
+    "before": "a7b444517c285893fb2107f44614c7120bbdc10ad980285886ceff0521f7f3eb",
+    "after": "a7b444517c285893fb2107f44614c7120bbdc10ad980285886ceff0521f7f3eb",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/FINAL_VERIFICATION.json",
+    "before": "ff9c223a7eed77434e185b55c56a67c9495425a4a93ae1c8e85eb53c2a5f2501",
+    "after": "ff9c223a7eed77434e185b55c56a67c9495425a4a93ae1c8e85eb53c2a5f2501",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/training_log.csv",
+    "before": "8c092f54d6dd3cb0b56fcfb2b80b1ad982e64a3574c8990c744e33fdac8b3aab",
+    "after": "8c092f54d6dd3cb0b56fcfb2b80b1ad982e64a3574c8990c744e33fdac8b3aab",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/failure_evaluate.json",
+    "before": "bfe134e7ec96a73421b916260559897e44bea43fce5d7bb0822fa4844ae5fa4f",
+    "after": "bfe134e7ec96a73421b916260559897e44bea43fce5d7bb0822fa4844ae5fa4f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/preflight_complete.json",
+    "before": "85e7236b64ef5bf150cb80ed470f21da219822d6726c9ca25ae1ddc8276caa7c",
+    "after": "85e7236b64ef5bf150cb80ed470f21da219822d6726c9ca25ae1ddc8276caa7c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/distribution_metrics.csv",
+    "before": "2ca56885c6df52af852316e293c57dd543b3db5fb77cab2571d37799be88d90a",
+    "after": "2ca56885c6df52af852316e293c57dd543b3db5fb77cab2571d37799be88d90a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/protected_before.json",
+    "before": "043b1f3b0b304f30d17e3ba53f0f481f328ff825be969946e4170a7f729cbe51",
+    "after": "043b1f3b0b304f30d17e3ba53f0f481f328ff825be969946e4170a7f729cbe51",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/method_summary.csv",
+    "before": "04f23d05d5ffc84c28e2e7f2684f588e16ffa53b86209bb4da448312793773e3",
+    "after": "04f23d05d5ffc84c28e2e7f2684f588e16ffa53b86209bb4da448312793773e3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/HSIC_metrics.csv",
+    "before": "2ee32e7a8545df7f675d24ce8d445023c4295cdb032afcc270a460b50d68d8d7",
+    "after": "2ee32e7a8545df7f675d24ce8d445023c4295cdb032afcc270a460b50d68d8d7",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/EXECUTION_CONTRACT.json",
+    "before": "fb6a56caee035c677653f721b258e883c398f643cb18dbf4ed4066632eed6259",
+    "after": "fb6a56caee035c677653f721b258e883c398f643cb18dbf4ed4066632eed6259",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/artifact_sha256.json",
+    "before": "bfa1fa1237cabfd00717346613174e9ea8246ae30743af26e9c275dab8a11290",
+    "after": "bfa1fa1237cabfd00717346613174e9ea8246ae30743af26e9c275dab8a11290",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/source_code_hashes.json",
+    "before": "2616add3c83b18d496e24a9b5fa5cd503b6e4cd2b4390af176d5623f5d686cda",
+    "after": "2616add3c83b18d496e24a9b5fa5cd503b6e4cd2b4390af176d5623f5d686cda",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/quality_reference.json",
+    "before": "82bcf89173ac6989c22ad812474bb5a3392ed634936a91de534aa9d8d2bd7b33",
+    "after": "82bcf89173ac6989c22ad812474bb5a3392ed634936a91de534aa9d8d2bd7b33",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/timing.csv",
+    "before": "421c825da053e46839de91027879dd8489d4f752ee7c2e9e9ea9b94539ab2d62",
+    "after": "421c825da053e46839de91027879dd8489d4f752ee7c2e9e9ea9b94539ab2d62",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/integrity_check.json",
+    "before": "7b835b3047869b507aaf51661ba7fd5a5efc35352ae8b113e43d98a8d857f8f1",
+    "after": "7b835b3047869b507aaf51661ba7fd5a5efc35352ae8b113e43d98a8d857f8f1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/classifier_results.csv",
+    "before": "cb341ad09188998859c293350bc14f39b2de50b077a1d15ca4b8a78b1dbe51cd",
+    "after": "cb341ad09188998859c293350bc14f39b2de50b077a1d15ca4b8a78b1dbe51cd",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/PRDC_metrics.csv",
+    "before": "b5fb4a134cfe23f4c059f6fa1775c1d40129e913287d3399157a118ceffd83bc",
+    "after": "b5fb4a134cfe23f4c059f6fa1775c1d40129e913287d3399157a118ceffd83bc",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/environment.json",
+    "before": "ec621feb56fe906f860ac743a438a80fe5de57dfa693262ac7693899f79fe9f0",
+    "after": "ec621feb56fe906f860ac743a438a80fe5de57dfa693262ac7693899f79fe9f0",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/coral/output_audit.json",
+    "before": "6f64d6720508ced54d58e16716faed0209f27b1985abbb66cfa7a9034457de9c",
+    "after": "6f64d6720508ced54d58e16716faed0209f27b1985abbb66cfa7a9034457de9c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/coral/algebra_check.json",
+    "before": "5fde67fde3035189a54d714b54f8963fbb7929e916f78bfd1919b86bbe082a69",
+    "after": "5fde67fde3035189a54d714b54f8963fbb7929e916f78bfd1919b86bbe082a69",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/coral/numerical_stability.json",
+    "before": "cf8e88eece18ca708c26b7029cdd44413663082dc672c57d8ffbac90030d809d",
+    "after": "cf8e88eece18ca708c26b7029cdd44413663082dc672c57d8ffbac90030d809d",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/coral/complete.json",
+    "before": "6a98d459a58a4c2356eacef19f0a931e9606a752b9f628bb0b8cd36ae699ecae",
+    "after": "6a98d459a58a4c2356eacef19f0a931e9606a752b9f628bb0b8cd36ae699ecae",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/linear/output_audit.json",
+    "before": "1cf4cec95646e8e72ed9f610e10e2b616483d9ab76b379efdedb01da1d98bf08",
+    "after": "1cf4cec95646e8e72ed9f610e10e2b616483d9ab76b379efdedb01da1d98bf08",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/linear/checkpoint.pt",
+    "before": "d1f1e5755298424b1f37f099393cf45ff2de3e5c9e38e8e4a74cfdee81f7eac3",
+    "after": "d1f1e5755298424b1f37f099393cf45ff2de3e5c9e38e8e4a74cfdee81f7eac3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/linear/resume.pt",
+    "before": "c7e1d9165d1278a15b93cb3279a2adfe0266f5d54346f8fd6a156bd532892714",
+    "after": "c7e1d9165d1278a15b93cb3279a2adfe0266f5d54346f8fd6a156bd532892714",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/linear/complete.json",
+    "before": "22899a525a7fbcd1c8c4d72681bf3901b6b2651f7b10961143de96bfc28f4311",
+    "after": "22899a525a7fbcd1c8c4d72681bf3901b6b2651f7b10961143de96bfc28f4311",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/patch_shares.csv",
+    "before": "bf2ec7c343f3cb7cf7416f6b6888d2f3527f45fc40772a9799969a76076d66a0",
+    "after": "bf2ec7c343f3cb7cf7416f6b6888d2f3527f45fc40772a9799969a76076d66a0",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/extra_structure.json",
+    "before": "e19f589ef5feb8fb0b851e34cb558008d5027ec002533059a2fb3e305f19c330",
+    "after": "e19f589ef5feb8fb0b851e34cb558008d5027ec002533059a2fb3e305f19c330",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/complete.json",
+    "before": "26cb6a79af5ade1af832ecc81c62741a209834fdd21fe74eca0258f1b3dafe74",
+    "after": "26cb6a79af5ade1af832ecc81c62741a209834fdd21fe74eca0258f1b3dafe74",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/result.json",
+    "before": "1f107fcba6e6134e5a4a39e7823f6fbd5c9d580c374544e30f9cb333fd87992f",
+    "after": "1f107fcba6e6134e5a4a39e7823f6fbd5c9d580c374544e30f9cb333fd87992f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/patch_shares.csv",
+    "before": "5f6be836a63a5147be5b250614fd409b12d7e22ebf24002a18555548565a4923",
+    "after": "5f6be836a63a5147be5b250614fd409b12d7e22ebf24002a18555548565a4923",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/extra_structure.json",
+    "before": "aa11034083887a12b019b6eac8bfdd3cc2a82c66d169bc53a3d1ab03285dcd1a",
+    "after": "aa11034083887a12b019b6eac8bfdd3cc2a82c66d169bc53a3d1ab03285dcd1a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/complete.json",
+    "before": "441c76d3583af9dc8dcf2ab2f09d187897593d91d80940bb71b9bd5f21d92727",
+    "after": "441c76d3583af9dc8dcf2ab2f09d187897593d91d80940bb71b9bd5f21d92727",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/result.json",
+    "before": "55541fdbdaefafab2d8742bb929e09bb63d826314994e8a8c0d34c8ab7f7eb19",
+    "after": "55541fdbdaefafab2d8742bb929e09bb63d826314994e8a8c0d34c8ab7f7eb19",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/patch_shares.csv",
+    "before": "9091150cc16b9aa63b2239c6cacc15d1d79fbdb158951853693ef244c5d44fb5",
+    "after": "9091150cc16b9aa63b2239c6cacc15d1d79fbdb158951853693ef244c5d44fb5",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/extra_structure.json",
+    "before": "8258c9ffa2f8222172f5f8276b10c79c864f4e07cae4b20a3e9fe42972f57b4a",
+    "after": "8258c9ffa2f8222172f5f8276b10c79c864f4e07cae4b20a3e9fe42972f57b4a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/complete.json",
+    "before": "573bf8d3774ebfc1565c3add548d3f07019b61da8b7639ce7288dd73e20005bd",
+    "after": "573bf8d3774ebfc1565c3add548d3f07019b61da8b7639ce7288dd73e20005bd",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/result.json",
+    "before": "d22247e8ac46c2b4ccbadca091a39f64fd8eaf36dd3f1f3fda620c63ca9bd030",
+    "after": "d22247e8ac46c2b4ccbadca091a39f64fd8eaf36dd3f1f3fda620c63ca9bd030",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/patch_shares.csv",
+    "before": "9f1680aceee32bcdbd8f92b7905f7b8d1c2a355e0f55476d280e85c9fb078e66",
+    "after": "9f1680aceee32bcdbd8f92b7905f7b8d1c2a355e0f55476d280e85c9fb078e66",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/extra_structure.json",
+    "before": "2fd88c8e76345da19eb06d347f46fa71f62f6bee51bb785a7d9cd6c951424c3c",
+    "after": "2fd88c8e76345da19eb06d347f46fa71f62f6bee51bb785a7d9cd6c951424c3c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/complete.json",
+    "before": "8e377f786f7c76966f7e954238e1fddd0b242a15464f609c94352030b35844c5",
+    "after": "8e377f786f7c76966f7e954238e1fddd0b242a15464f609c94352030b35844c5",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/result.json",
+    "before": "ae2bca082c6c0b4a3623732ff206139d01067734d6a59e6cb2baf22a897b2f54",
+    "after": "ae2bca082c6c0b4a3623732ff206139d01067734d6a59e6cb2baf22a897b2f54",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/patch_shares.csv",
+    "before": "e1e5f1b5bbb17c1db5b1e0bd99d8a5948ffcf14354c1ce828ea317bbd772204f",
+    "after": "e1e5f1b5bbb17c1db5b1e0bd99d8a5948ffcf14354c1ce828ea317bbd772204f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/extra_structure.json",
+    "before": "950030b91c10b919b99ebee942564f011a9d4b388899040753ed0bbf0815ac57",
+    "after": "950030b91c10b919b99ebee942564f011a9d4b388899040753ed0bbf0815ac57",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/complete.json",
+    "before": "6563670e98a4934015f53da0083201e68aaa85646401d3946d63294bcccb7145",
+    "after": "6563670e98a4934015f53da0083201e68aaa85646401d3946d63294bcccb7145",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/result.json",
+    "before": "4484a2ccebd9dd6179636062eafec91c3f221a75b7c42f6961afd6d360ee1373",
+    "after": "4484a2ccebd9dd6179636062eafec91c3f221a75b7c42f6961afd6d360ee1373",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/patch_shares.csv",
+    "before": "b8c50077b904c8b99a1a21cef5ed867fc531fa962ac2411ba540a5c504457dff",
+    "after": "b8c50077b904c8b99a1a21cef5ed867fc531fa962ac2411ba540a5c504457dff",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/extra_structure.json",
+    "before": "2795e36c97f3a846dd92d90d8f8c8056af8b743f02db7ad0a1fc5a5f38c58959",
+    "after": "2795e36c97f3a846dd92d90d8f8c8056af8b743f02db7ad0a1fc5a5f38c58959",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/complete.json",
+    "before": "5b341f1c5a202417115f613a061b6a96aab3f5ad5ef250481c035c5752731864",
+    "after": "5b341f1c5a202417115f613a061b6a96aab3f5ad5ef250481c035c5752731864",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/result.json",
+    "before": "82bcf89173ac6989c22ad812474bb5a3392ed634936a91de534aa9d8d2bd7b33",
+    "after": "82bcf89173ac6989c22ad812474bb5a3392ed634936a91de534aa9d8d2bd7b33",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/c0/per_root_metrics.csv",
+    "before": "e9253b13ff6e178751d25fa9487242cf1cdc81accb1e0002baafab7bd80608c3",
+    "after": "e9253b13ff6e178751d25fa9487242cf1cdc81accb1e0002baafab7bd80608c3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/c0/per_task_metrics.csv",
+    "before": "d6a18a4f868ed32a06ac245c232946ffb9ae321eebf3ab27645b7ec90b808575",
+    "after": "d6a18a4f868ed32a06ac245c232946ffb9ae321eebf3ab27645b7ec90b808575",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/c0/metrics.csv",
+    "before": "d6fddf094994fb3c110650fad539232da2d3a4f8ceda59d1dec86af63a2b0547",
+    "after": "d6fddf094994fb3c110650fad539232da2d3a4f8ceda59d1dec86af63a2b0547",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/c0/complete.json",
+    "before": "cf103795e41ba2924d15a7b2d739c423fdde6e02caf44936f0dc0ee7ae8c7ecf",
+    "after": "cf103795e41ba2924d15a7b2d739c423fdde6e02caf44936f0dc0ee7ae8c7ecf",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/patch_metrics.csv",
+    "before": "dc45eb4ae8cb82e383c11eeb46838c57c89eb19dab19c831da47468c7bcb459e",
+    "after": "dc45eb4ae8cb82e383c11eeb46838c57c89eb19dab19c831da47468c7bcb459e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/structure_metrics.csv",
+    "before": "f0a9e0087c918735953ff30acca077cb6ca1592d38712d4c8dce8321061017dc",
+    "after": "f0a9e0087c918735953ff30acca077cb6ca1592d38712d4c8dce8321061017dc",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/taxel_metrics.csv",
+    "before": "3cdcd51431bc9bd11668797a743ed888971d312fa65164cee61d0fcb784d1f55",
+    "after": "3cdcd51431bc9bd11668797a743ed888971d312fa65164cee61d0fcb784d1f55",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/quality_gates.csv",
+    "before": "48c1ea3db81c263d908f30fce93bd72c53f3e029d96ce0be97bd4d52e346b070",
+    "after": "48c1ea3db81c263d908f30fce93bd72c53f3e029d96ce0be97bd4d52e346b070",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/distribution_metrics.csv",
+    "before": "5c17543431e28f0ca9a5e510308c312f80d0a88705d373e8e7b63a05811bc6e1",
+    "after": "5c17543431e28f0ca9a5e510308c312f80d0a88705d373e8e7b63a05811bc6e1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/HSIC_metrics.csv",
+    "before": "c38a293a8ddbd4ea178993843f95084cb6c507b40df858bfcd7053bbefbc5fc4",
+    "after": "c38a293a8ddbd4ea178993843f95084cb6c507b40df858bfcd7053bbefbc5fc4",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/quality_bootstrap.csv",
+    "before": "3e939e211159f837beac67129513380c338ca93f1d02f092eaa87f824524ba88",
+    "after": "3e939e211159f837beac67129513380c338ca93f1d02f092eaa87f824524ba88",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/SharedField/quality/PRDC_metrics.csv",
+    "before": "4f298cb72e53c7262af44d5cc980a927b418acd1d743aaaa56c92ebf5aba6f1d",
+    "after": "4f298cb72e53c7262af44d5cc980a927b418acd1d743aaaa56c92ebf5aba6f1d",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/c0/per_root_metrics.csv",
+    "before": "422c8f0b98327fe0337f1907edb3c5d8efa72fe4991191ade5029490dddb3402",
+    "after": "422c8f0b98327fe0337f1907edb3c5d8efa72fe4991191ade5029490dddb3402",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/c0/per_task_metrics.csv",
+    "before": "7a6f7aa728dc0ee23c760cef8e2b75b37b8ab59b0761124ee5f2ff9083d33db7",
+    "after": "7a6f7aa728dc0ee23c760cef8e2b75b37b8ab59b0761124ee5f2ff9083d33db7",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/c0/metrics.csv",
+    "before": "574b99d7284405ce9e832d2484bf4553696a5fe478b695a9407cadee54e4a1c1",
+    "after": "574b99d7284405ce9e832d2484bf4553696a5fe478b695a9407cadee54e4a1c1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/c0/complete.json",
+    "before": "ce6eb9c5beaf22cc2c734d03d6087bd84a3fee660dae4de5a5488e10a637a131",
+    "after": "ce6eb9c5beaf22cc2c734d03d6087bd84a3fee660dae4de5a5488e10a637a131",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/patch_metrics.csv",
+    "before": "7d44084883e806ba52880bcc1b56a04b900f4963dea8162c27fd94765996525d",
+    "after": "7d44084883e806ba52880bcc1b56a04b900f4963dea8162c27fd94765996525d",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/structure_metrics.csv",
+    "before": "226f29fa55f522836ddf6212290e402bfedf34e970828d94948bedf4401da298",
+    "after": "226f29fa55f522836ddf6212290e402bfedf34e970828d94948bedf4401da298",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/taxel_metrics.csv",
+    "before": "a1bfdc3de64ca8507472db1bf78ebedad0c5d9dd3ef1ebbfbd5becb6ed751792",
+    "after": "a1bfdc3de64ca8507472db1bf78ebedad0c5d9dd3ef1ebbfbd5becb6ed751792",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/quality_gates.csv",
+    "before": "a1d1173c4c88b00b5c743bd31954ad1ec8d1a7392f144697895b3fafc2532c4a",
+    "after": "a1d1173c4c88b00b5c743bd31954ad1ec8d1a7392f144697895b3fafc2532c4a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/distribution_metrics.csv",
+    "before": "2f341eccb171e6d015f74b411670995382e5ebb29a99e05aefc29da668f84e05",
+    "after": "2f341eccb171e6d015f74b411670995382e5ebb29a99e05aefc29da668f84e05",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/HSIC_metrics.csv",
+    "before": "f645cb86e27c1b70d0ac15e27c683ec73205cffce34ffafd779826016cc6f015",
+    "after": "f645cb86e27c1b70d0ac15e27c683ec73205cffce34ffafd779826016cc6f015",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/quality_bootstrap.csv",
+    "before": "66c6cd67a0fb48bf3ffe983fbcc175b5c693af2c17e31659bca9b60f19b57e7a",
+    "after": "66c6cd67a0fb48bf3ffe983fbcc175b5c693af2c17e31659bca9b60f19b57e7a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/linear/quality/PRDC_metrics.csv",
+    "before": "9f5ec255f8ca67d510f894bb1fbd3ea86210bed71f12c512447e6b22516a884c",
+    "after": "9f5ec255f8ca67d510f894bb1fbd3ea86210bed71f12c512447e6b22516a884c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/c0/per_root_metrics.csv",
+    "before": "22cb23a4ced4ca8ea7f8465816813db4d04009ad33056675ef1592d939b4c7c4",
+    "after": "22cb23a4ced4ca8ea7f8465816813db4d04009ad33056675ef1592d939b4c7c4",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/c0/per_task_metrics.csv",
+    "before": "69cca113bbb88183353ef7124599eb3c2bffc257a6756e63651453c95923b682",
+    "after": "69cca113bbb88183353ef7124599eb3c2bffc257a6756e63651453c95923b682",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/c0/metrics.csv",
+    "before": "dd0b6f23fb4665e71aa5f32b82f42400c7ffcb7746fbaf26655842471142a84a",
+    "after": "dd0b6f23fb4665e71aa5f32b82f42400c7ffcb7746fbaf26655842471142a84a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/c0/complete.json",
+    "before": "cf103795e41ba2924d15a7b2d739c423fdde6e02caf44936f0dc0ee7ae8c7ecf",
+    "after": "cf103795e41ba2924d15a7b2d739c423fdde6e02caf44936f0dc0ee7ae8c7ecf",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/patch_metrics.csv",
+    "before": "f5f3d81bf628010ed4bc4f8b343c4082668765f9e0756031eb585bb32eedb294",
+    "after": "f5f3d81bf628010ed4bc4f8b343c4082668765f9e0756031eb585bb32eedb294",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/structure_metrics.csv",
+    "before": "d9d89e51041d58d13093d5b9607aae6030c69a3229a68f95a664802f38444f89",
+    "after": "d9d89e51041d58d13093d5b9607aae6030c69a3229a68f95a664802f38444f89",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/taxel_metrics.csv",
+    "before": "9da97f54e2aad5df6fe7369c4aa6bf19ca5ac5abf3969fed5ab349feb825703b",
+    "after": "9da97f54e2aad5df6fe7369c4aa6bf19ca5ac5abf3969fed5ab349feb825703b",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/quality_gates.csv",
+    "before": "59aeb46d02c85bb826ba6fa67dc8ea17bdb4ec423b206ce403e4e03deb6c57a4",
+    "after": "59aeb46d02c85bb826ba6fa67dc8ea17bdb4ec423b206ce403e4e03deb6c57a4",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/distribution_metrics.csv",
+    "before": "bb1514801fbacf753e75e0c79f064f848c16943aebe76ad4d074ddef23019eff",
+    "after": "bb1514801fbacf753e75e0c79f064f848c16943aebe76ad4d074ddef23019eff",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/HSIC_metrics.csv",
+    "before": "44dcaa57998865133157969b4a580000ba1af933df08261280a3e2f215668314",
+    "after": "44dcaa57998865133157969b4a580000ba1af933df08261280a3e2f215668314",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/quality_bootstrap.csv",
+    "before": "1ca4150b9042aab690488292cb8aa63a8ff8b7dc110be18e2aceb440f28542d3",
+    "after": "1ca4150b9042aab690488292cb8aa63a8ff8b7dc110be18e2aceb440f28542d3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/GRUTranslator/quality/PRDC_metrics.csv",
+    "before": "866a9d0939fcd23885eb1fb60f446462d391b2071000c0c25824ddf6a926a3e4",
+    "after": "866a9d0939fcd23885eb1fb60f446462d391b2071000c0c25824ddf6a926a3e4",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/c0/per_root_metrics.csv",
+    "before": "d71e625daa06af367c04dd874ed142c7ad8e3fc9a4fe7c41cd4af672c7e2338e",
+    "after": "d71e625daa06af367c04dd874ed142c7ad8e3fc9a4fe7c41cd4af672c7e2338e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/c0/per_task_metrics.csv",
+    "before": "86f5e275e22ec6ea04a1de2fe2d2d8ea8dcd2130e2aa99c0256fd5cebf8f23d9",
+    "after": "86f5e275e22ec6ea04a1de2fe2d2d8ea8dcd2130e2aa99c0256fd5cebf8f23d9",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/c0/metrics.csv",
+    "before": "6c67c07f610a16f1c4aa14a9219571da265efa80cc567271dceeea02ea1b7eaa",
+    "after": "6c67c07f610a16f1c4aa14a9219571da265efa80cc567271dceeea02ea1b7eaa",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/c0/complete.json",
+    "before": "a4d60f17f620eb92ac2c8a829f7914c2acabbe7915243a4c74e2f93466333dd2",
+    "after": "a4d60f17f620eb92ac2c8a829f7914c2acabbe7915243a4c74e2f93466333dd2",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/patch_metrics.csv",
+    "before": "16ab3e885713c8a9870410ef1ca2ec948643c6e10b54e46974c9ca6c173bd29b",
+    "after": "16ab3e885713c8a9870410ef1ca2ec948643c6e10b54e46974c9ca6c173bd29b",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/structure_metrics.csv",
+    "before": "3f3612d0d482d1f5c8817507dd1dc87a7b357c2956885a7eaca38c1ca03ba9d1",
+    "after": "3f3612d0d482d1f5c8817507dd1dc87a7b357c2956885a7eaca38c1ca03ba9d1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/taxel_metrics.csv",
+    "before": "fb79887b2af9b31fd873ce7a0c96bcdd62cd8f3ff3fb798bef07d194be5aee7a",
+    "after": "fb79887b2af9b31fd873ce7a0c96bcdd62cd8f3ff3fb798bef07d194be5aee7a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/quality_gates.csv",
+    "before": "9471b25eb882822b2fd48106cc8ce4c8407f99e1e0605a3ab41568405646d99c",
+    "after": "9471b25eb882822b2fd48106cc8ce4c8407f99e1e0605a3ab41568405646d99c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/distribution_metrics.csv",
+    "before": "c8e7f5961d9b2ef22cb0d4abda62893fd015ba559ab879099505cde14d8b7a7a",
+    "after": "c8e7f5961d9b2ef22cb0d4abda62893fd015ba559ab879099505cde14d8b7a7a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/HSIC_metrics.csv",
+    "before": "47e1d96af4edd7cf7433647d4150735067d14e998344b6e1f836f45b959c8681",
+    "after": "47e1d96af4edd7cf7433647d4150735067d14e998344b6e1f836f45b959c8681",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/quality_bootstrap.csv",
+    "before": "0b5300ae7f0e6dd1f0729ee312a2817e68a4b0607430640d6d2a35f0f3e49b05",
+    "after": "0b5300ae7f0e6dd1f0729ee312a2817e68a4b0607430640d6d2a35f0f3e49b05",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/ImprovedTranslator/quality/PRDC_metrics.csv",
+    "before": "cd917b4d4dfa9a37460a5d9f0373d2369c290632687ac412ffa6de821ae8686c",
+    "after": "cd917b4d4dfa9a37460a5d9f0373d2369c290632687ac412ffa6de821ae8686c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/c0/per_root_metrics.csv",
+    "before": "668b12b0d258795e0f05002732dca3f327eb1625d24a134c65e1d3bdc263eb9d",
+    "after": "668b12b0d258795e0f05002732dca3f327eb1625d24a134c65e1d3bdc263eb9d",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/c0/per_task_metrics.csv",
+    "before": "73503289f35286f9e030dd09424ae078e2c1ea205110f8834151fcf6fe53d9ae",
+    "after": "73503289f35286f9e030dd09424ae078e2c1ea205110f8834151fcf6fe53d9ae",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/c0/metrics.csv",
+    "before": "32d0c8f5a9883da8168705bdda1553649201341732d713a87e94132fd8858a03",
+    "after": "32d0c8f5a9883da8168705bdda1553649201341732d713a87e94132fd8858a03",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/c0/complete.json",
+    "before": "ce6eb9c5beaf22cc2c734d03d6087bd84a3fee660dae4de5a5488e10a637a131",
+    "after": "ce6eb9c5beaf22cc2c734d03d6087bd84a3fee660dae4de5a5488e10a637a131",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/patch_metrics.csv",
+    "before": "09e564d52d39a604ad67b87b7432d7bbd9e015a93192a7139ee3a6ba43e191c3",
+    "after": "09e564d52d39a604ad67b87b7432d7bbd9e015a93192a7139ee3a6ba43e191c3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/structure_metrics.csv",
+    "before": "2477286ccf9bec5c1af0af26d2a1cf74a2ef2229b8c9a2725a819036894187a1",
+    "after": "2477286ccf9bec5c1af0af26d2a1cf74a2ef2229b8c9a2725a819036894187a1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/taxel_metrics.csv",
+    "before": "321173807a068de8dea3c093bdae5db42e276093b45c0ccc84275ecfffec3958",
+    "after": "321173807a068de8dea3c093bdae5db42e276093b45c0ccc84275ecfffec3958",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/quality_gates.csv",
+    "before": "7fd2462f93f4c8deec0eac48ef585aed3a22ee77e5be6d7889f0468f1f54ed1c",
+    "after": "7fd2462f93f4c8deec0eac48ef585aed3a22ee77e5be6d7889f0468f1f54ed1c",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/distribution_metrics.csv",
+    "before": "6b6ccf49ecf5d6bc053982e59fa3bcf8906c0f0bcd9c855f6dd87c32bcb67569",
+    "after": "6b6ccf49ecf5d6bc053982e59fa3bcf8906c0f0bcd9c855f6dd87c32bcb67569",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/HSIC_metrics.csv",
+    "before": "105b6339b27eadab152538c1b78894713af76374e61eef5b4004828ab182d294",
+    "after": "105b6339b27eadab152538c1b78894713af76374e61eef5b4004828ab182d294",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/quality_bootstrap.csv",
+    "before": "5c65a8a892363f8603506c41f5708ba80d1592d0300b6610c2a84dbcd1f32025",
+    "after": "5c65a8a892363f8603506c41f5708ba80d1592d0300b6610c2a84dbcd1f32025",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/RawSim/quality/PRDC_metrics.csv",
+    "before": "94b45e1a2a28dceec98b19ff791466020cb20786b903529be10970f06b51e01f",
+    "after": "94b45e1a2a28dceec98b19ff791466020cb20786b903529be10970f06b51e01f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/c0/per_root_metrics.csv",
+    "before": "16dfa49948dea64b62acd2df07c05a4c43ceb435022d058d17d5176f1f5d8c6f",
+    "after": "16dfa49948dea64b62acd2df07c05a4c43ceb435022d058d17d5176f1f5d8c6f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/c0/per_task_metrics.csv",
+    "before": "d610dbacaf1e05cf31d324d702c329c2e86507fb8aa8cf5ca55478d209035323",
+    "after": "d610dbacaf1e05cf31d324d702c329c2e86507fb8aa8cf5ca55478d209035323",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/c0/metrics.csv",
+    "before": "14fb5578b9d3e985419be34a6ee03d931a681a8fd4fa0a15d753951593993305",
+    "after": "14fb5578b9d3e985419be34a6ee03d931a681a8fd4fa0a15d753951593993305",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/c0/complete.json",
+    "before": "cf103795e41ba2924d15a7b2d739c423fdde6e02caf44936f0dc0ee7ae8c7ecf",
+    "after": "cf103795e41ba2924d15a7b2d739c423fdde6e02caf44936f0dc0ee7ae8c7ecf",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/patch_metrics.csv",
+    "before": "d204cd87d08692c4fc46a93da309c3b774d01eaef568e6deda3bd48f5da740e1",
+    "after": "d204cd87d08692c4fc46a93da309c3b774d01eaef568e6deda3bd48f5da740e1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/structure_metrics.csv",
+    "before": "e5b84c967d6909b8122f04a35fc6a9e3e1a1dd8d1689391b7853715833f1a654",
+    "after": "e5b84c967d6909b8122f04a35fc6a9e3e1a1dd8d1689391b7853715833f1a654",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/taxel_metrics.csv",
+    "before": "8cbf943f451fdecc5970768b2f7bd27651b14db0eb0cb7af026e73c5a128f7bd",
+    "after": "8cbf943f451fdecc5970768b2f7bd27651b14db0eb0cb7af026e73c5a128f7bd",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/quality_gates.csv",
+    "before": "fd37f4a73910bc2f4e858cdd531021cdef16100915ad92813f0ca7d230a432fe",
+    "after": "fd37f4a73910bc2f4e858cdd531021cdef16100915ad92813f0ca7d230a432fe",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/distribution_metrics.csv",
+    "before": "38261879f90c24899a7d562c51c8ca477fe9821f473b862fed3aff9811878e97",
+    "after": "38261879f90c24899a7d562c51c8ca477fe9821f473b862fed3aff9811878e97",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/HSIC_metrics.csv",
+    "before": "48bac0efd9c4df02d4a0dad7df5b1dd519fd642664fbfae40afc818df395c466",
+    "after": "48bac0efd9c4df02d4a0dad7df5b1dd519fd642664fbfae40afc818df395c466",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/quality_bootstrap.csv",
+    "before": "8204020846edc5b7eabcd65df2829bf85601da9297d0fda57dc21965286190c4",
+    "after": "8204020846edc5b7eabcd65df2829bf85601da9297d0fda57dc21965286190c4",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_external_baselines_20261203/evaluation/coral/quality/PRDC_metrics.csv",
+    "before": "098d87dd10efa23af1fe9660e22409ee293abf2d8b2d6189f08b879605e95f4f",
+    "after": "098d87dd10efa23af1fe9660e22409ee293abf2d8b2d6189f08b879605e95f4f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/patch_metrics.csv",
+    "before": "4b8c95dadaac67c861129771afb032a57a56447a27838200449ca4fb08960eac",
+    "after": "4b8c95dadaac67c861129771afb032a57a56447a27838200449ca4fb08960eac",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/output_audit.json",
+    "before": "bdb350a1940ebf506b192f1fa788845a4c67c10fb81ada0aaf04262d8130f7f1",
+    "after": "bdb350a1940ebf506b192f1fa788845a4c67c10fb81ada0aaf04262d8130f7f1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/structure_metrics.csv",
+    "before": "9369d6b82379336258b1a7e01392e323f7adc0f72e41ee36f5acd47b229a4e10",
+    "after": "9369d6b82379336258b1a7e01392e323f7adc0f72e41ee36f5acd47b229a4e10",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/final_checkpoint.pt",
+    "before": "7bdff1c2a048c071ec4dadc566569e93583596de978666beb671854a1f000a13",
+    "after": "7bdff1c2a048c071ec4dadc566569e93583596de978666beb671854a1f000a13",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/batch_resource_check.json",
+    "before": "956cf06410555b2a662064a880d4f9768cf91b2a6f9b32c77813d0b78548c5a9",
+    "after": "956cf06410555b2a662064a880d4f9768cf91b2a6f9b32c77813d0b78548c5a9",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/NLL_reduction_audit.csv",
+    "before": "37c8749a7e46f436b0bbe495bf6c0f622015559c47af4cd95e49355da01f3e1e",
+    "after": "37c8749a7e46f436b0bbe495bf6c0f622015559c47af4cd95e49355da01f3e1e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/patch_shares.csv",
+    "before": "4f6f66d105ece800018d9be0c562ef195bdd7507ddf2bf00e0e1172c0227b817",
+    "after": "4f6f66d105ece800018d9be0c562ef195bdd7507ddf2bf00e0e1172c0227b817",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/UNIT_TRAINING_CONTRACT.json",
+    "before": "293cc2daa4c2d18d085503be05a58f970256a468c84ee63361b7a29bd1c63c09",
+    "after": "293cc2daa4c2d18d085503be05a58f970256a468c84ee63361b7a29bd1c63c09",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/completion.json",
+    "before": "eab99270d4fa76fa99ea30b6b33b15bbf674c595b731a50096705b311d76fe7d",
+    "after": "eab99270d4fa76fa99ea30b6b33b15bbf674c595b731a50096705b311d76fe7d",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/FINAL_VERIFICATION.json",
+    "before": "937d07b4b52ae9493f93afc3667a6c584bb623b3ed056e5ed2ccf73f12609b74",
+    "after": "937d07b4b52ae9493f93afc3667a6c584bb623b3ed056e5ed2ccf73f12609b74",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/training_log.csv",
+    "before": "3828ffa754cdb03b378c29f610fd3e8513cee381e472ade76224da2d2c97480e",
+    "after": "3828ffa754cdb03b378c29f610fd3e8513cee381e472ade76224da2d2c97480e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/training_complete.json",
+    "before": "f211319986b2f3e4e02f60ebec4a9f76ff17536da2dc25a207f461151121dad2",
+    "after": "f211319986b2f3e4e02f60ebec4a9f76ff17536da2dc25a207f461151121dad2",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/loss_normalization.json",
+    "before": "13a41a9da21fe7babced1eb47707789a1fdac701302025b1a6b980b672ae6faf",
+    "after": "13a41a9da21fe7babced1eb47707789a1fdac701302025b1a6b980b672ae6faf",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/failure_prepare.json",
+    "before": "aa43c1388b972d38a30f51927211d137b32a12348fd3f31a2c8057f861f0fff1",
+    "after": "aa43c1388b972d38a30f51927211d137b32a12348fd3f31a2c8057f861f0fff1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/protected_before.json",
+    "before": "8abe167847ad7bd2ea536c35fdfc853880ae4c363a28ccf7761bd2d4945eec2d",
+    "after": "8abe167847ad7bd2ea536c35fdfc853880ae4c363a28ccf7761bd2d4945eec2d",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/NLL_initialization_control.json",
+    "before": "362087cdac0e4d3162df2d1f2dcd5631c5dba82fe719145c7731a1c0e93813bc",
+    "after": "362087cdac0e4d3162df2d1f2dcd5631c5dba82fe719145c7731a1c0e93813bc",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/best_checkpoint.pt",
+    "before": "49b84a2a679e7c9c5bc4e208f87b533d0b498f3442c197416ae180593223ffa3",
+    "after": "49b84a2a679e7c9c5bc4e208f87b533d0b498f3442c197416ae180593223ffa3",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/training_started.json",
+    "before": "dba5a5f0a696ecff2915cb29797edce3f8a513d3b15248de4a229c877f063039",
+    "after": "dba5a5f0a696ecff2915cb29797edce3f8a513d3b15248de4a229c877f063039",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/contract_frozen.json",
+    "before": "0be3ebee0bca85e4115fc16191f6d69b88ffc67ea277348e69cff363e2e01e3e",
+    "after": "0be3ebee0bca85e4115fc16191f6d69b88ffc67ea277348e69cff363e2e01e3e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/HSIC_metrics.csv",
+    "before": "7c90c701fef241bde491c4ea22c4a4f8e36ac0184a2333e8a1e02e7061a1ab95",
+    "after": "7c90c701fef241bde491c4ea22c4a4f8e36ac0184a2333e8a1e02e7061a1ab95",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/artifact_sha256.json",
+    "before": "bc563cf5ad869d16c156389842fd786093a5b35a2b1661be3d5ac2aab46475c9",
+    "after": "bc563cf5ad869d16c156389842fd786093a5b35a2b1661be3d5ac2aab46475c9",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/source_code_hashes.json",
+    "before": "74093b0cbcd17d4c8062864cfb072b22fce5078eb11f9c03db338bdc0e1b10c2",
+    "after": "74093b0cbcd17d4c8062864cfb072b22fce5078eb11f9c03db338bdc0e1b10c2",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/NLL_law_audit.json",
+    "before": "9aef6b0d477202794e07ce8f387f11654a37d8f94555169bd9c100a992252f1f",
+    "after": "9aef6b0d477202794e07ce8f387f11654a37d8f94555169bd9c100a992252f1f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/protected_hash_check.json",
+    "before": "0157f6138d0fc22f6d70b891de44dd3280e9c2dc4d829b779380748fc4c1be47",
+    "after": "0157f6138d0fc22f6d70b891de44dd3280e9c2dc4d829b779380748fc4c1be47",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/status.json",
+    "before": "b8cb7b303a88b5f94c31b7fe2039bcde220691259724bc42855b8662c73774b5",
+    "after": "b8cb7b303a88b5f94c31b7fe2039bcde220691259724bc42855b8662c73774b5",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/latest_checkpoint.pt",
+    "before": "849c11d3b24b80ed6ad3b18b56d5ef1cd77bc626a3e9435d598002b42f15b9ee",
+    "after": "849c11d3b24b80ed6ad3b18b56d5ef1cd77bc626a3e9435d598002b42f15b9ee",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/train_gradient_calibration.csv",
+    "before": "42a2aa35eb496cb5950c9989c63ca2d563d7a0255776279db380900bd63a365a",
+    "after": "42a2aa35eb496cb5950c9989c63ca2d563d7a0255776279db380900bd63a365a",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/step_log.csv",
+    "before": "b8000a47887901d13d86e2f1764ca6dca50d48ce07b191b17441c89e8a1e48c9",
+    "after": "b8000a47887901d13d86e2f1764ca6dca50d48ce07b191b17441c89e8a1e48c9",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/PRDC_metrics.csv",
+    "before": "41e39a77edce07a5e17a6ff6c56de6fc028319c78b2dc16a92322a7f6f3adb2e",
+    "after": "41e39a77edce07a5e17a6ff6c56de6fc028319c78b2dc16a92322a7f6f3adb2e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/extra_structure.json",
+    "before": "2773962794c74c5f7deb5e510271829cbe3767036dcbf3519a26284d06a9f48e",
+    "after": "2773962794c74c5f7deb5e510271829cbe3767036dcbf3519a26284d06a9f48e",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/complete.json",
+    "before": "06fdca27e699db448ccd95283b25051b689d791ea7044fa19f765ff3989a3de1",
+    "after": "06fdca27e699db448ccd95283b25051b689d791ea7044fa19f765ff3989a3de1",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/result.json",
+    "before": "c8fcc3a980888aee49373db60016593a991a42b57bc307228b885c510262b03b",
+    "after": "c8fcc3a980888aee49373db60016593a991a42b57bc307228b885c510262b03b",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/c0/per_root_metrics.csv",
+    "before": "06d727a30718fcc555cdf985a44649faaa1182b4022c596a61f6a7b4e9e1c9c4",
+    "after": "06d727a30718fcc555cdf985a44649faaa1182b4022c596a61f6a7b4e9e1c9c4",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/c0/per_task_metrics.csv",
+    "before": "d8e8e71b1a22c54f1fd02b5cd484febfaa26f731a1aaf09ae393af0634b0ac5b",
+    "after": "d8e8e71b1a22c54f1fd02b5cd484febfaa26f731a1aaf09ae393af0634b0ac5b",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/c0/bootstrap_contract.json",
+    "before": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "after": "2d8d935782dfdf0e356ea5992f70acd982f1d613afeeb17fcff24e6215bf441f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/c0/metrics.csv",
+    "before": "12fb6a31acda070fb666fb12a479f84d7d9943b2cc7c29883358e1920f86b396",
+    "after": "12fb6a31acda070fb666fb12a479f84d7d9943b2cc7c29883358e1920f86b396",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/c0/complete.json",
+    "before": "ce6eb9c5beaf22cc2c734d03d6087bd84a3fee660dae4de5a5488e10a637a131",
+    "after": "ce6eb9c5beaf22cc2c734d03d6087bd84a3fee660dae4de5a5488e10a637a131",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/patch_metrics.csv",
+    "before": "24294dcf649641da734ca6dd90741b2b14faf26c82224c666a65fc82244a9a05",
+    "after": "24294dcf649641da734ca6dd90741b2b14faf26c82224c666a65fc82244a9a05",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/structure_metrics.csv",
+    "before": "f6a191402bbe6d314ed1efd228b1c050b25152a8290e9e805de68d71447e754f",
+    "after": "f6a191402bbe6d314ed1efd228b1c050b25152a8290e9e805de68d71447e754f",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/taxel_metrics.csv",
+    "before": "0d4ff2fb936f432650e3736a7c16a6a444b23310e74bcd57c90951404ec6dcad",
+    "after": "0d4ff2fb936f432650e3736a7c16a6a444b23310e74bcd57c90951404ec6dcad",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/quality_gates.csv",
+    "before": "a3a6f1e37310b46bafddc0297ba6c7bd9cde302e8cce19b12b3508a4f9db5d76",
+    "after": "a3a6f1e37310b46bafddc0297ba6c7bd9cde302e8cce19b12b3508a4f9db5d76",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/distribution_metrics.csv",
+    "before": "10ae851a6d7db8dedf5ac8efdcf4c76ef3c11c7a76a191ee4dc665f3117d1673",
+    "after": "10ae851a6d7db8dedf5ac8efdcf4c76ef3c11c7a76a191ee4dc665f3117d1673",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/HSIC_metrics.csv",
+    "before": "4523a8993942431a76a2a1a55c6cc4637d99985bb743a51bb9236a0aeab3b904",
+    "after": "4523a8993942431a76a2a1a55c6cc4637d99985bb743a51bb9236a0aeab3b904",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/quality_bootstrap.csv",
+    "before": "b38148437f81dedeeb2c40cc1fec9e67bf1b63284c5254d9625eaba344f72935",
+    "after": "b38148437f81dedeeb2c40cc1fec9e67bf1b63284c5254d9625eaba344f72935",
+    "unchanged": true
+  },
+  {
+    "path": "outputs/innovation3_unit_formal_20261203/evaluation/quality/PRDC_metrics.csv",
+    "before": "dd60686a23ea7b987edfca90bfc0e54e3f184b42283dd90a85b3355a4ff16aa2",
+    "after": "dd60686a23ea7b987edfca90bfc0e54e3f184b42283dd90a85b3355a4ff16aa2",
+    "unchanged": true
+  }
+]

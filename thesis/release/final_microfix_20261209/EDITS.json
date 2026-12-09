@@ -1,0 +1,22 @@
+[
+  {
+    "file": "front/abstract.tex",
+    "before": "改进潜变量映射取得最低的SWD和最大均值差异（Maximum Mean Discrepancy，MMD），分别为0.2039和0.3310",
+    "after": "改进潜变量映射的SWD和最大均值差异（Maximum Mean Discrepancy，MMD）均为最低值，分别为0.2039和0.3310"
+  },
+  {
+    "file": "front/abstract.tex",
+    "before": "achieves the lowest SWD and maximum mean discrepancy (MMD),",
+    "after": "achieves the lowest values of both SWD and maximum mean discrepancy (MMD),"
+  },
+  {
+    "file": "body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex",
+    "before": "对照 & Joint FR & SWD",
+    "after": "对照 & \\shortstack{生成样本\\\\联合误接受率} & SWD"
+  },
+  {
+    "file": "body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex",
+    "before": "多视角残差生成终点的Joint FR为100\\%，即905个生成窗口均被判为Real",
+    "after": "多视角残差生成终点的联合误接受率为100\\%，即905个生成窗口均被三个判别分支同时判为Real"
+  }
+]

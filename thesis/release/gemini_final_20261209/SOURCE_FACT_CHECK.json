@@ -1,0 +1,16 @@
+{
+  "pair_train": 1200,
+  "pair_validation": 240,
+  "overlap_initial_states": 19,
+  "validation_windows_in_overlapped_states": 97,
+  "real_sessions_disjoint": true,
+  "unique_generated_window_hashes": 1440,
+  "asset_ids": 101,
+  "assembly_asset_ids": [
+    "procedural_bolt:000"
+  ],
+  "success_episodes": 142483,
+  "failed_episodes": 1779,
+  "success_hours": "1000.0909027780355",
+  "swd_relative_decrease_percent": 49.77208801413905
+}

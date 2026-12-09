@@ -3,9 +3,9 @@
   "title": "灵巧手仿真示教数据生成与触觉跨域重建方法研究",
   "pages": 139,
   "entry": "thesis.tex",
-  "pdf": "releases/final_titles_2026-12-09/thesis_final.pdf",
-  "source_zip": "releases/final_titles_2026-12-09/thesis_final_source.zip",
-  "status": "用户批准冻结的最终标题修订版",
+  "pdf": "release/final_microfix_20261209/thesis_final.pdf",
+  "source_zip": "release/final_microfix_20261209/thesis_final_source.zip",
+  "status": "中英文摘要及联合误接受率最终微修完成；未提交Git",
   "previous_latest": {
     "date": "2026-12-03",
     "title": "灵巧手仿真示教数据生成与触觉跨域重建方法研究",
@@ -39,6 +39,6 @@
     "frozen_scope": "第二章2.5节创新点一实验及批准的第一章局部表述",
     "status": "用户授权的成功1000小时统计更新；创新点一冻结范围保持，创新点二V2独立归档为冻结候选"
   },
-  "pdf_sha256": "b318ab002c9a8b2a55e47e5a361990889a6c0ed9ca5a500f60d2807528c5e3b2",
-  "source_zip_sha256": "bc26294f9b720cbc70d22ecf3a3b90b0f03a2f100ebde8678a57ea871bd959b1"
+  "pdf_sha256": "00e23151d312f616cbc756249a171971e3a8fff5abd89e71c6a48b56f32cc8b1",
+  "source_zip_sha256": "4cc320cdacc0d9dc691ae71d4b3412e76d3ef8281cd51fe27db7a5ac22032f5a"
 }

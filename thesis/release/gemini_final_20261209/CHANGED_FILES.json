@@ -1,0 +1,52 @@
+[
+  {
+    "path": "body/ch04_tactile_reconstruction.tex",
+    "before": "dace7e2aba687d98cb0659457498fa3ff4ea44b09c61342333ddedc73f1cee9e",
+    "after": "6e78d3518684ad6c48cd7a1d8610e89dee16560d901cfeb42c9ab7f090bc8e82"
+  },
+  {
+    "path": "body/ch04_sections/seven_method_comparison.tex",
+    "before": "8793960a3ed07b03eeacaf3b388e246332eaf8ffef685568d6a9cf22e6001721",
+    "after": "c3150b9c8b1986f2280f1bcc28227317ead5ef7ba926534f781f3ffed0fab7c5"
+  },
+  {
+    "path": "body/ch05_sections/section_5_6.tex",
+    "before": "5d618bbd8d25c53f025312485f979636a69dfa7b677d6fd56a09b161bca718fc",
+    "after": "09a42438bcfd2cdc6bc0a0677aa67e876ebd8e550b6e6c2872cc07e2b03b95f6"
+  },
+  {
+    "path": "body/ch05_sections/section_5_3.tex",
+    "before": "f351ad26a435e620a6fb7898acd2e5cc6dbd7770463f761e34211cd720f54c30",
+    "after": "c7ba3d1130649eae6e09e50c4259b72b17247c2435aa84baf22185bbba8176b8"
+  },
+  {
+    "path": "body/ch05_sections/section_5_2.tex",
+    "before": "d10a71afb2b3f548e78607e4ddccb472a923626e5ea9ac17aaa61d12fde5e49f",
+    "after": "21465ebc50981cacede1c2342200776ed2dbd29d93f769f33e850faca105bd48"
+  },
+  {
+    "path": "body/ch03_sections/data_quality.tex",
+    "before": "8e6525ffe3572e729a97ea4de0579cd9e4981048b2773f8a368a4db9c936bf41",
+    "after": "626b72e82e923780620c017ea51a2270fb724d56f7da86975b7c64bf55bc9a12"
+  },
+  {
+    "path": "body/ch03_sections/generator_comparison.tex",
+    "before": "5da6520a41c4f36b02678eff3946a1fac0ce68a9cca86ed5ce8924d248d6b4dd",
+    "after": "5bc29ed18ad712668028414add45a1f9a52054e08a78de63b93bc5b1148daf89"
+  },
+  {
+    "path": "body/ch03_sections/grasp_generation.tex",
+    "before": "ea7cd06042f03f788654d36503617fdf3d540a595f70b554336587e407bdef1e",
+    "after": "ef31695b60db97e079a6c68f43db7172cca8ba1b2d8c9baf0d144dc5d38860b5"
+  },
+  {
+    "path": "figures/revision_20261127/surface_layout_strategies.pdf",
+    "before": "6afca93cfa87bf4fa4e1e226c15cbd5e9264a69bc4293006d9459bd578b92cad",
+    "after": "59186579f22a727fd59f3786b833793f7f150d88a001bfdc1fdc3dd21989fe5c"
+  },
+  {
+    "path": "figures/annotation_r2/historical_five_task_scenes.pdf",
+    "before": "de250ebdbf9feab06ff46e34f77d5fb3f85a799609d6ba3665a912ced1bf5e2e",
+    "after": "70195a1fc1fc0eecd0aab8cb8689a5bd487b98219977fa09ae2f566875477dbb"
+  }
+]
