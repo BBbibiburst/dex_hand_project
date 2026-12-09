@@ -1,4 +1,4 @@
-\subsection{多视角判别器的真实域校准与跨会话稳定性}
+\subsection{真实域校准效果及跨会话稳定性分析}[Real-Domain Calibration and Cross-Session Stability Analysis]
 \label{sec:ch06_discriminator_reliability}
 
 多视角判别器需要同时识别真实触觉的全局响应、Patch分布和帧间变化。为评价其真实域校准情况，本节分别统计真实采集Session的Joint接受率，并通过留一Session实验考察分数包络在不同采集会话之间的稳定性。判别器固定Real=1、Sim=0的类别方向和0.5概率阈值；Joint接受要求Global、Spatial和Temporal三个分支同时判为Real。
@@ -42,7 +42,7 @@ Session 4 & 150 & 46.67\%\\
 \toprule
 分支 & 平均覆盖率 & 最低覆盖率\\
 \midrule
-Global & 77.08\% & 4.17\%\\
+Global & 77.08\% & 4.170\%\\
 Spatial & 81.12\% & 20.42\%\\
 Temporal & 94.71\% & 80.00\%\\
 Joint & 85.57\% & 12.92\%\\
@@ -58,10 +58,10 @@ Joint & 85.57\% & 12.92\%\\
 \toprule
 分支 & logit下界 & logit上界 & 生成终点高于上界\\
 \midrule
-Global & -3.8711 & 3.6677 & 95.70\%\\
-Spatial & -1.9045 & 3.8505 & 97.91\%\\
-Temporal & -0.5731 & 1.8273 & 84.43\%\\
-Joint & -3.8711 & 1.8254 & 84.99\%\\
+Global & -3.871 & 3.668 & 95.70\%\\
+Spatial & -1.904 & 3.850 & 97.91\%\\
+Temporal & -0.5731 & 1.827 & 84.43\%\\
+Joint & -3.871 & 1.825 & 84.99\%\\
 \bottomrule
 \end{tabular}
 \end{table}

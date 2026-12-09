@@ -1,0 +1,16 @@
+[
+  {
+    "file": "body/ch04_sections/seven_method_comparison.tex",
+    "old": "分布距离、冻结分类与局部覆盖",
+    "new": "分布距离、冻结分类器判别及局部覆盖评价",
+    "english_old": "Distribution Distances, Frozen-Classifier Evaluation, and Local Coverage",
+    "english_new": "Evaluation of Distribution Distances, Frozen-Classifier Discrimination, and Local Coverage"
+  },
+  {
+    "file": "body/ch02_sections/section_surface_array_comparison.tex",
+    "old": "触觉阵列覆盖效果及采样模式分析",
+    "new": "曲面阵列生成效果及触觉响应模式分析",
+    "english_old": "Analysis of Tactile Array Coverage and Sampling Patterns",
+    "english_new": "Analysis of Curved Array Generation and Tactile Response Patterns"
+  }
+]

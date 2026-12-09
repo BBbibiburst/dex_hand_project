@@ -1,5 +1,5 @@
 % Active section fragment; included through body/ch06_adversarial_evaluation.tex.
-\subsection{共享参数向量场迁移方法}
+\subsection{共享参数向量场的构建及积分更新}[Construction and Integration of the Shared-Parameter Vector Field]
 \label{sec:ch06_shared_vector_field}
 
 前述Translator以一次前向计算直接预测Real域潜变量。本章进一步研究潜变量迁移路径的连续参数化方式：在保留双域VAE和Real Decoder的基础上，将直接映射扩展为源条件共享参数向量场，并通过数值积分逐步更新潜状态。该结构使映射结果由初始状态、源域条件和积分过程共同决定，为后续对抗优化及输入保持约束提供可调整的路径。
@@ -53,7 +53,7 @@
  \centering\small
  \caption{直接潜变量映射与共享参数向量场的结构比较}
  \label{tab:ch06_mapping_comparison}
- \begin{tabular}{p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}p{0.40\textwidth}}
+ \begin{tabular}{p{0.1700\textwidth}>{\raggedright\arraybackslash}p{0.3200\textwidth}p{0.4000\textwidth}}
  \toprule
  比较维度 & 直接潜变量映射 & 共享参数向量场\\
  \midrule
@@ -77,8 +77,8 @@
 目标项 & 作用 & 启用条件与权重\\
 \midrule
 对抗 & 使生成响应取得更高的真实域判别分数 & 判别器预热后进入生成器更新，系数为1\\
-输入保持 & 约束区域响应份额和相邻帧变化 & 用固定训练窗定标，权重约为0.53\\
-场修正 & 限制按训练潜变量尺度归一化的修正量 & 系数为0.001\\
+输入保持 & 约束区域响应份额和相邻帧变化 & 用固定训练窗定标，权重约为0.5300\\
+场修正 & 限制按训练潜变量尺度归一化的修正量 & 系数为0.001000\\
 教师蒸馏 & 使初始输出接近原始直接映射 & 前六轮逐步衰减至0\\
 \bottomrule
 \end{tabular}

@@ -1,5 +1,5 @@
 % Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
-\subsection{基于双域变分自编码器的触觉表示学习}
+\subsection{双域变分自编码器的触觉表示学习}[Tactile Representation Learning with Domain-Specific Variational Autoencoders]
 \label{sec:ch05_dual_vae_representation}
 
 统计伪配对为两域提供有限对应，但触觉窗口仍同时包含精确零值、正值幅度和跨帧变化。为在映射前提取两域触觉表示，本文采用变分自编码器（Variational Autoencoder，VAE）\cite{kingma2014vae}，分别建立Real VAE与Sim VAE，如图\ref{fig:ch05_dual_vae}所示。VAE由编码器（Encoder）和解码器（Decoder）组成：编码器将四帧触觉窗口映射为概率潜变量，解码器根据潜变量重建原始窗口。两套网络结构相同、参数独立，均输出$4\times64$潜变量。Real分支使用真实窗口训练，Sim分支使用Natural Sim和Paired Sim训练，分别完成本域表示学习。

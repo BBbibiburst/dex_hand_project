@@ -1,0 +1,82 @@
+[
+  {
+    "file": "r4_51µ¥íµë╣µ│¿ΘÇÉµ¥íΣ┐«µö╣Φ«░σ╜ò.docx",
+    "before_sha256": null,
+    "after_sha256": "37031fa6c38996b80fc422925c8fcbfe549ef15b9083b7af523218f876b2dc11"
+  },
+  {
+    "file": "evidence/mjcf_joint_anchor_audit.csv",
+    "before_sha256": null,
+    "after_sha256": "99d9d7b257117c6becab740716d32de30c6a8bfc9bbfd06e7ec14d6e9c545cb3"
+  },
+  {
+    "file": "figures/annotation_r2/lift_patch_zoom_light.png",
+    "before_sha256": null,
+    "after_sha256": "4b3eabd9d5a4783a5e96d06b8710691c8a70eb5bd65928fc6f57f631acaa9cfc"
+  },
+  {
+    "file": "figures/annotation_r2/historical_tactile_heatmaps_light.png",
+    "before_sha256": null,
+    "after_sha256": "624d2328830b83b5a538f853bca1c998b6f578b52f1f7720608d9709bca94488"
+  },
+  {
+    "file": "figures/annotation_r2/historical_tactile_heatmaps_light.pdf",
+    "before_sha256": null,
+    "after_sha256": "57ae2ff36bab86509f2eb4ecef6a8d02ea49eadc6493e9a93e8a91c60033703a"
+  },
+  {
+    "file": "figures/annotation_r2/lift_patch_zoom_light.pdf",
+    "before_sha256": null,
+    "after_sha256": "12341b3c431b713a6ea280b289bc81e2af6166ae1ab69fef42f53ccda7fb057c"
+  },
+  {
+    "file": "figures/r4_diagrams/fig3_1_grasp_to_demonstration.pdf",
+    "before_sha256": null,
+    "after_sha256": "1de2ac0cdd6006e2bb6ebdb4ca4224265b351cb035d8b784c5e245f0aac420fa"
+  },
+  {
+    "file": "figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.pdf",
+    "before_sha256": null,
+    "after_sha256": "0213d62010d030d1f7f0bddf768bfef8ec81017720da27545d2deff6ed0334a6"
+  },
+  {
+    "file": "figures/r4_diagrams/fig3_1_grasp_to_demonstration.svg",
+    "before_sha256": null,
+    "after_sha256": "32947f3cf31baf3c237a250b3098149bbfe9a02a568fb7858eb89ff65ac34481"
+  },
+  {
+    "file": "figures/r4_diagrams/fig1_1_data_lineage.pdf",
+    "before_sha256": null,
+    "after_sha256": "44f96876306110dd20ee542e6b676b1777676d8e33c685a6d5aa3dc31d373eba"
+  },
+  {
+    "file": "figures/r4_diagrams/fig1_1_data_lineage.svg",
+    "before_sha256": null,
+    "after_sha256": "518d796806a218520eb55b5062a10d15e7f093d73bef87db01c7e2f2003d7d9e"
+  },
+  {
+    "file": "figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.svg",
+    "before_sha256": null,
+    "after_sha256": "e06414d2829657553f3d482dd412eb0fd71a0e8a37a473f518ce9489d107b06d"
+  },
+  {
+    "file": "figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.pdf",
+    "before_sha256": null,
+    "after_sha256": "96dd2157c5ccf264288018c2ea61c81c0bdc0ca2a2165548325a433c8635ebd4"
+  },
+  {
+    "file": "figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.svg",
+    "before_sha256": null,
+    "after_sha256": "a41a49da15070f614292a0ef04489d4855db89b98deaa913f2d21ba8f1cc6093"
+  },
+  {
+    "file": "figures/annotation_R2/sampling_processes_corrected.pdf",
+    "before_sha256": null,
+    "after_sha256": "61a108d051fff8a0d4c90ed4fe089ead1a6ed180912afe8a9b17e4d745c6c1a2"
+  },
+  {
+    "file": "figures/annotation_R2/joint_tendon_geometry_corrected.pdf",
+    "before_sha256": null,
+    "after_sha256": "1ffebf1c5bb02c733a9c059b66c8a40db8033e51e45f3a988385193bb90e071a"
+  }
+]

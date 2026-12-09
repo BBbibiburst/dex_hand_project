@@ -1,0 +1,70 @@
+\subsection{触觉分布质量与输入保持评价}
+\label{sec:ch06_distribution_quality_input_preservation}
+
+生成样本的判别器接受率、边际分布和输入依赖分别反映不同性质。本节沿用固定Validation划分和训练集确定的预处理参数，从分布距离、局部邻域覆盖及输入依赖三个方面评价各阶段输出。
+
+分布距离在Real Train的$\log(1+X)$表示上计算，逐坐标减去训练均值并除以标准差，标准差下限为0.05。展平后的窗口采用1024个固定单位随机投影，Real按Session、Sim按Root等权，切片Wasserstein距离定义为
+\begin{equation}
+ \mathrm{SWD}(R,Y)=\frac{1}{1024}\sum_{\ell=1}^{1024}
+ \int\left|F_{R,\ell}(u)-F_{Y,\ell}(u)\right|\,\mathrm du .
+ \label{eq:ch06_projected_wasserstein}
+\end{equation}
+其中$F_{R,\ell}$和$F_{Y,\ell}$分别为真实与生成样本在第$\ell$个投影方向上的加权累积分布。最大均值差异（Maximum Mean Discrepancy，MMD）使用相同表示，以固定Real Train样本的两两距离中位数确定径向基函数（Radial Basis Function，RBF）核带宽，对三个尺度的核矩阵取平均，以Session和Root权重计算V统计，再取非负平方根。
+
+共享参数向量场单步输出的SWD由未转换输入的0.41降至0.21，相对下降率为
+\begin{equation}
+ R_W=\frac{\mathrm{SWD}_{\mathrm{unconverted}}-\mathrm{SWD}_{\mathrm{single}}}
+ {\mathrm{SWD}_{\mathrm{unconverted}}}.
+\end{equation}
+原始相对下降率为49.772\%，按真实采集Session和仿真Root重采样得到的95\%区间为40.85\%至56.67\%。这一结果是本章共享向量场单步输出的主要分布改善。
+
+输入依赖采用归一化希尔伯特--施密特独立性准则（Hilbert--Schmidt Independence Criterion，HSIC），衡量源输入窗口与生成输出窗口之间的统计依赖：
+\begin{equation}
+ \mathrm{HSIC}_{\mathrm{norm}}(X,Y)=
+ \frac{\langle K_c,L_c\rangle_F}{\|K_c\|_F\|L_c\|_F}.
+ \label{eq:ch06_normalized_hsic}
+\end{equation}
+其中$K_c$和$L_c$为输入、输出核矩阵中心化后的结果。本节在每个Root内计算该量，再对Root等权平均。HSIC越高，表示生成结果与对应输入之间保留的统计关联越强。
+
+\begin{table}[htbp]
+\centering\small
+\caption{共同评价协议下的分布、邻域与输入依赖指标}
+\label{tab:ch06_quality_dependency_comparison}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+输出 & SWD & MMD & 精确率 & 召回率 & 密度 & 覆盖率 & HSIC\\
+\midrule
+未转换输入 & 0.4113 & 0.3926 & 0.1816 & 0.1958 & 0.3032 & 0.01667 & 1.000\\
+共享向量场单步输出 & 0.2066 & 0.3437 & 0.1089 & 0.03994 & 0.09243 & 0.02277 & 0.5071\\
+第三轮终点 & 0.4113 & 0.6768 & 0 & 0 & 0 & 0 & 0.4926\\
+多视角残差终点 & 4.247 & 0.8821 & 0 & 0 & 0 & 0 & 0.5148\\
+关闭残差分支 & 0.3404 & 0.3655 & 0.2432 & 0.0003210 & 0.1239 & 0.01868 & 0.4340\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+局部邻域的相互覆盖以精确率、召回率、密度和覆盖率四项指标（Precision、Recall、Density、Coverage，PRDC）衡量。精确率关注生成点落入真实样本邻域的比例，召回率考察相反方向，即真实点落入生成样本邻域的比例；密度统计生成点覆盖的真实邻域数量，覆盖率则衡量最近生成邻居位于真实样本邻域内的比例。邻域判定采用严格小于号；Coverage比较真实点到最近生成点的距离与该真实点的$k$近邻半径。保持100次共同子样本及既定抽样比例，邻域规模取$k=3,5,10,20$，表\ref{tab:ch06_quality_dependency_comparison}列出$k=5$的结果。在该组阶段对照中，初始单步输出的SWD最低；与未转换输入相比，Precision、Recall和Density较低，Coverage略高，反映边际距离与不同邻域指标的变化有所区别。
+
+为分析评价指标对不同退化形式的响应，本文构造三类同源负对照：Constant将所有输入映射为固定输出，RealDonor从真实样本中抽取输出，PairShuffle则打乱源输入与输出的配对关系。三类对照的结果见表\ref{tab:ch06_quality_negative_controls}。
+
+\begin{table}[htbp]
+\centering\small
+\caption{同源Validation派生负对照的互补诊断}
+\label{tab:ch06_quality_negative_controls}
+\begin{tabular}{lrrrl}
+\toprule
+对照 & Joint FR & SWD & HSIC & 完整护栏\\
+\midrule
+Constant & 0 & 0.3328 & 0 & 未通过\\
+RealDonor & 0.6651 & 0.2203 & 0.1162 & 未通过\\
+PairShuffle & 1.000 & 4.247 & 0.3126 & 未通过\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Constant展示了固定输出在部分分布指标上的表现，RealDonor保留真实域边际分布但不保留原输入对应关系，PairShuffle则保持输出集合不变、改变输入与输出之间的配对。三种对照分别检验输出变化、输入来源和对应关系对评价结果的影响。PairShuffle保持边际样本集合，因此SWD不变；HSIC下降则反映输入与输出配对的变化。两项指标分别对应分布与输入依赖。
+
+综合评价以共享向量场单步输出为参照，指标涵盖SWD、MMD、PRDC、HSIC、跨窗口响应变化及空间和时序结构误差。距离和结构误差设置相对变化范围，HSIC则要求保留一定比例的输入依赖；同时检查响应标准差、唯一窗口数量和最大幅值，避免输出集中到少数模式。表\ref{tab:ch06_quality_dependency_comparison}列出各生成阶段在这一评价体系下的表现。
+
+初始单步输出缩小了SWD，而第三轮终点与多视角残差终点的分布距离升高，邻域覆盖也随之下降。HSIC结果则显示，不同生成阶段仍保留一定的输入依赖。三类指标对应不同性质，需结合分布、覆盖和输入关系评价重建效果。下面进一步检查多视角判别器在不同真实采集Session上的接受率与分数稳定性。

@@ -1,0 +1,5 @@
+joint_group,joints,world_x_m,world_y_m,world_z_m,source_pose
+1,J1;J2,0.00000,0.00000,0.26066,zero configuration
+2,J3;J4,0.00000,0.00000,0.51666,zero configuration
+3,J5;J6,0.00000,0.00000,0.72666,zero configuration
+4,J7,0.00000,0.00000,0.87066,zero configuration

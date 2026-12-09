@@ -485,8 +485,8 @@
  Extension~=~.otf~,
  ]
 % 审阅副本兼容：按文件加载初始西文字体，正文稍后由Windows字体覆盖。
-\setsansfont{texgyreheros-regular.otf}
-\setmonofont{texgyrecursor-regular.otf}
+\IfFontExistsTF{texgyreheros-regular.otf}{\setsansfont{texgyreheros-regular.otf}}{\setsansfont{Liberation Sans}}
+\IfFontExistsTF{texgyrecursor-regular.otf}{\setmonofont{texgyrecursor-regular.otf}}{\setmonofont{DejaVu Sans Mono}}
 \bool_if:cTF {l__hit_newtxmath_bool} {
  \cs_set_eq:NN \oldencodingdefault \encodingdefault
  \cs_set_eq:NN \oldrmdefault \rmdefault

@@ -1,0 +1,27 @@
+{
+  "all_untracked_count": 915,
+  "overlap_with_r4": [
+    "thesis/figures/annotation_R2/arm_joint_geometry.png",
+    "thesis/figures/annotation_R2/assembly_failure_records.png",
+    "thesis/figures/annotation_R2/candidate_geometry_feedback.png",
+    "thesis/figures/annotation_R2/data_lineage_instances.png",
+    "thesis/figures/annotation_R2/five_task_phase_records.png",
+    "thesis/figures/annotation_R2/grasp_evidence_pipeline.png",
+    "thesis/figures/annotation_R2/hand_joint_geometry.png",
+    "thesis/figures/annotation_R2/joint_tendon_geometry.png",
+    "thesis/figures/annotation_R2/platform_actual_architecture.png",
+    "thesis/figures/annotation_R2/recorded_tracking_strict.png",
+    "thesis/figures/annotation_R2/sampling_processes.png",
+    "thesis/figures/annotation_R2/wrist_recorded_targets.png",
+    "thesis/figures/annotation_batch2/control_implementation.png",
+    "thesis/figures/annotation_batch2/historical_lift_trajectory.png",
+    "thesis/figures/annotation_batch2/tactile_processing_operators.png",
+    "thesis/figures/annotation_r2/historical_five_task_scenes.png",
+    "thesis/figures/annotation_r2/historical_tactile_heatmaps.png",
+    "thesis/figures/ch02/fingertip_sampling_points.npz",
+    "thesis/figures/experiments/.gitkeep",
+    "thesis/figures/framework/.gitkeep",
+    "thesis/figures/network/.gitkeep"
+  ],
+  "action": "all other untracked files preserved; overlapping files backed up"
+}

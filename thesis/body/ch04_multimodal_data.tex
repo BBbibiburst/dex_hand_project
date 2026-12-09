@@ -17,7 +17,7 @@
  \centering\small
  \caption{示教数据的主要字段及其语义}
  \label{tab:ch04_fields}
- \begin{tabular}{p{0.23\textwidth}p{0.19\textwidth}p{0.46\textwidth}}
+ \begin{tabular}{p{0.2300\textwidth}p{0.1900\textwidth}p{0.4600\textwidth}}
  \toprule
  字段 & 维度与类型 & 记录内容\\
  \midrule
@@ -122,8 +122,8 @@
 \toprule
 导出字段 & 对照的源字段 & 源行索引 & 最大绝对误差\\
 \midrule
-动作（13维） & 控制命令\texttt{ctrl} & 137--476 & 0\\
-状态末13维命令区 & 控制命令\texttt{ctrl} & 136--475 & 0\\
+动作（13维） & 控制命令\textrm{ctrl} & 137--476 & 0\\
+状态末13维命令区 & 控制命令\textrm{ctrl} & 136--475 & 0\\
 触觉（712维） & 触觉\texttt{tactile} & 136--475 & 0\\
 \bottomrule
 \end{tabular}
@@ -140,7 +140,7 @@
  \centering\small
  \caption{示教数据质量检查的主要内容}
  \label{tab:ch04_quality_gates}
- \begin{tabular}{p{0.18\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+ \begin{tabular}{p{0.1800\textwidth}p{0.3600\textwidth}p{0.3400\textwidth}}
  \toprule
  检查层次 & 检查对象 & 主要用途\\
  \midrule
@@ -164,7 +164,7 @@
 \section{数据集统计与质量验证}
 \label{sec:dataset_quality_validation}
 
-本文依托与途见科技开展的灵巧手仿真数据合作项目。项目面向抬升、搬移放置、堆叠、推动和装配五类任务，提出累计1000小时仿真轨迹的数据生产目标，并为每类任务设置200小时的目标时长。该要求将机器人模型、任务控制和示教记录连接为持续的数据生产流程，也要求在统计轨迹时同时考虑任务类别、物体覆盖和记录质量。最终采集时长及各任务完成情况以项目数据统计完成后的结果为准，表\ref{tab:ch04_production_progress}预留最终汇总位置。
+本文依托与灵巧手仿真数据合作项目。项目面向抬升、搬移放置、堆叠、推动和装配五类任务，提出累计1000小时仿真轨迹的数据生产目标，并为每类任务设置200小时的目标时长。该要求将机器人模型、任务控制和示教记录连接为持续的数据生产流程，也要求在统计轨迹时同时考虑任务类别、物体覆盖和记录质量。最终采集时长及各任务完成情况以项目数据统计完成后的结果为准，表\ref{tab:ch04_production_progress}预留最终汇总位置。
 
 \begin{table}[htbp]
  \centering\small
@@ -191,7 +191,7 @@
  \centering\small
  \caption{示教数据导出的Episode与Frame规模}
  \label{tab:ch04_lerobot_inventory}
- \begin{tabular}{lrrp{0.27\textwidth}}
+ \begin{tabular}{lrrp{0.2700\textwidth}}
  \toprule
  数据集 & Episode & Frame & 主要用途\\
  \midrule

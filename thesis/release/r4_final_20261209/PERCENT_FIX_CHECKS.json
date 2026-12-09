@@ -1,0 +1,29 @@
+{
+  "source_fix": "50% → 50\\%",
+  "restored_text": "百分号、句号及该行后续原有两方法局限说明均恢复显示；无额外改写",
+  "pages": 137,
+  "fixed_PDF_pages": [
+    87
+  ],
+  "compile_exit": 0,
+  "undefined_references": 0,
+  "latex_errors": 0,
+  "overfull": 0,
+  "underfull": 80,
+  "scan_scope": "all thesis/body/**/*.tex",
+  "remaining_unescaped_percent": "30 full-line comments; no inline unescaped percent",
+  "old_and_new_hashes": {
+    "thesis/body/ch04_tactile_reconstruction.tex": {
+      "old": "9ffd4b6d2e4eed77f754762e7ac3699f3c70556bb885d548213247b643c09b7d",
+      "new": "4619da0728bb7443ac662446ec89504e37ac1f194e7aedd4689c80172c73c351"
+    },
+    "thesis/release/r4_final_20261209/thesis_final.pdf": {
+      "old": "ae49bca5776a51ea69b4d0065bd8862dbe3cb3cf9b454c189f57d5ca04644e03",
+      "new": "b3054f77f185e1482f4c804e3d2426adcd87acc207e17ad5fbfd56931b45808c"
+    },
+    "thesis/release/r4_final_20261209/thesis_final_source.zip": {
+      "old": "84277dc0fdea86359e69c7780d5f8445005786a0989ca9875b72e20a57d97cae",
+      "new": "4debc26195304d84f5c6ca00499379dd9d699433d7b64b8995e76f5d5010f2d2"
+    }
+  }
+}

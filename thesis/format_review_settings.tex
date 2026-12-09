@@ -1,16 +1,29 @@
-% 用户授权只读Windows字体；无系统级安装、无修改原字体。
-% 其他机器可把合法字体放入fonts/，或者先定义\ThesisFontPath。
-\providecommand{\ThesisFontPath}{/mnt/c/Windows/Fonts/}
-\setmainfont{times.ttf}[Path=\ThesisFontPath,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
-\setsansfont{times.ttf}[Path=\ThesisFontPath,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
-\setmonofont{consola.ttf}[Path=\ThesisFontPath]
-\setCJKmainfont{simsun.ttc}[Path=\ThesisFontPath,AutoFakeBold=2.0,ItalicFont=simkai.ttf]
-\setCJKsansfont{simhei.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
-\setCJKfamilyfont{zhsong}{simsun.ttc}[Path=\ThesisFontPath,AutoFakeBold=2.0]
-\setCJKfamilyfont{zhhei}{simhei.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
-\setCJKfamilyfont{zhkai}{simkai.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
-\setCJKfamilyfont{zhfs}{simfang.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
-% 保持原模板文件不变，清除封面辅助文本，不改变封面布局。
+% Prefer the thesis Windows fonts when available; use compatible open fonts for portable preview builds.
+\providecommand{\ThesisFontPath}{/mnt/c/Windows/Fonts}
+\IfFileExists{\ThesisFontPath/times.ttf}{%
+  \setmainfont{times.ttf}[Path=\ThesisFontPath/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+  \setsansfont{times.ttf}[Path=\ThesisFontPath/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+  \setmonofont{consola.ttf}[Path=\ThesisFontPath/]
+  \IfFileExists{\ThesisFontPath/simsun.ttc}{%
+    \setCJKmainfont{simsun.ttc}[Path=\ThesisFontPath/,AutoFakeBold=2.0,ItalicFont=simkai.ttf]
+    \setCJKsansfont{simhei.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
+    \setCJKfamilyfont{zhsong}{simsun.ttc}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
+    \setCJKfamilyfont{zhhei}{simhei.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
+    \setCJKfamilyfont{zhkai}{simkai.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
+    \setCJKfamilyfont{zhfs}{simfang.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
+  }{}
+}{%
+  \setmainfont{Liberation Serif}
+  \setsansfont{Liberation Sans}
+  \setmonofont{DejaVu Sans Mono}
+  \setCJKmainfont{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
+  \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
+  \setCJKfamilyfont{zhkai}{Noto Serif CJK SC}
+  \setCJKfamilyfont{zhfs}{Noto Serif CJK SC}
+}
+% Keep the template's cover-text override local to this thesis copy.
 \ExplSyntaxOn
 \__hit_terms_set:nn {global-long} {hi={}}
 \ExplSyntaxOff

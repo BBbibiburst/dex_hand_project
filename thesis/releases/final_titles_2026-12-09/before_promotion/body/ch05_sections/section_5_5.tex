@@ -1,0 +1,64 @@
+% Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
+\subsection{基于伪配对监督的跨域潜变量映射}
+\label{sec:ch05_latent_translator}
+
+两套VAE完成域内表示学习后，本文固定其参数，并利用统计伪配对训练潜变量映射网络（Translator）。对于第$n$组Paired Sim与Real窗口$(X_{s,n},X_{r,n})$，编码器输出后验均值$Z_{s,n}=\mu_s(X_{s,n})$和$Z_{r,n}=\mu_r(X_{r,n})$，二者均为$4\times64$序列。Translator学习从Sim潜变量到Real潜变量的映射：
+\begin{equation}
+ \widehat Z_{r,n}=T_\theta(Z_{s,n}),\qquad
+ \widehat X_{r,n}=D_r(\widehat Z_{r,n}),
+ \label{eq:ch05_translator_mapping}
+\end{equation}
+其中$\theta$为映射参数，$D_r$为冻结的Real Decoder。每组Sim输入、Real潜变量目标和Real触觉窗口沿同一伪配对索引读取，训练过程中保持该对应关系不变。
+
+Translator由两层单向GRU和线性投影组成，每帧输入64维，循环隐状态为128维，经128至64维线性层输出Real潜变量。参数量约为0.182M。窗口内部的四帧按顺序递推，隐状态按窗口独立初始化，批量输入输出形状均为$[B,4,64]$。训练使用VAE编码器输出的后验均值作为固定输入，使优化集中于两域潜变量之间的映射。
+
+为兼顾潜变量回归与目标域读出，联合目标定义为
+\begin{equation}
+ \begin{aligned}
+ L_H&=\frac1{B\cdot4\cdot64}\sum_{n,t,d}
+ \rho_1(\widehat z_{r,ntd}-z_{r,ntd}),\\
+ L_T&=L_H+\frac{0.1}{B}\sum_n
+ L_{D_r}(\widehat Z_{r,n},X_{r,n}),
+ \end{aligned}
+ \label{eq:ch05_translator_objective}
+\end{equation}
+其中$B$为批量大小，$t$与$d$分别表示帧和潜变量维度。Huber损失在$|e|<1$时采用二次惩罚，在较大残差时转为线性惩罚，以提高回归训练的稳定性。$L_{D_r}$由Real Decoder的Mask二元交叉熵和正值Gamma混合负对数似然（Negative Log-Likelihood，NLL）组成，用于约束映射后的潜变量能够重建配对Real触觉。
+
+训练数据流如图\ref{fig:ch05_translator_paths}所示。两域Encoder和Real Decoder均保持冻结，Real Decoder在计算NLL时仍向输入潜变量传递梯度，因此只有Translator参数$\theta$更新。训练阶段使用真实前帧Mask递推解码状态，并以真实当帧Mask监督预测头和幅值条件；自由推理阶段则使用模型预测的Mask逐帧生成输出。该训练与推理过程分别对应教师强制和自回归读出。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/ch05_revision_20261129/translator_gradient_training_deployment.pdf}
+  \caption[跨域潜变量映射的训练与读出]{跨域潜变量映射的训练与读出。训练时以真实前帧掩码递推，真实当帧掩码用于监督掩码头并作为幅值分支条件。自由读出采用预测掩码。解码器保持冻结，训练梯度沿其输入回传至映射网络}
+ \label{fig:ch05_translator_paths}
+\end{figure}
+
+算法\ref{alg:translator_training_and_decode}区分伪配对训练与自由推理；训练时冻结Decoder参数不阻断其对输入潜变量的梯度。
+\begin{algorithm}[htbp]
+\small
+\caption{伪配对监督的潜变量映射与自由读出}\label{alg:translator_training_and_decode}
+\KwIn{独立训练的两域VAE、训练伪配对及Natural Sim输入}
+\KwOut{Translator参数与Real域风格触觉窗口}
+冻结两域VAE参数，仅令Translator参数可更新\;
+\ForEach{训练批次 $(X_s,X_r)$}{
+计算后验均值 $Z_s=\mu_s(X_s)$、$Z_r=\mu_r(X_r)$\;
+得到预测 $\widehat Z_r=T_\theta(Z_s)$\;
+计算潜变量Huber损失\;
+用真实前帧Mask作为循环上下文、真实当帧Mask作为幅值条件计算Decoder NLL\;
+由Huber与$0.1$倍NLL之和反向传播，仅更新Translator\;
+}
+在规定候选轮次内依据验证目标选择检查点\;
+\ForEach{部署输入 $X_s$}{
+令 $Z_s=\mu_s(X_s)$，计算 $T_\theta(Z_s)$\;
+Real Decoder依次使用BOS及预测前帧Mask，自回归生成当帧Mask\;
+计算Gamma混合均值并恢复正值尺度，与预测Mask相乘\;
+输出按原帧序组织的$4\times712$非负响应\;
+}
+\end{algorithm}
+%
+
+
+
+训练和验证分别使用1200与240个配对窗口。随机种子为4303，优化器选用AdamW，学习率为$3\times10^{-4}$、权重衰减为$10^{-4}$，批量大小取64，梯度范数上限为5。每轮打乱训练窗口，执行19步，共训练45轮。在第30至45轮之间按验证联合目标选择检查点，最终采用第30轮。部署时输入Natural Sim窗口，经Sim Encoder、Translator和Real Decoder生成完整四帧触觉；Mask由模型预测，幅值采用恢复尺度后的Gamma混合均值$s_{\rm pos}\sum_k\omega_k a_k/b_k$。
+
+配对验证用于评价Translator对伪配对监督的拟合程度。Paired Validation上，Translator的平均潜变量Huber为0.3259，低于配对训练Real潜变量均值模板的0.4942。作为简单参照，模板沿训练目标的窗口维求均值，保留四帧位置。随后将训练好的映射应用于Natural Sim验证窗口，依据预测Mask和完整触觉输出进行冻结分类器评价。基础潜变量映射有1/11个实例满足联合判据，结果见表\ref{tab:ch05_transfer_summary}。

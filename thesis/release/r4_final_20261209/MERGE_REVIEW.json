@@ -1,0 +1,16 @@
+{
+  "git_tracked_thesis_changes": "",
+  "workspace_older_than_r3_files": [
+    "front/abstract.tex",
+    "body/ch03_demonstration_generation.tex",
+    "body/ch01_introduction.tex",
+    "body/ch04_tactile_reconstruction.tex",
+    "body/ch05_sections/section_5_1.tex",
+    "body/ch07_sections/section_7_1_research_work_summary.tex",
+    "body/ch07_sections/section_7_2_main_research_conclusions.tex",
+    "body/ch07_sections/section_7_3_limitations_and_future_work.tex",
+    "body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex",
+    "body/ch03_sections/grasp_generation.tex"
+  ],
+  "decision": "current main is pre-integration 124-page source; clean tracked thesis; preserve in backup, use approved r3-based r4 for these superseding edits; do not revert r4 to older main"
+}

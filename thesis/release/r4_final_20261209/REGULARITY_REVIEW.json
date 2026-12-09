@@ -1,0 +1,111 @@
+{
+  "coordinate_files_exist": true,
+  "rejected_or_degenerate_correspondences": [
+    {
+      "patch": "skin_0_2_p",
+      "method": "LSCM",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_0_2_p",
+      "method": "ARAP",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_0_2_p",
+      "method": "DiscreteAuthalic",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_1_2_p",
+      "method": "LSCM",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_1_2_p",
+      "method": "ARAP",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_1_2_p",
+      "method": "DiscreteAuthalic",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_2_2_p",
+      "method": "LSCM",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_2_2_p",
+      "method": "ARAP",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_2_2_p",
+      "method": "DiscreteAuthalic",
+      "missing": "5",
+      "duplicates": "0",
+      "opposed_cells": "1"
+    },
+    {
+      "patch": "skin_3_2_p",
+      "method": "LSCM",
+      "missing": "4",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_3_2_p",
+      "method": "ARAP",
+      "missing": "4",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_3_2_p",
+      "method": "DiscreteAuthalic",
+      "missing": "4",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_4_2_p",
+      "method": "LSCM",
+      "missing": "4",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_4_2_p",
+      "method": "ARAP",
+      "missing": "4",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    },
+    {
+      "patch": "skin_4_2_p",
+      "method": "DiscreteAuthalic",
+      "missing": "4",
+      "duplicates": "0",
+      "opposed_cells": "0"
+    }
+  ],
+  "decision": "retain representative row/column chord-distance CV; missing points / degenerate or inverted cells prevent complete common valid grid comparison; no newly inferred geodesic/area metric"
+}

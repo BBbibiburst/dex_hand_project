@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "M_NEAR",
+    "file": "body/ch02_simulation_platform.tex",
+    "line": "114",
+    "decision": "合理技术表达；公式坐标在清洗文本中被去掉，重复锚点由真实关节共址决定，不修改位置数值或制造错位"
+  },
+  {
+    "rule": "M_NEAR",
+    "file": "body/ch02_simulation_platform.tex",
+    "line": "114",
+    "decision": "合理技术表达；公式坐标在清洗文本中被去掉，重复锚点由真实关节共址决定，不修改位置数值或制造错位"
+  }
+]

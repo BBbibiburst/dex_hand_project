@@ -1,0 +1,9 @@
+﻿source_id,title,venue,year,doi,url,access_level,reviewed_sections,strategy_count
+AAS_2026_ADAPTIVE_FORCE_GRASP,基于“形态—感知—动作”仿生机理的机器人自适应力控抓取方法,自动化学报,2026,10.16383/j.aas.c250453,https://www.aas.net.cn/article/2026/5,abstract_and_issue_metadata_reviewed,abstract,5
+CAS_THESIS_GUIDELINE,中国科学院大学研究生学位论文撰写规范指导意见,Institutional thesis guideline,2021,,https://www.las.cas.cn/yjsjy2021/pyyxw/xwglgd2021/202112/t20211229_6329144.html,public_guideline_reviewed,thesis_structure;introduction;body;conclusion,6
+CJIG_2026_DEXTEROUS_HAND_SURVEY,机器人灵巧手：迈向通用操作的关键技术,中国图象图形学报,2026,10.11834/jig.260100,https://cjig.cn/zh/issue/2026/6/,abstract_and_issue_metadata_reviewed,abstract,2
+CN_INFO_CONTROL_2024_SLIP,基于注意力机制和视触融合的机器人抓取滑动检测,信息与控制,2024,10.13976/j.cnki.xk.2023.2598,https://xk.sia.cn/cn/article/pdf/preview/10.13976/j.cnki.xk.2023.2598.pdf,full_text_pdf_reviewed,abstract;introduction;method;data_collection;results;ablation,23
+CN_ROBOT_2021_STABLE_GRASP,基于视觉感知和触觉先验知识学习的机器人稳定抓取,机器人,2021,10.13973/j.cnki.robot.200040,https://robot.sia.cn/cn/article/pdf/preview/10.13973/j.cnki.robot.200040.pdf,full_text_pdf_reviewed,abstract;introduction;method;experiment;results_discussion,22
+MANCHESTER_PHRASEBANK,Academic Phrasebank,University of Manchester resource,2023,,https://www.phrasebank.manchester.ac.uk/,public_resource_reviewed,resource_taxonomy,1
+SCU_2022_TACTILE_RL_GRASP,基于触觉传感器和强化学习内在奖励的机械臂抓取方法,四川大学学报（自然科学版）,2022,10.19907/j.0490-6756.2022.032003,https://science.scu.edu.cn/zh/article/doi/10.19907/j.0490-6756.2022.032003/,abstract_and_metadata_reviewed_full_text_restricted,abstract,1
+ZHANG_WANG_2025_SYNTAX_MOVES,The relationship of syntactic complexity and rhetorical move-steps in research article discussions: A comparative analysis of Chinese and native English writers,PLOS ONE,2025,10.1371/journal.pone.0334860,https://pmc.ncbi.nlm.nih.gov/articles/PMC12548863/,open_access_full_text_reviewed_method_and_abstract,abstract;corpus_method;move_taxonomy,1

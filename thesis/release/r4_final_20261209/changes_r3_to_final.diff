@@ -1,0 +1,1717 @@
+--- r3/r4Σ┐«µö╣Σ╕Äτ╝ûΦ»æσ«íµá╕µèÑσæè.md
++++ final/r4Σ┐«µö╣Σ╕Äτ╝ûΦ»æσ«íµá╕µèÑσæè.md
+@@ -0,0 +1,30 @@
++# r4候选稿修改与编译审核
++
++## 交付概况
++- 以`thesis_innovation3_r3_source.zip`为基线建立独立副本，未覆盖原始r3。
++- 已逐项处理51条批注：完成项、部分完成项见`r4_51条批注逐条修改记录.docx`。
++- 新增/重绘4张矢量流程图，修订关节标注图、采样过程图和触觉热图背景。
++- 正文和表格数值精度做了重点统一：主要说明性结果2位有效数字，表格数值4位有效数字；物理配置和公式参数保留精确值。
++
++## 关键修改
++1. 中英文摘要重写并同步，保留16 Patch/712单元、56/56对比51/56、中心模式712对404、五类任务、15物体四路线、142483条成功轨迹约1000小时、SWD/MMD等核心结果。
++2. 绪论项目背景前置，删除表1-1及相关引导总结，研究问题合并为三个。
++3. 第二章删除重复机器人图，按MJCF世界坐标重标J1/J2、J3/J4、J5/J6共享锚点和J7；压缩传动与采样底层实现说明。
++4. 第三章重构为抓取候选与可达性、专家示教与执行评价、数据组织与质量控制、本章小结。
++5. 第四章重写章首，明确Real/Natural Sim/Paired Sim来源与训练用途。Paired Sim参与Sim VAE表示学习，同时为潜变量映射提供配对监督。
++6. 结论合并为单一结论章节；致谢改为不虚构姓名的通用版本。
++
++## 编译检查
++- PDF：137页，A4。
++- LaTeX错误：0。
++- 未定义引用/引用键：0。
++- Overfull hbox/vbox：0。
++- 页面密度扫描：没有不必要的孤立图表页；图像密集页为对象目录和历史热图。
++- 图件抽查：图1-1、图3-1、图3-23、图4-2及第二章关节/采样图均已抽查。
++- 当前PDF在Linux构建环境使用Liberation/Noto回退字体；源码保留Windows Times New Roman/SimSun优先设置。最终提交前建议在作者本机字体环境重新编译。
++
++## 仍需核验
++- 第20、46条：Natural Sim Root与第三章仿真任务的逐Root来源需本地Manifest证据；当前图采用虚线并明确不表示逐Episode对应。
++- 第34条：现有代表Patch行/列间距CV已用于局部比较；全局测地距离和面积CV需四种方法原始点坐标及共同拓扑。
++- 第38、39条：当前热图从原PDF内嵌图像重映射背景，保留响应图案；原始sensor_tactile NPZ不在r3源码包中，若项目工作区存在，应由Codex从原始数组重绘。
++- 第1条：主要正文和表格精度已调整；图件内数值及本地字体环境需最终检查。
+--- r3/format_review_settings.tex
++++ final/format_review_settings.tex
+@@ -1,16 +1,29 @@
+-% 用户授权只读Windows字体；无系统级安装、无修改原字体。
+-% 其他机器可把合法字体放入fonts/，或者先定义\ThesisFontPath。
+-\providecommand{\ThesisFontPath}{/mnt/c/Windows/Fonts/}
+-\setmainfont{times.ttf}[Path=\ThesisFontPath,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+-\setsansfont{times.ttf}[Path=\ThesisFontPath,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+-\setmonofont{consola.ttf}[Path=\ThesisFontPath]
+-\setCJKmainfont{simsun.ttc}[Path=\ThesisFontPath,AutoFakeBold=2.0,ItalicFont=simkai.ttf]
+-\setCJKsansfont{simhei.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
+-\setCJKfamilyfont{zhsong}{simsun.ttc}[Path=\ThesisFontPath,AutoFakeBold=2.0]
+-\setCJKfamilyfont{zhhei}{simhei.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
+-\setCJKfamilyfont{zhkai}{simkai.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
+-\setCJKfamilyfont{zhfs}{simfang.ttf}[Path=\ThesisFontPath,AutoFakeBold=2.0]
+-% 保持原模板文件不变，清除封面辅助文本，不改变封面布局。
++% Prefer the thesis Windows fonts when available; use compatible open fonts for portable preview builds.
++\providecommand{\ThesisFontPath}{/mnt/c/Windows/Fonts}
++\IfFileExists{\ThesisFontPath/times.ttf}{%
++  \setmainfont{times.ttf}[Path=\ThesisFontPath/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
++  \setsansfont{times.ttf}[Path=\ThesisFontPath/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
++  \setmonofont{consola.ttf}[Path=\ThesisFontPath/]
++  \IfFileExists{\ThesisFontPath/simsun.ttc}{%
++    \setCJKmainfont{simsun.ttc}[Path=\ThesisFontPath/,AutoFakeBold=2.0,ItalicFont=simkai.ttf]
++    \setCJKsansfont{simhei.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
++    \setCJKfamilyfont{zhsong}{simsun.ttc}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
++    \setCJKfamilyfont{zhhei}{simhei.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
++    \setCJKfamilyfont{zhkai}{simkai.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
++    \setCJKfamilyfont{zhfs}{simfang.ttf}[Path=\ThesisFontPath/,AutoFakeBold=2.0]
++  }{}
++}{%
++  \setmainfont{Liberation Serif}
++  \setsansfont{Liberation Sans}
++  \setmonofont{DejaVu Sans Mono}
++  \setCJKmainfont{Noto Serif CJK SC}
++  \setCJKsansfont{Noto Sans CJK SC}
++  \setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
++  \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
++  \setCJKfamilyfont{zhkai}{Noto Serif CJK SC}
++  \setCJKfamilyfont{zhfs}{Noto Serif CJK SC}
++}
++% Keep the template's cover-text override local to this thesis copy.
+ \ExplSyntaxOn
+ \__hit_terms_set:nn {global-long} {hi={}}
+ \ExplSyntaxOff
+Binary files r3/r4_51µ¥íµë╣µ│¿ΘÇÉµ¥íΣ┐«µö╣Φ«░σ╜ò.docx and final/r4_51µ¥íµë╣µ│¿ΘÇÉµ¥íΣ┐«µö╣Φ«░σ╜ò.docx differ
+--- r3/README_r4.md
++++ final/README_r4.md
+@@ -0,0 +1,26 @@
++# 硕士论文 r4 候选稿源码
++
++本目录为基于 r3 源码建立的独立修改副本。原始 r3 ZIP、原始 PDF 和原论文目录未覆盖。
++
++## 编译
++
++```bash
++bash scripts/build.sh
++```
++
++`format_review_settings.tex` 优先使用作者 Windows 字体目录中的 Times New Roman、SimSun、SimHei 等字体；在缺少这些字体的Linux环境中回退到Liberation Serif和Noto CJK，以便生成预览。当前交付PDF是在Linux回退字体环境编译，最终提交前建议在作者本机字体环境重新编译。
++
++## 重要新增文件
++
++- `figures/r4_diagrams/`：图1-1、图3-1、图3-23和图4-2的可编辑SVG及PDF。
++- `figures/annotation_R2/joint_tendon_geometry_corrected.pdf`：按RM75B MJCF关节锚点分组修正J1/J2、J3/J4、J5/J6和J7标注。
++- `figures/annotation_R2/sampling_processes_corrected.pdf`：曲面采样策略图的术语中文化版本。
++- `figures/annotation_R2/*_light.pdf`：从r3 PDF内嵌热图图像重映射为浅色背景的版本；响应像素和色标保持。原始sensor_tactile NPZ未包含在r3源码包中，因此尚未从原始数组重绘。
++- `evidence/mjcf_joint_anchor_audit.csv/.md`：关节锚点坐标核验记录。
++- `r4_51条批注逐条修改记录.docx`、`Codex_r4剩余核验任务.md`、`r4修改与编译审核报告.md`：逐项修改记录和剩余核验事项。
++
++## 当前仍需核验
++
++1. Natural Sim Root与第三章仿真任务的逐Root来源关系，需使用项目Manifest核验；当前图中采用虚线，未暗示逐Episode对应。
++2. 若项目工作区存在原始sensor_tactile数组，应由数组重新绘制图2-16、图2-17。
++3. 若四种曲面方法均保存共同拓扑和原始采样坐标，可补充测地距离与单元面积规则性指标；不可比时保留现有行列间距CV分析。
+--- r3/reference.bib
++++ final/reference.bib
+@@ -753,3 +753,27 @@
+   citedate = {2026-12-03},
+   url = {https://cdn.aaai.org/ojs/10306/10306-13-13834-1-2-20201228.pdf}
+ }
++
++
++@article{li2024dexterous_teleop,
++  author = {Li, Shuang and Hendrich, Norman and Liang, Hongzhuo and Ruppel, Philipp and Zhang, Changshui and Zhang, Jianwei},
++  title = {A Dexterous Hand-Arm Teleoperation System Based on Hand Pose Estimation and Active Vision},
++  journal = {IEEE Transactions on Cybernetics},
++  year = {2024},
++  volume = {54},
++  number = {3},
++  pages = {1417--1428},
++  doi = {10.1109/TCYB.2022.3207290},
++  citedate = {2026-12-09}
++}
++
++@article{junge2025adapt_teleop,
++  author = {Junge, Kai and Hughes, Josie},
++  title = {{ADAPT-Teleop}: Robotic Hand with Human Matched Embodiment Enables Dexterous Teleoperated Manipulation},
++  journal = {npj Robotics},
++  year = {2025},
++  volume = {3},
++  pages = {31},
++  doi = {10.1038/s44182-025-00034-3},
++  citedate = {2026-12-09}
++}
+--- r3/hithesisbook.cls
++++ final/hithesisbook.cls
+@@ -485,8 +485,8 @@
+  Extension~=~.otf~,
+  ]
+ % 审阅副本兼容：按文件加载初始西文字体，正文稍后由Windows字体覆盖。
+-\setsansfont{texgyreheros-regular.otf}
+-\setmonofont{texgyrecursor-regular.otf}
++\IfFontExistsTF{texgyreheros-regular.otf}{\setsansfont{texgyreheros-regular.otf}}{\setsansfont{Liberation Sans}}
++\IfFontExistsTF{texgyrecursor-regular.otf}{\setmonofont{texgyrecursor-regular.otf}}{\setmonofont{DejaVu Sans Mono}}
+ \bool_if:cTF {l__hit_newtxmath_bool} {
+  \cs_set_eq:NN \oldencodingdefault \encodingdefault
+  \cs_set_eq:NN \oldrmdefault \rmdefault
+--- r3/thesis.tex
++++ final/thesis.tex
+@@ -6,7 +6,7 @@
+ \usepackage{float}
+ % 审阅副本：字体与书写范例设置独立维护。
+ \input{format_review_settings}
+-\graphicspath{{figures/}{figures/framework/}{figures/network/}{figures/experiments/}}
++\graphicspath{{figures/}{figures/framework/}{figures/network/}{figures/experiments/}{figures/r4_diagrams/}}
+ \begin{document}
+ \frontmatter
+ \input{front/cover}
+--- r3/back/acknowledgements.tex
++++ final/back/acknowledgements.tex
+@@ -1,11 +1,10 @@
+ % !TeX root = ../thesis.tex
+ \begin{acknowledgements}
+-硕士阶段的学习与研究即将告一段落，谨向在此期间给予我指导、支持与帮助的老师、同学和家人致以诚挚的感谢。
++论文完成之际，谨向在学习、研究和生活中给予我指导、帮助与支持的老师、同学、合作伙伴和家人致以诚挚的感谢。
+ 
+-首先，衷心感谢导师张展教授的指导。围绕灵巧手仿真、示教数据生成与触觉跨域重建开展研究的过程，使我逐步认识到，研究工作不仅需要实现方法，还需要明确问题、核实证据并审慎解释结果。导师的指导与要求，促使我不断检查研究思路和结论边界。这些训练将对我今后的学习与工作产生持续影响。
++首先，衷心感谢导师张展教授。从研究方向的凝练、技术路线的选择，到实验分析和论文写作，导师始终给予我耐心而细致的指导。导师严谨的治学态度、对研究细节的重视以及对学术规范的要求，使我在面对复杂问题时逐渐学会明确问题、核查证据并审慎形成结论。这些训练不仅帮助我完成了学位阶段的研究，也将继续影响我今后的学习与工作。
+ 
+-感谢哈尔滨工业大学计算学部提供的学习与研究环境，感谢学习和科研过程中与我交流、给予帮助的老师和同学。日常讨论使我能够从不同角度审视问题，也使研究中的困难与反复成为积累经验的过程。
++感谢哈尔滨工业大学计算学部提供的学习和科研环境，感谢各位老师在课程学习与科研训练中的指导。感谢实验室同学在日常讨论、平台调试和实验开展过程中给予的帮助，也感谢项目合作团队在机器人模型、仿真平台和研究交流方面提供的支持。
+ 
+-感谢家人的理解与支持，使我能够专注于学业和研究。谨以此文向所有关心和帮助过我的人表达谢意。
+-
++最后，感谢家人一直以来的理解与鼓励。你们的支持让我能够安心完成学业，并在遇到困难时保持前行的力量。谨以此文向所有关心、帮助和支持过我的人表示衷心感谢。
+ \end{acknowledgements}
+Binary files r3/evidence/mjcf_joint_anchor_audit.csv and final/evidence/mjcf_joint_anchor_audit.csv differ
+--- r3/evidence/mjcf_joint_anchor_audit.md
++++ final/evidence/mjcf_joint_anchor_audit.md
+@@ -0,0 +1,12 @@
++# RM75B 关节锚点核验
++
++依据项目模型 `assets/robots/rm75b/rm75b.xml` 中 `root`、`Link1` 至 `Link7` 的层级 `pos` / `quat` 变换，按MuJoCo的wxyz四元数约定逐级累积零位姿变换。七个关节的局部 `joint pos` 均为零，因此各关节锚点位于对应Link body原点。
++
++| 关节 | 世界坐标（m） |
++|---|---|
++| J1、J2 | (0, 0, 0.26066) |
++| J3、J4 | (0, 0, 0.51666) |
++| J5、J6 | (0, 0, 0.72666) |
++| J7 | (0, 0, 0.87066) |
++
++J1/J2、J3/J4、J5/J6在当前MJCF零位定义中分别共享锚点。图中将重合关节成组标注，未将标签人为移离真实锚点。坐标表由模型层级变换计算得到；标签在渲染图中的像素位置沿对应锚点投影定位。
+--- r3/front/abstract.tex
++++ final/front/abstract.tex
+@@ -1,28 +1,20 @@
+ % !TeX root = ../thesis.tex
+ \begin{cabstract}
+-\begingroup\setlength{\baselineskip}{18.7pt}
+-灵巧手仿真示教数据生成涉及抓取候选的机器人执行、连续轨迹记录及多模态数据质量；触觉跨域重建则研究仿真与真实响应之间的分布差异。本文围绕这两个方向，在可控仿真环境中将几何抓取候选转化为专家示教，建立状态、动作和触觉观测的记录与转换方法，并利用独立组织的真实与仿真触觉窗口研究统计监督和连续潜变量映射。
++\begingroup\setlength{\baselineskip}{18pt}
++本文围绕欠驱动灵巧手的仿真示教数据生成与触觉跨域重建开展研究，建立机器人仿真平台和曲面触觉观测模型，研究抓取候选向专家轨迹的转换，并利用真实与仿真触觉窗口开展跨域重建。
+ 
+-构建睿尔曼智能RM75B机械臂与途见科技自研欠驱动灵巧手的多任务仿真平台，集成控制、任务执行与传感器记录。根据指节、指尖和手掌的几何差异构建曲面阵列，获得16个触觉区域、712维处理后观测，通过五类任务各一条代表记录检查观测接口，核对触觉数组的维度、有限性和非负性。在此基础上，将GraspQP官方评价指标适配到六驱动手部代理，参考DexEvolve设计实现进化搜索，并以腕姿格点扩展扩大可供执行检查的腕部目标范围。预抓取与抓取目标先经逆运动学预检，再检查碰撞约束与轨迹连续性，分阶段执行；严格回放复核抬升及尾段稳定。面向多种物体及装配变体生成五类任务示教，并通过任务状态和严格回放分层评价执行质量。以四种初始生成路线在15个固定物体上开展统一分级执行与严格回放对照。
++针对指节、指尖和手掌的不同曲面形态，设计分区域阵列生成方法，在仿真模型中构建16个触觉Patch和712个采样单元。对照实验中，本文方法在指尖区域生成56/56个单元，三种通用参数化方法均生成51/56个；指定中心接触测试得到712种可区分响应模式，MuJoCo Touch Grid三分量配置得到404种。抓取生成方面，将抓取质量评价适配至六驱动欠驱动手，并结合物理反馈搜索、腕姿扩展、逆运动学筛选和分阶段执行形成专家示教流程。五类任务覆盖抬升（Lift）、搬移放置（PickPlace）、堆叠（Stack）、推动（Push）和螺母装配（NutAssembly）。15个物体的四路线对照分别覆盖15、13、10和10个对象，严格回放通过0、2、4和1个。任务资产配置包括100个公开物体、56种插销几何配置和100种装配配合变体；数据集累计形成142483条成功轨迹，成功仿真时长约1000小时。
+ 
+-针对多模态示教的记录与使用，建立状态和动作的字段定义、执行前后观测的时序配对及数据转换流程，并从来源追踪、数值有效性、时间连续性和重复关系等方面开展质量控制。指定示教记录用于核对动作语义、状态字段与时序关联。操作对象包括100个公开物体和56种程序化插销几何配置，装配配合覆盖100种变体。原批次与补采数据合计形成1000.09小时成功仿真轨迹，五类任务的成功时长均超过200小时。
+-
+-触觉跨域重建先以真实数据的统计先验指导仿真物理探针构造伪配对，再以独立双域变分自编码器学习时序表示，训练门控循环单元网络映射两域潜变量。进一步引入共享参数向量场积分，探索对抗优化、多视角判别和残差修正，分别检查分布距离、邻域覆盖、输入依赖与判别器的跨会话表现。
+-
+-共享参数向量场在指定切片Wasserstein距离评价下相对原始仿真输入降低49.77\%。七方法共同对照中，改进潜变量映射的切片Wasserstein距离和最大均值差异分别为0.203885和0.330963，均为本组最低，局部邻域召回仍有限。共享场具有更高的转换样本邻域召回率，UNIT适配则出现幅值重尾。统计监督、潜变量转换及多维评价共同刻画了重建效果。
++触觉跨域重建利用真实触觉统计先验构造仿真探针伪配对，分别训练双域变分自编码器，并通过门控循环单元（GRU）建立潜变量映射；进一步引入共享参数向量场及对抗优化、多视角判别和残差修正。指定评价条件下，共享向量场的切片Wasserstein距离（SWD）由0.41降至0.21，下降约50\%。七方法对照中，改进潜变量映射取得最低SWD和最大均值差异（MMD），分别为0.20和0.33；共享向量场的邻域召回相对较高，而UNIT适配出现幅值重尾。结果表明，触觉跨域重建需要联合评价分布距离、局部覆盖和输入依赖。
+ \par\endgroup
+ \end{cabstract}
+ 
+ \begin{eabstract}
+-\begingroup\setlength{\baselineskip}{18.7pt}
+-Simulation-based demonstration generation for dexterous hands requires executable grasps, continuous trajectory recording, and consistent multimodal data. Cross-domain tactile reconstruction addresses the distribution differences between simulated and real responses. This thesis studies both directions: converting geometric grasp candidates into expert demonstrations in a controlled simulation environment, defining recording and conversion procedures for states, actions, and tactile observations, and learning statistical supervision and continuous latent mappings from separately organized real and simulated tactile windows.
++\begingroup\setlength{\baselineskip}{18pt}
++This thesis studies simulation-based demonstration generation and cross-domain tactile reconstruction for an underactuated dexterous hand. A robotic simulation platform and a curved tactile observation model are established, connecting grasp candidates to executable expert trajectories and supporting reconstruction between real and simulated tactile windows.
+ 
+-A multi-task platform integrates an RM75B manipulator from RealMAN and an underactuated dexterous hand developed by Tachin-Tech, including control, task execution, and sensor recording. Curved arrays adapted to the finger segments, fingertips, and palm provide 16 sensing patches and 712 processed channels. One historical record from each of five tasks passes tactile dimension, finiteness, and non-negativity checks. Official GraspQP metrics are adapted to a six-drive hand surrogate, and evolutionary search is implemented with reference to DexEvolve. A wrist-pose lattice supplies alternative targets. Inverse kinematics checks reachability at pre-grasp and grasp, followed by collision and trajectory-continuity checks and staged execution. Strict replay checks lifting and terminal stability. Demonstrations for five task types are generated across multiple objects and assembly variants, with task outcomes and strict replay used for layered evaluation of execution quality. Four initial-generation routes are compared on 15 fixed objects through shared staged execution and strict replay.
++A region-specific array generation method is designed for finger segments, fingertips, and the palm, producing 16 tactile patches and 712 sensing elements. In the fingertip comparison, the proposed method generates 56/56 elements, whereas three general-purpose parameterization methods generate 51/56. The center-contact test yields 712 distinguishable response patterns, compared with 404 for the three-component MuJoCo Touch Grid. For demonstration generation, grasp-quality evaluation is adapted to a six-actuator underactuated hand and combined with physical-feedback search, wrist-pose expansion, inverse-kinematics screening, and staged execution. Five task types are covered: lifting, pick-and-place, stacking, pushing, and nut assembly. Across 15 objects, four candidate-generation routes cover 15, 13, 10, and 10 objects, with 0, 2, 4, and 1 strict-replay passes. The task assets comprise 100 public objects, 56 pin geometries, and 100 assembly variants. The dataset contains 142,483 successful trajectories and approximately 1,000 hours of successful simulation time.
+ 
+-Multimodal recording defines state and action fields, temporal pairing between observations and commands, and a conversion procedure. Quality control examines provenance, numerical validity, temporal continuity, and duplication. Checks of the demonstration records distinguish action semantics, command continuity, and state-field availability. The manipulated objects include 100 public object models and 56 procedural pin geometries, with 100 variants of pin--socket assemblies. The original batch and supplementary collection together provide 1000.09 hours of successful simulation trajectories, with more than 200 successful hours for each of the five task types.
+-
+-Cross-domain reconstruction uses separately registered real and simulated tactile windows. Real tactile statistics guide simulated physical probes to construct pseudo-pairs. Independent variational autoencoders learn temporal representations for the two domains, connected by a gated recurrent unit mapping network. Shared-parameter vector-field integration, adversarial optimization, multi-view discrimination, and residual refinement are then explored. Evaluation separately examines distribution distances, neighborhood coverage, input dependence, and cross-session discriminator behavior.
+-
+-The shared vector field reduces the specified sliced Wasserstein distance by 49.77\% relative to raw simulated inputs. In a seven-method comparison, the improved latent mapping achieves the lowest sliced Wasserstein distance and maximum mean discrepancy, 0.203885 and 0.330963, while its local neighborhood recall remains limited. The shared field provides higher recall among the conversion methods; the UNIT adaptation develops a heavy response tail. These results characterize distribution quality, neighborhood coverage, and input dependence separately.
++For tactile reconstruction, real tactile statistics guide simulated probes to construct pseudo-pairs. Independent domain-specific variational autoencoders and a gated recurrent unit (GRU) establish the latent mapping, which is further extended with a shared-parameter vector field, adversarial optimization, multi-view discrimination, and residual refinement. Under the specified evaluation protocol, the vector-field output reduces the sliced Wasserstein distance (SWD) from 0.41 to 0.21, a reduction of approximately 50\%. In the seven-method comparison, the improved latent mapping achieves the lowest SWD and maximum mean discrepancy (MMD), 0.20 and 0.33; the shared vector field provides higher neighborhood recall, while the UNIT adaptation exhibits a heavy response tail. These results motivate joint evaluation of distribution distance, local coverage, and input dependence.
+ \par\endgroup
+ \end{eabstract}
+--- r3/body/ch03_demonstration_generation.tex
++++ final/body/ch03_demonstration_generation.tex
+@@ -2,19 +2,19 @@
+ \chapter{仿真示教数据生成与质量控制}
+ \label{chap:demonstration_generation}
+ 
+-仿真示教数据的生成包含两个相互衔接的过程：先将抓取候选转化为机器人能够执行的任务轨迹，再将执行中的状态、动作和多模态观测整理为可追溯的数据。本章沿此顺序介绍候选搜索、机器人约束筛选及专家示教验证，随后说明数据表示、时序关联、格式转换和质量检查。
++仿真示教数据生成包含两个相互衔接的过程：将抓取候选转化为机器人能够执行的任务轨迹，并将执行中的状态、动作和多模态观测整理为可追溯的数据。本章先介绍候选生成、可达性筛选和任务执行，再说明示教数据的表示、时序关联、格式转换及质量控制。
+ 
+-\section{抓取候选与专家示教生成}
++\section{抓取候选生成与可达性筛选}
+ \label{sec:merged_grasp_generation}
+ \input{body/ch03_sections/grasp_generation}
+ 
+ \section{示教数据组织与质量控制}
+ \label{sec:merged_data_quality}
+-任务轨迹既要满足操作判据，也要保留训练所需的动作语义和观测关系。以下将前述执行过程转化为具有统一字段、时间索引及来源标识的多模态数据，并通过指定记录检验转换与质量检查流程。
++任务轨迹既要满足操作判据，也要保留训练所需的动作语义和观测关系。以下将执行过程整理为具有统一字段、时间索引及来源标识的多模态数据，并通过指定记录检验转换与质量检查流程。
+ \input{body/ch03_sections/data_quality}
+ 
+ \section{本章小结}
+ \label{sec:grasp_demonstration_summary}
+-本章从抓取候选出发，结合欠驱动约束、机械臂可达性和分阶段执行生成专家示教，再以任务反馈及严格回放检查执行质量。在同一Sugar Box与相近源抓取下，10条局部初态扰动记录均通过严格回放；程序化装配案例进一步展示了抓持保持对运输和插入过程的影响。 15物体的生成器替换对照中，四条路线经共享分级处理分别覆盖15、13、10和10个对象，统一严格回放通过0、2、4和1个。不同生成先验可通过统一候选接口进入分级执行，任务覆盖与持续承载质量则呈现各自差异。
++本章从抓取候选出发，结合欠驱动约束、机械臂可达性和分阶段执行生成专家示教，再以任务反馈及严格回放检查执行质量。在同一Sugar Box与相近源抓取下，10条局部初态扰动记录均满足严格回放要求；程序化装配案例进一步展示了抓持保持对运输和插入过程的影响。15物体的生成器替换对照中，四条路线经共享分级处理分别覆盖15、13、10和10个对象，统一严格回放通过0、2、4和1个。统一候选接口将不同生成先验接入分级执行，任务覆盖与持续承载质量则呈现各自差异。
+ 
+-生成轨迹按统一的状态、动作与触觉字段保存，执行前后观测通过控制周期关联，来源清单追踪原始记录及派生数据。指定导出和五类任务代表记录的核验表明，格式转换能够保留源记录中的数值信息。历史数据中的命令断点与状态缺项则由连续性和字段检查识别。研究对象覆盖100个公开物体及56种插销几何配置，装配示教包含100种配合变体。截至2026年12月2日，原批次与独立补采合计保存144262条执行记录，包含101个批次资产标识；142483条成功轨迹累计1000.090903小时，五类任务均超过200成功小时，1779条失败轨迹另列。操作结果与数据质量分别记录，后续研究可据任务状态、字段及来源清单选择样本。
++生成轨迹按统一的状态、动作与触觉字段保存，控制周期关联执行前后观测，来源清单追踪原始记录及派生数据。指定导出和五类任务代表记录的核验表明，格式转换能够保留源记录中的数值信息。研究对象覆盖100个公开物体、56种插销几何配置和100种装配配合变体。截至论文写作时，五类任务累计保存142483条成功轨迹，成功仿真时长约1000小时；另保存1779条失败记录。操作结果与数据质量分别记录，后续研究可据任务状态、字段及来源清单选择样本。
+--- r3/body/ch01_introduction.tex
++++ final/body/ch01_introduction.tex
+@@ -2,7 +2,7 @@
+ \chapter{绪论}
+ \label{chap:ch01_introduction}
+ 
+-\section{研究背景与意义}
++\section{研究背景}
+ \label{sec:research_background}
+ 
+ 灵巧手操作依靠多个手指共同接触和移动物体。机器人既要规划手指运动，也要在接触变化时保持物体稳定。与将物体从一个位置搬运到另一位置相比，调整物体姿态、稳定持握以及沿约束方向完成装配，对局部接触状态和运动精度提出了不同要求。多指灵巧手能够通过改变接触位置与手指配合方式完成多样化操作，但也需要处理多个接触点之间的相互作用。已有手内操作研究展示了换指、多指协调及利用重力调整物体姿态等行为，体现了这类任务中运动控制与接触变化的紧密联系\cite{openai2020dexterous}。对于持续接触和多指协调任务，预先给定的末端位姿通常还需要与观测和执行反馈相结合，以估计当前状态、选择动作并修正后续运动。如何获得与接触过程相关的感知信息，并使其服务于可执行的操作，是研究灵巧手操作的一项基础问题。
+@@ -11,20 +11,20 @@
+ 
+ 研究这些问题，离不开可重复执行和对照分析的实验条件。实机多指示教往往伴随反复的物体复位、手指调整和遮挡处理，设备占用、磨损以及碰撞和施力风险随之增加。多指操作研究中对实际试验耗时与成本的讨论，以及接触丰富示教采集中的安全问题，反映了扩大实机试验规模的现实困难\cite{openai2020dexterous,fang2024rh20t}。仿真环境允许保存和恢复场景初态，调整物体位姿与接触参数，也能直接读取关节、物体和接触状态。借助这些条件，可以重现失败过程、自动生成示教，并在部署前筛查碰撞与不可达配置，减少实机上的反复复位和试错操作。仿真到实机的应用仍需处理模型误差\cite{tobin2017randomization}。仿真抓取的几何评价与机器人执行可行性属于不同环节；已有研究将候选获取与可达性筛选区分开来\cite{bohg2014grasp}。
+ 
+-仿真资产与实验室硬件配置相对应，选用睿尔曼智能RM75B机械臂与途见科技（北京）有限公司（以下简称途见科技）自研的欠驱动灵巧手模型。模型的组织依据为设备型号、手部关节拓扑和名义安装关系。仿真感知区域按实机指节、指尖和手掌的布局设置，具体单元位置和朝向由皮肤网格计算。仿真模型按照真实电子皮肤的阵列规格，在对应皮肤曲面上建立了逐单元的位置、朝向及通道索引关系；后续实机实验将开展触觉响应幅值标定。生成示教还要解决运动执行问题。物体相对抓取姿态需转换为机械臂运动，检查范围涵盖接近、闭合、保持及后续任务执行。完整的专家示教由候选生成、机器人可达性筛选以及轨迹与任务验证共同支撑。 
++本研究依托灵巧手触觉数据增强合作项目。项目面向多源操作数据，构建由实机采集、仿真生成和触觉手套采集组成的协同体系：实机采集空间部署机器人与目标物体，仿真环境配置机器人模型和场景生成模块，触觉手套采集空间结合可穿戴式触觉手套与动作捕捉系统记录人手操作。项目通过人手—灵巧手结构映射、物理参数修正和域适应学习，建立实机操作、类人动作与仿真场景之间的数据联系，形成兼顾物理真实性、类人操作特征和场景多样性的数据增强资源。本文聚焦其中与本研究直接相关的仿真示教生成和触觉跨域重建环节，不涉及完整三源体系的实机与手套采集实现。
+ 
+-本研究依托与途见科技开展的灵巧手仿真数据合作项目。示教数据涵盖抬升、搬移放置、堆叠、推动和装配五类任务。项目对机器人模型适配、任务执行、数据组织及质量控制的要求，构成平台与示教数据研究的实际应用背景。
++仿真资产与实验室机器人配置相对应，采用RM75B机械臂与六驱动欠驱动灵巧手模型。模型依据设备型号、手部关节拓扑和名义安装关系组织；触觉感知区域参照手部指节、指尖和手掌的布局设置，单元位置、朝向及通道索引由皮肤网格计算。抓取示教还需将物体相对手部的候选姿态转换为机械臂目标，并检查接近、闭合、保持及后续任务执行。由此，专家示教生成需要同时处理候选构型、机器人可达性和轨迹执行结果。
+ 
+-专家示教的基本信息包括机器人的执行前观测、控制命令和执行后的状态变化，其中状态、动作、视觉和触觉都需关联到相应执行时刻，才能构成明确的学习样本。示教学习的效果受到观测内容、动作定义和轨迹质量的共同影响\cite{mandlekar2022demonstrations}。抬升、搬移放置、堆叠、推动和螺母装配的示教均记录机器人状态、控制命令与传感器输出，并转换为LeRobot数据表示。转换时需明确每条动作对应的观测时刻，并记录视觉与触觉的采样关系，以保留原有执行含义。建立单次执行内部的记录关联后，研究转向真实与仿真触觉之间的分布差异。
++专家示教的基本信息包括机器人的执行前观测、控制命令和执行后的状态变化，其中状态、动作、视觉和触觉都需关联到相应执行时刻，才能构成明确的学习样本。观测内容、动作定义和轨迹质量共同影响示教学习效果\cite{mandlekar2022demonstrations}。抬升、搬移放置、堆叠、推动和螺母装配的示教均记录机器人状态、控制命令与传感器输出，并转换为LeRobot数据表示。转换时需明确每条动作对应的观测时刻，并记录视觉与触觉的采样关系，以保留原有执行含义。建立单次执行内部的记录关联后，研究转向真实与仿真触觉之间的分布差异。
+ 
+ 仿真触觉与真实触觉的差异进一步涉及传感器结构、接触响应及滤波、归一化等处理。TACTO将物理接触与传感器成像联系起来，Taxim针对GelSight的光学响应和标记位移建立模型并进行实测校准\cite{wang2022tacto,si2022taxim}。这些研究表明，触觉观测由传感器结构、材料响应和信号处理共同决定。仿真侧由MuJoCo原生触觉及后处理形成712维响应，真实侧则采用已有实机处理后触觉记录。逐样本物理监督要求两域在接触位置、姿态、加载过程和采样时刻上建立可核对的对应，而现有记录分别来自自然仿真任务与真实采集。真实响应的统计结构可作为构造伪配对的依据。后续研究考察这种监督对完整触觉重建的作用，以及输出分布与输入接触结构的关系。
+ 
+ 这些需求贯穿仿真平台、专家示教、数据质量与触觉跨域重建的研究过程。机器人与触觉观测的集成，为在统一仿真条件下分析多任务接触过程提供实验载体；将抓取候选与机械臂约束、轨迹执行相结合，有助于明确几何抓取方案转化为可执行专家示教所需满足的条件。多模态数据的来源、关联和转换过程经过核查，使后续分析能够追溯到具体执行记录，减少数据语义不一致带来的歧义。在此基础上，利用真实统计信息探索仿真触觉重建，研究分布逼近与输入结构保持之间的关系，可以帮助认识仿真数据用于真实触觉研究时的条件与局限。本文将机器人模型、操作执行与多模态数据流程联系起来，围绕抓取可执行性、跨域监督对应和触觉重建质量展开研究，使仿真数据生成与触觉跨域分析在统一的实验环境中开展。
+ 
+-\section{国内外研究现状}
++\section{相关研究现状}
+ \label{sec:related_work}
+ 
+-\subsection{机器人仿真与触觉感知建模}
++\subsection{机器人仿真及触觉建模}
+ \label{subsec:simulation_tactile_modeling}
+ 
+ 机器人仿真为控制和操作研究提供动力学、碰撞检测与接触计算基础。MuJoCo采用广义坐标描述多关节系统，并将接触和约束求解纳入动力学计算，支持执行器及机构约束建模\cite{todorov2012mujoco}。面向大规模策略学习，Isaac Gym通过GPU物理仿真和张量接口连接环境状态与学习过程，减少仿真与训练之间的数据传输开销\cite{makoviychuk2021isaacgym}。这类平台主要解决物体和机器人如何运动、如何发生接触的问题，而特定触觉传感器的输出还涉及接触量如何作用于敏感材料，以及形变或受力如何转换为信号。动力学仿真给出接触状态，传感器模型再将接触量转换为可观测信号；两者共同决定触觉仿真的内容与精度。
+@@ -35,7 +35,7 @@
+ 
+ 对曲面阵列而言，还需明确感知单元的位置、朝向与覆盖区域，以及空间采样后信号处理的作用。已有研究从传感器结构、曲面贴合、Taxel布局和响应重建等角度展开。曲面传感器的研究重点之一是几何适配与制造。Kim等将37个触觉像素单元（tactile element，Taxel）集成于三维曲面指尖模块，借助模具成形适配指尖曲率，并标定接触力与位置。针对复杂机器人手指曲面，Wang等设计18个感知单元，以点云拟合和三角搜索确定空间配置，这与本研究的几何布置问题较为接近。柔性皮肤则涉及曲面贴合和串扰：Ruppel等研究可覆盖双曲面的弹性触觉皮肤，Kwon等借助多级微结构与机械隔离结构减小柔性表面弯曲和Taxel间串扰的影响\cite{kim2013curved,wang2021curved,ruppel2022elastic,kwon2022mdps}。在阵列布局与信号重建方面，Kong等用拓扑优化设计稀疏Taxel阵列，结合学习方法恢复高分辨率压力分布；Wu和Liu以点扩散函数构建Taxel触觉图案超分辨率。任务相关的接触分布同样影响传感单元的利用效率，Kim等据此研究灵巧手的Taxel选址\cite{kong2025sparse,wu2024psf,kim2026whichtaxels}。硬件阵列覆盖、信号重建及任务策略输入是上述研究的主要对象，而给定机器人网格上的固定数量曲面采样属于几何布置问题。本研究的712维标量观测来自MuJoCo原生触觉传感器及后处理，布局评价着重考察空间覆盖、响应位置和幅值的关系，与视觉触觉成像的评价对象不同。阵列布局决定接触由哪些单元采样，信号处理进一步改变激活范围和幅值。据此，几何布局、原生读出和处理后响应分别展开讨论，并以具体手部网格为基础，为指节、指尖和手掌生成固定数量的曲面采样位置。该方法的评价重点是采样点与手部网格的空间关系及其后续触觉读出。
+ 
+-\subsection{灵巧手抓取生成与可执行操作}
++\subsection{灵巧手抓取生成}
+ \label{subsec:grasp_generation_execution}
+ 
+ 抓取生成需要根据物体几何和手部结构，确定接触位置、手掌位姿及手指配置。解析方法通常以力闭合、接触约束和穿透惩罚等指标评价候选，数据驱动方法则利用已有抓取样本学习从物体观测到抓取配置的关系。Bohg等的综述按照物体先验和数据来源梳理了相关路线，并指出抓取选择还需考虑机器人可达性\cite{bohg2014grasp}。对于多指手，接触组合和关节配置相互影响，生成过程既要避免手物穿透，又要保留不同抓持方式。北京大学等机构的DexGraspNet利用可微力闭合估计与几何能量优化生成抓取，再通过物理仿真检验候选，为学习式抓取提供数据\cite{wang2023dexgraspnet}。这种路线将抓取搜索与数据构建联系起来，其评价结果与所采用的手型、接触假设和仿真设置相关，跨平台应用时需要结合具体机器人的执行约束进行解释。
+@@ -48,10 +48,10 @@
+ 
+ 从稳定抓持进一步走向可执行操作，还需要建立目标姿态与运动过程之间的联系。UniDexGrasp将多样抓取候选生成与目标条件抓取策略分开，通过姿态分布建模、课程学习和教师学生策略学习连接视觉观测与抓取执行\cite{xu2023unidexgrasp}。这种候选与目标条件策略相结合的方式，为抓取构型向操作执行的过渡提供了参考。本研究所用七自由度机械臂和六驱动欠驱动灵巧手对抓取构型提出了具体要求：抓取参数需满足腱传动关系，腕部目标则须符合机械臂运动学约束。公开方法产生的候选先转换为本平台的驱动表示。经过可达性筛选、接近与闭合执行及任务回放，最终获得适用于指定机器人结构的专家轨迹。
+ 
+-\subsection{专家示教与多模态操作数据}
++\subsection{灵巧手示教数据}
+ \label{subsec:demonstrations_multimodal_data}
+ 
+-现有仿真操作平台的常见任务多以平行夹爪抓放为主，夹爪控制维度较低，接触模式也相对简单。相比之下，多指灵巧手的建模、控制调试与稳定执行更为复杂，既涉及多接触点的协调，也涉及欠驱动机构的关节耦合。遥操作同样如此：机械臂位姿、手指驱动状态和物体接触需要同时协调。手指遮挡会影响操作者对局部接触的判断，欠驱动传动又使手部动作与各关节姿态之间存在耦合。AnyTeleop通过手姿估计、运动重定向和轨迹生成连接不同手臂与手型，也指出快速运动跟踪和手部自遮挡会影响遥操作质量\cite{qin2023anyteleop}。本平台的前期操作中，人工方式主要适合少量示范、关键姿态调整和任务过程观察。要持续获得数量充足、质量一致的多指轨迹则较困难。基于这一实际需求，数据以自动生成的可执行示教为主，人工操作承担任务设定与必要的辅助修正。
++现有仿真操作平台的常见任务多以平行夹爪抓放为主，夹爪控制维度较低，接触模式也相对简单。相比之下，多指灵巧手的建模、控制调试与稳定执行更为复杂，既涉及多接触点的协调，也涉及欠驱动机构的关节耦合。遥操作同样如此：机械臂位姿、手指驱动状态和物体接触需要同时协调。手指自遮挡会影响视觉姿态估计的准确性，人体手部映射到机器人时还需处理运动学差异；缺少力觉反馈时，操作者也较难直接判断接触载荷。已有手臂—灵巧手遥操作研究专门处理手指自遮挡问题，并通过主动视觉改善手部观测\cite{li2024dexterous_teleop}；人手形态匹配研究则指出，手部结构和被动顺应性会影响遥操作映射及接触丰富任务的执行\cite{junge2025adapt_teleop}。本平台的前期实验中，人工方式主要用于少量示范、关键姿态调整和任务过程观察。要持续获得数量充足、质量一致的多指轨迹，还需处理手部跟踪、运动重定向和接触反馈等问题。基于这一实际需求，数据以自动生成的可执行示教为主，人工操作承担任务设定与必要的辅助修正。
+ 
+ 规划、控制器和已有轨迹为自动示教生成提供了数据来源，使给定任务条件下的执行序列可以批量构造。以MimicGen为例，少量源示教被拆分为以物体为中心的子任务片段，再经坐标变换及轨迹插值适配新场景，最终保留实际执行成功的轨迹\cite{mandlekar2023mimicgen}。人机协作与运动规划的结合则着眼于动作阶段：可规划的部分自动生成，人工示教集中在较难规划的操作环节\cite{mandlekar2023humanloop}。批量生成的效果取决于任务分解、物体位姿、控制接口和执行反馈。灵巧手还涉及多指驱动耦合与接触稳定性。RoboMimic的离线对照研究揭示了观测选择、历史信息和示教质量对策略学习效果的影响\cite{mandlekar2022demonstrations}。本研究以自动候选生成和仿真执行构成示教主体，同时统一记录数据字段及其时间关系。
+ 
+@@ -65,14 +65,14 @@
+ 
+ 示教格式中的回合标识、时序字段和训练划分承担不同职责。RoboMimic按示教键组织观测与动作序列，可用过滤键指定训练和验证回合；验证损失和环境执行成功率对应不同的选模条件\cite{mandlekar2022demonstrations}。MimicGen以源示教和物体参考系构造新场景轨迹，评价涉及对象、初态和机器人变化\cite{mandlekar2023mimicgen}。因而，复用同一源记录的窗口应保留来源关联，划分时还需明确希望检验的是新轨迹、新物体还是新环境。对于实机记录，BridgeData V2以5~Hz控制机械臂，记录多视角图像、机器人状态及动作，并区分遥操作与脚本来源。DROID登记多视角标定与场景身份，按机器人、采集机构及建筑分组核对场景重复。RH20T提供带时间戳的视觉、力矩、音频和动作等记录及查询接口\cite{walke2023bridgedata,khazatsky2024droid,fang2024rh20t}。在跨数据集合并时，Open X-Embodiment使用统一回合格式承载各来源的数据，其共同字段适合接入训练流程，时钟与来源独立性仍按具体采集系统核对\cite{openx2024embodiment}。这些差异对应第三章的三项检查，即动作和观测的时间关系、跨格式来源追踪以及划分粒度。
+ 
+-\subsection{触觉Sim-to-Real与跨域重建}
++\subsection{触觉跨域重建}
+ \label{subsec:tactile_sim_to_real}
+ 
+ Sim-to-Real研究需要处理模型近似和真实采集条件引起的差异。一类方法从仿真侧改善物理模型或扩大参数覆盖。Tobin等通过随机化纹理、光照和相机条件训练视觉定位模型，说明在特定任务中可以降低对单一渲染条件的依赖\cite{tobin2017randomization}。触觉随机化则需要进一步考虑传感器内部结构和敏感材料对接触信号转换的影响。Sferrazza和D'Andrea利用有限元模型生成软材料形变和图像特征，以仿真力分布监督回归模型，并通过相机映射与校准应用于真实视觉触觉观测\cite{sferrazza2022simtoreal}。该路线以物理模型和标定条件连接两域，涉及的分布力真值来源也需与真实独立测量区分。物理建模与数据驱动校准可在不同阶段配合使用，其选择取决于可获得的监督信息，以及模型误差向最终读出的传递方式。
+ 
+ 触觉迁移所需的监督与读出形式取决于应用。在力场表征与操作控制方向，Xu等构建可微触觉模拟器，为策略提供密集法向和切向力场，并借助滚球任务研究策略学习及实机迁移\cite{xu2023efficienttactile}。光学触觉图像迁移则需处理背景、接触纹理和任务判别特征。Azulay等提出双向生成对抗网络SightGAN，在图像差分上加入背景和接触纹理重建约束，以保留细小接触痕迹。Jing等提出自适应相关注意与任务约束网络（Adaptively Correlation-Attentive and Task-Related Network，ACTNet），以对抗训练转换仿真图像，并用触觉分类目标约束生成结果，在真实触觉图像上检验分类表现\cite{azulay2024sightgan,jing2023actnet}。与力场策略学习及光学图像转换不同，本研究以按既定通道和帧序排列的标量触觉窗口为重建对象，考察完整输出的分布、区域结构与输入依赖。
+ 
+-与本文方法较为接近的是Narang等针对BioTac传感器开展的研究。他们建立三维有限元接触模型，分别以变分自编码器（Variational Autoencoder，VAE）学习仿真形变和真实电信号的潜表示，再利用有限的配对监督训练潜空间投影，实现两类观测之间的转换\cite{narang2021latentprojections}。该方法分别表示复杂物理形变与传感器电响应，再由监督映射连接独立潜空间。近期的TactSpace进一步使用模态专属编码器，将仿真穿透深度、有限元Taxel应力和真实电容信号映射到共享潜空间，并结合对比对齐与跨模态重建评价形状识别、力预测和几何重建；瓶颈潜变量重建（Sim2Real via Bottlenecked Latent Reconstruction，SBLR）则于2026年提出以仿真原生触觉代理为源域，通过非配对随机探测和近邻伪配对训练Rectified-Flow转换网络，将真实传感器潜表示对齐到仿真代理表示\cite{joarder2026tactspace,yang2026sblr}。这些工作将触觉迁移从原始信号拟合扩展到跨模态潜表示和任务迁移，但其传感器类型、输入表示及下游目标与本文的712维完整窗口重建不同。本文面向途见科技灵巧手的712维处理后标量响应学习两域表示及潜变量映射。仿真观测由MuJoCo原生touch和处理链生成，真实观测取自既有实机记录；物理探针则在真实统计先验引导下构造训练监督。由此引出的研究问题包括统计伪配对的构造、映射对自然任务仿真输入的适用性，以及完整触觉窗口的分布与结构评价。
++与本文方法较为接近的是Narang等针对BioTac传感器开展的研究。他们建立三维有限元接触模型，分别以变分自编码器（Variational Autoencoder，VAE）学习仿真形变和真实电信号的潜表示，再利用有限的配对监督训练潜空间投影，实现两类观测之间的转换\cite{narang2021latentprojections}。该方法分别表示复杂物理形变与传感器电响应，再由监督映射连接独立潜空间。近期的TactSpace进一步使用模态专属编码器，将仿真穿透深度、有限元Taxel应力和真实电容信号映射到共享潜空间，并结合对比对齐与跨模态重建评价形状识别、力预测和几何重建；瓶颈潜变量重建（Sim2Real via Bottlenecked Latent Reconstruction，SBLR）则于2026年提出以仿真原生触觉代理为源域，通过非配对随机探测和近邻伪配对训练Rectified-Flow转换网络，将真实传感器潜表示对齐到仿真代理表示\cite{joarder2026tactspace,yang2026sblr}。这些工作将触觉迁移从原始信号拟合扩展到跨模态潜表示和任务迁移，但其传感器类型、输入表示及下游目标与本文的712维完整窗口重建不同。本文面向六驱动欠驱动灵巧手的712维处理后标量响应学习两域表示及潜变量映射。仿真观测由MuJoCo原生touch和处理链生成，真实观测取自既有实机记录；物理探针则在真实统计先验引导下构造训练监督。由此引出的研究问题包括统计伪配对的构造、映射对自然任务仿真输入的适用性，以及完整触觉窗口的分布与结构评价。
+ 
+ 探针接触依据真实训练集（Real Train）的高斯混合模型（Gaussian Mixture Model，GMM）及局部感知区域（Patch，即手部曲面上布置离散触觉单元的连续区域）的响应统计设置，所得探针数据构成统计伪配对仿真数据（Paired Sim）。两域的触觉表示独立学习，随后以门控循环单元（Gated Recurrent Unit，GRU）映射网络连接潜空间。自然任务仿真数据在部署时经编码、映射和真实域解码生成完整四帧712维输出。第四章据此检验统计监督向自然任务输入的适用性。
+ 
+@@ -80,52 +80,29 @@
+ 
+ 连续向量场提供了另一类跨分布映射建模方式。连续归一化流（Continuous Normalizing Flow，CNF）通过常微分方程（Ordinary Differential Equation，ODE）描述潜状态的连续演化。Neural ODE以神经网络描述状态变化率，再经数值求解器积分。Flow Matching以条件概率路径的目标速度场回归训练CNF，条件流匹配（Conditional Flow Matching，CFM）及其最优传输变体（Optimal Transport CFM，OT-CFM）对源、目标样本的耦合方式作了拓展。Rectified Flow学习连接两分布样本的直线路径，多样本流匹配则利用小批量耦合改善流轨迹的直线程度\cite{chen2018neuralode,lipman2023flowmatching,tong2024otcfm,liu2023rectifiedflow,pooladian2023multisample}。随机插值（Stochastic Interpolants）进一步以连续时间插值统一确定性流与随机扩散过程\cite{albergo2025stochastic}。这些方法均以连续动力学描述分布传输，但其概率路径、源目标耦合和训练目标各不相同。第四章借鉴连续流的建模思想，构造源条件向量场。潜状态经显式Euler积分更新，模型以统计伪配对初始化，训练涉及对抗、输入保持及修正场约束。这一训练目标与积分形式针对触觉任务设计，区别于标准Flow Matching及Rectified Flow的直接复现。
+ 
+-迁移评价也必须与上述目标对应。生成对抗网络关于分布一致性的结论以理想判别器和充分优化等条件为前提；解释实际训练中的接受率，还需结合判别器排序和分布指标\cite{goodfellow2014gan}。核两样本检验提供了比较分布的另一种手段，核函数、表示方式和样本条件均会影响检验结果\cite{gretton2012mmd}。样本质量与分布覆盖可借助密度和覆盖指标刻画，二者同样依赖所选特征空间\cite{naeem2020metrics}。输出分布及局部覆盖之外，输入依赖指标还检验生成结果与原始接触信息的关联。训练中参与优化的判别器、迁移前冻结的域分类器和迁移后重新训练的分类器具有不同评价角色，需结合各自的数据和训练过程解释。对于触觉跨域重建，需要将判别器表现、分布统计和输入依赖分开考察，并检查空间响应与帧间变化。表\ref{tab:related_work_routes}归纳了相关路线的监督与适用条件。本研究关注具体机器人上的可执行示教和来源明确的触觉读出，并在有限统计监督下研究触觉重建与结构保持。对应的评价分别从执行、分布和输入依赖等角度展开。
++现有研究分别为抓取候选优化、示教数据组织、触觉仿真和跨域映射提供了方法基础，但在欠驱动灵巧手上的可执行轨迹生成、来源可追溯的多模态数据组织，以及完整触觉窗口的跨域重建方面，仍需结合具体机构和观测定义开展系统研究。本文围绕上述问题组织后续研究，并分别从机器人执行、数据质量和触觉重建三个层面开展验证。
+ 
+-\begin{table}[htbp]
+-  \centering
+-  \caption{相关研究路线及其与本文的关系}
+-  \label{tab:related_work_routes}
+-  \small
+-  \begin{tabularx}{\textwidth}{p{.22\textwidth}Xp{.28\textwidth}}
+-    \toprule
+-    研究方向 & 代表性方法及主要工作 & 与本文的联系\\
+-    \midrule
+-    灵巧手抓取生成 & GraspQP、DexEvolve、BODex、DexGraspNet 2.0等研究接触优化、物理细化与大规模候选生成 & 提供抓取候选与质量评价基础；本文进一步适配六驱动欠驱动手，并结合机械臂可达性和任务执行验收\\
+-    机器人示教与数据集 & MimicGen、RoboMimic、BridgeData V2、DROID和RH20T分别研究示教扩展、策略学习及多模态数据采集 & 为自动示教生成、数据组织和时序关联提供方法参照；本文侧重特定欠驱动手上的轨迹构建与记录质量\\
+-    触觉仿真与标定 & TACTO、Taxim、DiffTactile、FOTS和Taccel研究光学触觉图像、材料形变及可微接触模拟 & 提供触觉仿真和真实标定思路；本文处理MuJoCo原生触觉形成的结构化标量阵列\\
+-    触觉跨域重建 & BioTac潜空间投影、SightGAN、ACTNet和TactSpace研究跨模态表示、图像域转换及任务相关对齐 & 为统计伪配对、双域表示和输出重建提供参考；本文目标为完整四帧712维触觉窗口\\
+-    非配对生成与连续映射 & CycleGAN、UNIT、DANN、Neural ODE、Flow Matching和Rectified Flow分别研究非配对转换、域适应与连续分布传输 & 为潜变量映射和共享向量场提供理论背景；本文采用源条件积分模型，并以触觉输出质量和输入依赖进行评价\\
+-    \bottomrule
+-  \end{tabularx}
+-\end{table}
+-
+-表\ref{tab:related_work_routes}将相关工作归纳为抓取生成、示教数据、触觉仿真和跨域重建等方向。各类方法的输入与验证对象不同，本文分别借鉴其候选优化、数据组织和跨域表示思路，并将这些方法连接到同一欠驱动灵巧手平台与完整触觉观测上。
+-
+-\section{研究问题与技术难点}
++\section{研究问题}
+ \label{sec:research_problems}
+ 
+-机器人执行条件、示教生成、数据使用和触觉跨域重建构成研究的递进关系。机器人机构、驱动耦合与曲面阵列决定操作的执行方式和可用观测。基于这些条件，抓取候选经过可达性筛选与物理执行后形成专家轨迹；轨迹中的状态、动作和传感器记录则需建立一致的时间及来源关系，才能用于模型训练。真实与仿真触觉之间的差异进一步引出完整观测层面的跨域重建问题。第二章建立模型和观测基础，第三章贯通示教生成与数据质量控制，第四章研究触觉跨域表示及其优化评价。上述工作涉及四个相互衔接的研究问题：
++机器人机构、驱动耦合与曲面阵列决定操作的执行方式和可用观测；抓取候选经过可达性筛选与物理执行后形成专家轨迹，轨迹中的状态、动作和传感器记录还需建立一致的时间及来源关系；真实与仿真触觉之间的差异进一步引出完整观测层面的跨域重建问题。围绕上述关系，本文研究三个相互衔接的问题：
+ 
+ \begin{enumerate}
+-  \item \textbf{抓取候选如何转化为可执行示教？} 在六驱动手与机械臂的约束下，以逆运动学残差评价预抓取与抓取目标的可达性，再结合分阶段执行和严格回放结果，考察几何候选转化为可执行示教的条件。
+-  \item \textbf{多模态示教能否保留可核对的时序和来源？} 对照动作与执行前后观测的索引、字段语义和连续性，再按来源标识检查重复及跨划分复用。
+-  \item \textbf{统计伪配对能否支持完整触觉窗口重建？} 在自然任务仿真输入上，分别检查冻结评价器的域判别结果、输出的激活位置与幅值、帧间变化以及输入依赖。
+-  \item \textbf{共享向量场及对抗优化能改善哪些输出性质？} 用固定协议下的切片Wasserstein距离与最大均值差异比较边际分布，用局部邻域覆盖与核依赖指标检查样本结构及输入关系，同时报告接受率与评价器在不同真实采集会话中的表现。
++  \item \textbf{如何在欠驱动灵巧手约束下构建可执行、可追溯的多模态示教数据？} 该问题涵盖机器人与触觉模型、抓取候选生成、机械臂可达性筛选、任务轨迹执行，以及状态、动作和观测的时间关联与来源组织。
++  \item \textbf{如何利用真实触觉统计先验构造仿真探针伪配对，并支持自然任务仿真触觉的完整窗口重建？} 该问题涉及GMM统计先验、物理探针、双域变分表示和潜变量映射，重点考察伪配对监督向自然任务仿真输入的迁移。
++  \item \textbf{共享参数向量场及对抗优化能够改善哪些跨域重建性质？} 评价从分布距离、局部样本覆盖、输入依赖和跨会话稳定性等角度考察完整触觉窗口，分析不同优化目标之间的关系。
+ \end{enumerate}
+ 
+-\section{主要研究内容与创新点}
++\section{主要研究内容}
+ \label{sec:research_contents}
+ 
+-本文的研究包括仿真平台、专家示教与数据、触觉跨域重建三条主线。平台提供控制与观测条件，示教研究涵盖轨迹生成及其数据质量，跨域重建则以独立组织的触觉窗口为输入，考察有限监督下的重建方法。下文从平台、示教生成、数据质量及触觉重建四个方面陈述实际贡献。
++本文的研究围绕三个方面展开。
+ 
+-平台与触觉建模以MuJoCo的动力学和接触求解机制为基础，组合RM75B机械臂与途见科技自研欠驱动灵巧手，在操作流程中统筹任务环境、控制接口与曲面触觉阵列。感知单元的空间布局是触觉建模的起点。经原生触觉读取和信号处理得到712维标量观测，并在抓取抬升、抓取放置、堆叠、推动和螺母装配任务中形成开发验证记录。上述工作将机器人运动、局部接触观测与任务记录联系起来，为各操作阶段提供一致的仿真接口；五类任务的代表观测记录用于验证模型接口和观测记录的一致性。
++在机器人仿真与曲面触觉建模方面，基于MuJoCo建立RM75B机械臂和六驱动欠驱动灵巧手的组合模型，设计适应指节、指尖和手掌不同曲面形态的分区域阵列生成方法，构建16个触觉Patch和712个采样单元，并形成统一的触觉读出与处理流程。该工作将机构运动、局部接触和触觉观测连接到同一仿真平台，为多任务示教提供执行和感知基础。
+ 
+-在抓取与专家示教方面，将GraspQP的评价指标适配到六驱动手部代理，参考DexEvolve设计进化搜索，并用腕姿格点扩展寻找机械臂可到达的抓取目标。满足预检条件的候选进入分阶段执行，抬升轨迹还需接受严格回放检验。进一步将不同初始生成方法适配到目标手，经统一候选接口接入共享分级执行流程，在15个固定物体上对照任务覆盖与严格回放结果。Sugar Box的10条局部初态扰动记录均通过严格回放，检验了同一物体与相近源抓取下的流程稳定性。
++在可执行示教生成与数据组织方面，将GraspQP评价指标适配到六驱动手部代理，参考DexEvolve的物理反馈搜索思路，并通过腕姿格点扩展、逆运动学筛选和分阶段执行生成专家轨迹。四种初始生成路线在15个固定物体上接入共享分级流程，分别覆盖15、13、10和10个对象，严格回放通过0、2、4和1个。进一步统一状态、动作、视觉和触觉字段，建立执行前观测、控制命令与执行后状态的时间关联，采用来源清单和质量检查组织示教数据。Sugar Box指定源抓取附近的10条局部初态扰动记录均满足严格回放要求，程序化装配记录则用于分析运输阶段的抓持保持。
+ 
+-示教数据按统一规范记录动作、状态、视觉及触觉，执行前观测与动作的配对则通过源索引核验。指定修复版包含340行导出记录，其中动作、状态命令区和触觉三个字段相对于对应源行的最大绝对差均为零。除转换数值外，质量检查还追踪历史记录的连续性与来源，以识别命令断点和状态缺项。
+-
+-跨域重建以真实触觉的统计分布为依据选择仿真探针条件，所得伪配对为两个独立潜空间之间的映射提供监督。共享参数向量场将直接映射改为逐步积分更新。在指定切片Wasserstein距离评价下，单步输出较未转换输入降低49.77\%；多轮对抗、多视角判别与残差修正则进一步用于考察判别器接受、分布相似和输入保持之间的关系。在七方法共同对照中，改进映射取得最低SWD和MMD，邻域覆盖与输入依赖则分别评价，揭示不同目标之间的权衡。
++在触觉跨域重建方面，利用真实触觉统计先验构造仿真探针伪配对，分别训练双域变分自编码器，并以GRU建立潜变量映射；进一步引入共享参数向量场，将直接映射扩展为逐步积分更新，并结合对抗优化、多视角判别和残差修正。在指定SWD评价下，共享向量场单步输出相对未转换仿真输入下降约50\%。七方法对照中，改进潜变量映射的SWD约为0.20、MMD约为0.33，均为本组最低。局部邻域覆盖、输入依赖和幅值稳定性呈现不同变化，说明触觉跨域重建需要结合多维指标评价。
+ 
+ \section{论文组织结构}
+ \label{sec:thesis_structure}
+@@ -137,23 +114,7 @@
+ 图\ref{fig:research_data_paths}给出两条数据链的处理范围和输出。
+ \begin{figure}[htbp]
+ \centering
+-\begin{tikzpicture}[
+-  every node/.style={font=\small,align=center},
+-  block/.style={draw,rounded corners=2pt,text width=.24\linewidth,minimum height=1.35cm},
+-  flow/.style={->,thick}]
+-\node[font=\small\bfseries,anchor=west,text=blue!55!black] at (-.13\linewidth,.97) {多模态示教数据};
+-\node[block,fill=blue!8] (a) at (0,0) {第2章 · 仿真环境\\机器人控制与触觉};
+-\node[block,fill=blue!8] (b) at (.33\linewidth,0) {第3章 · 抓取执行\\筛选与生成示教};
+-\node[block,fill=blue!8] (c) at (.66\linewidth,0) {第3章 · 记录与质控\\NPZ与Manifest\\LeRobot导出};
+-\node[font=\small\bfseries,anchor=west,text=teal!55!black] at (-.13\linewidth,-1.8) {触觉跨域重建};
+-\node[block,fill=teal!10] (d) at (0,-2.8) {独立触觉窗口\\真实、自然仿真\\统计伪配对};
+-\node[block,fill=teal!10] (e) at (.33\linewidth,-2.8) {第4章 · 双域映射\\四帧触觉重建};
+-\node[block,fill=teal!10] (f) at (.66\linewidth,-2.8) {第4章 · 共享向量场\\重建与质量评价};
+-\draw[flow] (a)--(b); \draw[flow] (b)--(c);
+-\draw[flow] (d)--(e); \draw[flow] (e)--(f);
+-\draw[densely dashed,gray] (a.south) -- (.1\linewidth,-1.2) -| (e.north);
+-\node[font=\footnotesize,fill=white] at (.215\linewidth,-1.2) {共用仿真触觉观测定义};
+-\end{tikzpicture}
+-\caption{机器人示教数据与跨域触觉窗口的来源及章节关系。实线箭头表示各自的数据处理顺序，虚线表示共用的观测定义}
++\includegraphics[width=0.98\textwidth]{figures/r4_diagrams/fig1_1_data_lineage.pdf}
++\caption{研究数据来源与章节关系。第三章示教数据形成LeRobot产品；触觉跨域研究使用独立组织的Real、Natural Sim和Paired Sim窗口。虚线表示共享仿真平台或统计构造关系，不代表同一批任务轨迹逐条对应。}
+ \label{fig:research_data_paths}
+ \end{figure}
+--- r3/body/ch03_grasp_demonstrations.tex
++++ final/body/ch03_grasp_demonstrations.tex
+@@ -92,7 +92,7 @@
+  官方指标 & 候选接触点、内向法向、质心参考 & 由官方指标工厂 \texttt{GraspSpan\allowbreak MetricFactory} 创建GRASPQP指标，摩擦锥使用四个方向\\
+  本文手部适配 & 平移、六维旋转参数、六个驱动比例 & 用可微代理生成手部采样点，以软权重构造接触点和法向\\
+  本文附加项 & 软接触距离、凸面穿透、桌面干涉 & 分别约束靠近物体、手物穿透和桌面高度，权重为3、8、10\\
+- 本文附加项 & 平移漂移、四指驱动比例的离散程度 & 平移以0.04~m定标，漂移和驱动离散项权重分别为0.08和0.03\\
++ 本文附加项 & 平移漂移、四指驱动比例的离散程度 & 平移以0.04000~m定标，漂移和驱动离散项权重分别为0.08000和0.03000\\
+  \bottomrule
+  \end{tabular}
+ \end{table}
+@@ -223,7 +223,7 @@
+  \centering\small
+  \caption{当前最终配置的严格轨迹回放验收条件}
+  \label{tab:ch03_strict_thresholds}
+- \begin{tabular}{p{0.39\textwidth}p{0.17\textwidth}p{0.30\textwidth}}
++ \begin{tabular}{p{0.3900\textwidth}p{0.1700\textwidth}p{0.3000\textwidth}}
+  \hline
+  指标 & 阈值 & 判定范围\\
+  \hline
+@@ -242,7 +242,7 @@
+ 
+ 最终配置根据表\ref{tab:ch03_strict_thresholds}判定严格回放通过或未通过（程序状态分别为通过和未通过）。这些条件用于抬升示教质量验收。搬移、堆叠、推动和装配仍按各自的任务结果判定。
+ 
+-轨迹回放以实际施加的低层控制命令为输入。历史记录中的\texttt{action}可能保存末端IK目标，\texttt{ctrl}则保存机械臂七通道与手部六通道位置命令。两个字段维度相同，控制语义有别。结合关节状态和物体姿态，可重建执行过程。第四章进一步说明动作与观测的时序配对。
++轨迹回放以实际施加的低层控制命令为输入。历史记录中的\textrm{action}可能保存末端IK目标，\textrm{ctrl}则保存机械臂七通道与手部六通道位置命令。两个字段维度相同，控制语义有别。结合关节状态和物体姿态，可重建执行过程。第四章进一步说明动作与观测的时序配对。
+ 
+ 算法\ref{alg:grasp_demonstration_pipeline}概括候选筛选、任务执行与示教验收之间的数据流。
+ \begin{algorithm}[htbp]
+@@ -407,15 +407,15 @@
+  序号 & seed & 最终抬升（m） & 尾段最大角速度（rad/s） & 验收状态\\
+  \hline
+  1 & 18011 & 0.06431 & 0.04049 & 通过\\
+- 2 & 18012 & 0.06304 & 0.00324 & 通过\\
+- 3 & 18013 & 0.06304 & 0.00303 & 通过\\
+- 4 & 18014 & 0.06299 & 0.00311 & 通过\\
++ 2 & 18012 & 0.06304 & 0.003240 & 通过\\
++ 3 & 18013 & 0.06304 & 0.003030 & 通过\\
++ 4 & 18014 & 0.06299 & 0.003110 & 通过\\
+  5 & 18015 & 0.06115 & 0.05234 & 通过\\
+  6 & 18016 & 0.06387 & 0.04748 & 通过\\
+- 7 & 18017 & 0.06265 & 0.00602 & 通过\\
+- 8 & 18018 & 0.06420 & 0.00428 & 通过\\
++ 7 & 18017 & 0.06265 & 0.006020 & 通过\\
++ 8 & 18018 & 0.06420 & 0.004280 & 通过\\
+  9 & 18019 & 0.06400 & 0.04943 & 通过\\
+- 10 & 18020 & 0.06304 & 0.00346 & 通过\\
++ 10 & 18020 & 0.06304 & 0.003460 & 通过\\
+  \hline
+  \end{tabular}
+ \end{table}
+@@ -426,7 +426,7 @@
+  \centering\small
+  \caption{历史90次扰动尝试的汇总分类}
+  \label{tab:ch03_generation_failures}
+- \begin{tabular}{lrp{0.51\textwidth}}
++ \begin{tabular}{lrp{0.5100\textwidth}}
+  \hline
+  汇总类别 & 次数 & 统计解释\\
+  \hline
+@@ -455,4 +455,4 @@
+ 
+ 本章面向六驱动欠驱动灵巧手建立抓取候选生成与专家示教构建流程。通过适配GraspQP评价指标和参考DexEvolve的物理反馈搜索获得候选，再以腕姿格点扩展和逆运动学筛选连接手部构型与机械臂可达目标。分阶段执行将候选转化为任务轨迹，严格回放进一步评价抬升阶段的承载与尾段稳定性。
+ 
+-在同一Sugar Box与相近源抓取下，10条局部初态扰动记录均通过严格回放。程序化装配记录则展示了抓持保持对运输和插入阶段的影响。结合候选几何、驱动约束、机械臂可达性及任务反馈，可以为指定欠驱动手平台构造专家示教，以上结果提供了相应的执行依据。下一章将这些轨迹转化为时序和来源关系明确的多模态数据。
++在同一Sugar Box与相近源抓取下，10条局部初态扰动记录均满足严格回放要求。程序化装配记录则展示了抓持保持对运输和插入阶段的影响。结合候选几何、驱动约束、机械臂可达性及任务反馈，可以为指定欠驱动手平台构造专家示教，以上结果提供了相应的执行依据。下一章将这些轨迹转化为时序和来源关系明确的多模态数据。
+--- r3/body/ch04_multimodal_data.tex
++++ final/body/ch04_multimodal_data.tex
+@@ -17,7 +17,7 @@
+  \centering\small
+  \caption{示教数据的主要字段及其语义}
+  \label{tab:ch04_fields}
+- \begin{tabular}{p{0.23\textwidth}p{0.19\textwidth}p{0.46\textwidth}}
++ \begin{tabular}{p{0.2300\textwidth}p{0.1900\textwidth}p{0.4600\textwidth}}
+  \toprule
+  字段 & 维度与类型 & 记录内容\\
+  \midrule
+@@ -122,8 +122,8 @@
+ \toprule
+ 导出字段 & 对照的源字段 & 源行索引 & 最大绝对误差\\
+ \midrule
+-动作（13维） & 控制命令\texttt{ctrl} & 137--476 & 0\\
+-状态末13维命令区 & 控制命令\texttt{ctrl} & 136--475 & 0\\
++动作（13维） & 控制命令\textrm{ctrl} & 137--476 & 0\\
++状态末13维命令区 & 控制命令\textrm{ctrl} & 136--475 & 0\\
+ 触觉（712维） & 触觉\texttt{tactile} & 136--475 & 0\\
+ \bottomrule
+ \end{tabular}
+@@ -140,7 +140,7 @@
+  \centering\small
+  \caption{示教数据质量检查的主要内容}
+  \label{tab:ch04_quality_gates}
+- \begin{tabular}{p{0.18\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
++ \begin{tabular}{p{0.1800\textwidth}p{0.3600\textwidth}p{0.3400\textwidth}}
+  \toprule
+  检查层次 & 检查对象 & 主要用途\\
+  \midrule
+@@ -164,7 +164,7 @@
+ \section{数据集统计与质量验证}
+ \label{sec:dataset_quality_validation}
+ 
+-本文依托与途见科技开展的灵巧手仿真数据合作项目。项目面向抬升、搬移放置、堆叠、推动和装配五类任务，提出累计1000小时仿真轨迹的数据生产目标，并为每类任务设置200小时的目标时长。该要求将机器人模型、任务控制和示教记录连接为持续的数据生产流程，也要求在统计轨迹时同时考虑任务类别、物体覆盖和记录质量。最终采集时长及各任务完成情况以项目数据统计完成后的结果为准，表\ref{tab:ch04_production_progress}预留最终汇总位置。
++本文依托与灵巧手仿真数据合作项目。项目面向抬升、搬移放置、堆叠、推动和装配五类任务，提出累计1000小时仿真轨迹的数据生产目标，并为每类任务设置200小时的目标时长。该要求将机器人模型、任务控制和示教记录连接为持续的数据生产流程，也要求在统计轨迹时同时考虑任务类别、物体覆盖和记录质量。最终采集时长及各任务完成情况以项目数据统计完成后的结果为准，表\ref{tab:ch04_production_progress}预留最终汇总位置。
+ 
+ \begin{table}[htbp]
+  \centering\small
+@@ -191,7 +191,7 @@
+  \centering\small
+  \caption{示教数据导出的Episode与Frame规模}
+  \label{tab:ch04_lerobot_inventory}
+- \begin{tabular}{lrrp{0.27\textwidth}}
++ \begin{tabular}{lrrp{0.2700\textwidth}}
+  \toprule
+  数据集 & Episode & Frame & 主要用途\\
+  \midrule
+--- r3/body/ch06_adversarial_evaluation.tex
++++ final/body/ch06_adversarial_evaluation.tex
+@@ -4,7 +4,7 @@
+ 
+ 第五章利用统计伪配对，在分别训练的仿真域与真实域潜表示之间建立直接映射。本章研究映射过程的参数化方式：保留两域编码器和解码器，以共享参数向量场逐步更新潜状态来代替直接预测目标潜变量，每一步均根据源域条件和当前积分状态调整输出。该设计关注的是迁移路径的表达能力，而不是重新定义两域触觉的物理对应关系。
+ 
+-在统一的切片Wasserstein距离评价下，共享参数向量场的单步输出将自然任务仿真输入与真实触觉之间的距离由0.411343降至0.206609，相对下降49.77\%，按采集会话和仿真来源组重采样得到的95\%区间为40.85\%至56.67\%。这一降幅反映了指定评价空间内边际分布距离的缩小。完整触觉重建质量还涉及响应结构与输入依赖，真实机器人任务迁移则需另行验证。
++在统一的切片Wasserstein距离评价下，共享参数向量场的单步输出将自然任务仿真输入与真实触觉之间的距离由0.41降至0.21，相对下降49.77\%，按采集会话和仿真来源组重采样得到的95\%区间为40.85\%至56.67\%。这一降幅反映了指定评价空间内边际分布距离的缩小。完整触觉重建质量还涉及响应结构与输入依赖，真实机器人任务迁移则需另行验证。
+ 
+ 初始分布距离的改善为多轮对抗优化提供了起点，后续实验考察这一改善能否延续，并探索多视角判别与条件残差修正。后两项实验用于分析生成样本接受率、分布质量和输入依赖之间的关系。实验结果显示，判别器接受率的提高并未稳定转化为分布质量改善，多视角残差终点也出现明显退化。后续分析以初始共享向量场结果为参照，结合固定分布指标与跨会话实验，讨论不同优化阶段的效果及评价条件。
+ 
+--- r3/body/ch04_tactile_reconstruction.tex
++++ final/body/ch04_tactile_reconstruction.tex
+@@ -1,28 +1,28 @@
+ % !TeX root = ../thesis.tex
+-\chapter{触觉跨域重建与对抗优化}
++\chapter{触觉跨域重建}
+ \label{chap:dual_domain_reconstruction}
+ 
+-真实与仿真触觉具有相同的观测维度，响应支持、幅值及短时序结构却存在差异。本章以自然任务仿真触觉向真实域风格观测的转换为目标，先利用统计伪配对连接两域独立表示，再将直接潜变量映射扩展为共享参数向量场。共享参数向量场的单步输出将指定SWD由0.411343降至0.206609，相对下降49.77\%，其95\%组Bootstrap区间为40.85\%至56.67\%。围绕这一结果，方法评价依次比较初始映射、对抗优化与多视角修正，再结合邻域覆盖、输入依赖和判别器跨会话表现解释各阶段差异。
++真实触觉记录来自灵巧手传感器，仿真触觉来自MuJoCo触觉模型。两者均表示为四帧、每帧712维的窗口，但激活位置、响应幅值和短时变化存在差异。本章研究将自然任务仿真触觉转换为具有真实域统计特征的完整触觉窗口。为建立两域联系，先利用真实触觉统计信息设计仿真探针，构造统计伪配对，再训练独立的双域变分自编码器和GRU映射；在此基础上，引入共享参数向量场和对抗优化，进一步考察跨域重建质量。评价不仅比较分布距离，还检查局部样本覆盖、输入依赖和跨会话稳定性。七方法对照中，改进潜变量映射取得最低SWD和MMD，分别为0.2039和0.3310；共享向量场的指定SWD由0.4113降至0.2066，下降约50%。两种方法在局部覆盖方面仍存在不足，说明边际分布改善并不等同于完整触觉结构恢复。
+ 
+-\section{触觉差异与跨域重建问题}
++\section{触觉域差异分析}
+ \input{body/ch05_sections/section_5_1}
+ \input{body/ch05_sections/section_5_2}
+ 
+-\section{统计伪配对与双域潜变量映射}
++\section{统计伪配对驱动的潜变量映射}
+ \input{body/ch05_sections/section_5_3}
+ \input{body/ch05_sections/section_5_4}
+ \input{body/ch05_sections/section_5_5}
+ 
+-\section{初始跨域重建结果与诊断}
++\section{初始重建结果分析}
+ \input{body/ch05_sections/section_5_6}
+ 
+-\section{共享参数向量场与梯度优化}
++\section{共享参数向量场优化}
+ \label{chap:iterative_adversarial_evaluation}
+ 直接映射建立了源潜变量与目标潜变量之间的训练联系。以下保留两域编码器和解码器，以共享参数向量场逐步更新潜状态，每一步根据源域条件和当前积分状态调整输出；随后利用判别器梯度及输入保持约束优化这一迁移路径。
+ \input{body/ch06_sections/section_6_1_shared_vector_field}
+ \input{body/ch06_sections/section_6_2_discriminator_gradient}
+ 
+-\section{对抗优化实验与综合评价}
++\section{对抗训练效果评价}
+ \input{body/ch06_sections/section_6_3_multi_round_adversarial}
+ \input{body/ch06_sections/section_6_4_multiview_residual_refiner}
+ \input{body/ch06_sections/section_6_5_distribution_quality_and_input_preservation}
+--- r3/body/ch07_conclusion.tex
++++ final/body/ch07_conclusion.tex
+@@ -2,8 +2,18 @@
+ \begin{conclusions}
+ \label{chap:conclusions_future_work}
+ 
+-\input{body/ch07_sections/section_7_1_research_work_summary}
+-\input{body/ch07_sections/section_7_2_main_research_conclusions}
+-\input{body/ch07_sections/section_7_3_limitations_and_future_work}
++本文围绕欠驱动灵巧手的仿真示教数据生成与触觉跨域重建开展研究，形成了机器人仿真与曲面触觉建模、可执行示教生成与数据组织、触觉跨域表示与重建评价三个方面的工作。
++
++在机器人仿真与触觉建模方面，基于MuJoCo建立RM75B机械臂和六驱动欠驱动灵巧手的组合模型，以固定腱和位置执行器描述十二个手部关节与六个驱动通道之间的耦合关系。针对指节、指尖和手掌不同的曲面形态，设计分区域阵列生成方法，构建16个触觉Patch和712个采样单元，并形成统一的触觉读出与处理流程。曲面阵列对照显示，本文方法能够完整生成指尖区域的56个单元，而三种通用参数化方法在相同设置下各生成51个；在指定中心接触测试中，本文阵列形成712种可区分的二值激活模式，Touch Grid三分量配置得到404种。该结果反映了目标手曲面布局和指定接触条件下的通道区分能力，为多任务仿真提供了统一的触觉观测基础。
++
++在可执行示教生成与数据组织方面，将GraspQP评价指标适配至六驱动手部代理，参考DexEvolve的物理反馈思路细化候选，并通过腕姿格点扩展、逆运动学筛选和分阶段执行连接手部构型与机械臂运动。四种初始生成路线在15个固定物体上接入共享分级流程，分别覆盖15、13、10和10个对象，严格回放通过0、2、4和1个。DexGraspNet能量适配的严格回放成绩居本组首位，GraspQP则具有既有候选池、历史种子和批量执行接口等工程资产。Sugar Box指定源抓取附近的10条局部初态扰动轨迹均满足严格回放要求，程序化装配记录进一步表明，抓持保持与几何配合共同影响运输和插入过程。数据组织方面，明确状态、动作、底层控制命令和触觉字段的语义，按照控制周期关联执行前观测、实际命令与执行后状态，并利用Manifest记录任务、资产和来源。任务资产配置包括100个公开物体、56种插销几何配置和100种装配配合变体；数据集累计包含142483条成功轨迹，成功仿真时长约1000小时。
++
++在触觉跨域重建方面，利用真实触觉统计先验构造仿真探针伪配对，分别训练双域变分自编码器，并通过GRU建立潜变量映射。共享参数向量场将直接映射扩展为逐步积分更新，在指定SWD评价下，其单步输出相对未转换Natural Sim降低约50\%。七方法对照中，改进潜变量映射取得最低SWD和MMD，分别约为0.20和0.33；共享向量场的局部邻域Recall高于其他主要映射路线，而UNIT适配在自由读出时出现幅值重尾。后续多轮对抗、多视角判别和残差修正实验还显示，判别器接受率、边际分布距离、局部覆盖和输入依赖并不总是同步变化。触觉跨域重建的评价涵盖分布统计、局部样本覆盖、输入关系和跨会话稳定性。这些性质共同描述完整观测的恢复情况。
++
++在物理对应方面，仿真触觉与实机触觉之间还需要建立可重复的验证条件。后续可根据真实传感单元的位置、朝向和响应范围完善曲面阵列标定，并在实机上测量不同接触位置、载荷和材料条件下的触觉响应；再选取具有明确几何模型的物体，在仿真与实机中复现相同接触过程，统一物体初态、手部接近方向、接触位置、加载轨迹和采样时序，以逐步分析两域响应差异。
++
++抓取候选生成可扩大生成器种类、物体范围和初态覆盖。在统一手型、搜索预算、物理参数及评价标准下，进一步比较候选质量、机械臂可达率、严格回放通过率和最终任务成功率，分析几何类别、驱动耦合和机械臂约束对生成与执行的影响。数据生成方面，可按物体、初态及来源组分层检查现有轨迹，将数值、时序和回放检查逐步覆盖到更多记录，并将Episode、Root和Session之间的来源关系与派生窗口关联，以支持更严格的独立来源划分。
++
++触觉跨域重建可在已有七方法对照基础上扩大真实Session、仿真Root和独立初态范围，进一步比较多候选伪配对、软分配监督及连续映射。共享初始化后的幅值失配和自由读出的重尾现象，还需结合条件Mask、潜变量支持范围及输出幅值约束分析。未来对照应统一参数规模和训练预算，并采用多个随机种子；评价则同时关注SWD、MMD、PRDC、输入依赖、空间响应和帧间变化，并将离线指标与实机接触任务联系起来，最终检验重建触觉对接触状态判断和操作控制的实际作用。
+ 
+ \end{conclusions}
+--- r3/body/ch02_simulation_platform.tex
++++ final/body/ch02_simulation_platform.tex
+@@ -1,11 +1,11 @@
+ % !TeX root = ../thesis.tex
+-\chapter{机器人仿真平台与触觉建模}
++\chapter{欠驱动灵巧手仿真平台}
+ \label{chap:simulation_platform}
+ 
+-\section{系统需求与总体架构}
++\section{仿真平台总体设计}
+ \label{sec:platform_architecture}
+ 
+-多任务灵巧手操作要求机器人在同一场景中完成接近、接触、抓持和物体运动等连续过程。机械臂决定手部能够到达的位置与姿态，欠驱动灵巧手通过有限驱动通道形成接触，触觉观测则记录接触发生后的局部响应。为分析这些环节之间的关系，本文搭建RM75B机械臂与途见科技灵巧手仿真平台，将机器人模型、控制接口、触觉阵列、任务逻辑和数据记录组织到统一执行流程中。平台以MuJoCo为动力学与接触计算核心\cite{todorov2012mujoco}，在此基础上补充机器人模型装配、欠驱动控制、触觉阵列生成和任务状态管理。图\ref{fig:ch02_architecture}展示从模型配置到任务执行和数据导出的整体结构，后文依次说明各模块的实现依据与接口关系。
++多任务灵巧手操作要求机器人在同一场景中完成接近、接触、抓持和物体运动等连续过程。机械臂决定手部能够到达的位置与姿态，欠驱动灵巧手通过有限驱动通道形成接触，触觉观测则记录接触发生后的局部响应。为分析这些环节之间的关系，本文搭建RM75B机械臂与六驱动欠驱动灵巧手仿真平台，将机器人模型、控制接口、触觉阵列、任务逻辑和数据记录组织到统一执行流程中。平台以MuJoCo为动力学与接触计算核心\cite{todorov2012mujoco}，在此基础上补充机器人模型装配、欠驱动控制、触觉阵列生成和任务状态管理。图\ref{fig:ch02_architecture}展示从模型配置到任务执行和数据导出的整体结构，后文依次说明各模块的实现依据与接口关系。
+ 
+ 为使机器人模型能够服务于不同操作任务，平台将资产装配、运行组件和环境接口分开组织，如图\ref{fig:ch02_architecture}所示。资产层保存MuJoCo模型描述（MuJoCo Modeling Format，MJCF）、三角网格和配置文件；装配层读取机器人型号、底座和末端执行器描述，将不同部件组合为统一模型；运行层提供机械臂与手部控制器、触觉传感器和任务对象；环境接口负责复位、控制推进、观测读取和任务评价；应用侧调用环境接口执行脚本任务或批量采集。表\ref{tab:ch02_modules}进一步归纳各模块的输入输出。该结构将机器人本体与任务逻辑分离，使同一控制和触觉接口能够用于不同物体及操作任务。
+ 
+@@ -20,7 +20,7 @@
+   \centering\small
+   \caption{仿真平台主要模块与功能}
+   \label{tab:ch02_modules}
+-  \begin{tabular}{p{0.15\textwidth}p{0.32\textwidth}p{0.39\textwidth}}
++  \begin{tabular}{p{0.1500\textwidth}p{0.3200\textwidth}p{0.3900\textwidth}}
+     \hline
+     模块 & 主要组成 & 接口职责\\
+     \hline
+@@ -39,23 +39,16 @@
+ 
+ 控制与感知通过部件接口连接。机械臂与手部命令由组合控制器统一接收，再分发至各自控制分支。触觉对象在模型编译后绑定传感器地址，复位时清除内部时间状态。环境将各类读数汇集为观测，其中控制目标、策略状态与实际物理状态仍具有各自的定义。动作前后的数据及RGB采样关系由执行接口外侧的记录适配器保存，第\ref{sec:merged_data_quality}节介绍具体时序。这种接口组织使任务执行、记录及格式转换可以独立修改，传感器后处理也无需写入任务成功判定。
+ 
+-平台设有抬升、搬移放置、堆叠、推动和装配五类任务接口，对象和场景由任务工厂选择。主要执行路径为脚本策略与批量采集，交互显示则便于观察执行和定位失败。扩展任务时，主要修改场景、初态、对象观测与评价逻辑；对于新的机器人部件，还需补充资产、描述符和对应的控制或感知工厂。第三章将介绍利用这些接口生成专家轨迹的方法，并说明多个执行实例的调度、记录与数据组织。
+-
+-\section{机器人模型与仿真环境搭建}
++平台设有抬升（Lift）、搬移放置（PickPlace）、堆叠（Stack）、推动（Push）和螺母装配（NutAssembly）五类任务接口，对象和场景由任务工厂选择。主要执行路径为脚本策略与批量采集，交互显示则便于观察执行和定位失败。扩展任务时，主要修改场景、初态、对象观测与评价逻辑；对于新的机器人部件，还需补充资产、描述符和对应的控制或感知工厂。第三章将介绍利用这些接口生成专家轨迹的方法，并说明多个执行实例的调度、记录与数据组织。
++
++\section{机器人模型构建}
+ \label{sec:robot_model}
+ 
+-机器人组合模型选用与实验室设备型号对应的RM75B机械臂及途见科技自研欠驱动灵巧手，并通过底座和末端安装变换完成组合。当前构建器加载MJCF及其网格资产。MJCF采用XML语法。机构层级和安装关系由刚体（\texttt{body}）定义，关节（\texttt{joint}）规定相对运动，几何（\texttt{geom}）描述形状和碰撞属性；腱（\texttt{tendon}）与执行器（\texttt{actuator}）则规定传动和控制对象。STL（Stereolithography，立体光刻三角网格）文件保存连杆和皮肤表面的三角面片几何，URDF（Unified Robot Description Format）文件保留机构描述供参考。实机型号、手部关节拓扑及名义安装关系构成模型的依据，几何尺寸、动力学和触觉响应的实机标定尚属后续工作。该模型定义七个串联转动关节，依次命名为joint1至joint7，其位置目标分别由pos\_joint1至pos\_joint7执行器接收。各关节的轴、范围与连杆变换由XML给定，控制器依据执行器关联关系查询实际关节地址，因此能够按模型定义定位各关节。七自由度结构为末端位姿调节提供冗余自由度，控制器可根据目标函数和求解约束利用这些自由度调整关节配置。
+-
+-机械臂各级连杆通过局部位置和四元数描述相对变换，机械臂末端定义安装体\texttt{right\_hand}和末端参考点\texttt{right\_hand\_site}。安装体用于连接灵巧手，末端参考点用于读取末端位姿并计算逆运动学目标。手部安装时，构建器将其局部坐标通过父刚体变换和安装补偿旋转转换到机械臂末端坐标系，触觉采样点也采用相同的坐标变换。
+-
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=0.96\textwidth]{figures/revision_20261127/robot_model_annotated.pdf}
+-  \caption{当前XML/STL模型的MuJoCo静态渲染。左图标出机械臂七个关节，J1至J7按底座向腕部的顺序编号；右图为灵巧手局部（关节零位）}
+-  \label{fig:ch02_robot_model}
+-\end{figure}
+-
+-当前途见科技灵巧手模型包含十二个转动关节，由六个固定腱和六个位置执行器驱动。四个手指各有两个转动关节，同一屈曲腱同时作用于这两个关节；拇指包含一个对掌关节和三个屈曲关节，分别由一个对掌腱和一个屈曲腱驱动。每个手指布置三个触觉区域，部分皮肤几何附着于同一指节刚体。
++机器人组合模型采用RM75B机械臂与六驱动欠驱动灵巧手，并通过底座和末端安装变换完成组合。当前构建器加载MJCF及其网格资产。MJCF采用XML语法。机构层级和安装关系由刚体（\textrm{body}）定义，关节（\textrm{joint}）规定相对运动，几何（\textrm{geom}）描述形状和碰撞属性；腱（\textrm{tendon}）与执行器（\textrm{actuator}）则规定传动和控制对象。STL（Stereolithography，立体光刻三角网格）文件保存连杆和皮肤表面的三角面片几何，URDF（Unified Robot Description Format）文件保留机构描述供参考。实机型号、手部关节拓扑及名义安装关系构成模型的依据，几何尺寸、动力学和触觉响应的实机标定尚属后续工作。该模型定义七个串联转动关节，依次命名为joint1至joint7，其位置目标分别由pos\_joint1至pos\_joint7执行器接收。各关节的轴、范围与连杆变换由XML给定，控制器依据执行器关联关系查询实际关节地址，因此能够按模型定义定位各关节。七自由度结构为末端位姿调节提供冗余自由度，控制器可根据目标函数和求解约束利用这些自由度调整关节配置。
++
++机械臂各级连杆通过局部位置和四元数描述相对变换，机械臂末端定义安装体\textrm{right\_hand}和末端参考点\textrm{right\_hand\_site}。安装体用于连接灵巧手，末端参考点用于读取末端位姿并计算逆运动学目标。手部安装时，构建器将其局部坐标通过父刚体变换和安装补偿旋转转换到机械臂末端坐标系，触觉采样点也采用相同的坐标变换。
++
++当前欠驱动灵巧手模型包含十二个转动关节，由六个固定腱和六个位置执行器驱动。四个手指各有两个转动关节，同一屈曲腱同时作用于这两个关节；拇指包含一个对掌关节和三个屈曲关节，分别由一个对掌腱和一个屈曲腱驱动。每个手指布置三个触觉区域，部分皮肤几何附着于同一指节刚体。
+ 
+ 该机构属于欠驱动灵巧手。全驱动手通常为每个主动关节配置独立驱动通道，控制器可以分别指定各关节目标；欠驱动手的驱动通道少于主动关节数，多个关节通过腱、连杆或差动机构耦合。本文模型为十二个转动关节配置六个驱动通道，控制量作用于固定腱长度，手指接触物体后，各关节在共同驱动、被动弹簧和接触约束作用下形成相应姿态。该结构能够利用物体几何产生被动适应，但也限制了可独立指定的手型范围。
+ 
+@@ -64,16 +57,16 @@
+   l_t=\sum_{j\in\mathcal J_t}c_{tj}q_j,
+   \label{eq:ch02_tendon}
+ \end{equation}
+-其中，$q_j$为第$j$个关节角，$\mathcal J_t$为第$t$个固定腱关联的关节集合，$c_{tj}$为XML中给定的传动系数。四指屈曲腱对两个关节均使用0.003的系数。拇指的对掌系数为0.0085，屈曲腱的三个系数依次为0.0035、0.004和0.004。按模型的长度约定，控制目标是腱坐标，而非各关节的独立角度。仿真据原厂模型配置建立名义传动关系；在实际机构中，推杆尺寸公差、腱预紧、装配偏差和材料变形均会影响传动。实机传动系数的标定需逐关节测量输入位移和关节响应，推杆尺寸则需由实际几何测量确定。
+-
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/joint_tendon_geometry_annotated.pdf}
+-  \caption{MuJoCo模型关节位置及固定腱系数。同色手部关节由同一固定腱耦合，执行器名称见表\ref{tab:ch02_tendon_actuator_map}}
++其中，$q_j$为第$j$个关节角，$\mathcal J_t$为第$t$个固定腱关联的关节集合，$c_{tj}$为模型文件给定的传动系数。四指屈曲腱分别作用于同一手指的两个关节，拇指则由对掌腱和屈曲腱控制。该传动关系决定了候选生成与执行接口采用六维驱动表示，具体关节关联见图\ref{fig:ch02_drive}和表\ref{tab:ch02_tendon_actuator_map}。本文采用模型文件给定的名义传动关系，实机传动参数标定不属于本章仿真建模范围。
++
++\begin{figure}[htbp]
++  \centering
++  \includegraphics[width=0.97\textwidth]{figures/annotation_R2/joint_tendon_geometry_corrected.pdf}
++  \caption{机械臂关节锚点与灵巧手固定腱关系。左图按MJCF世界坐标标注J1/J2、J3/J4、J5/J6的重合锚点及J7；右图标出手部H1至H12关节及其固定腱归属，执行器名称见表\ref{tab:ch02_tendon_actuator_map}}
+   \label{fig:ch02_drive}
+ \end{figure}
+ 
+-图\ref{fig:ch02_drive}中的T1至T6按模型固定腱顺序编号。表\ref{tab:ch02_tendon_actuator_map}列出执行器名称、所关联关节及腱长公式中的系数，以便逐项查阅。
++图\ref{fig:ch02_drive}展示机械臂关节链、手部关节与固定腱之间的关系。依据MJCF中root及Link1至Link7的body位姿递推，零位下J1/J2的世界坐标均为$(0,0,0.26066)$ m，J3/J4均为$(0,0,0.51666)$ m，J5/J6均为$(0,0,0.72666)$ m，J7为$(0,0,0.87066)$ m。因此，图中将同一锚点的关节成组标注，保留各关节实际共享的空间位置。T1至T6对应六个固定腱；表\ref{tab:ch02_tendon_actuator_map}给出各驱动通道的关联关节。
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -83,48 +76,49 @@
+ \toprule
+ 腱编号 & 执行器 & 关节（传动系数）\\
+ \midrule
+-T1 & \texttt{act\_\allowbreak{}push\_\allowbreak{}0\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}0\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}0\_\allowbreak{}j}（0.003）\\
+-T2 & \texttt{act\_\allowbreak{}push\_\allowbreak{}1\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}1\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}1\_\allowbreak{}j}（0.003）\\
+-T3 & \texttt{act\_\allowbreak{}push\_\allowbreak{}2\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}2\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}2\_\allowbreak{}j}（0.003）\\
+-T4 & \texttt{act\_\allowbreak{}push\_\allowbreak{}3\_\allowbreak{}j} & \texttt{finger\_\allowbreak{}first\_\allowbreak{}3\_\allowbreak{}j}（0.003）\newline \texttt{finger\_\allowbreak{}second\_\allowbreak{}3\_\allowbreak{}j}（0.003）\\
+-T5 & \texttt{thumb\_\allowbreak{}rotate\_\allowbreak{}act\_\allowbreak{}push\_\allowbreak{}j} & \texttt{thumb\_\allowbreak{}rotate\_\allowbreak{}j}（0.0085）\\
+-T6 & \texttt{thumb\_\allowbreak{}grasp\_\allowbreak{}act\_\allowbreak{}push\_\allowbreak{}j} & \texttt{thumb\_\allowbreak{}first\_\allowbreak{}j}（0.0035）\newline \texttt{thumb\_\allowbreak{}second\_\allowbreak{}j}（0.004）\newline \texttt{thumb\_\allowbreak{}third\_\allowbreak{}j}（0.004）\\
++T1 & \textrm{act\_\allowbreak{}push\_\allowbreak{}0\_\allowbreak{}j} & \textrm{finger\_\allowbreak{}first\_\allowbreak{}0\_\allowbreak{}j}（0.003000）\newline \textrm{finger\_\allowbreak{}second\_\allowbreak{}0\_\allowbreak{}j}（0.003000）\\
++T2 & \textrm{act\_\allowbreak{}push\_\allowbreak{}1\_\allowbreak{}j} & \textrm{finger\_\allowbreak{}first\_\allowbreak{}1\_\allowbreak{}j}（0.003000）\newline \textrm{finger\_\allowbreak{}second\_\allowbreak{}1\_\allowbreak{}j}（0.003000）\\
++T3 & \textrm{act\_\allowbreak{}push\_\allowbreak{}2\_\allowbreak{}j} & \textrm{finger\_\allowbreak{}first\_\allowbreak{}2\_\allowbreak{}j}（0.003000）\newline \textrm{finger\_\allowbreak{}second\_\allowbreak{}2\_\allowbreak{}j}（0.003000）\\
++T4 & \textrm{act\_\allowbreak{}push\_\allowbreak{}3\_\allowbreak{}j} & \textrm{finger\_\allowbreak{}first\_\allowbreak{}3\_\allowbreak{}j}（0.003000）\newline \textrm{finger\_\allowbreak{}second\_\allowbreak{}3\_\allowbreak{}j}（0.003000）\\
++T5 & \textrm{thumb\_\allowbreak{}rotate\_\allowbreak{}act\_\allowbreak{}push\_\allowbreak{}j} & \textrm{thumb\_\allowbreak{}rotate\_\allowbreak{}j}（0.008500）\\
++T6 & \textrm{thumb\_\allowbreak{}grasp\_\allowbreak{}act\_\allowbreak{}push\_\allowbreak{}j} & \textrm{thumb\_\allowbreak{}first\_\allowbreak{}j}（0.003500）\newline \textrm{thumb\_\allowbreak{}second\_\allowbreak{}j}（0.004000）\newline \textrm{thumb\_\allowbreak{}third\_\allowbreak{}j}（0.004000）\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+ 
+ \begin{table}[htbp]
+   \centering\small
++  \setlength{\tabcolsep}{3pt}
+   \caption{机械臂及灵巧手执行器配置}
+   \label{tab:ch02_actuators}
+-  \begin{tabular}{p{0.26\textwidth}p{0.23\textwidth}p{0.24\textwidth}p{0.13\textwidth}}
++  \begin{tabular}{p{0.2200\textwidth}p{0.2700\textwidth}p{0.2400\textwidth}p{0.1300\textwidth}}
+     \hline
+     执行器或通道 & 控制坐标范围 & 比例增益$k_p$ & 输出限幅\\
+     \hline
+-    pos\_joint1 & $[-3.1,3.1]$ rad & 5000 & $\pm60$ N$\cdot$m\\
++    pos\_joint1 & $[-3.100,3.100]$ rad & 5000 & $\pm60$ N$\cdot$m\\
+     pos\_joint2 & $[-2.268,2.268]$ rad & 5000 & $\pm60$ N$\cdot$m\\
+-    pos\_joint3 & $[-3.1,3.1]$ rad & 3000 & $\pm30$ N$\cdot$m\\
++    pos\_joint3 & $[-3.100,3.100]$ rad & 3000 & $\pm30$ N$\cdot$m\\
+     pos\_joint4 & $[-2.355,2.355]$ rad & 3000 & $\pm30$ N$\cdot$m\\
+-    pos\_joint5 & $[-3.1,3.1]$ rad & 2000 & $\pm10$ N$\cdot$m\\
++    pos\_joint5 & $[-3.100,3.100]$ rad & 2000 & $\pm10$ N$\cdot$m\\
+     pos\_joint6 & $[-2.233,2.233]$ rad & 2000 & $\pm10$ N$\cdot$m\\
+-    pos\_joint7 & $[-6.28,6.28]$ rad & 1000 & $\pm10$ N$\cdot$m\\
+-    四指屈曲，各1通道 & $[0,0.01]$ m & 10000 & $\pm20$ N\\
+-    拇指对掌 & $[-0.0069,0.004]$ m & 4000 & $\pm20$ N\\
+-    拇指屈曲 & $[0,0.01]$ m & 4000 & $\pm20$ N\\
++    pos\_joint7 & $[-6.280,6.280]$ rad & 1000 & $\pm10$ N$\cdot$m\\
++    四指屈曲，各1通道 & $[0,0.01000]$ m & 10000 & $\pm20$ N\\
++    拇指对掌 & $[-0.006900,0.004000]$ m & 4000 & $\pm20$ N\\
++    拇指屈曲 & $[0,0.01000]$ m & 4000 & $\pm20$ N\\
+     \hline
+   \end{tabular}
+ \end{table}
+ 
+ 手部关节还配置被动弹簧及阻尼。驱动腱提供整体屈曲作用，物体接触对不同关节形成局部约束，其余关节则在弹簧、摩擦和驱动作用下继续调整，由此形成欠驱动手的被动适应行为。表\ref{tab:ch02_actuators}采用模型的SI单位约定：机械臂$k_p$单位为N$\cdot$m/rad，腱执行器$k_p$单位为N/m。这些参数用于定义仿真中的名义驱动响应，腱力与关节力矩的关系由固定腱传动系数确定。
+ 
+-手部采用刚体关节与固定腱传动描述欠驱动耦合，执行器通过腱长坐标同时作用于关联关节。模型的机构、安装变换和皮肤几何分别保存在XML、URDF与STL资产中。图\ref{fig:ch02_robot_model}展示安装后的组合模型与手部局部，图\ref{fig:ch02_drive}给出执行器、固定腱和关节之间的传动关系。
+-
+-\section{灵巧手接触建模与控制方法}
++手部采用刚体关节与固定腱传动描述欠驱动耦合，执行器通过腱长坐标同时作用于关联关节。模型的机构、安装变换和皮肤几何分别保存在XML、URDF与STL资产中。图\ref{fig:ch02_drive}同时展示机械臂关节链、手部关节及固定腱的耦合关系。根据MJCF中root及Link1至Link7的body位姿递推，零位下J1/J2的世界坐标均为$(0,0,0.26066)$ m，J3/J4均为$(0,0,0.51666)$ m，J5/J6均为$(0,0,0.72666)$ m，J7为$(0,0,0.87066)$ m。因此，图中将同一锚点的关节成组标注，保留各关节实际共享的空间位置。
++
++\section{灵巧手接触控制}
+ \label{sec:contact_control}
+ 
+ 本文实现组合位置控制器，将机械臂目标解释与手部腱驱动控制连接到MuJoCo执行器。MuJoCo提供底层位置执行器和动力学求解，但不包含面向本文RM75B与欠驱动手的整套机器人控制接口；关节目标解析、末端逆运动学和七维关节命令生成由本文控制器实现。关节模式直接接收位置目标，末端模式先求解逆运动学，两者最终均输出七维机械臂关节目标；手部另接收六维腱位置目标。由此，同一套执行器接口可以服务于关节轨迹和末端轨迹，手部控制也保留其欠驱动传动关系。MuJoCo负责约束下的状态推进\cite{todorov2012mujoco,mujoco2026computation}，组合构建器统一采用Newton求解器、100次迭代上限、椭圆摩擦锥与0.001~s物理步长。
+ 
+-手部皮肤采用参与碰撞的网格几何，默认接触类为\texttt{padgeom}。表\ref{tab:ch02_pad_contact}列出该类的局部参数。接触组合由MuJoCo的碰撞配对规则决定，部分自碰撞组合另有显式配对，物体和桌面也各有配置\cite{mujoco2026xml}。皮肤网格参与接触求解，感知区域则由同一资产派生的采样点布置。默认四维模型启用滑动与扭转摩擦；表中滚动摩擦系数在实际配对使用六维接触时才参与求解。
++手部皮肤采用参与碰撞的网格几何，默认接触类为\textrm{padgeom}。表\ref{tab:ch02_pad_contact}列出该类的局部参数。接触组合由MuJoCo的碰撞配对规则决定，部分自碰撞组合另有显式配对，物体和桌面也各有配置\cite{mujoco2026xml}。皮肤网格参与接触求解，感知区域则由同一资产派生的采样点布置。默认四维模型启用滑动与扭转摩擦；表中滚动摩擦系数在实际配对使用六维接触时才参与求解。
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -134,11 +128,11 @@
+ \toprule
+ 参数 & 模型取值 & 作用\\
+ \midrule
+-接触维数 \texttt{condim} & 4 & 求解法向约束、两个切向滑动方向及绕接触法向的扭转方向\\
+-滑动摩擦 & 1.3 & 抑制沿接触切平面的相对滑动\\
+-扭转摩擦 & 0.02 & 抑制绕接触法向的相对转动\\
+-滚动摩擦 & 0.0002 & 用于六维接触，抑制绕切平面轴线的相对滚动\\
+-接触参考 \texttt{solref} & $(0.01,1)$ & 正值格式给出0.01~s时间常数及阻尼比1。前者设定约束误差恢复的时间尺度，后者设定参考响应的阻尼特性\\
++接触维数 \textrm{condim} & 4 & 求解法向约束、两个切向滑动方向及绕接触法向的扭转方向\\
++滑动摩擦 & 1.300 & 抑制沿接触切平面的相对滑动\\
++扭转摩擦 & 0.02000 & 抑制绕接触法向的相对转动\\
++滚动摩擦 & 0.0002000 & 用于六维接触，抑制绕切平面轴线的相对滚动\\
++接触参考 \textrm{solref} & $(0.01000,1)$ & 正值格式给出0.01000~s时间常数及阻尼比1。前者设定约束误差恢复的时间尺度，后者设定参考响应的阻尼特性\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -162,7 +156,7 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.97\textwidth]{figures/annotation_batch2/control_implementation.pdf}
++  \includegraphics[width=0.95\textwidth,height=0.72\textheight,keepaspectratio]{figures/annotation_batch2/control_implementation.pdf}
+   \caption{组合控制器的目标求解、执行器接口及多速率执行}
+   \label{fig:ch02_control}
+ \end{figure}
+@@ -171,19 +165,19 @@
+   \centering\small
+   \caption{主要控制与物理参数及其适用范围}
+   \label{tab:ch02_control_parameters}
+-  \begin{tabular}{p{0.28\textwidth}p{0.23\textwidth}p{0.35\textwidth}}
++  \begin{tabular}{p{0.2800\textwidth}p{0.2300\textwidth}p{0.3500\textwidth}}
+     \hline
+     参数 & 取值 & 配置层级\\
+     \hline
+-    物理步长、求解器 & 0.001~s，Newton & 组合构建器覆盖值\\
++    物理步长、求解器 & 0.001000~s，Newton & 组合构建器覆盖值\\
+     求解迭代上限、摩擦锥 & 100，椭圆锥 & 组合构建器覆盖值\\
+-    控制周期 & 0.05~s & 指定机器人profile\\
++    控制周期 & 0.05000~s & 指定机器人profile\\
+     IK迭代上限、初始阻尼 & 80，$10^{-3}$ & 控制器构造默认值\\
+-    位置、旋转误差权重 & 1，0.35 & 控制器构造默认值\\
++    位置、旋转误差权重 & 1，0.3500 & 控制器构造默认值\\
+     位置、旋转误差容差 & $10^{-4}$~m，$10^{-3}$~rad & 控制器构造默认值\\
+-    单次关节修正上限 & 0.15~rad & 控制器构造默认值\\
++    单次关节修正上限 & 0.1500~rad & 控制器构造默认值\\
+     目标关节速度上限 & 2~rad/s & 控制器构造默认值\\
+-    零空间调节增益 & 0.1 & 默认开启，可由调用方配置\\
++    零空间调节增益 & 0.1000 & 默认开启，可由调用方配置\\
+     附加姿态残差权重 & 0 & 不影响零空间项的默认开关\\
+     \hline
+   \end{tabular}
+@@ -193,7 +187,7 @@
+ 
+ 指定profile的控制周期为0.05~s，环境按其与物理步长之比确定每周期50个子步，对应20~Hz控制和1000~Hz物理积分。图\ref{fig:ch02_control}中，动作只在控制周期开始时更新，执行器目标在子步内保持，环境完成物理推进后读取观测。物理积分频率决定状态推进间隔，观测采样频率决定保存时刻。接触在物理子步内持续更新，20~Hz观测则记录控制周期边界处的响应，因此触觉时序反映的是控制周期尺度上的接触变化。
+ 
+-\section{复杂曲面触觉阵列建模}
++\section{曲面触觉阵列建模}
+ \label{sec:curved_tactile_array}
+ 
+ 灵巧手指节和指尖具有不同曲率，直接在固定平面上均匀放置感知区域容易造成区域偏离表面、朝向不一致或局部重复覆盖。平台按实验室灵巧手的指节、指尖和手掌感知区域组织阵列，由相应皮肤STL派生采样点，再将局部位置与朝向安装到所属指节刚体。该建模过程使仿真感知区域随机构运动，并保留区域与通道的对应。与以图像合成为主要输出的视觉触觉模拟器\cite{wang2022tacto,si2022taxim}不同，本平台在曲面附近布置原生touch感知区域，输出有序标量阵列。
+@@ -223,13 +217,11 @@
+ \end{equation}
+ 其中，$B_i^{d_u}$和$B_j^{d_v}$为Bernstein基函数，$\boldsymbol A$为采样参数对应的设计矩阵，$\boldsymbol P$存储三维样本，$\boldsymbol W$为样本权重。正则强度$\rho$由配置系数与加权设计矩阵的平均对角尺度共同确定，因此会随拟合样本的尺度变化。曲面坐标沿用网格的长度单位，参数坐标本身无量纲。Taxel统一布置在各参数单元中心，由此避开相邻单元共享的参数边界。
+ 
+-扫掠外壳（swept-shell）是沿指尖主轴逐截面提取的外侧包络面，用于描述指尖从基部到末端逐渐收拢的几何形状。指尖策略在配置文件中的名称为\texttt{fingertip-ellipsoid}，该名称沿用早期资产配置。实际采样依据指尖网格的扫掠外壳（swept-shell）生成：程序沿指尖主轴进行切片，提取各截面的外侧边界并组合为连续外包络，再对规则样本拟合Bezier曲面。指尖拟合使用更高的轴向次数及边界权重，以表达末端弯曲和封闭区域；最终轴向参数在$[0.06,1]$范围内分格，并取各格中心。这样能够避免指尖极点附近多列采样重合。
+-
+-
+-
+-手掌采用\texttt{mesh-uv}策略，其中$u,v$表示网格表面的二维参数坐标。程序将网格顶点投影到由PCA确定的局部二维平面，在该参数域内设置规则采样位置，再通过投影三角形的重心坐标插值恢复三维点。当多个表面投影重叠时，需要选择对应外表面；当采样位置落在投影缺口或边界之外时，使用实现中的最近三角形回退。该方法保留了采样点与网格的关系。由于二维投影的局部面积和回退区域不同，曲面上的实际采样间距会随网格形态变化。表\ref{tab:ch02_layout_parameters}列出三类布局的关键差异。
+-
+-三类采样策略的代表形状见图\ref{fig:ch02_fingertip}。两个指节区域采用segment，指尖采用swept-shell外壳识别与Bezier拟合，手掌则采用mesh-uv。各子图由相应STL和实际采样函数生成，灰色表示原始网格，橙色表示采样中心，连线的含义限于阵列行列邻接关系。图中沿用网格的局部坐标系，轴单位由米换算为毫米，各子图独立取尺度，以便观察采样点与局部曲面的关系。
++指尖区域沿主轴逐渐收窄，布局时依据外表面轮廓组织采样位置，并在参数域内保持阵列的行列关系。该处理避免了指尖末端收拢区域中相邻采样列重合，使完整阵列能够覆盖目标曲面。
++
++手掌区域范围较大且边界不规则，则先建立二维参数域，再将采样位置映射回原始三角网格。不同区域采用不同的参数化策略，以适应其几何形态；表\ref{tab:ch02_layout_parameters}概括三类布局的主要差异。
++
++三类采样策略的代表形状见图\ref{fig:ch02_fingertip}。两个指节区域采用分段曲面参数化，指尖采用外壳拟合策略，手掌则采用网格参数域映射。各子图由相应STL和实际采样函数生成，灰色表示原始网格，橙色表示采样中心，连线的含义限于阵列行列邻接关系。图中沿用网格的局部坐标系，轴单位由米换算为毫米，各子图独立取尺度，以便观察采样点与局部曲面的关系。
+ \begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.97\textwidth]{figures/revision_20261127/surface_layout_strategies.pdf}
+@@ -242,13 +234,13 @@
+   \centering\small
+   \caption{不同曲面布局方法的关键实现参数}
+   \label{tab:ch02_layout_parameters}
+-  \begin{tabular}{p{0.18\textwidth}p{0.29\textwidth}p{0.39\textwidth}}
++  \begin{tabular}{p{0.1800\textwidth}p{0.2900\textwidth}p{0.3900\textwidth}}
+     \hline
+     配置策略 & 外壳或参数域构造 & 拟合及最终采样\\
+     \hline
+     segment & PCA轴向、截面及外壳筛选 & Bezier次数$(5,7)$；正则系数$5\times10^{-5}$；参数单元中心\\
+-    指尖策略 & swept-shell外包络 & Bezier次数$(6,7)$；正则系数$8\times10^{-6}$；边界权重10\\
+-    mesh-uv & PCA二维投影 & 三角形重心插值；外侧选择与缺口回退\\
++    指尖策略 & 指尖外壳拟合 & 按末端收拢形态组织规则采样\\
++    网格参数域映射（mesh-UV） & PCA二维投影 & 三角形重心插值恢复三维位置\\
+     \hline
+   \end{tabular}
+ \end{table}
+@@ -259,7 +251,7 @@
+ 
+ \begin{figure}[p]
+  \centering
+- \includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{figures/annotation_R2/sampling_processes.pdf}
++ \includegraphics[width=0.94\textwidth,height=0.70\textheight,keepaspectratio]{figures/annotation_R2/sampling_processes_corrected.pdf}
+  \caption{三类曲面采样的实际中间输出：STL与局部轴、外壳或参数域、最终采样中心}
+  \label{fig:ch02_sampling_steps}
+ \end{figure}
+@@ -336,7 +328,7 @@
+     skin\_4\_0\_p & $4\times8$ & $[480,512)$ & segment\\
+     skin\_4\_1\_p & $4\times8$ & $[512,544)$ & segment\\
+     skin\_4\_2\_p & $7\times8$ & $[544,600)$ & 指尖策略\\
+-    skin\_palm\_p & $7\times16$ & $[600,712)$ & mesh-uv\\
++    skin\_palm\_p & $7\times16$ & $[600,712)$ & 网格参数域映射\\
+     \hline
+   \end{tabular}
+ \end{table}
+@@ -365,12 +357,12 @@
+ \input{body/ch02_sections/section_surface_array_comparison}
+ \FloatBarrier
+ 
+-\section{712维触觉观测及处理流程}
++\section{触觉观测处理}
+ \label{sec:tactile_processing}
+ 
+ 曲面布局确定感知区域的位置，触觉读出决定各区域记录的物理量。手部组合前，构建器调用传感器的augment\_spec接口，为每个采样点添加box site与一个MuJoCo原生mjSENS\_TOUCH传感器。site是附着于刚体的局部参考几何，可定义位置、方向或传感区域，其中box site用长方体体积描述单个触觉单元的感知范围。mjSENS\_TOUCH在指定site附近累加满足传感条件的接触法向力，输出一个标量。模型构建完毕，bind按名称查找传感器编号，检查输出维数为1并保存sensor\_adr指示的数据地址。编号与地址需要区分：不同类型的传感器可能占据不同长度的sensordata区间。read\_raw据绑定地址读取712个值，转换为float32副本，避免后续物理更新改变已返回的数组。
+ 
+-原生touch传感器在指定body和site范围内累加接触法向力，输出非负标量\cite{mujoco2026xml}。按模型SI单位约定，单个原生读数的单位为N，对应模拟法向力。运行时，程序按感知区域及区域内Taxel顺序查找传感器编号，根据\texttt{sensor\_adr}从\texttt{sensordata}中读取标量，组成712维原生向量；再经死区、幅值变换、时间滤波和邻域扩散，得到供任务与跨域模型使用的处理后观测。
++原生touch传感器在指定body和site范围内累加接触法向力，输出非负标量\cite{mujoco2026xml}。按模型SI单位约定，单个原生读数的单位为N，对应模拟法向力。运行时，程序按感知区域及区域内Taxel顺序查找传感器编号，根据\textrm{sensor\_adr}从\textrm{sensordata}中读取标量，组成712维原生向量；再经死区、幅值变换、时间滤波和邻域扩散，得到供任务与跨域模型使用的处理后观测。
+ 
+ \begin{figure}[htbp]
+   \centering
+@@ -409,7 +401,7 @@
+   \centering\small
+   \caption{触觉观测各阶段的输出与语义}
+   \label{tab:ch02_signal_stages}
+-  \begin{tabular}{p{0.20\textwidth}p{0.27\textwidth}p{0.39\textwidth}}
++  \begin{tabular}{p{0.2000\textwidth}p{0.2700\textwidth}p{0.3900\textwidth}}
+     \hline
+     阶段 & 维度或数据组织 & 处理及适用解释\\
+     \hline
+@@ -424,10 +416,10 @@
+ 
+ 表\ref{tab:ch02_signal_stages}区分了几何采样、原生传感器值和后处理观测。最终向量保持表\ref{tab:ch02_patch_layout}的通道顺序，可按各Patch的行列规格还原为局部热图。指定profile将处理后响应归一化至$[0,1]$，形成无量纲数值；该数值用于描述仿真触觉响应的相对强弱，并作为第四章跨域重建的输入。
+ 
+-\section{任务接口与代表记录检查}
++\section{多任务接口与触觉观测检查}
+ \label{sec:platform_validation}
+ 
+-为覆盖灵巧手操作中常见的抓持、运输、环境接触和几何配合过程，平台设置抬升、搬移放置、堆叠、推动和螺母装配五类任务。各任务根据物体几何、初始位姿、手部配置及目标条件建立场景。代表记录分别选取Sugar Box抬升、Tomato Soup Can搬移与推动、Stacking Ring堆叠，以及抓持命令贯穿运输和插入阶段的装配过程。表\ref{tab:ch02_task_contracts}归纳各任务的控制阶段与成功判据。
++为覆盖灵巧手操作中常见的抓持、运输、环境接触和几何配合过程，平台设置抬升（Lift）、搬移放置（PickPlace）、堆叠（Stack）、推动（Push）和螺母装配（NutAssembly）五类任务。各任务根据物体几何、初始位姿、手部配置及目标条件建立场景。代表记录分别选取方糖盒（Sugar Box）抬升、番茄汤罐（Tomato Soup Can）搬移与推动、堆叠环（Stacking Ring）堆叠，以及抓持命令贯穿运输和插入阶段的装配过程。表\ref{tab:ch02_task_contracts}归纳各任务的控制阶段与成功判据。
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -468,10 +460,10 @@
+     任务 & 帧数$T$ & 通道数 & 非零比例（\%） & 历史成功状态\\
+     \hline
+     Lift & 447 & 712 & 8.405 & 是\\
+-    PickPlace & 638 & 712 & 15.296 & 是\\
+-    Stack & 376 & 712 & 18.263 & 是\\
+-    Push & 605 & 712 & 0.495 & 是\\
+-    NutAssembly & 599 & 712 & 12.718 & 是\\
++    PickPlace & 638 & 712 & 15.30 & 是\\
++    Stack & 376 & 712 & 18.26 & 是\\
++    Push & 605 & 712 & 0.4950 & 是\\
++    NutAssembly & 599 & 712 & 12.72 & 是\\
+     \hline
+   \end{tabular}
+ \end{table}
+@@ -480,7 +472,7 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.96\textwidth]{figures/annotation_r2/historical_tactile_heatmaps.pdf}
++  \includegraphics[width=0.96\textwidth]{figures/annotation_r2/historical_tactile_heatmaps_light.pdf}
+   \caption{五条历史任务记录的处理后触觉热图（共用数值色标）}
+   \label{fig:ch02_historical_heatmaps}
+ \end{figure}
+@@ -489,7 +481,7 @@
+ 
+ \begin{figure}[htbp]
+   \centering
+-  \includegraphics[width=0.96\textwidth]{figures/annotation_r2/lift_patch_zoom.pdf}
++  \includegraphics[width=0.96\textwidth]{figures/annotation_r2/lift_patch_zoom_light.pdf}
+   \caption{同一抬升记录四个代表帧的局部触觉阵列（零基帧号；四帧共用0--1显示范围，色标表示处理后响应值）}
+   \label{fig:ch02_lift_patch_zoom}
+ \end{figure}
+@@ -499,7 +491,7 @@
+ 
+ Push记录的非零比例为0.495\%，Stack为18.263\%。热图显示，推动记录的响应集中于少量通道和时刻，堆叠记录则呈现更广的激活范围和更长的持续阶段。这反映了不同操作过程在接触位置和持续时间上的差异。
+ 
+-五份NPZ同时保存tactile和sensor\_tactile，二者数值存在差异。非零比例统一按sensor\_tactile字段计算。当前生产记录器在控制执行前读取环境观测中的tactile，将读数拷贝至sensor\_tactile。现存执行器代码中的\texttt{tactile}字段也接收传入观测的触觉。对五条历史数组分别检查同索引及前后各移一行，两个字段均未完全一致。两条历史写入路径的逐次对应关系尚缺少可追溯资料，本节的统计对象为已指定的\texttt{sensor\_tactile}。
++五份NPZ同时保存tactile和sensor\_tactile，二者数值存在差异。非零比例统一按sensor\_tactile字段计算。当前生产记录器在控制执行前读取环境观测中的tactile，将读数拷贝至sensor\_tactile。现存执行器代码中的\textrm{tactile}字段也接收传入观测的触觉。对五条历史数组分别检查同索引及前后各移一行，两个字段均未完全一致。两条历史写入路径的逐次对应关系尚缺少可追溯资料，本节的统计对象为已指定的\textrm{sensor\_tactile}。
+ 
+ 本节使用五条历史任务记录展示触觉观测的基本特征。各记录的任务状态和Lift严格回放结果来自对应保存文件，触觉统计则基于记录中的sensor\_tactile数组。
+ 
+--- r3/body/ch04_sections/seven_method_comparison.tex
++++ final/body/ch04_sections/seven_method_comparison.tex
+@@ -49,7 +49,7 @@
+ \subsection{分布距离、冻结分类与局部覆盖}
+ \label{sec:ch04_seven_method_results}
+ 
+-表\ref{tab:ch04_seven_method_distance}与图\ref{fig:ch04_seven_distances}给出共同评价下的边际距离。线性投影将SWD从0.411343降至0.297389，相对下降27.70\%，MMD略升至0.395957。线性层能够调整潜变量的整体位置与尺度，其输出距离出现改善；GRU映射进一步将SWD降至0.244539，但MMD为0.406257。两种距离的变化方向并不完全一致，反映了投影边际与核统计对输出分布的不同响应。
++表\ref{tab:ch04_seven_method_distance}与图\ref{fig:ch04_seven_distances}给出共同评价下的边际距离。线性投影将SWD从0.41降至0.30，相对下降约28\%，MMD略升至0.40。线性层能够调整潜变量的整体位置与尺度，其输出距离出现改善；GRU映射进一步将SWD降至0.24，但MMD为0.41。两种距离的变化方向并不完全一致，反映了投影边际与核统计对输出分布的不同响应。
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -59,13 +59,13 @@
+ \toprule
+ 方法 & SWD & MMD & 联合通过实例数\\
+ \midrule
+-原始仿真 & 0.411343 & 0.392554 & 0/11\\
+-线性潜空间投影 & 0.297389 & 0.395957 & 0/11\\
+-潜空间CORAL & 0.219525 & 0.388992 & 1/11\\
+-双域GRU映射 & 0.244539 & 0.406257 & 1/11\\
+-改进潜变量映射 & \textbf{0.203885} & \textbf{0.330963} & \textbf{2/11}\\
+-共享参数向量场 & 0.206609 & 0.343678 & 1/11\\
+-UNIT时序适配 & 4.516332 & 1.098900 & 0/11\\
++原始仿真 & 0.4113 & 0.3926 & 0/11\\
++线性潜空间投影 & 0.2974 & 0.3960 & 0/11\\
++潜空间CORAL & 0.2195 & 0.3890 & 1/11\\
++双域GRU映射 & 0.2445 & 0.4063 & 1/11\\
++改进潜变量映射 & \textbf{0.2039} & \textbf{0.3310} & \textbf{2/11}\\
++共享参数向量场 & 0.2066 & 0.3437 & 1/11\\
++UNIT时序适配 & 4.516 & 1.099 & 0/11\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -77,9 +77,9 @@
+ \label{fig:ch04_seven_distances}
+ \end{figure}
+ 
+-CORAL的SWD为0.219525，相对原始仿真下降46.63\%，MMD为0.388992。均值与协方差匹配缩小了部分边际差异，局部响应则由潜变量变换与Real Decoder共同确定。改进潜变量映射同时取得本组最低的SWD和MMD，分别为0.203885和0.330963。该路线在映射训练中结合自然任务输入、目标潜变量矩及源Patch份额，使输出约束覆盖到部署输入及源响应结构。自然任务覆盖、潜变量矩和Patch份额共同参与映射训练，这里比较的是这些约束组合后的整体表现。
++CORAL的SWD为0.22，相对原始仿真下降约47\%，MMD为0.39。均值与协方差匹配缩小了部分边际差异，局部响应则由潜变量变换与Real Decoder共同确定。改进潜变量映射同时取得本组最低的SWD和MMD，分别为0.20和0.33。该路线在映射训练中结合自然任务输入、目标潜变量矩及源Patch份额，使输出约束覆盖到部署输入及源响应结构。自然任务覆盖、潜变量矩和Patch份额共同参与映射训练，这里比较的是这些约束组合后的整体表现。
+ 
+-共享参数向量场的SWD为0.206609，MMD为0.343678。其源条件积分结构取得了接近改进映射的边际距离，与前述49.77\%的指定SWD下降结果一致。固定分类器的联合结果见图\ref{fig:ch04_seven_joint_counts}。改进映射的2/11为本组最高值，其余转换方法至多为1/11。图中以11个实例为共同分母，完整联合要求为11/11，BA与$D$仍按既有定义关联。
++共享参数向量场的SWD为0.21，MMD为0.34。其源条件积分结构取得了接近改进映射的边际距离，与前述约50\%的指定SWD下降结果一致。固定分类器的联合结果见图\ref{fig:ch04_seven_joint_counts}。改进映射的2/11为本组最高值，其余转换方法至多为1/11。图中以11个实例为共同分母，完整联合要求为11/11，BA与$D$仍按既有定义关联。
+ 
+ \begin{figure}[htbp]
+ \centering
+@@ -88,22 +88,23 @@
+ \label{fig:ch04_seven_joint_counts}
+ \end{figure}
+ 
+-局部邻域指标揭示了边际距离以外的差异。表\ref{tab:ch04_seven_method_prdc}中，原始仿真Precision和Recall分别为0.181615和0.195821。线性投影的两项指标降至0.077090和0.004795；CORAL为0.065077和0.020167。两种轻量适配虽降低SWD，局部真实邻域的覆盖却随之收缩。GRU映射保留了0.178308的Precision，Recall为0.025808。相较逐帧线性映射，其输出有更高的局部邻域精度；这一差异与时序潜变量转换相伴出现，而训练目标和参数容量也存在区别。
++局部邻域指标揭示了边际距离以外的差异。表\ref{tab:ch04_seven_method_prdc}中，原始仿真Precision和Recall分别为0.18和0.20。线性投影的两项指标降至0.077和0.0048；CORAL为0.065和0.020。两种轻量适配虽降低SWD，局部真实邻域的覆盖却随之收缩。GRU映射保留了0.18的Precision，Recall为0.026。相较逐帧线性映射，其输出有更高的局部邻域精度；这一差异与时序潜变量转换相伴出现，而训练目标和参数容量也存在区别。
+ 
+ \begin{table}[htbp]
+ \centering\small
++\setlength{\tabcolsep}{3pt}
+ \caption{七方法的局部邻域指标，k=5}
+ \label{tab:ch04_seven_method_prdc}
+ \begin{tabular}{lrrrr}
+ \toprule
+ 方法 & Precision & Recall & Density & Coverage\\
+ \midrule
+-原始仿真 & 0.181615 & 0.195821 & 0.303236 & 0.016667\\
+-线性潜空间投影 & 0.077090 & 0.004795 & 0.064146 & 0.021692\\
+-潜空间CORAL & 0.065077 & 0.020167 & 0.023826 & 0.004962\\
+-双域GRU映射 & 0.178308 & 0.025808 & 0.110382 & 0.018910\\
+-改进潜变量映射 & 0.175705 & 0.002615 & 0.238456 & 0.024295\\
+-共享参数向量场 & 0.108859 & 0.039936 & 0.092431 & 0.022769\\
++原始仿真 & 0.1816 & 0.1958 & 0.3032 & 0.01667\\
++线性潜空间投影 & 0.07709 & 0.004795 & 0.06415 & 0.02169\\
++潜空间CORAL & 0.06508 & 0.02017 & 0.02383 & 0.004962\\
++双域GRU映射 & 0.1783 & 0.02581 & 0.1104 & 0.01891\\
++改进潜变量映射 & 0.1757 & 0.002615 & 0.2385 & 0.02430\\
++共享参数向量场 & 0.1089 & 0.03994 & 0.09243 & 0.02277\\
+ UNIT时序适配 & 0 & 0 & 0 & 0\\
+ \bottomrule
+ \end{tabular}
+@@ -116,12 +117,12 @@
+ \label{fig:ch04_seven_prdc}
+ \end{figure}
+ 
+-改进映射的Precision为0.175705，Density为0.238456，Coverage为0.024295，而Recall仅为0.002615。其较低的整体分布距离与较高的局部密度，伴随着对真实样本范围的有限覆盖。共享向量场的Recall为0.039936，高于其余五种转换路线，Precision则低于GRU及改进映射。图\ref{fig:ch04_seven_prdc}展示了这一权衡：两类本文方法分别在整体距离和转换样本的局部覆盖上表现出不同特点。
++改进映射的Precision为0.18，Density为0.24，Coverage为0.024，而Recall仅为0.0026。其较低的整体分布距离与较高的局部密度，伴随着对真实样本范围的有限覆盖。共享向量场的Recall为0.040，高于其余五种转换路线，Precision则低于GRU及改进映射。图\ref{fig:ch04_seven_prdc}展示了这一权衡：两类本文方法分别在整体距离和转换样本的局部覆盖上表现出不同特点。
+ 
+ \subsection{输入依赖与UNIT共享潜空间结果}
+ \label{sec:ch04_unit_result_analysis}
+ 
+-图\ref{fig:ch04_seven_hsic}比较对应输入与置乱输入的归一化HSIC。线性投影、CORAL、GRU映射、改进映射和共享向量场分别为0.458815、0.513290、0.506478、0.498674和0.507147，均高于各自置乱结果。CORAL保留了较强的统计关联，其局部Recall仍偏低，说明输入依赖与真实邻域覆盖具有不同含义。原始仿真以输入与自身计算，故HSIC为1。
++图\ref{fig:ch04_seven_hsic}比较对应输入与置乱输入的归一化HSIC。线性投影、CORAL、GRU映射、改进映射和共享向量场分别约为0.46、0.51、0.51、0.50和0.51，均高于各自置乱结果。CORAL保留了较强的统计关联，其局部Recall仍偏低，说明输入依赖与真实邻域覆盖具有不同含义。原始仿真以输入与自身计算，故HSIC为1。
+ 
+ \begin{figure}[htbp]
+ \centering
+@@ -130,7 +131,7 @@
+ \label{fig:ch04_seven_hsic}
+ \end{figure}
+ 
+-UNIT适配已完成双向生成、共享参数和循环一致性训练，但共享初始化改变了Sim分支原有的解码条件。在相同两条训练窗口上采用确定性后验均值，原Sim VAE的归一化NLL约为$-3.05$，共享高层后增至13252.51；Real分支前后均约为$-5.60$。两域采用相同计算口径：Mask损失按全部单元平均，Gamma幅值NLL按每窗有效正值单元平均，再按窗口和Batch平均。差异由此定位到共享后的分布失配，而非归一化维数的遗漏。
++UNIT适配已完成双向生成、共享参数和循环一致性训练，但共享初始化改变了Sim分支原有的解码条件。在相同两条训练窗口上采用确定性后验均值，原Sim VAE的归一化NLL约为$-3.05$，共享高层后增至约1.3万；Real分支前后均约为$-5.60$。两域采用相同计算口径：Mask损失按全部单元平均，Gamma幅值NLL按每窗有效正值单元平均，再按窗口和Batch平均。差异由此定位到共享后的分布失配，而非归一化维数的遗漏。
+ 
+ 为固定优化量级，实验在各域64个训练窗口上计算初始共享参数梯度范数。对两个重建项、两个循环项及生成对抗项，分别以梯度范数的倒数作为固定系数；四个重建与循环项取平均，KL系数沿用0.001。记这四项集合为$\mathcal J$、共享参数为$\omega$，生成目标为
+ \begin{equation}
+@@ -149,9 +150,9 @@
+ \label{fig:ch04_unit_losses}
+ \end{figure}
+ 
+-图\ref{fig:ch04_unit_losses}中，Sim平均重建NLL从149276.21降至805.17，循环NLL从145134.56降至187.04；生成BCE则从1.99升至11.45。重建和循环目标的下降没有同步带来输出分布改善。UNIT最终SWD为4.516332，MMD为1.098900，11个分类器联合条件均未达到，PRDC在四种邻域规模下的四项结果均为0。输入依赖仍为0.403163，高于置乱后的0.259771。
++图\ref{fig:ch04_unit_losses}中，Sim平均重建NLL从约15万降至约810，循环NLL从约15万降至约190；生成BCE则从2.0升至11。重建和循环目标的下降没有同步带来输出分布改善。UNIT最终SWD为4.5，MMD为1.1，11个分类器联合条件均未达到，PRDC在四种邻域规模下的四项结果均为0。输入依赖仍为0.40，高于置乱后的0.26。
+ 
+-自由读出中的幅值重尾进一步解释了质量退化的表现。正值P95为0.103892，最大响应达到864696.0625，帧间平均绝对变化约394.294735。图\ref{fig:ch04_unit_tail}保留全部幅值范围和最大值；训练使用真实Mask条件计算NLL，最终输出则采用生成Mask自回归读出，两个阶段对应不同的解码条件。初始梯度归一化平衡了起始更新量级，最终幅值和短时结构仍出现明显偏移。该结果限定于本次共享初始化与固定目标的时序适配。
++自由读出中的幅值重尾进一步解释了质量退化的表现。正值P95为0.10，最大响应达到约86万，帧间平均绝对变化约390。图\ref{fig:ch04_unit_tail}保留全部幅值范围和最大值；训练使用真实Mask条件计算NLL，最终输出则采用生成Mask自回归读出，两个阶段对应不同的解码条件。初始梯度归一化平衡了起始更新量级，最终幅值和短时结构仍出现明显偏移。该结果限定于本次共享初始化与固定目标的时序适配。
+ 
+ \begin{figure}[htbp]
+ \centering
+--- r3/body/ch05_sections/section_5_3.tex
++++ final/body/ch05_sections/section_5_3.tex
+@@ -45,12 +45,12 @@
+  \centering\small
+  \caption{球形探针响应字典的组织}
+  \label{tab:ch05_probe_dictionary}
+- \begin{tabular}{p{0.28\textwidth}p{0.59\textwidth}}
++ \begin{tabular}{p{0.2800\textwidth}p{0.5900\textwidth}}
+  \hline
+  条件或字段 & 实际设置与含义\\
+  \hline
+  接触区域与位置 & 16个Patch，各取中心及上下左右共5个位置\\
+- 探针与加载 & 半径4~mm；基础深度0.25、0.5、1~mm\\
++ 探针与加载 & 半径4~mm；基础深度0.2500、0.5000、1~mm\\
+  手部初态设置 & 2种驱动指令；与位置、深度组合成480行\\
+  记录及取窗 & 每条32帧，固定取零基索引12--15帧\\
+  响应与来源 & 原生及processed触觉、探针条件和Episode来源\\
+--- r3/body/ch05_sections/section_5_1.tex
++++ final/body/ch05_sections/section_5_1.tex
+@@ -26,9 +26,9 @@
+  \toprule
+  表示 & 输入内容 & 11个Probe实例中的最小$D$\\
+  \midrule
+- Mask & $4\times712$激活位置 & 0.0272\\
++ Mask & $4\times712$激活位置 & 0.02720\\
+  Amplitude & $4\times5$正值分位数 & 0.1494\\
+- Full & $4\times712$完整响应 & 0.0573\\
++ Full & $4\times712$完整响应 & 0.05730\\
+  \bottomrule
+  \end{tabular}
+ \end{table}
+--- r3/body/ch05_sections/section_5_2.tex
++++ final/body/ch05_sections/section_5_2.tex
+@@ -15,33 +15,17 @@
+ \midrule
+ Real & 5153 & 780 & 真实域表示学习、统计先验及目标域评价\\
+ Natural Sim & 4049 & 905 & 仿真域表示学习和最终转换输入\\
+-Paired Sim & 1200 & 240 & 统计伪配对监督和映射模型选择\\
++Paired Sim & 1200 & 240 & Sim VAE表示学习、伪配对映射监督及模型选择\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+ 
+-图\ref{fig:tactile_data_roles}展示三类数据在模型训练和评价中的关系。Real和Natural Sim分别训练域内表示；Paired Sim连接两套潜变量空间；模型部署时输入Natural Sim窗口，经过Sim编码器、潜变量映射和Real解码器，生成Real域风格触觉。
++图\ref{fig:tactile_data_roles}展示三类数据在模型训练和评价中的关系。Real窗口训练Real VAE；Natural Sim与Paired Sim共同参与Sim VAE的域内表示学习，其中Paired Sim还以统计配对关系监督Translator。模型部署时输入Natural Sim窗口，经过Sim编码器、潜变量映射和Real解码器，生成Real域风格触觉。
+ 
+ \begin{figure}[htbp]
+ \centering
+-\begin{tikzpicture}[every node/.style={font=\small,align=center},
+-  block/.style={draw,rounded corners=2pt,text width=.235\linewidth,minimum height=1.12cm},
+-  flow/.style={->,thick}]
+-\node[block,fill=teal!10] (r) at (0,0) {真实触觉\\5153个训练窗口};
+-\node[block,fill=teal!10] (s) at (0,-1.5) {自然任务仿真\\4049个训练窗口};
+-\node[block,fill=teal!10] (p) at (0,-3) {统计伪配对\\1200组窗口};
+-\node[block,fill=blue!8] (rv) at (.35\linewidth,0) {真实域表示\\VAE自重建};
+-\node[block,fill=blue!8] (sv) at (.35\linewidth,-1.5) {仿真域表示\\VAE自重建};
+-\node[block,fill=blue!8] (m) at (.35\linewidth,-3) {潜变量映射\\配对监督};
+-\node[block,fill=orange!12] at (.70\linewidth,0) {真实验证\\780个窗口};
+-\node[block,fill=orange!12] at (.70\linewidth,-1.5) {仿真验证\\905个窗口};
+-\node[block,fill=orange!12] at (.70\linewidth,-3) {配对验证\\240组窗口};
+-\draw[flow] (r)--(rv);
+-\draw[flow] (s)--(sv);
+-\draw[flow] (p)--(m);
+-\draw[flow] (p.east)--node[font=\footnotesize,fill=white,inner sep=1pt]{仿真侧} (sv.west);
+-\end{tikzpicture}
+-\caption{真实、自然仿真与统计伪配对窗口在双域表示学习和潜变量映射中的作用}
++\includegraphics[width=0.99\textwidth]{figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.pdf}
++\caption{双域触觉表示、伪配对映射训练与独立验证。Sim VAE使用Natural Sim和Paired Sim训练；Paired Sim同时为潜变量映射提供配对监督。Natural Sim Validation经自由输入重建后与Real Validation比较。}
+ \label{fig:tactile_data_roles}
+ \end{figure}
+ 
+--- r3/body/ch07_sections/section_7_1_research_work_summary.tex
++++ final/body/ch07_sections/section_7_1_research_work_summary.tex
+@@ -4,7 +4,7 @@
+ 
+ 本文围绕欠驱动灵巧手的仿真示教数据生成与触觉跨域重建开展研究，形成了机器人平台与触觉建模、抓取候选生成与专家示教、多模态数据组织以及跨域触觉重建等相互衔接的工作。
+ 
+-仿真平台以睿尔曼智能RM75B机械臂与途见科技自研欠驱动灵巧手为操作对象。基于MuJoCo建立机械臂、固定腱传动和物体接触的物理模型，配套机器人控制、任务执行及多模态记录，支持多任务操作。触觉建模从指节、指尖和手掌的曲面形态出发，生成16个触觉Patch，形成712维处理后触觉观测。五类任务的代表记录验证范围涵盖观测接口和触觉数据结构。
++仿真平台以RM75B机械臂与六驱动欠驱动灵巧手为操作对象。基于MuJoCo建立机械臂、固定腱传动和物体接触的物理模型，配套机器人控制、任务执行及多模态记录，支持多任务操作。触觉建模从指节、指尖和手掌的曲面形态出发，生成16个触觉Patch，形成712维处理后触觉观测。五类任务的代表记录验证范围涵盖观测接口和触觉数据结构。
+ 
+ 在平台基础上，抓取候选生成与专家示教生成面向六驱动欠驱动机构展开。将GraspQP评价指标适配至六驱动手部代理，参考DexEvolve的物理反馈思路细化候选，并通过腕姿格点扩展、逆运动学筛选和分阶段执行连接手部构型与机械臂运动。任务执行和严格回放分别评价任务完成情况及抬升后的承载稳定性。在15物体对照中，GraspQP、Ultra-style、DexGraspNet和GenDexGrasp适配路线分别覆盖15、13、10和10个物体，严格回放通过0、2、4和1个。四条路线经目标手适配后共享下游执行，其中DexGraspNet适配的合格比例最高，展示了统一框架接纳不同生成先验的作用。Sugar Box指定源抓取附近的10条局部初态扰动轨迹均满足严格回放条件，程序化装配数据则为运输阶段抓持保持的分析提供依据。
+ 
+--- r3/body/ch07_sections/section_7_2_main_research_conclusions.tex
++++ final/body/ch07_sections/section_7_2_main_research_conclusions.tex
+@@ -8,4 +8,4 @@
+ 
+ （2）欠驱动手的抓取候选必须结合驱动约束和机械臂可达性，才能转化为可执行示教。手部控制构型以六维驱动比例表示，几何抓取指标与仿真反馈共同指导候选生成。腕姿扩展后还需检查预抓取与抓取目标的逆运动学可达性。机器人可用轨迹由筛选结果和分阶段执行共同确定。在指定物体及相近源抓取的条件下，该流程表现出稳定的示教生成能力，Sugar Box的10条局部初态扰动记录均满足严格回放要求。程序化装配记录进一步表明，抓持保持与几何配合共同影响运输和插入过程。
+ 
+-（3）统计伪配对能够为真实与仿真触觉的独立潜空间提供训练联系，连续向量场则为潜变量迁移提供了逐步更新的表达形式。以Real触觉统计先验构造仿真探针后，双域VAE与GRU Translator共同建立潜变量映射。共享参数向量场将直接映射拓展为连续积分更新，指定SWD评价下的距离相较未转换Natural Sim降低49.77\%。七方法对照中，改进映射取得最低SWD和MMD，分别为0.203885和0.330963，联合达标实例为2/11；其邻域Recall为0.002615，共享场为0.039936。UNIT完成共享参数及循环训练后出现幅值重尾，SWD为4.516332。整体分布接近与局部范围覆盖具有不同要求。多轮对抗与多视角残差实验则揭示，判别器接受率、边际分布距离、局部覆盖和输入依赖需要结合评价。统计监督构造、双域表示、连续映射及多维评价由此组成触觉跨域重建的方法链。
++（3）统计伪配对能够为真实与仿真触觉的独立潜空间提供训练联系，连续向量场则为潜变量迁移提供了逐步更新的表达形式。以Real触觉统计先验构造仿真探针后，双域VAE与GRU Translator共同建立潜变量映射。共享参数向量场将直接映射拓展为连续积分更新，指定SWD评价下的距离相较未转换Natural Sim降低49.77\%。七方法对照中，改进映射取得最低SWD和MMD，分别为0.20和0.33，联合达标实例为2/11；其邻域Recall为0.002615，共享场为0.039936。UNIT完成共享参数及循环训练后出现幅值重尾，SWD为4.5。整体分布接近与局部范围覆盖具有不同要求。多轮对抗与多视角残差实验则揭示，判别器接受率、边际分布距离、局部覆盖和输入依赖需要结合评价。统计监督构造、双域表示、连续映射及多维评价由此组成触觉跨域重建的方法链。
+--- r3/body/ch02_sections/section_surface_array_comparison.tex
++++ final/body/ch02_sections/section_surface_array_comparison.tex
+@@ -5,9 +5,9 @@
+ 
+ 在第\ref{sec:curved_tactile_array}节给出的阵列构建方法基础上，本节比较不同几何映射方式。灵巧手不同部位的皮肤表面具有不同的几何特征。指节沿关节轴向延伸，表面呈现近似弧形的长条结构；指尖向末端逐渐收拢，曲率变化较为明显；手掌覆盖范围较大，外轮廓和局部起伏也更加复杂。对于这类结构，直接采用统一的平面网格或通用曲面展开方式，难以同时保持触觉阵列的行列结构和曲面适应能力。
+ 
+-本实验以 RM75B机械臂与途见科技灵巧手 的皮肤 STL 模型为对象，将真实电子皮肤的阵列规格作为固定输入，比较不同曲面映射方法生成规则触觉阵列的效果。整只手共设置16个感知区域，包括10个4×8指节阵列、5个7×8指尖阵列和1个7×16手掌阵列，总计712个触觉单元。各区域按照真实阵列的行列规格及编号顺序组织，生成结果用于后续仿真模型中的触觉传感器布置。
++本实验以 RM75B机械臂与六驱动欠驱动灵巧手 的皮肤 STL 模型为对象，将真实电子皮肤的阵列规格作为固定输入，比较不同曲面映射方法生成规则触觉阵列的效果。整只手共设置16个感知区域，包括10个4×8指节阵列、5个7×8指尖阵列和1个7×16手掌阵列，总计712个触觉单元。各区域按照真实阵列的行列规格及编号顺序组织，生成结果用于后续仿真模型中的触觉传感器布置。
+ 
+-前节给出的分区域策略覆盖指节、指尖和手掌三类几何结构：指节采用基于PCA轴向和截面外壳的Segment方法，结合Bezier曲面拟合生成规则采样点；指尖采用Swept-shell外包络提取与Bezier拟合，处理末端收拢区域的采样分布；手掌采用Mesh-UV方法，通过PCA二维投影、三角形重心插值及外侧表面选择恢复三维采样位置。
++前节给出的分区域策略覆盖指节、指尖和手掌三类几何结构：指节采用基于PCA轴向和截面外壳的分段曲面参数化方法；指尖依据外表面轮廓组织采样位置，以适应末端逐渐收拢的几何形态；手掌采用网格参数域映射，通过二维投影和三角形重心插值恢复三维采样位置。
+ 
+ 外部几何对照选取三种通用曲面参数化方法：最小二乘保角映射（Least Squares Conformal Maps，LSCM）\cite{levy2002lscm}、尽可能刚性参数化（As-Rigid-As-Possible，ARAP）\cite{liu2008arap}和离散面积型参数化（Discrete Authalic）\cite{desbrun2002intrinsic}。三种方法共用相应皮肤STL、候选外侧面及投影边界。在得到二维参数域后，按各Patch的实际行列规格设置格点，三维坐标由三角形重心插值恢复。本文方法沿用既定的分区域建模配置与拟合参数。LSCM和ARAP分别调用libigl的参数化接口；离散面积型方法使用CGAL公开权重公式与SciPy稀疏求解器。外部方法共用候选外侧面和固定边界，本文方法保留原有外壳范围，比较对象为各自的阵列生成流程。
+ 
+@@ -17,13 +17,13 @@
+ 
+ \subsection{评价指标}
+ 
+-实验从阵列完整性、曲面贴合、行列间距和生成效率四个方面进行评价。
++实验从阵列完整性、曲面贴合、行列间距规则性和生成效率四个方面进行评价。行、列间距变异系数（CV）描述代表Patch内三维相邻采样点间距的离散程度，评价对象为局部行列规则性。曲面测地距离与全手布局均匀性采用各自的几何定义，分别对应曲面路径和全部Patch。
+ 
+ （1）\textbf{阵列完整性。} 统计完整生成的Patch数量、实际生成的Taxel数量及总体生成率，重点检查各区域是否保留原定的行列规格和通道数量。
+ 
+ （2）\textbf{曲面贴合误差。} 计算生成的Taxel中心到原始STL三角网格的最近距离，统计平均值及第95百分位数（P95），用于衡量采样位置与目标曲面的贴合程度。
+ 
+-（3）\textbf{行列间距变异系数。} 分别计算相邻行、列Taxel的三维间距，并以变异系数衡量阵列间距的离散程度。该指标越小，说明对应方向的采样间距越稳定。
++（3）\textbf{行列间距变异系数。} 对代表Patch分别计算相邻行、列Taxel的三维间距，并以变异系数衡量阵列间距的离散程度。该指标越小，说明对应方向的采样间距越稳定。由于当前对照数据未提供四种方法在全部Patch上的统一曲面邻接与测地距离记录，本文将其用于代表曲面的局部比较，不据此推断整只手的全局几何均匀性。
+ 
+ （4）\textbf{生成效率。} 统计各方法完成阵列生成所需的时间，比较不同曲面建模方法的计算开销。
+ 
+@@ -42,21 +42,21 @@
+ \toprule
+ 方法 & 完整Patch & 生成单元数 & \shortstack{平均贴合\\误差/mm} & \shortstack{生成\\耗时/s}\\
+ \midrule
+-本文方法 & 16/16 & 712/712 & 0.096349 & 13.222\\
+-LSCM & 11/16 & 689/712 & 0.001077 & 0.118\\
+-ARAP & 11/16 & 689/712 & 0.002476 & 0.348\\
+-Discrete Authalic & 11/16 & 689/712 & 0.002437 & 0.187\\
++本文方法 & 16/16 & 712/712 & 0.09635 & 13.22\\
++LSCM & 11/16 & 689/712 & 0.001077 & 0.1180\\
++ARAP & 11/16 & 689/712 & 0.002476 & 0.3480\\
++Discrete Authalic & 11/16 & 689/712 & 0.002437 & 0.1870\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+ 
+ 本文方法在全部16个Patch上完成了阵列生成，共输出712个Taxel，保持了预定的阵列规格和索引数量。三种通用参数化方法在指节和手掌区域均完成了阵列生成，但在指尖区域出现不同程度的逆映射缺失，最终生成689个Taxel，缺少23个单元。
+ 
+-在本实验的固定边界设置下，指节和手掌的曲面结构相对适合通用参数化方法，指尖末端逐渐收拢，二维参数域中的部分采样位置难以对应到有效三维表面。本文采用Swept-shell方法提取指尖外包络，并结合Bezier曲面组织采样位置，最终完成了全部指尖阵列的生成。
++在本实验的固定边界设置下，指节和手掌的曲面结构相对适合通用参数化方法，指尖末端逐渐收拢，二维参数域中的部分采样位置难以对应到有效三维表面。本文依据指尖外表面轮廓组织采样位置，并结合曲面拟合完成全部指尖阵列的生成。
+ 
+ 在曲面贴合误差方面，三种通用方法的结果均较小。这与其采用三角片重心插值恢复三维坐标有关，采样点直接落在原始网格表面上。本文的指节和指尖方法通过Bezier曲面拟合生成采样位置，因而存在一定的曲面拟合偏差。整体平均贴合误差为0.096349~mm，其中指节和指尖分别为0.080474~mm和0.153043~mm，手掌区域接近数值精度范围。
+ 
+-上述结果表明，不同曲面生成方式在局部贴合误差方面各有特点，而阵列完整性能够进一步反映其对实际触觉传感器规格的适应能力。
++上述结果表明，不同曲面生成方式在局部贴合误差、行列间距和阵列完整性方面各有特点。现有行列间距CV已对三个代表曲面提供定量比较：本文方法在指节区域的两个方向均较稳定，在指尖区域的列方向更稳定而行方向并非最优，在手掌区域与通用方法接近。该结果与图示共同刻画代表Patch的局部规则性，全部16个Patch的几何均匀性则取决于各区域的曲面形状及采样布局。
+ 
+ \subsubsection{代表性曲面上的阵列分布}
+ 
+@@ -71,28 +71,28 @@
+ \toprule
+ 曲面区域 & 方法 & 生成数量 & \shortstack{平均贴合\\误差/mm} & P95/mm & \shortstack{行间距\\CV} & \shortstack{列间距\\CV}\\
+ \midrule
+-指节 & 本文方法 & 32/32 & 0.080474 & 0.202324 & 0.0297 & 0.0702\\
+-指节 & LSCM & 32/32 & 0.000000 & 0.000000 & 0.0715 & 0.2232\\
+-指节 & ARAP & 32/32 & 0.004099 & 0.011363 & 0.1947 & 0.3446\\
+-指节 & Discrete Authalic & 32/32 & 0.000041 & 0.000000 & 0.0740 & 0.2771\\
+-指尖 & 本文方法 & 56/56 & 0.153043 & 0.358201 & 0.2208 & 0.2544\\
+-指尖 & LSCM & 51/56 & 0.004109 & 0.024425 & 0.1712 & 0.3023\\
+-指尖 & ARAP & 51/56 & 0.003651 & 0.027360 & 0.2947 & 0.3338\\
+-指尖 & Discrete Authalic & 51/56 & 0.003820 & 0.024976 & 0.1418 & 0.3566\\
+-手掌 & 本文方法 & 112/112 & 0.000000 & 0.000000 & 0.0074 & 0.0000\\
+-手掌 & LSCM & 112/112 & 0.000000 & 0.000000 & 0.0100 & 0.0159\\
+-手掌 & ARAP & 112/112 & 0.000882 & 0.000000 & 0.0101 & 0.0120\\
+-手掌 & Discrete Authalic & 112/112 & 0.000310 & 0.000000 & 0.0073 & 0.0129\\
++指节 & 本文方法 & 32/32 & 0.08047 & 0.2023 & 0.02970 & 0.07020\\
++指节 & LSCM & 32/32 & 0 & 0 & 0.07150 & 0.2232\\
++指节 & ARAP & 32/32 & 0.004099 & 0.01136 & 0.1947 & 0.3446\\
++指节 & Discrete Authalic & 32/32 & 0.00004100 & 0 & 0.07400 & 0.2771\\
++指尖 & 本文方法 & 56/56 & 0.1530 & 0.3582 & 0.2208 & 0.2544\\
++指尖 & LSCM & 51/56 & 0.004109 & 0.02442 & 0.1712 & 0.3023\\
++指尖 & ARAP & 51/56 & 0.003651 & 0.02736 & 0.2947 & 0.3338\\
++指尖 & Discrete Authalic & 51/56 & 0.003820 & 0.02498 & 0.1418 & 0.3566\\
++手掌 & 本文方法 & 112/112 & 0 & 0 & 0.007400 & 0\\
++手掌 & LSCM & 112/112 & 0 & 0 & 0.01000 & 0.01590\\
++手掌 & ARAP & 112/112 & 0.0008820 & 0 & 0.01010 & 0.01200\\
++手掌 & Discrete Authalic & 112/112 & 0.0003100 & 0 & 0.007300 & 0.01290\\
+ \bottomrule
+ \end{tabular}
+ \par\vspace{2pt}
+ \begin{minipage}{0.97\textwidth}
+-\footnotesize
+-注：平均贴合误差和P95均保留六位小数，0.000000为按该精度四舍五入后的显示值；行、列间距CV保留四位小数。
++\footnotesize\raggedright
++注：平均贴合误差和P95按4位有效数字显示；行、列间距CV保留4位小数。
+ \end{minipage}
+ \end{table}
+ 
+-在指节区域，本文方法的行、列间距变异系数分别为0.0297和0.0702，均低于三种通用参数化方法。说明基于主轴、截面和外壳拟合的采样方式能够较好地适应该区域的长条形弧面结构，保持阵列点在两个方向上的分布稳定性。
++在指节区域，本文方法的行、列间距变异系数分别为0.0297和0.0702，均低于三种通用参数化方法，说明基于主轴和截面组织采样能够在该代表曲面上保持较稳定的双向间距。
+ 
+ \begin{figure}[htbp]
+ \centering
+@@ -101,7 +101,7 @@
+ \label{fig:ch02_segment_comparison}
+ \end{figure}
+ 
+-在指尖区域，各通用方法均未能生成完整的56个采样点。本文方法通过Swept-shell外壳提取和Bezier拟合，完成了全部56个单元的布置。其列方向间距变异系数为0.2544，低于三种对照方法；行方向间距变异系数为0.2208，与不同方法相比各有差异。该区域的主要改进体现在完整阵列的生成，以及末端收拢曲面上的连续布置能力。
++在指尖区域，各通用方法均未能生成完整的56个采样点。本文方法完成了全部56个单元的布置。其列方向间距变异系数为0.2544，低于三种对照方法；行方向间距变异系数为0.2208，并非该方向的最低值。该区域的主要改进体现在完整阵列的生成和末端收拢曲面上的连续布置，行列间距则呈现方向相关的差异。
+ 
+ \begin{figure}[htbp]
+ \centering
+@@ -110,7 +110,7 @@
+ \label{fig:ch02_tip_comparison}
+ \end{figure}
+ 
+-在手掌区域，四种方法均完成了112个采样点的生成。本文方法的行、列间距变异系数分别为0.0074和0.0000，与通用参数化方法处于相近水平。手掌表面范围较大且边界不规则，Mesh-UV方法利用二维投影组织采样位置，再通过三角形重心插值恢复三维坐标，能够保留原始网格的局部形态。
++在手掌区域，四种方法均完成了112个采样点的生成。本文方法的行、列间距变异系数分别为0.0074和0.0000，与通用参数化方法处于相近水平。手掌表面范围较大且边界不规则，网格参数域映射利用二维投影组织采样位置，再通过三角形重心插值恢复三维坐标，能够保留原始网格的局部形态。
+ 
+ \begin{figure}[htbp]
+ \centering
+@@ -176,9 +176,9 @@
+ 
+ \subsection{结果分析}
+ 
+-综合三类代表曲面的实验结果，本文采用的分区域建模方法能够适应RM75B机械臂与途见科技灵巧手不同部位的几何结构，并完整生成与真实电子皮肤阵列规格对应的712个触觉单元。
++综合三类代表曲面的实验结果，本文采用的分区域建模方法能够适应RM75B机械臂与六驱动欠驱动灵巧手不同部位的几何结构，并完整生成与真实电子皮肤阵列规格对应的712个触觉单元。
+ 
+-不同方法在各类曲面上的表现存在差异。对于指节，基于PCA轴向和截面外壳的Segment方法能够保持较稳定的行列间距；对于指尖，Swept-shell方法能够处理末端逐渐收拢的外壳结构，避免通用参数化方法在部分采样位置出现逆映射缺失；对于手掌，Mesh-UV方法能够利用不规则网格的投影关系生成规则阵列，获得与通用参数化方法接近的空间分布结果。
++不同方法在各类曲面上的表现存在差异。对于指节，基于PCA轴向和截面外壳的Segment方法能够保持较稳定的行列间距；对于指尖，指尖外壳拟合策略能够处理末端逐渐收拢的曲面结构，避免通用参数化方法在部分采样位置出现逆映射缺失；对于手掌，网格参数域映射能够利用不规则网格的投影关系生成规则阵列，获得与通用参数化方法接近的空间分布结果。
+ 
+ 三种通用参数化方法在成功生成的采样点上具有较小的曲面贴合误差，但在本实验的指尖边界条件下均出现了单元缺失。相比之下，本文方法通过针对不同Patch建立相应的几何模型，完成了全部区域的阵列生成。该结果体现了针对目标灵巧手几何结构设计专用采样策略的价值。
+ 
+@@ -186,8 +186,8 @@
+ 
+ \subsection{实验小结}
+ 
+-本实验比较了分区域曲面采样方法、三种通用曲面参数化方法以及MuJoCo原生Touch Grid在RM75B机械臂与途见科技灵巧手皮肤模型上的阵列生成效果。
++本实验比较了分区域曲面采样方法、三种通用曲面参数化方法以及MuJoCo原生Touch Grid在RM75B机械臂与六驱动欠驱动灵巧手皮肤模型上的阵列生成效果。
+ 
+ 实验结果表明，本文方法能够完整生成16个Patch共712个触觉单元。通用参数化方法在指节和手掌区域能够完成规则阵列映射，但在指尖区域出现23个单元缺失。Touch Grid最大视场三分量配置在本次曲面扫描中覆盖全部接触位置；逐点阵列在指定中心接触下保留了712种二值通道激活模式。
+ 
+-通过分别采用Segment、Swept-shell和Mesh-UV策略，本文方法适应了指节、指尖和手掌不同的几何形态，在保持阵列完整性和行列结构方面取得了较好的结果。该方法将真实电子皮肤的阵列规格与目标灵巧手的三维皮肤几何结合，为后续触觉传感器布置、多任务触觉观测和仿真数据采集提供了统一的空间基础。
++通过分别采用分段曲面参数化、指尖外壳拟合和网格参数域映射策略，本文方法适应了指节、指尖和手掌不同的几何形态，在保持阵列完整性和行列结构方面取得了较好的结果。该方法将真实电子皮肤的阵列规格与目标灵巧手的三维皮肤几何结合，为后续触觉传感器布置、多任务触觉观测和仿真数据采集提供了统一的空间基础。
+--- r3/body/ch06_sections/section_6_3_multi_round_adversarial.tex
++++ final/body/ch06_sections/section_6_3_multi_round_adversarial.tex
+@@ -2,7 +2,7 @@
+ \subsection{多轮对抗优化实验}
+ \label{sec:ch06_multi_round_adversarial}
+ 
+-共享参数向量场的单步积分首先取得了本章的主要正向结果。相较未转换的自然任务仿真触觉，单步输出与真实触觉之间的切片Wasserstein距离由0.411343降至0.206609，相对下降49.77\%；按真实采集Session和仿真来源组重采样得到的95\%区间为$[40.85\%,56.67\%]$。切片Wasserstein距离（Sliced Wasserstein Distance，SWD）通过多个一维投影比较两组样本的边际分布。该结果说明，源条件共享向量场能够在固定投影分布评价下显著缩小Natural Sim与Real之间的距离。
++共享参数向量场的单步积分首先取得了本章的主要正向结果。相较未转换的自然任务仿真触觉，单步输出与真实触觉之间的切片Wasserstein距离由0.41降至0.21，相对下降49.77\%；按真实采集Session和仿真来源组重采样得到的95\%区间为$[40.85\%,56.67\%]$。切片Wasserstein距离（Sliced Wasserstein Distance，SWD）通过多个一维投影比较两组样本的边际分布。该结果说明，源条件共享向量场能够在固定投影分布评价下显著缩小Natural Sim与Real之间的距离。
+ 
+ \begin{figure}[htbp]
+  \centering
+@@ -29,7 +29,7 @@
+  \label{fig:ch06_multi_round_distribution}
+ \end{figure}
+ 
+-固定分布指标呈现出不同变化。初始单步输出的SWD和最大均值差异（Maximum Mean Discrepancy，MMD）为0.206609和0.343678。第一轮终点两项指标升至0.530662和0.833567，第二轮回落至0.286444和0.517922，第三轮再次升至0.411330和0.676806。以未转换输入为参照，第三轮SWD已接近其0.411343，MMD则超过其0.392554。可见三轮对抗更新后的固定分布距离均高于初始单步输出。
++固定分布指标呈现出不同变化。初始单步输出的SWD和最大均值差异（Maximum Mean Discrepancy，MMD）为0.21和0.34。第一轮终点两项指标升至0.53和0.83，第二轮回落至0.29和0.52，第三轮再次升至0.41和0.68。以未转换输入为参照，第三轮SWD已接近其0.41，MMD则超过其0.392554。可见三轮对抗更新后的固定分布距离均高于初始单步输出。
+ 
+ 生成输出的跨窗口离散程度也随对抗更新明显下降。按2848个时序坐标计算的窗口间标准差均值由初始输出的约0.0548降至第一轮终点的0.0002，说明生成响应在部分特征维度上出现集中。结合固定距离与跨窗标准差可见，接受率上升时，输出变化范围同时收缩。当前对抗目标主要改变样本与判别边界的关系，覆盖情况则由后文邻域指标进一步检查。
+ 
+--- r3/body/ch06_sections/section_6_4_multiview_residual_refiner.tex
++++ final/body/ch06_sections/section_6_4_multiview_residual_refiner.tex
+@@ -41,15 +41,15 @@
+ \toprule
+ 状态 & SWD & MMD & 实验角色\\
+ \midrule
+-初始单步输出 & 0.206609 & 0.343678 & 初始参照\\
+-多视角残差终点 & 4.247227 & 0.882140 & 多视角残差终点（单Seed）\\
+-终点关闭残差分支 & 0.340365 & 0.365503 & 终点诊断\\
++初始单步输出 & 0.2066 & 0.3437 & 初始参照\\
++多视角残差终点 & 4.247 & 0.8821 & 多视角残差终点（单Seed）\\
++终点关闭残差分支 & 0.3404 & 0.3655 & 终点诊断\\
+ \bottomrule
+ \end{tabular}
+ \endgroup
+ \end{table}
+ 
+-表\ref{tab:ch06_multiview_results}显示，多视角残差终点在本轮判别器下的Joint生成接受率达到100\%，真实样本Joint接受率为68.08\%。与此同时，终点SWD和MMD分别为4.247227和0.882140，明显高于初始单步输出。多视角结构提高了生成样本在当前判别边界下的接受程度，但分布距离显示其整体响应与Real参照的差异扩大。表中“关闭残差分支”是在终点权重下将Refiner输出旁路后的诊断，用于观察残差分支对当前生成结果的影响。
++表\ref{tab:ch06_multiview_results}显示，多视角残差终点在本轮判别器下的Joint生成接受率达到100\%，真实样本Joint接受率为68.08\%。与此同时，终点SWD和MMD分别为4.2和0.88，明显高于初始单步输出。多视角结构提高了生成样本在当前判别边界下的接受程度，但分布距离显示其整体响应与Real参照的差异扩大。表中“关闭残差分支”是在终点权重下将Refiner输出旁路后的诊断，用于观察残差分支对当前生成结果的影响。
+ 
+ 损失约束对整体幅值的作用可由图\ref{fig:refiner_scale_diagnostic}中的历史诊断说明。将初始输出统一放大两倍后，前64个训练窗口的保持项变化为零。保持项着眼于区域响应份额与相对时序变化，场约束的作用对象又限于基础向量场的修正量，因而新增残差仍有改变绝对幅值的自由度。
+ 
+--- r3/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex
++++ final/body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex
+@@ -11,7 +11,7 @@
+ \end{equation}
+ 其中$F_{R,\ell}$和$F_{Y,\ell}$分别为真实与生成样本在第$\ell$个投影方向上的加权累积分布。最大均值差异（Maximum Mean Discrepancy，MMD）使用相同表示，以固定Real Train样本的两两距离中位数确定径向基函数（Radial Basis Function，RBF）核带宽，对三个尺度的核矩阵取平均，以Session和Root权重计算V统计，再取非负平方根。
+ 
+-共享参数向量场单步输出的SWD由未转换输入的0.411343降至0.206609，相对下降率为
++共享参数向量场单步输出的SWD由未转换输入的0.41降至0.21，相对下降率为
+ \begin{equation}
+  R_W=\frac{\mathrm{SWD}_{\mathrm{unconverted}}-\mathrm{SWD}_{\mathrm{single}}}
+  {\mathrm{SWD}_{\mathrm{unconverted}}}.
+@@ -35,11 +35,11 @@
+ \toprule
+ 输出 & SWD & MMD & 精确率 & 召回率 & 密度 & 覆盖率 & HSIC\\
+ \midrule
+-未转换输入 & 0.411343 & 0.392554 & 0.181615 & 0.195821 & 0.303236 & 0.016667 & 1.000000\\
+-共享向量场单步输出 & 0.206609 & 0.343678 & 0.108859 & 0.039936 & 0.092431 & 0.022769 & 0.507147\\
+-第三轮终点 & 0.411330 & 0.676806 & 0 & 0 & 0.000000 & 0.000000 & 0.492566\\
+-多视角残差终点 & 4.247227 & 0.882140 & 0 & 0 & 0.000000 & 0.000000 & 0.514820\\
+-关闭残差分支 & 0.340365 & 0.365503 & 0.243167 & 0.000321 & 0.123864 & 0.018679 & 0.433952\\
++未转换输入 & 0.4113 & 0.3926 & 0.1816 & 0.1958 & 0.3032 & 0.01667 & 1.000\\
++共享向量场单步输出 & 0.2066 & 0.3437 & 0.1089 & 0.03994 & 0.09243 & 0.02277 & 0.5071\\
++第三轮终点 & 0.4113 & 0.6768 & 0 & 0 & 0 & 0 & 0.4926\\
++多视角残差终点 & 4.247 & 0.8821 & 0 & 0 & 0 & 0 & 0.5148\\
++关闭残差分支 & 0.3404 & 0.3655 & 0.2432 & 0.0003210 & 0.1239 & 0.01868 & 0.4340\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+@@ -56,9 +56,9 @@
+ \toprule
+ 对照 & Joint FR & SWD & HSIC & 完整护栏\\
+ \midrule
+-Constant & 0 & 0.332755 & 0 & 未通过\\
+-RealDonor & 0.665093 & 0.220266 & 0.116226 & 未通过\\
+-PairShuffle & 1.000000 & 4.247227 & 0.312631 & 未通过\\
++Constant & 0 & 0.3328 & 0 & 未通过\\
++RealDonor & 0.6651 & 0.2203 & 0.1162 & 未通过\\
++PairShuffle & 1.000 & 4.247 & 0.3126 & 未通过\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+--- r3/body/ch06_sections/section_6_1_shared_vector_field.tex
++++ final/body/ch06_sections/section_6_1_shared_vector_field.tex
+@@ -53,7 +53,7 @@
+  \centering\small
+  \caption{直接潜变量映射与共享参数向量场的结构比较}
+  \label{tab:ch06_mapping_comparison}
+- \begin{tabular}{p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}p{0.40\textwidth}}
++ \begin{tabular}{p{0.1700\textwidth}>{\raggedright\arraybackslash}p{0.3200\textwidth}p{0.4000\textwidth}}
+  \toprule
+  比较维度 & 直接潜变量映射 & 共享参数向量场\\
+  \midrule
+@@ -77,8 +77,8 @@
+ 目标项 & 作用 & 启用条件与权重\\
+ \midrule
+ 对抗 & 使生成响应取得更高的真实域判别分数 & 判别器预热后进入生成器更新，系数为1\\
+-输入保持 & 约束区域响应份额和相邻帧变化 & 用固定训练窗定标，权重约为0.53\\
+-场修正 & 限制按训练潜变量尺度归一化的修正量 & 系数为0.001\\
++输入保持 & 约束区域响应份额和相邻帧变化 & 用固定训练窗定标，权重约为0.5300\\
++场修正 & 限制按训练潜变量尺度归一化的修正量 & 系数为0.001000\\
+ 教师蒸馏 & 使初始输出接近原始直接映射 & 前六轮逐步衰减至0\\
+ \bottomrule
+ \end{tabular}
+--- r3/body/ch06_sections/section_6_2_discriminator_gradient.tex
++++ final/body/ch06_sections/section_6_2_discriminator_gradient.tex
+@@ -40,7 +40,7 @@
+  \setlength{\tabcolsep}{4pt}
+  \caption{不同判别器输入配置及冻结评价器的联合结果}
+  \label{tab:ch06_discriminator_comparison}
+- \begin{tabular}{p{0.18\textwidth}p{0.18\textwidth}p{0.13\textwidth}p{0.24\textwidth}p{0.17\textwidth}}
++ \begin{tabular}{p{0.1800\textwidth}p{0.1800\textwidth}p{0.1300\textwidth}p{0.2400\textwidth}p{0.1700\textwidth}}
+  \toprule
+  输入配置 & 输入维度 & 参数量 & Mask实现 & 联合通过数\\
+  \midrule
+--- r3/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex
++++ final/body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex
+@@ -42,7 +42,7 @@
+ \toprule
+ 分支 & 平均覆盖率 & 最低覆盖率\\
+ \midrule
+-Global & 77.08\% & 4.17\%\\
++Global & 77.08\% & 4.170\%\\
+ Spatial & 81.12\% & 20.42\%\\
+ Temporal & 94.71\% & 80.00\%\\
+ Joint & 85.57\% & 12.92\%\\
+@@ -58,10 +58,10 @@
+ \toprule
+ 分支 & logit下界 & logit上界 & 生成终点高于上界\\
+ \midrule
+-Global & -3.8711 & 3.6677 & 95.70\%\\
+-Spatial & -1.9045 & 3.8505 & 97.91\%\\
+-Temporal & -0.5731 & 1.8273 & 84.43\%\\
+-Joint & -3.8711 & 1.8254 & 84.99\%\\
++Global & -3.871 & 3.668 & 95.70\%\\
++Spatial & -1.904 & 3.850 & 97.91\%\\
++Temporal & -0.5731 & 1.827 & 84.43\%\\
++Joint & -3.871 & 1.825 & 84.99\%\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+--- r3/body/ch03_sections/data_quality.tex
++++ final/body/ch03_sections/data_quality.tex
+@@ -10,13 +10,13 @@
+ 
+ 策略状态采用39维向量，依次包含13维执行器位置、13维执行器速度和13维上一周期的位置命令。各组按机械臂七个关节通道及灵巧手六个腱驱动通道排列，机械臂坐标以弧度表示，手部腱坐标则采用模型长度单位。该定义与机器人控制接口对应，记录的是策略能够获得的执行器信息。
+ 
+-数据集中保留两类十三维动作。position\_action记录机械臂七个关节及手部六个执行器的位置目标；ik\_action记录末端三维位置、四元数姿态及六维手部命令。两者维度相同，但分别对应关节空间控制和末端空间控制，使用时按各自的控制语义解析。触觉观测sensor\_tactile按第二章定义为16个Patch的712维处理后响应；object\_state保存物体或目标参考点的位置与四元数，完整仿真状态qpos和qvel则用于需要物理状态恢复的场景。主要字段及语义见表\ref{tab:ch04_fields}。
++数据集中保留两类十三维动作。position\_action记录机械臂七个关节及手部六个执行器的位置目标；ik\_action记录末端三维位置、四元数姿态及六维手部命令。两者维度相同，但分别对应关节空间控制和末端空间控制，使用时按各自的控制语义解析。处理后触觉字段（\textrm{sensor\_tactile}）按第二章定义为16个Patch的712维处理后响应；object\_state保存物体或目标参考点的位置与四元数，完整仿真状态qpos和qvel则用于需要物理状态恢复的场景。主要字段及语义见表\ref{tab:ch04_fields}。
+ 
+ \begin{table}[htbp]
+  \centering\small
+  \caption{示教数据的主要字段及其语义}
+  \label{tab:ch04_fields}
+- \begin{tabular}{p{0.23\textwidth}p{0.19\textwidth}p{0.46\textwidth}}
++ \begin{tabular}{p{0.2300\textwidth}p{0.1900\textwidth}p{0.4600\textwidth}}
+  \toprule
+  字段 & 维度与类型 & 记录内容\\
+  \midrule
+@@ -36,20 +36,8 @@
+ 
+ \begin{figure}[htbp]
+ \centering
+-\begin{tikzpicture}[every node/.style={font=\small,align=center},
+-  block/.style={draw,rounded corners=2pt,text width=.24\linewidth,minimum height=1.05cm},
+-  flow/.style={->,thick}]
+-\node[block,fill=blue!8] (raw) at (0,0) {机器人任务执行\\状态、动作、视觉与触觉};
+-\node[block,fill=blue!8] (record) at (.32\linewidth,0) {原始数据与来源清单\\NPZ、Manifest、modalities};
+-\node[block,fill=blue!8] (lerobot) at (.64\linewidth,0) {统一数据集\\LeRobot观测与动作};
+-\draw[flow] (raw)--(record); \draw[flow] (record)--(lerobot);
+-\node[block,fill=teal!8] (domains) at (0,-1.8) {独立触觉窗口\\Real、Natural Sim、Paired Sim};
+-\node[block,fill=teal!8] (split) at (.32\linewidth,-1.8) {窗口清单与分组\\Session、Root及数据划分};
+-\node[block,fill=teal!8] (model) at (.64\linewidth,-1.8) {跨域重建\\双域表示与潜变量映射};
+-\draw[flow] (domains)--(split); \draw[flow] (split)--(model);
+-\draw[dashed] (raw)--node[fill=white,inner sep=2pt]{共用仿真触觉定义} (domains);
+-\end{tikzpicture}
+-\caption{示教数据组织与触觉跨域重建的数据路径}
++\includegraphics[width=0.98\textwidth]{figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.pdf}
++\caption{示教数据组织与触觉跨域窗口的数据路径。LeRobot示教产品与跨域触觉窗口分别组织；Natural Sim与第三章共享仿真平台和触觉观测定义，按独立Root清单管理。}
+ \label{fig:ch04_independent_data_flows}
+ \end{figure}
+ 
+@@ -121,8 +109,8 @@
+ \toprule
+ 导出字段 & 对照的源字段 & 源行索引 & 最大绝对误差\\
+ \midrule
+-动作（13维） & 控制命令\texttt{ctrl} & 137--476 & 0\\
+-状态末13维命令区 & 控制命令\texttt{ctrl} & 136--475 & 0\\
++动作（13维） & 控制命令\textrm{ctrl} & 137--476 & 0\\
++状态末13维命令区 & 控制命令\textrm{ctrl} & 136--475 & 0\\
+ 触觉（712维） & 触觉\texttt{tactile} & 136--475 & 0\\
+ \bottomrule
+ \end{tabular}
+@@ -139,7 +127,7 @@
+  \centering\small
+  \caption{示教数据质量检查的主要内容}
+  \label{tab:ch04_quality_gates}
+- \begin{tabular}{p{0.18\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
++ \begin{tabular}{p{0.1800\textwidth}p{0.3600\textwidth}p{0.3400\textwidth}}
+  \toprule
+  检查层次 & 检查对象 & 主要用途\\
+  \midrule
+@@ -163,29 +151,29 @@
+ \subsection{数据集统计与质量验证}
+ \label{sec:dataset_quality_validation}
+ 
+-依托灵巧手仿真数据合作项目，采集程序将五类任务的执行轨迹持续保存为多模态记录。研究对象包括100个公开物体，以及装配历史示教中56种不同截面、尺寸的自由插销配置；插销与孔座组合形成100种有成功执行记录的配合变体。表\ref{tab:ch04_production_progress}汇总截至2026年12月2日完成的原批次与独立补采数据。两批合计144262条唯一执行记录，包含101个批次资产标识；其中142483条成功轨迹累计1000.090903小时，五类任务的成功时长均超过200小时。成功与失败轨迹分别统计，便于按任务结果选择后续训练和分析样本。
++五类任务的执行轨迹持续保存为多模态记录。研究对象包括100个公开物体，以及装配示教中56种不同截面和尺寸的插销配置；插销与孔座组合形成100种有成功执行记录的配合变体。表\ref{tab:ch04_production_progress}汇总截至论文写作时形成的数据规模，包含142483条成功轨迹，成功仿真时长约1000小时；另保存1779条失败记录。五类任务的成功时长均超过200小时。成功与失败轨迹分别统计，便于按任务结果选择后续训练和分析样本。
+ 
+ \begin{table}[htbp]
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+- \caption{五类任务仿真数据采集统计（原批次与补采合并，截至2026年12月2日）}
++ \caption{五类任务仿真示教数据统计（截至论文写作时）}
+  \label{tab:ch04_production_progress}
+  \begin{tabular}{lrrrrrr}
+  \toprule
+  任务 & 记录数 & 成功记录 & 失败记录 & 资产数 & 总时长（h） & 成功时长（h）\\
+  \midrule
+- 抬升 & 37273 & 37204 & 69 & 63 & 200.370847 & 200.005667\\
+- 搬移放置 & 22884 & 22775 & 109 & 85 & 200.830167 & 200.015958\\
+- 堆叠 & 38108 & 37404 & 704 & 41 & 203.885097 & 200.022125\\
+- 推动 & 23525 & 23227 & 298 & 80 & 202.860278 & 200.019306\\
+- 装配 & 22472 & 21873 & 599 & 1 & 206.799292 & 200.027847\\
++ 抬升 & 37273 & 37204 & 69 & 63 & 200.4 & 200.0\\
++ 搬移放置 & 22884 & 22775 & 109 & 85 & 200.8 & 200.0\\
++ 堆叠 & 38108 & 37404 & 704 & 41 & 203.9 & 200.0\\
++ 推动 & 23525 & 23227 & 298 & 80 & 202.9 & 200.0\\
++ 装配 & 22472 & 21873 & 599 & 1 & 206.8 & 200.0\\
+  \midrule
+- 合计 & 144262 & 142483 & 1779 & 101 & 1014.745681 & 1000.090903\\
++ 合计 & 144262 & 142483 & 1779 & 101 & 1015 & 1000\\
+  \bottomrule
+  \end{tabular}
+ \end{table}
+ 
+-时长按各条验证记录保存的仿真持续时间累加。原批次成功轨迹986.171500小时，补采新增成功轨迹13.919403小时；合并成功时长为3600327.250001秒，即1000.090903小时。失败轨迹1779条、14.654778小时另行保存，成功时长仅累计成功轨迹。以记录帧数及20~Hz采样周期交叉核对，各任务秒数差均小于百万分之一秒。表中资产数按各任务资产标识去重，合计为跨任务并集；同一资产多次执行只计一次。本生产批次使用1个装配资产，历史装配示教另覆盖56种插销几何配置和100种配合变体，见图\ref{fig:ch03_nut_historical_variants}及表\ref{tab:ch03_nut_archival_gaps}。合并统计以内容Hash和来源Hash检查重复，两批之间重复数为0。补采批次包含1915条轨迹，其中1872条成功、43条失败；其最终文件验收通过，挂载后对全部补采元信息、声明文件存在性和JSON Hash的复核也通过。原批次元信息已全量复核，数组与视频质量检查采用既有分层抽样结果。
++时长按各条执行记录保存的仿真持续时间累加，成功时长仅统计成功轨迹。表中资产数按各任务资产标识去重，合计为跨任务并集；同一资产多次执行只计一次。失败记录单独保存，不计入成功仿真时长。历史装配示教覆盖的插销几何配置和配合变体另见图\ref{fig:ch03_nut_historical_variants}及表\ref{tab:ch03_nut_archival_gaps}。
+ 
+ 已有示教数据按任务执行记录和导出数据分别组织。三组LeRobot数据的Episode和Frame规模见表\ref{tab:ch04_lerobot_inventory}。其中，早期导出用于检查历史动作与观测字段，修复后的Sugar Box数据用于核对动作、状态命令区和触觉的源行映射。
+ 
+@@ -193,7 +181,7 @@
+  \centering\small
+  \caption{示教数据导出的Episode与Frame规模}
+  \label{tab:ch04_lerobot_inventory}
+- \begin{tabular}{lrrp{0.27\textwidth}}
++ \begin{tabular}{lrrp{0.2700\textwidth}}
+  \toprule
+  数据集 & Episode & Frame & 主要用途\\
+  \midrule
+--- r3/body/ch03_sections/generator_comparison.tex
++++ final/body/ch03_sections/generator_comparison.tex
+@@ -24,7 +24,7 @@
+ 
+ \subsubsection{不同初始生成方法的目标手适配实验}
+ 
+-实验采用第二章建立的RM75B机械臂与途见科技灵巧手仿真平台。手部模型包含12个转动关节和6个固定腱驱动通道，抓取配置直接作用于六维驱动空间。测试集由历史百物体集合中的14个对象和额外加入的Mug组成，共15个物体，包括4个规则盒状与凸面物体、3个圆柱及曲面物体、4个带孔、环状与凹面物体，以及4个不规则、细长与薄片物体，外形见图\ref{fig:ch03_gencomp_2}。四种路线使用相同的物体模型、实际尺度、初始条件和接触参数。
++实验采用第二章建立的RM75B机械臂与六驱动欠驱动灵巧手仿真平台。手部模型包含12个转动关节和6个固定腱驱动通道，抓取配置直接作用于六维驱动空间。测试集由历史百物体集合中的14个对象和额外加入的Mug组成，共15个物体，包括4个规则盒状与凸面物体、3个圆柱及曲面物体、4个带孔、环状与凹面物体，以及4个不规则、细长与薄片物体，外形见图\ref{fig:ch03_gencomp_2}。四种路线使用相同的物体模型、实际尺度、初始条件和接触参数。
+ 
+ GraspQP路线通过抓取二次规划指标联合优化腕位姿与六驱动配置，是本文大规模生成流程采用的主要初始实现。外部路线分别采用UltraDexGrasp-style目标手优化、DexGraspNet抓取能量适配，以及GenDexGrasp预训练接触图与构型拟合。Ultra路线采用本地重写的Ultra-style六驱动优化实现，借鉴其目标手抓取组织思路，区别于原论文的学习策略完整工程\cite{yang2026ultradexgrasp}。DexGraspNet路线复用原抓取能量，接入目标手几何代理与六驱动优化\cite{wang2023dexgraspnet}。GenDexGrasp路线使用预训练接触图模型和原接触拟合能量，结合目标手六驱动运动学求取配置\cite{li2022gendexgrasp}。三者分别提供不同的几何组织和接触先验，本节评价其在目标机器人上的适配实现。
+ 
+@@ -110,7 +110,7 @@
+ \toprule
+ 路线 & \shortstack{进化\\成功} & \shortstack{默认\\新增} & \shortstack{恢复\\新增} & \shortstack{PPO\\新增} & \shortstack{任务\\覆盖} & \shortstack{严格\\通过} & \shortstack{已执行轨迹\\严格回放\\通过率}\\
+ \midrule
+-GraspQP & 10 & 3 & 2 & 0 & 15/15 & 0/15 & \shortstack{0/15\\0.00\%}\\
++GraspQP & 10 & 3 & 2 & 0 & 15/15 & 0/15 & \shortstack{0/15\\0\%}\\
+ Ultra-style适配 & 8 & 4 & 1 & 0 & 13/15 & 2/15 & \shortstack{2/13\\15.38\%}\\
+ DexGraspNet适配 & 5 & 4 & 0 & 1 & 10/15 & 4/15 & \shortstack{4/10\\40.00\%}\\
+ GenDexGrasp适配 & 5 & 4 & 1 & 0 & 10/15 & 1/15 & \shortstack{1/10\\10.00\%}\\
+@@ -164,11 +164,11 @@
+ \toprule
+ 对象与路线 & \shortstack{最终抬升\\/mm} & \shortstack{尾段最大角速度\\/（rad/s）} & 判定\\
+ \midrule
+-Sugar Box，GraspQP & 51.77 & 0.0055 & 高度未达要求\\
++Sugar Box，GraspQP & 51.77 & 0.005500 & 高度未达要求\\
+ Stacking Ring，GraspQP & 41.91 & 0.1030 & 高度及角速度未达要求\\
+-Stacking Ring，DexGraspNet & 59.76 & 0.0531 & 通过\\
+-EGAD F2，Ultra-style & 60.72 & 0.0065 & 通过\\
+-Tomato Soup Can，GenDexGrasp & 55.80 & 0.0386 & 通过\\
++Stacking Ring，DexGraspNet & 59.76 & 0.05310 & 通过\\
++EGAD F2，Ultra-style & 60.72 & 0.006500 & 通过\\
++Tomato Soup Can，GenDexGrasp & 55.80 & 0.03860 & 通过\\
+ Tuna Fish Can，DexGraspNet（PPO恢复） & 68.60 & 0.1053 & 角速度未达要求\\
+ \bottomrule
+ \end{tabular}
+@@ -208,8 +208,8 @@
+ 
+ 三条外部路线均使用自身候选和进化档案完成后续处理。候选、格点模板、恢复轨迹及PPO输入的来源追踪表明，共享模块实际处理的是各路线自身资产；GenDexGrasp在Rubiks Cube上没有获得可达种子时，保留了该路线的失败记录。外部生成器的成功轨迹因此直接支持了本文框架的可替换接口设计，展示了不同接触先验经同一分级执行流程转化为任务轨迹的可行性。
+ 
+-本次结果中，DexGraspNet能量适配在严格通过率上优于GraspQP。本文继续采用GraspQP作为大规模数据生成的主要入口，依据在于既有工程积累和候选供给方式。该实现已完成腕位姿与目标手六驱动的联合优化，与原有物体库、档案结构和批量执行接口兼容。本次14个对象可直接恢复既有64候选池，历史实际种子的来源与顺序也有完整记录。这些资产减少了数据生成流程迁移和重复准备的工作量。
+-
+-效率评价需结合原生预算与实际执行量。GraspQP与Ultra采用64初值，另外两条适配路线采用16初值，缓存恢复和新生成又具有不同的计时含义。本文据此将GraspQP定位为已完成集成并具备批量生成基础的主要实现，将外部替换结果用于检验框架接口和下游处理的适用性。候选生成规模、阶段任务覆盖与严格质量共同构成方法选择的依据。本次对比由此呈现了不同生成先验在目标机器人上的适配表现。
++本次结果中，DexGraspNet能量适配在严格回放通过数上优于GraspQP，说明初始生成器会影响最终轨迹质量。本文继续采用GraspQP作为大规模数据生成的主要入口，主要依据是既有候选资产和下游流程的兼容程度。该实现已完成腕位姿与目标手六驱动的联合优化，与原有物体库、档案结构和批量执行接口兼容；本次15个对象中有14个可直接恢复既有64候选池，历史实际种子的来源与顺序也有完整记录。这些资产减少了重新生成候选、转换数据格式和重建执行链的工作量。
++
++四条路线的原生搜索预算并不相同：GraspQP与Ultra采用64个初值，DexGraspNet与GenDexGrasp采用16个初值；候选池恢复和本轮新生成的计时口径也不同，因此本实验不据此给出各方法的绝对运行成本排名。在现有资产条件下，GraspQP的迁移与扩展成本较低，适合作为当前批量数据生成的主要实现；外部路线则用于检验候选接口及共享下游流程的可替换性。方法选择同时考虑候选供给、阶段任务覆盖、严格回放质量和既有工程资产。
+ 
+ \FloatBarrier
+--- r3/body/ch03_sections/grasp_generation.tex
++++ final/body/ch03_sections/grasp_generation.tex
+@@ -10,19 +10,8 @@
+ 
+ \begin{figure}[htbp]
+ \centering
+-\begin{tikzpicture}[every node/.style={align=center,font=\small},
+-  graspstage/.style={draw,rounded corners=2pt,text width=.235\linewidth,minimum height=1cm},
+-  flow/.style={->,thick}]
+-\node[graspstage] (input) at (0,0) {物体模型与任务初态};
+-\node[graspstage,fill=blue!10] (metric) at (.31\linewidth,0) {GraspQP指标适配\\六驱动手部候选};
+-\node[graspstage,fill=blue!10] (search) at (.62\linewidth,0) {参考DexEvolve设计\\物理反馈更新候选档案};
+-\node[graspstage,fill=teal!10] (wrist) at (.62\linewidth,-1.55) {腕部姿态格点扩展\\逐候选预检两端目标};
+-\node[graspstage,fill=teal!10] (run) at (.31\linewidth,-1.55) {分阶段轨迹执行\\记录状态与接触};
+-\node[graspstage,fill=teal!10] (check) at (0,-1.55) {任务评价与严格回放\\示教验收、失败分类};
+-\draw[flow] (input)--(metric); \draw[flow] (metric)--(search);
+-\draw[flow] (search)--(wrist); \draw[flow] (wrist)--(run); \draw[flow] (run)--(check);
+-\end{tikzpicture}
+-\caption{从抓取候选到专家示教的总体流程。蓝色为已有方法的指标适配与搜索实现，绿色为面向本机器人的筛选、执行及验收环节；历史批次的模块概览，初始候选预检在正文说明}
++\includegraphics[width=0.98\textwidth]{figures/r4_diagrams/fig3_1_grasp_to_demonstration.pdf}
++\caption{从抓取候选到专家示教的分级执行流程。物理执行反馈用于更新候选档案；任务成功覆盖与统一严格回放分别记录。}
+ \label{fig:grasp_to_demonstration_overview}
+ \end{figure}
+ 
+@@ -61,7 +50,7 @@
+  \label{fig:ch03_overall_pipeline}
+ \end{figure}
+ 
+-图\ref{fig:ch03_overall_pipeline}展示Sugar Box、Tomato Soup Can、Mustard Bottle和Apple四条保存记录。各例主图将保持阶段末帧的手部网格、物体几何与候选接触点放入同一物体坐标系，并根据保存的关节状态重建接近路径。图\ref{fig:ch03_recorded_grasp_signals}给出对应执行中的物体高度和接触数量。三个成功案例在末段保持了高于初始位置的物体高度；Apple案例则在抬升后出现回落，显示接触建立与持续承载之间存在差异。该组案例将几何候选与执行中的接触和高度变化对应起来，可据此检查抓持的建立与保持。机器人约束筛选将物体坐标系下的手部目标转换为机械臂末端目标，轨迹执行依次完成接近、闭合、保持和任务操作。不同任务共享候选与记录接口，但根据目标分别设置控制阶段和成功判据。
++图\ref{fig:ch03_overall_pipeline}展示方糖盒（方糖盒（Sugar Box））、番茄汤罐（番茄汤罐（Tomato Soup Can））、芥末瓶（芥末瓶（芥末瓶（Mustard Bottle）））和苹果（苹果（苹果（Apple）））四条保存记录。各例主图将保持阶段末帧的手部网格、物体几何与候选接触点放入同一物体坐标系，并根据保存的关节状态重建接近路径。图\ref{fig:ch03_recorded_grasp_signals}给出对应执行中的物体高度和接触数量。三个成功案例在末段保持了高于初始位置的物体高度；Apple案例则在抬升后出现回落，显示接触建立与持续承载之间存在差异。该组案例将几何候选与执行中的接触和高度变化对应起来，可据此检查抓持的建立与保持。机器人约束筛选将物体坐标系下的手部目标转换为机械臂末端目标，轨迹执行依次完成接近、闭合、保持和任务操作。不同任务共享候选与记录接口，但根据目标分别设置控制阶段和成功判据。
+ 
+ \begin{figure}[htbp]
+  \centering
+@@ -91,7 +80,7 @@
+  官方指标 & 候选接触点、内向法向、质心参考 & 由官方指标工厂 \texttt{GraspSpan\allowbreak MetricFactory} 创建GRASPQP指标，摩擦锥使用四个方向\\
+  本文手部适配 & 平移、六维旋转参数、六个驱动比例 & 用可微代理生成手部采样点，以软权重构造接触点和法向\\
+  本文附加项 & 软接触距离、凸面穿透、桌面干涉 & 分别约束靠近物体、手物穿透和桌面高度，权重为3、8、10\\
+- 本文附加项 & 平移漂移、四指驱动比例的离散程度 & 平移以0.04~m定标，漂移和驱动离散项权重分别为0.08和0.03\\
++ 本文附加项 & 平移漂移、四指驱动比例的离散程度 & 平移以0.04000~m定标，漂移和驱动离散项权重分别为0.08000和0.03000\\
+  \bottomrule
+  \end{tabular}
+ \end{table}
+@@ -222,7 +211,7 @@
+  \centering\small
+  \caption{当前最终配置的严格轨迹回放验收条件}
+  \label{tab:ch03_strict_thresholds}
+- \begin{tabular}{p{0.39\textwidth}p{0.17\textwidth}p{0.30\textwidth}}
++ \begin{tabular}{p{0.3900\textwidth}p{0.1700\textwidth}p{0.3000\textwidth}}
+  \hline
+  指标 & 阈值 & 判定范围\\
+  \hline
+@@ -241,7 +230,7 @@
+ 
+ 最终配置按表\ref{tab:ch03_strict_thresholds}输出严格回放的判定结果。这些条件用于抬升示教质量验收。搬移、堆叠、推动和装配仍按各自的任务结果判定。
+ 
+-轨迹回放以实际施加的低层控制命令为输入。历史记录中的\texttt{action}可能保存末端IK目标，\texttt{ctrl}则保存机械臂七通道与手部六通道位置命令。两个字段维度相同，控制语义有别。结合关节状态和物体姿态，可重建执行过程。第\ref{sec:merged_data_quality}节进一步说明动作与观测的时序配对。
++轨迹回放以实际施加的底层控制命令为输入。记录中的动作字段（\textrm{action}）可能保存末端IK目标，底层控制命令（\textrm{ctrl}）则保存机械臂七通道与手部六通道位置命令。两个字段维度相同，控制语义有别。结合关节状态和物体姿态，可重建执行过程。第\ref{sec:merged_data_quality}节进一步说明动作与观测的时序配对。
+ 
+ 算法\ref{alg:grasp_demonstration_pipeline}概括候选筛选、任务执行与示教验收之间的数据流。
+ \begin{algorithm}[htbp]
+@@ -261,6 +250,8 @@
+ 按任务专属条件整理专家示教，并保留任务结果与严格回放状态\;
+ \end{algorithm}
+ 
++\section{多任务专家示教与执行评价}
++\label{sec:multi_task_expert_demonstration}
+ \subsection{多任务专家示教生成}
+ \label{sec:multitask_demonstration}
+ 
+@@ -406,15 +397,15 @@
+  序号 & seed & 最终抬升（m） & 尾段最大角速度（rad/s） & 验收状态\\
+  \hline
+  1 & 18011 & 0.06431 & 0.04049 & 通过\\
+- 2 & 18012 & 0.06304 & 0.00324 & 通过\\
+- 3 & 18013 & 0.06304 & 0.00303 & 通过\\
+- 4 & 18014 & 0.06299 & 0.00311 & 通过\\
++ 2 & 18012 & 0.06304 & 0.003240 & 通过\\
++ 3 & 18013 & 0.06304 & 0.003030 & 通过\\
++ 4 & 18014 & 0.06299 & 0.003110 & 通过\\
+  5 & 18015 & 0.06115 & 0.05234 & 通过\\
+  6 & 18016 & 0.06387 & 0.04748 & 通过\\
+- 7 & 18017 & 0.06265 & 0.00602 & 通过\\
+- 8 & 18018 & 0.06420 & 0.00428 & 通过\\
++ 7 & 18017 & 0.06265 & 0.006020 & 通过\\
++ 8 & 18018 & 0.06420 & 0.004280 & 通过\\
+  9 & 18019 & 0.06400 & 0.04943 & 通过\\
+- 10 & 18020 & 0.06304 & 0.00346 & 通过\\
++ 10 & 18020 & 0.06304 & 0.003460 & 通过\\
+  \hline
+  \end{tabular}
+ \end{table}
+@@ -425,7 +416,7 @@
+  \centering\small
+  \caption{历史90次扰动尝试的汇总分类}
+  \label{tab:ch03_generation_failures}
+- \begin{tabular}{lrp{0.51\textwidth}}
++ \begin{tabular}{lrp{0.5100\textwidth}}
+  \hline
+  汇总类别 & 次数 & 统计解释\\
+  \hline
+Binary files r3/figures/annotation_r2/lift_patch_zoom_light.png and final/figures/annotation_r2/lift_patch_zoom_light.png differ
+Binary files r3/figures/annotation_r2/historical_tactile_heatmaps_light.png and final/figures/annotation_r2/historical_tactile_heatmaps_light.png differ
+Binary files r3/figures/annotation_r2/historical_tactile_heatmaps_light.pdf and final/figures/annotation_r2/historical_tactile_heatmaps_light.pdf differ
+Binary files r3/figures/annotation_r2/lift_patch_zoom_light.pdf and final/figures/annotation_r2/lift_patch_zoom_light.pdf differ
+Binary files r3/figures/r4_diagrams/fig3_1_grasp_to_demonstration.pdf and final/figures/r4_diagrams/fig3_1_grasp_to_demonstration.pdf differ
+Binary files r3/figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.pdf and final/figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.pdf differ
+Binary files r3/figures/r4_diagrams/fig3_1_grasp_to_demonstration.svg and final/figures/r4_diagrams/fig3_1_grasp_to_demonstration.svg differ
+Binary files r3/figures/r4_diagrams/fig1_1_data_lineage.pdf and final/figures/r4_diagrams/fig1_1_data_lineage.pdf differ
+Binary files r3/figures/r4_diagrams/fig1_1_data_lineage.svg and final/figures/r4_diagrams/fig1_1_data_lineage.svg differ
+Binary files r3/figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.svg and final/figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.svg differ
+Binary files r3/figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.pdf and final/figures/r4_diagrams/fig3_23_data_organization_and_tactile_path.pdf differ
+Binary files r3/figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.svg and final/figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.svg differ
+Binary files r3/figures/annotation_R2/sampling_processes_corrected.pdf and final/figures/annotation_R2/sampling_processes_corrected.pdf differ
+Binary files r3/figures/annotation_R2/joint_tendon_geometry_corrected.pdf and final/figures/annotation_R2/joint_tendon_geometry_corrected.pdf differ

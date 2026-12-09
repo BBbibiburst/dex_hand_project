@@ -1,0 +1,182 @@
+[
+  {
+    "file": "thesis/body/ch05_dual_domain_reconstruction.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch05_dual_domain_reconstruction.tex",
+    "line": 2,
+    "classification": "full_line_comment",
+    "text": "% CH05-FINAL 2026-11-21. Authoritative sources mapped in integration manifest."
+  },
+  {
+    "file": "thesis/body/ch03_demonstration_generation.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch01_introduction.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch03_grasp_demonstrations.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch04_multimodal_data.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch06_adversarial_evaluation.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch05_experiments.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch05_experiments.tex",
+    "line": 4,
+    "classification": "full_line_comment",
+    "text": "% 正文待写：只允许使用已核实的研究材料。"
+  },
+  {
+    "file": "thesis/body/ch04_tactile_reconstruction.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch03_dual_vae.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch03_dual_vae.tex",
+    "line": 4,
+    "classification": "full_line_comment",
+    "text": "% 正文待写：只允许使用已核实的研究材料。"
+  },
+  {
+    "file": "thesis/body/ch04_adversarial_transfer.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch04_adversarial_transfer.tex",
+    "line": 4,
+    "classification": "full_line_comment",
+    "text": "% 正文待写：只允许使用已核实的研究材料。"
+  },
+  {
+    "file": "thesis/body/ch06_conclusion.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch06_conclusion.tex",
+    "line": 4,
+    "classification": "full_line_comment",
+    "text": "% 正文待写：只允许使用已核实的研究材料。"
+  },
+  {
+    "file": "thesis/body/ch02_data_and_problem.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch02_data_and_problem.tex",
+    "line": 4,
+    "classification": "full_line_comment",
+    "text": "% 正文待写：只允许使用已核实的研究材料。"
+  },
+  {
+    "file": "thesis/body/ch07_conclusion.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch02_simulation_platform.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch05_sections/section_5_5.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% Active section fragment; included through body/ch05_dual_domain_reconstruction.tex."
+  },
+  {
+    "file": "thesis/body/ch05_sections/section_5_5.tex",
+    "line": 58,
+    "classification": "full_line_comment",
+    "text": "%"
+  },
+  {
+    "file": "thesis/body/ch05_sections/section_5_4.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% Active section fragment; included through body/ch05_dual_domain_reconstruction.tex."
+  },
+  {
+    "file": "thesis/body/ch05_sections/section_5_3.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% Active section fragment; included through body/ch05_dual_domain_reconstruction.tex."
+  },
+  {
+    "file": "thesis/body/ch06_sections/section_6_3_multi_round_adversarial.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% Active section fragment; included through body/ch06_adversarial_evaluation.tex."
+  },
+  {
+    "file": "thesis/body/ch06_sections/section_6_1_shared_vector_field.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% Active section fragment; included through body/ch06_adversarial_evaluation.tex."
+  },
+  {
+    "file": "thesis/body/ch06_sections/section_6_2_discriminator_gradient.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% Active section fragment; included through body/ch06_adversarial_evaluation.tex."
+  },
+  {
+    "file": "thesis/body/ch03_sections/data_quality.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch03_sections/generator_comparison.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../../thesis.tex"
+  },
+  {
+    "file": "thesis/body/ch03_sections/grasp_generation.tex",
+    "line": 1,
+    "classification": "full_line_comment",
+    "text": "% !TeX root = ../thesis.tex"
+  }
+]

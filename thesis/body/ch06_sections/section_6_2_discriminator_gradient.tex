@@ -1,5 +1,5 @@
 % Active section fragment; included through body/ch06_adversarial_evaluation.tex.
-\subsection{判别器设计与梯度优化机制}
+\subsection{判别器结构设计及梯度优化机制}[Discriminator Architecture and Gradient-Based Optimization]
 \label{sec:ch06_discriminator_gradient}
 
 共享向量场通过判别器获得生成方向。触觉窗口同时包含激活位置和正值幅度，因此判别器分别读取二值Mask与连续响应。对于生成窗口$Y$，输入特征定义为
@@ -40,7 +40,7 @@
  \setlength{\tabcolsep}{4pt}
  \caption{不同判别器输入配置及冻结评价器的联合结果}
  \label{tab:ch06_discriminator_comparison}
- \begin{tabular}{p{0.18\textwidth}p{0.18\textwidth}p{0.13\textwidth}p{0.24\textwidth}p{0.17\textwidth}}
+ \begin{tabular}{p{0.1800\textwidth}p{0.1800\textwidth}p{0.1300\textwidth}p{0.2400\textwidth}p{0.1700\textwidth}}
  \toprule
  输入配置 & 输入维度 & 参数量 & Mask实现 & 联合通过数\\
  \midrule

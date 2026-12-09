@@ -1,0 +1,117 @@
+[
+  {
+    "file": "body/ch03_demonstration_generation.tex",
+    "before": "不同生成先验可通过统一候选接口进入分级执行",
+    "after": "统一候选接口将不同生成先验接入分级执行"
+  },
+  {
+    "file": "body/ch03_demonstration_generation.tex",
+    "before": "执行前后观测通过控制周期关联",
+    "after": "控制周期关联执行前后观测"
+  },
+  {
+    "file": "body/ch01_introduction.tex",
+    "before": "并通过来源清单和质量检查组织示教数据",
+    "after": "采用来源清单和质量检查组织示教数据"
+  },
+  {
+    "file": "body/ch01_introduction.tex",
+    "before": "该问题从分布距离、局部样本覆盖、输入依赖和跨会话稳定性等角度评价完整触觉窗口",
+    "after": "评价从分布距离、局部样本覆盖、输入依赖和跨会话稳定性等角度考察完整触觉窗口"
+  },
+  {
+    "file": "body/ch01_introduction.tex",
+    "before": "相对未转换仿真输入下降49.77\\%；七方法对照中，改进潜变量映射取得最低SWD和MMD，分别为0.203885和0.330963。",
+    "after": "相对未转换仿真输入下降约50\\%。七方法对照中，改进潜变量映射的SWD约为0.20、MMD约为0.33，均为本组最低。"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "由此，触觉跨域重建需要同时考察分布统计、局部样本覆盖、输入关系和跨会话稳定性，单一距离指标不足以说明完整观测结构已经恢复。",
+    "after": "触觉跨域重建的评价涵盖分布统计、局部样本覆盖、输入关系和跨会话稳定性。这些性质共同描述完整观测的恢复情况。"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "DexGraspNet能量适配在本轮严格通过数上最高",
+    "after": "DexGraspNet能量适配取得本组最高的严格回放通过数"
+  },
+  {
+    "file": "body/ch02_simulation_platform.tex",
+    "before": "而不是人为错开标记位置",
+    "after": "保留各关节实际共享的空间位置"
+  },
+  {
+    "file": "body/ch02_sections/section_surface_array_comparison.tex",
+    "before": "行、列间距变异系数（CV）用于量化代表Patch内相邻采样点间距的离散程度；该统计基于三维相邻点距离，能够反映局部行列规则性，但不等同于曲面测地距离，也不代表整只手全部Patch的全局均匀性。",
+    "after": "行、列间距变异系数（CV）描述代表Patch内三维相邻采样点间距的离散程度，评价对象为局部行列规则性。曲面测地距离与全手布局均匀性采用各自的几何定义，分别对应曲面路径和全部Patch。"
+  },
+  {
+    "file": "body/ch02_sections/section_surface_array_comparison.tex",
+    "before": "该结果与图示的局部规则性相互补充，但不支持将局部指标外推为全部16个Patch的统一几何均匀性结论。",
+    "after": "该结果与图示共同刻画代表Patch的局部规则性，全部16个Patch的几何均匀性则取决于各区域的曲面形状及采样布局。"
+  },
+  {
+    "file": "body/ch03_demonstration_generation.tex",
+    "before": "10条局部初态扰动记录均通过严格回放",
+    "after": "10条局部初态扰动记录均满足严格回放要求"
+  },
+  {
+    "file": "body/ch01_introduction.tex",
+    "before": "示教学习的效果受到观测内容、动作定义和轨迹质量的共同影响",
+    "after": "观测内容、动作定义和轨迹质量共同影响示教学习效果"
+  },
+  {
+    "file": "body/ch01_introduction.tex",
+    "before": "10条局部初态扰动记录均通过严格回放",
+    "after": "10条局部初态扰动记录均满足严格回放要求"
+  },
+  {
+    "file": "body/ch03_grasp_demonstrations.tex",
+    "before": "10条局部初态扰动记录均通过严格回放",
+    "after": "10条局部初态扰动记录均满足严格回放要求"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "DexGraspNet能量适配取得本组最高的严格回放通过数",
+    "after": "DexGraspNet能量适配的严格回放成绩居本组首位"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "其单步输出相对未转换Natural Sim降低49.77\\%",
+    "after": "其单步输出相对未转换Natural Sim降低约50\\%"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "分别为0.203885和0.330963；共享向量场",
+    "after": "分别约为0.20和0.33；共享向量场"
+  },
+  {
+    "file": "front/abstract.tex",
+    "before": "数据集覆盖100个公开物体、56种插销几何配置和100种装配配合变体，累计",
+    "after": "任务资产配置包括100个公开物体、56种插销几何配置和100种装配配合变体；数据集累计"
+  },
+  {
+    "file": "front/abstract.tex",
+    "before": "The dataset covers 100 public objects, 56 pin geometries, and 100 assembly variants, containing",
+    "after": "The task assets comprise 100 public objects, 56 pin geometries, and 100 assembly variants. The dataset contains"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "本研究仍有进一步完善的空间。首先，仿真触觉与实机触觉之间还需要建立可重复的物理对应。",
+    "after": "在物理对应方面，仿真触觉与实机触觉之间还需要建立可重复的验证条件。"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "其次，抓取候选生成还可扩大生成器种类、物体范围和初态覆盖。",
+    "after": "抓取候选生成可扩大生成器种类、物体范围和初态覆盖。"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "最后，触觉跨域重建可在已有七方法对照基础上",
+    "after": "触觉跨域重建可在已有七方法对照基础上"
+  },
+  {
+    "file": "body/ch07_conclusion.tex",
+    "before": "数据集覆盖100个公开物体、56种插销几何配置和100种装配配合变体，累计",
+    "after": "任务资产配置包括100个公开物体、56种插销几何配置和100种装配配合变体；数据集累计"
+  }
+]

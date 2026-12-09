@@ -1,0 +1,80 @@
+\contentsline {chapter}{\bfseries  Abstract (In Chinese)}{I}{section*.3}\protected@file@percent 
+\contentsline {chapter}{\bfseries  Abstract (In English)}{III}{section*.5}\protected@file@percent 
+\vspace  {\baselineskip }
+\contentsline {chapter}{\bfseries  \relax  Chapter 1\hspace  {0.5em}\ignorespaces Introduction }{1}{chapter.1}\protected@file@percent 
+\contentsline {section}{\numberline {1.1}\ignorespaces Research Background of Multi-Finger Manipulation with Underactuated Dexterous Hands}{1}{section.1.1}\protected@file@percent 
+\contentsline {section}{\numberline {1.2}\ignorespaces Review of Related Research}{3}{section.1.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {1.2.1}\ignorespaces Robotic Simulation Platforms and Tactile Modeling}{3}{subsection.1.2.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {1.2.2}\ignorespaces Grasp Generation for Underactuated Dexterous Hands}{5}{subsection.1.2.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {1.2.3}\ignorespaces Expert Demonstration Generation for Dexterous Hands}{6}{subsection.1.2.3}\protected@file@percent 
+\contentsline {subsection}{\numberline {1.2.4}\ignorespaces Cross-Domain Tactile Reconstruction from Unpaired Data}{8}{subsection.1.2.4}\protected@file@percent 
+\contentsline {section}{\numberline {1.3}\ignorespaces Research Questions and Key Technical Challenges}{10}{section.1.3}\protected@file@percent 
+\contentsline {section}{\numberline {1.4}\ignorespaces Research Scope and Technical Approach}{11}{section.1.4}\protected@file@percent 
+\contentsline {section}{\numberline {1.5}\ignorespaces Organization of the Thesis}{11}{section.1.5}\protected@file@percent 
+\contentsline {chapter}{\bfseries  \relax  Chapter 2\hspace  {0.5em}\ignorespaces Simulation Environment Construction and Curved Tactile Array Modeling for an Underactuated Dexterous Hand }{13}{chapter.2}\protected@file@percent 
+\contentsline {section}{\numberline {2.1}\ignorespaces Architecture of the Robotic Simulation Platform}{13}{section.2.1}\protected@file@percent 
+\contentsline {section}{\numberline {2.2}\ignorespaces Modeling the Manipulator and Underactuated Dexterous Hand}{15}{section.2.2}\protected@file@percent 
+\contentsline {section}{\numberline {2.3}\ignorespaces Contact Control for the Underactuated Dexterous Hand}{18}{section.2.3}\protected@file@percent 
+\contentsline {section}{\numberline {2.4}\ignorespaces Tactile Array Modeling on Complex Hand Surfaces}{21}{section.2.4}\protected@file@percent 
+\contentsline {section}{\numberline {2.5}\ignorespaces Comparative Evaluation of Tactile Array Generation on Complex Surfaces}{27}{section.2.5}\protected@file@percent 
+\contentsline {subsection}{\numberline {2.5.1}\ignorespaces Experimental Objectives and Parameter Settings}{27}{subsection.2.5.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {2.5.2}\ignorespaces Evaluation Metrics for Curved Tactile Array Generation}{28}{subsection.2.5.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {2.5.3}\ignorespaces Results of the Array Generation Methods}{28}{subsection.2.5.3}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {2.5.3.1}\ignorespaces Overall Array Generation Results}{28}{subsubsection.2.5.3.1}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {2.5.3.2}\ignorespaces Array Distributions on Representative Surfaces}{29}{subsubsection.2.5.3.2}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {2.5.3.3}\ignorespaces Comparison with MuJoCo Touch Grid}{30}{subsubsection.2.5.3.3}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {2.5.3.4}\ignorespaces Analysis of Generation Efficiency}{33}{subsubsection.2.5.3.4}\protected@file@percent 
+\contentsline {subsection}{\numberline {2.5.4}\ignorespaces Analysis of Curved Array Generation and Tactile Response Patterns}{33}{subsection.2.5.4}\protected@file@percent 
+\contentsline {subsection}{\numberline {2.5.5}\ignorespaces Summary of the Comparative Results}{35}{subsection.2.5.5}\protected@file@percent 
+\contentsline {section}{\numberline {2.6}\ignorespaces Tactile Signal Readout and Observation Processing}{35}{section.2.6}\protected@file@percent 
+\contentsline {section}{\numberline {2.7}\ignorespaces Multi-Task Execution Interfaces and Tactile Observation Checks}{37}{section.2.7}\protected@file@percent 
+\contentsline {section}{\numberline {2.8}\ignorespaces Chapter Summary}{41}{section.2.8}\protected@file@percent 
+\contentsline {chapter}{\bfseries  \relax  Chapter 3\hspace  {0.5em}\ignorespaces Simulated Expert Demonstration Generation and Data Quality Control for Multi-Task Manipulation }{43}{chapter.3}\protected@file@percent 
+\contentsline {section}{\numberline {3.1}\ignorespaces Grasp Candidate Generation with Robot Reachability Screening}{43}{section.3.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.1.1}\ignorespaces Grasp Task Definition and Overall Execution Pipeline}{43}{subsection.3.1.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.1.2}\ignorespaces Multi-Source Grasp Candidate Generation}{47}{subsection.3.1.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.1.3}\ignorespaces Grasp Screening under Robot Reachability Constraints}{50}{subsection.3.1.3}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.1.4}\ignorespaces Continuous Inverse Kinematics and Trajectory Verification}{52}{subsection.3.1.4}\protected@file@percent 
+\contentsline {section}{\numberline {3.2}\ignorespaces Multi-Task Expert Demonstration Generation and Execution Evaluation}{55}{section.3.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.2.1}\ignorespaces Generating Expert Demonstration Trajectories for Multiple Tasks}{55}{subsection.3.2.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.2.2}\ignorespaces Evaluation of Grasp Quality and Expert Demonstrations}{60}{subsection.3.2.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.2.3}\ignorespaces Comparative Experiments on Staged Execution with Alternative Initial Generators}{62}{subsection.3.2.3}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {3.2.3.1}\ignorespaces Framework for Staged Grasp Generation and Execution}{62}{subsubsection.3.2.3.1}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {3.2.3.2}\ignorespaces Target-Hand Adaptation of Alternative Initial Generators}{63}{subsubsection.3.2.3.2}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {3.2.3.3}\ignorespaces Effects of Staged Processing on Task Coverage}{65}{subsubsection.3.2.3.3}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {3.2.3.4}\ignorespaces Final Strict Verification and Representative Cases}{67}{subsubsection.3.2.3.4}\protected@file@percent 
+\contentsline {subsubsection}{\numberline {3.2.3.5}\ignorespaces Generator Interchangeability and Selection of the Main Implementation}{69}{subsubsection.3.2.3.5}\protected@file@percent 
+\contentsline {section}{\numberline {3.3}\ignorespaces Multimodal Demonstration Data Organization and Quality Control}{71}{section.3.3}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.3.1}\ignorespaces Representation and Organization of Multimodal Demonstration Data}{71}{subsection.3.3.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.3.2}\ignorespaces Recording and Associating Demonstration Data}{72}{subsection.3.3.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.3.3}\ignorespaces Demonstration Data Conversion and Unified Storage}{74}{subsection.3.3.3}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.3.4}\ignorespaces Quality Auditing and Anomaly Removal for Demonstration Trajectories}{75}{subsection.3.3.4}\protected@file@percent 
+\contentsline {subsection}{\numberline {3.3.5}\ignorespaces Statistics and Quality Validation of the Multi-Task Demonstration Dataset}{76}{subsection.3.3.5}\protected@file@percent 
+\contentsline {section}{\numberline {3.4}\ignorespaces Chapter Summary}{77}{section.3.4}\protected@file@percent 
+\contentsline {chapter}{\bfseries  \relax  Chapter 4\hspace  {0.5em}\ignorespaces Latent Mapping and Adversarial Optimization for Cross-Domain Reconstruction of Real and Simulated Touch }{79}{chapter.4}\protected@file@percent 
+\contentsline {section}{\numberline {4.1}\ignorespaces Analysis of Response Differences between Real and Simulated Touch}{79}{section.4.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.1.1}\ignorespaces Response Differences between Real and Simulated Touch}{79}{subsection.4.1.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.1.2}\ignorespaces Problem Formulation for Cross-Domain Tactile Reconstruction from Unpaired Data}{81}{subsection.4.1.2}\protected@file@percent 
+\contentsline {section}{\numberline {4.2}\ignorespaces Latent Mapping Driven by Statistical Pseudo-Paired Data}{82}{section.4.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.2.1}\ignorespaces Constructing Simulated Tactile Pseudo-Pairs Using GMM Statistical Priors}{82}{subsection.4.2.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.2.2}\ignorespaces Tactile Representation Learning with Domain-Specific Variational Autoencoders}{86}{subsection.4.2.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.2.3}\ignorespaces Cross-Domain Latent Mapping with Pseudo-Paired Supervision}{90}{subsection.4.2.3}\protected@file@percent 
+\contentsline {section}{\numberline {4.3}\ignorespaces Initial Latent Mapping Results and Reconstruction Error Analysis}{92}{section.4.3}\protected@file@percent 
+\contentsline {section}{\numberline {4.4}\ignorespaces Latent Optimization Driven by a Shared-Parameter Vector Field}{95}{section.4.4}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.4.1}\ignorespaces Construction and Integration of the Shared-Parameter Vector Field}{95}{subsection.4.4.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.4.2}\ignorespaces Discriminator Architecture and Gradient-Based Optimization}{98}{subsection.4.4.2}\protected@file@percent 
+\contentsline {section}{\numberline {4.5}\ignorespaces Evaluation of Adversarial Optimization and Tactile Reconstruction}{100}{section.4.5}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.5.1}\ignorespaces Experiments and Analysis of Multi-Round Adversarial Optimization}{100}{subsection.4.5.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.5.2}\ignorespaces Residual Reconstruction Guided by Multi-View Discrimination}{102}{subsection.4.5.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.5.3}\ignorespaces Evaluation of Tactile Distribution Quality and Input Structure Preservation}{104}{subsection.4.5.3}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.5.4}\ignorespaces Real-Domain Calibration and Cross-Session Stability Analysis}{107}{subsection.4.5.4}\protected@file@percent 
+\contentsline {section}{\numberline {4.6}\ignorespaces A Unified Comparison of Cross-Domain Tactile Reconstruction Methods}{108}{section.4.6}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.6.1}\ignorespaces Compared Methods and Common Evaluation Conditions}{108}{subsection.4.6.1}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.6.2}\ignorespaces Evaluation of Distribution Distances, Frozen-Classifier Discrimination, and Local Coverage}{110}{subsection.4.6.2}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.6.3}\ignorespaces Input Dependence Evaluation and Results of the UNIT Shared Latent Space}{113}{subsection.4.6.3}\protected@file@percent 
+\contentsline {subsection}{\numberline {4.6.4}\ignorespaces Comparative Assessment and Applicability of the Methods}{114}{subsection.4.6.4}\protected@file@percent 
+\contentsline {section}{\numberline {4.7}\ignorespaces Chapter Summary}{115}{section.4.7}\protected@file@percent 
+\contentsline {chapter}{\bfseries  Conclusions}{117}{section*.13}\protected@file@percent 
+\contentsline {chapter}{\bfseries  References}{119}{section*.16}\protected@file@percent 
+\contentsline {chapter}{\bfseries  Statement of copyright and Letter of authorization}{128}{section*.18}\protected@file@percent 
+\contentsline {chapter}{\bfseries  Acknowledgements}{129}{section*.20}\protected@file@percent 

@@ -1,0 +1,255 @@
+{
+  "corpus": {
+    "pattern_count": 30,
+    "style_profile_count": 10,
+    "source_count": 8,
+    "section_count": 8,
+    "patterns_by_section": {
+      "abstract": 3,
+      "conclusion": 2,
+      "cross_paragraph": 3,
+      "discussion": 3,
+      "introduction": 5,
+      "method": 6,
+      "related_work": 2,
+      "results": 6
+    },
+    "patterns_by_style_profile": {
+      "balanced_analysis": 3,
+      "comparative_synthesis": 4,
+      "constraint_led": 4,
+      "evidence_led": 6,
+      "formal_explanatory": 1,
+      "mechanism_explanatory": 5,
+      "process_narrative": 3,
+      "progressive_narrowing": 2,
+      "taxonomy_synthesis": 1,
+      "technical_specification": 1
+    },
+    "source_access_levels": {
+      "abstract_and_issue_metadata_reviewed": 2,
+      "abstract_and_metadata_reviewed_full_text_restricted": 1,
+      "full_text_pdf_reviewed": 2,
+      "open_access_full_text_reviewed_method_and_abstract": 1,
+      "public_guideline_reviewed": 1,
+      "public_resource_reviewed": 1
+    },
+    "patterns_with_source_provenance_pct": 100.0,
+    "source_ids_used_pct": 100.0,
+    "source_ids_used": [
+      "AAS_2026_ADAPTIVE_FORCE_GRASP",
+      "CAS_THESIS_GUIDELINE",
+      "CJIG_2026_DEXTEROUS_HAND_SURVEY",
+      "CN_INFO_CONTROL_2024_SLIP",
+      "CN_ROBOT_2021_STABLE_GRASP",
+      "MANCHESTER_PHRASEBANK",
+      "SCU_2022_TACTILE_RL_GRASP",
+      "ZHANG_WANG_2025_SYNTAX_MOVES"
+    ],
+    "source_inventory": [
+      {
+        "source_id": "AAS_2026_ADAPTIVE_FORCE_GRASP",
+        "title": "基于“形态—感知—动作”仿生机理的机器人自适应力控抓取方法",
+        "venue": "自动化学报",
+        "year": 2026,
+        "doi": "10.16383/j.aas.c250453",
+        "url": "https://www.aas.net.cn/article/2026/5",
+        "access_level": "abstract_and_issue_metadata_reviewed",
+        "reviewed_sections": [
+          "abstract"
+        ],
+        "strategy_count": 5
+      },
+      {
+        "source_id": "CAS_THESIS_GUIDELINE",
+        "title": "中国科学院大学研究生学位论文撰写规范指导意见",
+        "venue": "Institutional thesis guideline",
+        "year": 2021,
+        "doi": null,
+        "url": "https://www.las.cas.cn/yjsjy2021/pyyxw/xwglgd2021/202112/t20211229_6329144.html",
+        "access_level": "public_guideline_reviewed",
+        "reviewed_sections": [
+          "thesis_structure",
+          "introduction",
+          "body",
+          "conclusion"
+        ],
+        "strategy_count": 6
+      },
+      {
+        "source_id": "CJIG_2026_DEXTEROUS_HAND_SURVEY",
+        "title": "机器人灵巧手：迈向通用操作的关键技术",
+        "venue": "中国图象图形学报",
+        "year": 2026,
+        "doi": "10.11834/jig.260100",
+        "url": "https://cjig.cn/zh/issue/2026/6/",
+        "access_level": "abstract_and_issue_metadata_reviewed",
+        "reviewed_sections": [
+          "abstract"
+        ],
+        "strategy_count": 2
+      },
+      {
+        "source_id": "CN_INFO_CONTROL_2024_SLIP",
+        "title": "基于注意力机制和视触融合的机器人抓取滑动检测",
+        "venue": "信息与控制",
+        "year": 2024,
+        "doi": "10.13976/j.cnki.xk.2023.2598",
+        "url": "https://xk.sia.cn/cn/article/pdf/preview/10.13976/j.cnki.xk.2023.2598.pdf",
+        "access_level": "full_text_pdf_reviewed",
+        "reviewed_sections": [
+          "abstract",
+          "introduction",
+          "method",
+          "data_collection",
+          "results",
+          "ablation"
+        ],
+        "strategy_count": 23
+      },
+      {
+        "source_id": "CN_ROBOT_2021_STABLE_GRASP",
+        "title": "基于视觉感知和触觉先验知识学习的机器人稳定抓取",
+        "venue": "机器人",
+        "year": 2021,
+        "doi": "10.13973/j.cnki.robot.200040",
+        "url": "https://robot.sia.cn/cn/article/pdf/preview/10.13973/j.cnki.robot.200040.pdf",
+        "access_level": "full_text_pdf_reviewed",
+        "reviewed_sections": [
+          "abstract",
+          "introduction",
+          "method",
+          "experiment",
+          "results_discussion"
+        ],
+        "strategy_count": 22
+      },
+      {
+        "source_id": "MANCHESTER_PHRASEBANK",
+        "title": "Academic Phrasebank",
+        "venue": "University of Manchester resource",
+        "year": 2023,
+        "doi": null,
+        "url": "https://www.phrasebank.manchester.ac.uk/",
+        "access_level": "public_resource_reviewed",
+        "reviewed_sections": [
+          "resource_taxonomy"
+        ],
+        "strategy_count": 1
+      },
+      {
+        "source_id": "SCU_2022_TACTILE_RL_GRASP",
+        "title": "基于触觉传感器和强化学习内在奖励的机械臂抓取方法",
+        "venue": "四川大学学报（自然科学版）",
+        "year": 2022,
+        "doi": "10.19907/j.0490-6756.2022.032003",
+        "url": "https://science.scu.edu.cn/zh/article/doi/10.19907/j.0490-6756.2022.032003/",
+        "access_level": "abstract_and_metadata_reviewed_full_text_restricted",
+        "reviewed_sections": [
+          "abstract"
+        ],
+        "strategy_count": 1
+      },
+      {
+        "source_id": "ZHANG_WANG_2025_SYNTAX_MOVES",
+        "title": "The relationship of syntactic complexity and rhetorical move-steps in research article discussions: A comparative analysis of Chinese and native English writers",
+        "venue": "PLOS ONE",
+        "year": 2025,
+        "doi": "10.1371/journal.pone.0334860",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12548863/",
+        "access_level": "open_access_full_text_reviewed_method_and_abstract",
+        "reviewed_sections": [
+          "abstract",
+          "corpus_method",
+          "move_taxonomy"
+        ],
+        "strategy_count": 1
+      }
+    ],
+    "interpretation": [
+      "条目数和章节覆盖率描述资源规模，不代表改写质量。",
+      "来源层级必须区分全文审阅、摘要/元数据核实和写作方法资源。",
+      "只有人工评价推荐相关性、采纳率、事实保持率和上下文自然度后，才能评价范例库的实际效果。"
+    ]
+  },
+  "near_duplicate_template_pairs": [],
+  "legacy_sentence_library": {
+    "family_count": 39,
+    "form_count": 233,
+    "near_duplicate_pairs": [
+      {
+        "family_a": "S_METHOD",
+        "strategy_a": "动作直述",
+        "template_a": "【明确主体】直接【核心动作】【对象】。",
+        "family_b": "V_DIRECT",
+        "strategy_b": "核心谓词",
+        "template_b": "【主体】【核心动作】【对象】。",
+        "similarity": 0.8824
+      },
+      {
+        "family_a": "S_FUNCTION",
+        "strategy_a": "依赖关系",
+        "template_a": "【过程】依赖【已知必要条件】。",
+        "family_b": "S_CONDITION",
+        "strategy_b": "依赖描述",
+        "template_b": "【过程】依赖【必要条件】。",
+        "similarity": 0.9286
+      },
+      {
+        "family_a": "S_FUNCTION",
+        "strategy_a": "分工",
+        "template_a": "【模块A】处理【对象A】；【模块B】处理【对象B】。",
+        "family_b": "S_CLAUSE",
+        "strategy_b": "模块分工",
+        "template_b": "【模块A】处理【对象A】；【模块B】承担【任务B】。",
+        "similarity": 0.8462
+      },
+      {
+        "family_a": "S_PARALLEL",
+        "strategy_a": "分类组织",
+        "template_a": "按照【实际分类依据】，可将【对象】分为【类别及特征】。",
+        "family_b": "P_ENUM",
+        "strategy_b": "功能分类",
+        "template_b": "按【分类依据】，将【对象】划分为【类别】。",
+        "similarity": 0.8333
+      }
+    ],
+    "near_duplicate_pair_count": 4
+  },
+  "near_duplicate_threshold": 0.82,
+  "retrieval_config": {
+    "relevance_margin": 4.0,
+    "max_options_per_paragraph": 3,
+    "cross_paragraph_requires_transition_signal": true
+  },
+  "recommendation_metrics": {
+    "task_count": 27,
+    "tasks_with_two_or_more_options_pct": 92.59,
+    "mean_profiles_per_task": 2.556,
+    "unique_profiles": 10,
+    "profile_distribution": {
+      "progressive_narrowing": 8,
+      "constraint_led": 14,
+      "comparative_synthesis": 11,
+      "taxonomy_synthesis": 2,
+      "mechanism_explanatory": 10,
+      "evidence_led": 10,
+      "balanced_analysis": 3,
+      "formal_explanatory": 4,
+      "process_narrative": 5,
+      "technical_specification": 4
+    },
+    "adjacent_top_profile_repeat_pct": 17.65,
+    "adjacent_profile_pair_count_within_same_file_section": 17,
+    "interpretation": "仅在同一文件、章节和小节内按源码行序统计相邻任务首选profile重复；指标只描述推荐多样性，不衡量推荐是否相关或改写是否自然。"
+  },
+  "not_measured": [
+    "人工推荐相关性",
+    "LLM采纳率",
+    "人工接受率",
+    "改写后事实保持率",
+    "上下文自然度",
+    "新引入模板重复率"
+  ],
+  "next_evaluation": "使用 editorial_feedback_template.csv 人工标注，再运行 editorial_feedback.py 计算真实使用指标。"
+}

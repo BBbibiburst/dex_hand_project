@@ -1,0 +1,192 @@
+{
+  "sources": [
+    {
+      "task": "抬升",
+      "source": "outputs/five_task_p32_b_2026-11-03/lift_sugar_rgb_00/source_episode/episode.npz",
+      "sha256": "5acd12c1b7f7ea396c2358e6972042c84c550503693fa9db2075de2de70de5eb",
+      "field": "sensor_tactile",
+      "shape": [
+        447,
+        712
+      ],
+      "positive_fraction": 0.08404971972953272,
+      "min": 0.0,
+      "max": 0.9017789363861084,
+      "rendered_range": [
+        0,
+        1
+      ],
+      "values_above_display_max": 0,
+      "rescaled": false
+    },
+    {
+      "task": "搬放",
+      "source": "outputs/five_task_p32_b_2026-11-03/pick_tomato_rgb_00/source_episode/episode.npz",
+      "sha256": "52c5f208995f37914ce429cddf6076315ca439f6922217af89b71c1110f872bc",
+      "field": "sensor_tactile",
+      "shape": [
+        638,
+        712
+      ],
+      "positive_fraction": 0.15296440773484554,
+      "min": 0.0,
+      "max": 0.9430000185966492,
+      "rendered_range": [
+        0,
+        1
+      ],
+      "values_above_display_max": 0,
+      "rescaled": false
+    },
+    {
+      "task": "堆叠",
+      "source": "outputs/five_task_p32_b_2026-11-03/stack_ring_rgb_01/source_episode/episode.npz",
+      "sha256": "bda0eca559e1d9d2b2ccd2645c83f7e6ba9e1cc8901fa13c6b97fe62ca86f54c",
+      "field": "sensor_tactile",
+      "shape": [
+        376,
+        712
+      ],
+      "positive_fraction": 0.1826328293091083,
+      "min": 0.0,
+      "max": 0.9394312500953674,
+      "rendered_range": [
+        0,
+        1
+      ],
+      "values_above_display_max": 0,
+      "rescaled": false
+    },
+    {
+      "task": "推动",
+      "source": "outputs/five_task_p32_b_2026-11-03/push_tomato_rgb_00/source_episode/episode.npz",
+      "sha256": "bae59537a18f8804f8bd475e21834dc90cce57bf6e0b15f9c49e7b1eae8b47f2",
+      "field": "sensor_tactile",
+      "shape": [
+        605,
+        712
+      ],
+      "positive_fraction": 0.004954034729315628,
+      "min": 0.0,
+      "max": 1.0,
+      "rendered_range": [
+        0,
+        1
+      ],
+      "values_above_display_max": 0,
+      "rescaled": false
+    },
+    {
+      "task": "装配",
+      "source": "outputs/five_task_p32_b_2026-11-03/nut_retain_lower_rgb_00/source_episode/episode.npz",
+      "sha256": "cf4a4ce8a9d9545f0853a7321b5069a498e5f30d4c2fdcaac37b5c9f3eced789",
+      "field": "sensor_tactile",
+      "shape": [
+        599,
+        712
+      ],
+      "positive_fraction": 0.12717591116279942,
+      "min": 0.0,
+      "max": 0.9077436327934265,
+      "rendered_range": [
+        0,
+        1
+      ],
+      "values_above_display_max": 0,
+      "rescaled": false
+    }
+  ],
+  "frame_indices": [
+    0,
+    167,
+    187,
+    200
+  ],
+  "patch_shapes": [
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      16
+    ]
+  ],
+  "patch_offsets": [
+    0,
+    32,
+    64,
+    120,
+    152,
+    184,
+    240,
+    272,
+    304,
+    360,
+    392,
+    424,
+    480,
+    512,
+    544,
+    600,
+    712
+  ],
+  "source_script": "thesis_audit/2026-11-28/annotation_correction_r2/make_record_figures.py",
+  "light_zero_continuous_positive": true
+}

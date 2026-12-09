@@ -1,5 +1,5 @@
 % Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
-\subsection{GMM统计先验引导的仿真触觉伪配对构建}
+\subsection{GMM统计先验引导的仿真触觉伪配对构建}[Constructing Simulated Tactile Pseudo-Pairs Using GMM Statistical Priors]
 \label{sec:ch05_gmm_pseudopairs}
 
 真实触觉在不同Patch中呈现出具有空间聚集和多峰特征的响应分布。本文以Real Train数据拟合高斯混合模型（Gaussian Mixture Model，GMM），提取各Patch内激活位置相对响应质心的偏移分布，再利用该统计先验选择仿真球形探针的接触位置和加载深度。探针在MuJoCo中执行后，通过原生触觉传感器和既有处理流程得到Sim触觉窗口，从而建立Real窗口与仿真探针结果之间的统计伪配对。图\ref{fig:ch05_gmm_physical_pipeline}展示Real响应、GMM分量及探针加载记录。
@@ -45,12 +45,12 @@ GMM按Patch分别拟合。首先将Taxel行列索引映射到$[-0.5,0.5]^2$的�
  \centering\small
  \caption{球形探针响应字典的组织}
  \label{tab:ch05_probe_dictionary}
- \begin{tabular}{p{0.28\textwidth}p{0.59\textwidth}}
+ \begin{tabular}{p{0.2800\textwidth}p{0.5900\textwidth}}
  \hline
  条件或字段 & 实际设置与含义\\
  \hline
  接触区域与位置 & 16个Patch，各取中心及上下左右共5个位置\\
- 探针与加载 & 半径4~mm；基础深度0.25、0.5、1~mm\\
+ 探针与加载 & 半径4~mm；基础深度0.2500、0.5000、1~mm\\
  手部初态设置 & 2种驱动指令；与位置、深度组合成480行\\
  记录及取窗 & 每条32帧，固定取零基索引12--15帧\\
  响应与来源 & 原生及processed触觉、探针条件和Episode来源\\

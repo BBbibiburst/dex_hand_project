@@ -1,0 +1,5 @@
+﻿family_a,strategy_a,template_a,family_b,strategy_b,template_b,similarity
+S_METHOD,动作直述,【明确主体】直接【核心动作】【对象】。,V_DIRECT,核心谓词,【主体】【核心动作】【对象】。,0.8824
+S_FUNCTION,依赖关系,【过程】依赖【已知必要条件】。,S_CONDITION,依赖描述,【过程】依赖【必要条件】。,0.9286
+S_FUNCTION,分工,【模块A】处理【对象A】；【模块B】处理【对象B】。,S_CLAUSE,模块分工,【模块A】处理【对象A】；【模块B】承担【任务B】。,0.8462
+S_PARALLEL,分类组织,按照【实际分类依据】，可将【对象】分为【类别及特征】。,P_ENUM,功能分类,按【分类依据】，将【对象】划分为【类别】。,0.8333

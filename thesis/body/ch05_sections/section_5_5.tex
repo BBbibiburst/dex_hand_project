@@ -1,5 +1,5 @@
 % Active section fragment; included through body/ch05_dual_domain_reconstruction.tex.
-\subsection{基于伪配对监督的跨域潜变量映射}
+\subsection{伪配对监督下的跨域潜变量映射}[Cross-Domain Latent Mapping with Pseudo-Paired Supervision]
 \label{sec:ch05_latent_translator}
 
 两套VAE完成域内表示学习后，本文固定其参数，并利用统计伪配对训练潜变量映射网络（Translator）。对于第$n$组Paired Sim与Real窗口$(X_{s,n},X_{r,n})$，编码器输出后验均值$Z_{s,n}=\mu_s(X_{s,n})$和$Z_{r,n}=\mu_r(X_{r,n})$，二者均为$4\times64$序列。Translator学习从Sim潜变量到Real潜变量的映射：

@@ -1,0 +1,75 @@
+number,chinese,english
+1,绪论,Introduction
+1.1,欠驱动灵巧手多指操作的研究背景,Research Background of Multi-Finger Manipulation with Underactuated Dexterous Hands
+1.2,国内外相关研究进展,Review of Related Research
+1.2.1,机器人仿真平台及触觉建模研究,Robotic Simulation Platforms and Tactile Modeling
+1.2.2,欠驱动灵巧手抓取生成方法研究,Grasp Generation for Underactuated Dexterous Hands
+1.2.3,灵巧手专家示教数据生成研究,Expert Demonstration Generation for Dexterous Hands
+1.2.4,非配对条件下的触觉跨域重建研究,Cross-Domain Tactile Reconstruction from Unpaired Data
+1.3,研究问题及关键技术难点,Research Questions and Key Technical Challenges
+1.4,主要研究内容及技术路线,Research Scope and Technical Approach
+1.5,论文组织结构,Organization of the Thesis
+2,欠驱动灵巧手仿真环境构建及曲面触觉阵列建模,Simulation Environment Construction and Curved Tactile Array Modeling for an Underactuated Dexterous Hand
+2.1,仿真平台总体架构设计,Architecture of the Robotic Simulation Platform
+2.2,机械臂及欠驱动灵巧手模型构建,Modeling the Manipulator and Underactuated Dexterous Hand
+2.3,欠驱动灵巧手接触控制方法,Contact Control for the Underactuated Dexterous Hand
+2.4,面向复杂手部曲面的触觉阵列建模,Tactile Array Modeling on Complex Hand Surfaces
+2.5,复杂曲面触觉阵列生成方法对照实验,Comparative Evaluation of Tactile Array Generation on Complex Surfaces
+2.5.1,对照实验目的及参数设置,Experimental Objectives and Parameter Settings
+2.5.2,曲面触觉阵列生成评价指标,Evaluation Metrics for Curved Tactile Array Generation
+2.5.3,不同阵列生成方法的实验结果,Results of the Array Generation Methods
+2.5.3.1,整体阵列生成结果,Overall Array Generation Results
+2.5.3.2,代表性曲面上的阵列分布,Array Distributions on Representative Surfaces
+2.5.3.3,MuJoCo Touch Grid对比,Comparison with MuJoCo Touch Grid
+2.5.3.4,生成效率分析,Analysis of Generation Efficiency
+2.5.4,曲面阵列生成效果及触觉响应模式分析,Analysis of Curved Array Generation and Tactile Response Patterns
+2.5.5,对照实验结果小结,Summary of the Comparative Results
+2.6,触觉信号读出及观测处理方法,Tactile Signal Readout and Observation Processing
+2.7,多任务执行接口及触觉观测检查,Multi-Task Execution Interfaces and Tactile Observation Checks
+2.8,本章小结,Chapter Summary
+3,面向多任务操作的仿真专家示教生成及数据质量控制,Simulated Expert Demonstration Generation and Data Quality Control for Multi-Task Manipulation
+3.1,抓取候选生成及机器人可达性筛选,Grasp Candidate Generation with Robot Reachability Screening
+3.1.1,抓取任务定义及总体执行流程,Grasp Task Definition and Overall Execution Pipeline
+3.1.2,多来源抓取候选生成方法,Multi-Source Grasp Candidate Generation
+3.1.3,机器人可达性约束下的抓取筛选,Grasp Screening under Robot Reachability Constraints
+3.1.4,连续逆运动学求解及轨迹验证,Continuous Inverse Kinematics and Trajectory Verification
+3.2,多任务专家示教生成及执行评价,Multi-Task Expert Demonstration Generation and Execution Evaluation
+3.2.1,多任务专家示教轨迹生成方法,Generating Expert Demonstration Trajectories for Multiple Tasks
+3.2.2,抓取质量及专家示教效果评价,Evaluation of Grasp Quality and Expert Demonstrations
+3.2.3,初始生成器替换后的分级执行对照实验,Comparative Experiments on Staged Execution with Alternative Initial Generators
+3.2.3.1,分级抓取生成与执行框架,Framework for Staged Grasp Generation and Execution
+3.2.3.2,不同初始生成方法的目标手适配实验,Target-Hand Adaptation of Alternative Initial Generators
+3.2.3.3,分级处理对任务覆盖的影响,Effects of Staged Processing on Task Coverage
+3.2.3.4,最终严格验证与典型案例,Final Strict Verification and Representative Cases
+3.2.3.5,生成器可替换性与主要实现路线的选择,Generator Interchangeability and Selection of the Main Implementation
+3.3,多模态示教数据组织及质量控制,Multimodal Demonstration Data Organization and Quality Control
+3.3.1,多模态示教数据的表示与组织方式,Representation and Organization of Multimodal Demonstration Data
+3.3.2,示教数据采集记录及关联机制,Recording and Associating Demonstration Data
+3.3.3,示教数据格式转换及统一存储,Demonstration Data Conversion and Unified Storage
+3.3.4,示教轨迹质量审计及异常数据清理,Quality Auditing and Anomaly Removal for Demonstration Trajectories
+3.3.5,多任务示教数据集统计及质量验证,Statistics and Quality Validation of the Multi-Task Demonstration Dataset
+3.4,本章小结,Chapter Summary
+4,真实—仿真触觉跨域重建中的潜变量映射及对抗优化,Latent Mapping and Adversarial Optimization for Cross-Domain Reconstruction of Real and Simulated Touch
+4.1,真实—仿真触觉响应差异分析,Analysis of Response Differences between Real and Simulated Touch
+4.1.1,真实触觉与仿真触觉的响应差异,Response Differences between Real and Simulated Touch
+4.1.2,非配对条件下的触觉跨域重建问题定义,Problem Formulation for Cross-Domain Tactile Reconstruction from Unpaired Data
+4.2,统计伪配对驱动的潜变量映射方法,Latent Mapping Driven by Statistical Pseudo-Paired Data
+4.2.1,GMM统计先验引导的仿真触觉伪配对构建,Constructing Simulated Tactile Pseudo-Pairs Using GMM Statistical Priors
+4.2.2,双域变分自编码器的触觉表示学习,Tactile Representation Learning with Domain-Specific Variational Autoencoders
+4.2.3,伪配对监督下的跨域潜变量映射,Cross-Domain Latent Mapping with Pseudo-Paired Supervision
+4.3,初始潜变量映射结果及重建误差分析,Initial Latent Mapping Results and Reconstruction Error Analysis
+4.4,共享参数向量场驱动的潜变量优化,Latent Optimization Driven by a Shared-Parameter Vector Field
+4.4.1,共享参数向量场的构建及积分更新,Construction and Integration of the Shared-Parameter Vector Field
+4.4.2,判别器结构设计及梯度优化机制,Discriminator Architecture and Gradient-Based Optimization
+4.5,对抗优化过程及触觉重建效果评价,Evaluation of Adversarial Optimization and Tactile Reconstruction
+4.5.1,多轮对抗优化实验及结果分析,Experiments and Analysis of Multi-Round Adversarial Optimization
+4.5.2,多视角判别驱动的残差重建探索,Residual Reconstruction Guided by Multi-View Discrimination
+4.5.3,触觉分布质量及输入结构保持评价,Evaluation of Tactile Distribution Quality and Input Structure Preservation
+4.5.4,真实域校准效果及跨会话稳定性分析,Real-Domain Calibration and Cross-Session Stability Analysis
+4.6,不同触觉跨域重建方法的统一对照实验,A Unified Comparison of Cross-Domain Tactile Reconstruction Methods
+4.6.1,对照方法设置及统一评价条件,Compared Methods and Common Evaluation Conditions
+4.6.2,分布距离、冻结分类器判别及局部覆盖评价,"Evaluation of Distribution Distances, Frozen-Classifier Discrimination, and Local Coverage"
+4.6.3,输入依赖评价及UNIT共享潜空间结果,Input Dependence Evaluation and Results of the UNIT Shared Latent Space
+4.6.4,不同方法的综合比较及适用范围分析,Comparative Assessment and Applicability of the Methods
+4.7,本章小结,Chapter Summary
+结论,结论,Conclusions

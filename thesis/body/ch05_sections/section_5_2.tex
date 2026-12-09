@@ -1,4 +1,4 @@
-\subsection{非配对条件下的跨域触觉重建问题定义}
+\subsection{非配对条件下的触觉跨域重建问题定义}[Problem Formulation for Cross-Domain Tactile Reconstruction from Unpaired Data]
 \label{sec:ch05_unpaired_problem}
 
 研究对象为自然任务仿真产生的processed触觉，目标是将其转换为真实域风格的观测。每个输入窗口包含四帧、每帧712个通道，输出保持相同帧序和通道排列。重建目标为完整的$4\times712$非负响应，要求输出接近真实触觉的统计特征，同时保留输入的激活位置、幅值分布和短时序变化。
@@ -15,33 +15,17 @@
 \midrule
 Real & 5153 & 780 & 真实域表示学习、统计先验及目标域评价\\
 Natural Sim & 4049 & 905 & 仿真域表示学习和最终转换输入\\
-Paired Sim & 1200 & 240 & 统计伪配对监督和映射模型选择\\
+Paired Sim & 1200 & 240 & Sim VAE表示学习、伪配对映射监督及模型选择\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-图\ref{fig:tactile_data_roles}展示三类数据在模型训练和评价中的关系。Real和Natural Sim分别训练域内表示；Paired Sim连接两套潜变量空间；模型部署时输入Natural Sim窗口，经过Sim编码器、潜变量映射和Real解码器，生成Real域风格触觉。
+图\ref{fig:tactile_data_roles}展示三类数据在模型训练和评价中的关系。Real窗口训练Real VAE；Natural Sim与Paired Sim共同参与Sim VAE的域内表示学习，其中Paired Sim还以统计配对关系监督Translator。模型部署时输入Natural Sim窗口，经过Sim编码器、潜变量映射和Real解码器，生成Real域风格触觉。
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[every node/.style={font=\small,align=center},
-  block/.style={draw,rounded corners=2pt,text width=.235\linewidth,minimum height=1.12cm},
-  flow/.style={->,thick}]
-\node[block,fill=teal!10] (r) at (0,0) {真实触觉\\5153个训练窗口};
-\node[block,fill=teal!10] (s) at (0,-1.5) {自然任务仿真\\4049个训练窗口};
-\node[block,fill=teal!10] (p) at (0,-3) {统计伪配对\\1200组窗口};
-\node[block,fill=blue!8] (rv) at (.35\linewidth,0) {真实域表示\\VAE自重建};
-\node[block,fill=blue!8] (sv) at (.35\linewidth,-1.5) {仿真域表示\\VAE自重建};
-\node[block,fill=blue!8] (m) at (.35\linewidth,-3) {潜变量映射\\配对监督};
-\node[block,fill=orange!12] at (.70\linewidth,0) {真实验证\\780个窗口};
-\node[block,fill=orange!12] at (.70\linewidth,-1.5) {仿真验证\\905个窗口};
-\node[block,fill=orange!12] at (.70\linewidth,-3) {配对验证\\240组窗口};
-\draw[flow] (r)--(rv);
-\draw[flow] (s)--(sv);
-\draw[flow] (p)--(m);
-\draw[flow] (p.east)--node[font=\footnotesize,fill=white,inner sep=1pt]{仿真侧} (sv.west);
-\end{tikzpicture}
-\caption{真实、自然仿真与统计伪配对窗口在双域表示学习和潜变量映射中的作用}
+\includegraphics[width=0.99\textwidth]{figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.pdf}
+\caption{双域触觉表示、伪配对映射训练与独立验证。Sim VAE使用Natural Sim和Paired Sim训练；Paired Sim同时为潜变量映射提供配对监督。Natural Sim Validation经自由输入重建后与Real Validation比较。}
 \label{fig:tactile_data_roles}
 \end{figure}
 

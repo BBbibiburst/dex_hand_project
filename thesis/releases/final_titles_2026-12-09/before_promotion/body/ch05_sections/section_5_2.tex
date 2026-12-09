@@ -1,0 +1,46 @@
+\subsection{非配对条件下的跨域触觉重建问题定义}
+\label{sec:ch05_unpaired_problem}
+
+研究对象为自然任务仿真产生的processed触觉，目标是将其转换为真实域风格的观测。每个输入窗口包含四帧、每帧712个通道，输出保持相同帧序和通道排列。重建目标为完整的$4\times712$非负响应，要求输出接近真实触觉的统计特征，同时保留输入的激活位置、幅值分布和短时序变化。
+
+跨域模型使用三类独立登记的数据。Real表示真实灵巧手采集的触觉窗口，用于真实域表示学习，并提供GMM统计先验及伪配对的目标侧信息；Natural Sim表示机器人在自然任务中产生的仿真触觉，是Sim域表示学习的重要数据来源，也是最终需要转换的输入；Paired Sim则由真实触觉统计先验引导仿真物理探针生成，并与相应Real窗口按统计匹配关系组成伪配对，为两域潜变量映射提供监督。三类数据的数量和用途见表\ref{tab:tactile_domain_roles}。
+
+\begin{table}[htbp]
+\centering\small
+\caption{触觉窗口划分及其在跨域重建中的作用}
+\label{tab:tactile_domain_roles}
+\begin{tabular}{lrrp{.43\linewidth}}
+\toprule
+来源 & 训练窗 & 验证窗 & 用途\\
+\midrule
+Real & 5153 & 780 & 真实域表示学习、统计先验及目标域评价\\
+Natural Sim & 4049 & 905 & 仿真域表示学习和最终转换输入\\
+Paired Sim & 1200 & 240 & Sim VAE表示学习、伪配对映射监督及模型选择\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图\ref{fig:tactile_data_roles}展示三类数据在模型训练和评价中的关系。Real窗口训练Real VAE；Natural Sim与Paired Sim共同参与Sim VAE的域内表示学习，其中Paired Sim还以统计配对关系监督Translator。模型部署时输入Natural Sim窗口，经过Sim编码器、潜变量映射和Real解码器，生成Real域风格触觉。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{figures/r4_diagrams/fig4_2_dual_domain_training_evaluation.pdf}
+\caption{双域触觉表示、伪配对映射训练与独立验证。Sim VAE使用Natural Sim和Paired Sim训练；Paired Sim同时为潜变量映射提供配对监督。Natural Sim Validation经自由输入重建后与Real Validation比较。}
+\label{fig:tactile_data_roles}
+\end{figure}
+
+记Natural Sim窗口为$X_S$，生成的真实域风格触觉为$\widehat X_R$，待学习映射为$F_\theta$，则重建任务写为
+\begin{equation}
+ \widehat X_R=F_\theta(X_S),\qquad
+ F_\theta:\mathbb R_{\geq0}^{4\times712}
+ \rightarrow\mathbb R_{\geq0}^{4\times712}.
+ \label{eq:ch05_unpaired_mapping}
+\end{equation}
+输出质量从三个方面评价：其一，完整触觉窗口的分布是否接近Real；其二，空间激活位置和正值幅值是否保留；其三，四帧之间的变化是否与输入保持合理关联。由于两域触觉来自不同采集过程，统计伪配对为潜变量映射提供训练关系，最终输出仍需在Natural Sim自由输入上评价。
+
+域判别评价沿用由Real Train和Natural Sim Train训练并冻结的11个分类器实例，包括Logistic、kNN各一个，以及MLP、GRU和Transformer各三个随机种子模型。迁移评价固定模型权重、Scaler、log1p预处理、通道顺序和分类阈值，标签方向为Real=1、Sim=0。每个实例同时检查BA、AUC和域混淆指标$D$：
+\begin{equation}
+ D=1-2|\mathrm{BA}-0.5|\geq0.90.
+ \label{eq:ch05_domain_confusion_target}
+\end{equation}
+BA需位于$[0.45,0.55]$，AUC需位于$[0.475,0.525]$，且11个实例全部满足才达到联合判据。$D$与BA门槛在数学上等价，AUC则补充评价连续分数的排序能力。评价集由780个Real Validation窗口和905个Natural Sim Validation窗口组成，其来源分别为4个真实Session和10个仿真Root。该协议用于比较不同重建方案在同一开发验证划分上的表现。

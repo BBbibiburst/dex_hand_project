@@ -1,8 +1,8 @@
 % Active section fragment; included through body/ch06_adversarial_evaluation.tex.
-\subsection{多轮对抗优化实验}
+\subsection{多轮对抗优化实验及结果分析}[Experiments and Analysis of Multi-Round Adversarial Optimization]
 \label{sec:ch06_multi_round_adversarial}
 
-共享参数向量场的单步积分首先取得了本章的主要正向结果。相较未转换的自然任务仿真触觉，单步输出与真实触觉之间的切片Wasserstein距离由0.411343降至0.206609，相对下降49.77\%；按真实采集Session和仿真来源组重采样得到的95\%区间为$[40.85\%,56.67\%]$。切片Wasserstein距离（Sliced Wasserstein Distance，SWD）通过多个一维投影比较两组样本的边际分布。该结果说明，源条件共享向量场能够在固定投影分布评价下显著缩小Natural Sim与Real之间的距离。
+共享参数向量场的单步积分首先取得了本章的主要正向结果。相较未转换的自然任务仿真触觉，单步输出与真实触觉之间的切片Wasserstein距离由0.41降至0.21，相对下降49.77\%；按真实采集Session和仿真来源组重采样得到的95\%区间为$[40.85\%,56.67\%]$。切片Wasserstein距离（Sliced Wasserstein Distance，SWD）通过多个一维投影比较两组样本的边际分布。该结果说明，源条件共享向量场能够在固定投影分布评价下显著缩小Natural Sim与Real之间的距离。
 
 \begin{figure}[htbp]
  \centering
@@ -29,7 +29,7 @@
  \label{fig:ch06_multi_round_distribution}
 \end{figure}
 
-固定分布指标呈现出不同变化。初始单步输出的SWD和最大均值差异（Maximum Mean Discrepancy，MMD）为0.206609和0.343678。第一轮终点两项指标升至0.530662和0.833567，第二轮回落至0.286444和0.517922，第三轮再次升至0.411330和0.676806。以未转换输入为参照，第三轮SWD已接近其0.411343，MMD则超过其0.392554。可见三轮对抗更新后的固定分布距离均高于初始单步输出。
+固定分布指标呈现出不同变化。初始单步输出的SWD和最大均值差异（Maximum Mean Discrepancy，MMD）为0.21和0.34。第一轮终点两项指标升至0.53和0.83，第二轮回落至0.29和0.52，第三轮再次升至0.41和0.68。以未转换输入为参照，第三轮SWD已接近其0.41，MMD则超过其0.392554。可见三轮对抗更新后的固定分布距离均高于初始单步输出。
 
 生成输出的跨窗口离散程度也随对抗更新明显下降。按2848个时序坐标计算的窗口间标准差均值由初始输出的约0.0548降至第一轮终点的0.0002，说明生成响应在部分特征维度上出现集中。结合固定距离与跨窗标准差可见，接受率上升时，输出变化范围同时收缩。当前对抗目标主要改变样本与判别边界的关系，覆盖情况则由后文邻域指标进一步检查。
 

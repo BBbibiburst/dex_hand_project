@@ -1,0 +1,75 @@
+number,level,file,old,new,english,changed
+1,chapter,body/ch01_introduction.tex,绪论,绪论,Introduction,False
+1.1,section,body/ch01_introduction.tex,研究背景,欠驱动灵巧手多指操作的研究背景,Research Background of Multi-Finger Manipulation with Underactuated Dexterous Hands,True
+1.2,section,body/ch01_introduction.tex,相关研究现状,国内外相关研究进展,Review of Related Research,True
+1.2.1,subsection,body/ch01_introduction.tex,机器人仿真及触觉建模,机器人仿真平台及触觉建模研究,Robotic Simulation Platforms and Tactile Modeling,True
+1.2.2,subsection,body/ch01_introduction.tex,灵巧手抓取生成,欠驱动灵巧手抓取生成方法研究,Grasp Generation for Underactuated Dexterous Hands,True
+1.2.3,subsection,body/ch01_introduction.tex,灵巧手示教数据,灵巧手专家示教数据生成研究,Expert Demonstration Generation for Dexterous Hands,True
+1.2.4,subsection,body/ch01_introduction.tex,触觉跨域重建,非配对条件下的触觉跨域重建研究,Cross-Domain Tactile Reconstruction from Unpaired Data,True
+1.3,section,body/ch01_introduction.tex,研究问题,研究问题及关键技术难点,Research Questions and Key Technical Challenges,True
+1.4,section,body/ch01_introduction.tex,主要研究内容,主要研究内容及技术路线,Research Scope and Technical Approach,True
+1.5,section,body/ch01_introduction.tex,论文组织结构,论文组织结构,Organization of the Thesis,False
+2,chapter,body/ch02_simulation_platform.tex,欠驱动灵巧手仿真平台,欠驱动灵巧手仿真环境构建及曲面触觉阵列建模,Simulation Environment Construction and Curved Tactile Array Modeling for an Underactuated Dexterous Hand,True
+2.1,section,body/ch02_simulation_platform.tex,仿真平台总体设计,仿真平台总体架构设计,Architecture of the Robotic Simulation Platform,True
+2.2,section,body/ch02_simulation_platform.tex,机器人模型构建,机械臂及欠驱动灵巧手模型构建,Modeling the Manipulator and Underactuated Dexterous Hand,True
+2.3,section,body/ch02_simulation_platform.tex,灵巧手接触控制,欠驱动灵巧手接触控制方法,Contact Control for the Underactuated Dexterous Hand,True
+2.4,section,body/ch02_simulation_platform.tex,曲面触觉阵列建模,面向复杂手部曲面的触觉阵列建模,Tactile Array Modeling on Complex Hand Surfaces,True
+2.5,section,body/ch02_sections/section_surface_array_comparison.tex,复杂曲面触觉阵列生成对照实验,复杂曲面触觉阵列生成方法对照实验,Comparative Evaluation of Tactile Array Generation on Complex Surfaces,True
+2.5.1,subsection,body/ch02_sections/section_surface_array_comparison.tex,实验目的与设置,对照实验目的及参数设置,Experimental Objectives and Parameter Settings,True
+2.5.2,subsection,body/ch02_sections/section_surface_array_comparison.tex,评价指标,曲面触觉阵列生成评价指标,Evaluation Metrics for Curved Tactile Array Generation,True
+2.5.3,subsection,body/ch02_sections/section_surface_array_comparison.tex,实验结果,不同阵列生成方法的实验结果,Results of the Array Generation Methods,True
+2.5.3.1,subsubsection,body/ch02_sections/section_surface_array_comparison.tex,整体阵列生成结果,整体阵列生成结果,Overall Array Generation Results,False
+2.5.3.2,subsubsection,body/ch02_sections/section_surface_array_comparison.tex,代表性曲面上的阵列分布,代表性曲面上的阵列分布,Array Distributions on Representative Surfaces,False
+2.5.3.3,subsubsection,body/ch02_sections/section_surface_array_comparison.tex,MuJoCo Touch Grid对比,MuJoCo Touch Grid对比,Comparison with MuJoCo Touch Grid,False
+2.5.3.4,subsubsection,body/ch02_sections/section_surface_array_comparison.tex,生成效率分析,生成效率分析,Analysis of Generation Efficiency,False
+2.5.4,subsection,body/ch02_sections/section_surface_array_comparison.tex,结果分析,曲面阵列生成效果及触觉响应模式分析,Analysis of Curved Array Generation and Tactile Response Patterns,True
+2.5.5,subsection,body/ch02_sections/section_surface_array_comparison.tex,实验小结,对照实验结果小结,Summary of the Comparative Results,True
+2.6,section,body/ch02_simulation_platform.tex,触觉观测处理,触觉信号读出及观测处理方法,Tactile Signal Readout and Observation Processing,True
+2.7,section,body/ch02_simulation_platform.tex,多任务接口与触觉观测检查,多任务执行接口及触觉观测检查,Multi-Task Execution Interfaces and Tactile Observation Checks,True
+2.8,section,body/ch02_simulation_platform.tex,本章小结,本章小结,Chapter Summary,False
+3,chapter,body/ch03_demonstration_generation.tex,仿真示教数据生成与质量控制,面向多任务操作的仿真专家示教生成及数据质量控制,Simulated Expert Demonstration Generation and Data Quality Control for Multi-Task Manipulation,True
+3.1,section,body/ch03_demonstration_generation.tex,抓取候选生成与可达性筛选,抓取候选生成及机器人可达性筛选,Grasp Candidate Generation with Robot Reachability Screening,True
+3.1.1,subsection,body/ch03_sections/grasp_generation.tex,抓取任务定义与总体流程,抓取任务定义及总体执行流程,Grasp Task Definition and Overall Execution Pipeline,True
+3.1.2,subsection,body/ch03_sections/grasp_generation.tex,多来源抓取候选生成,多来源抓取候选生成方法,Multi-Source Grasp Candidate Generation,True
+3.1.3,subsection,body/ch03_sections/grasp_generation.tex,基于可达性约束的抓取筛选,机器人可达性约束下的抓取筛选,Grasp Screening under Robot Reachability Constraints,True
+3.1.4,subsection,body/ch03_sections/grasp_generation.tex,连续逆运动学与轨迹验证,连续逆运动学求解及轨迹验证,Continuous Inverse Kinematics and Trajectory Verification,True
+3.2,section,body/ch03_sections/grasp_generation.tex,多任务专家示教与执行评价,多任务专家示教生成及执行评价,Multi-Task Expert Demonstration Generation and Execution Evaluation,True
+3.2.1,subsection,body/ch03_sections/grasp_generation.tex,多任务专家示教生成,多任务专家示教轨迹生成方法,Generating Expert Demonstration Trajectories for Multiple Tasks,True
+3.2.2,subsection,body/ch03_sections/grasp_generation.tex,抓取及示教质量实验,抓取质量及专家示教效果评价,Evaluation of Grasp Quality and Expert Demonstrations,True
+3.2.3,subsection,body/ch03_sections/generator_comparison.tex,初始生成器替换与分级执行对照,初始生成器替换后的分级执行对照实验,Comparative Experiments on Staged Execution with Alternative Initial Generators,True
+3.2.3.1,subsubsection,body/ch03_sections/generator_comparison.tex,分级抓取生成与执行框架,分级抓取生成与执行框架,Framework for Staged Grasp Generation and Execution,False
+3.2.3.2,subsubsection,body/ch03_sections/generator_comparison.tex,不同初始生成方法的目标手适配实验,不同初始生成方法的目标手适配实验,Target-Hand Adaptation of Alternative Initial Generators,False
+3.2.3.3,subsubsection,body/ch03_sections/generator_comparison.tex,分级处理对任务覆盖的影响,分级处理对任务覆盖的影响,Effects of Staged Processing on Task Coverage,False
+3.2.3.4,subsubsection,body/ch03_sections/generator_comparison.tex,最终严格验证与典型案例,最终严格验证与典型案例,Final Strict Verification and Representative Cases,False
+3.2.3.5,subsubsection,body/ch03_sections/generator_comparison.tex,生成器可替换性与主要实现路线的选择,生成器可替换性与主要实现路线的选择,Generator Interchangeability and Selection of the Main Implementation,False
+3.3,section,body/ch03_demonstration_generation.tex,示教数据组织与质量控制,多模态示教数据组织及质量控制,Multimodal Demonstration Data Organization and Quality Control,True
+3.3.1,subsection,body/ch03_sections/data_quality.tex,多模态数据表示与组织方式,多模态示教数据的表示与组织方式,Representation and Organization of Multimodal Demonstration Data,True
+3.3.2,subsection,body/ch03_sections/data_quality.tex,示教数据采集与关联机制,示教数据采集记录及关联机制,Recording and Associating Demonstration Data,True
+3.3.3,subsection,body/ch03_sections/data_quality.tex,数据格式转换与统一存储,示教数据格式转换及统一存储,Demonstration Data Conversion and Unified Storage,True
+3.3.4,subsection,body/ch03_sections/data_quality.tex,轨迹质量审计与数据清洗,示教轨迹质量审计及异常数据清理,Quality Auditing and Anomaly Removal for Demonstration Trajectories,True
+3.3.5,subsection,body/ch03_sections/data_quality.tex,数据集统计与质量验证,多任务示教数据集统计及质量验证,Statistics and Quality Validation of the Multi-Task Demonstration Dataset,True
+3.4,section,body/ch03_demonstration_generation.tex,本章小结,本章小结,Chapter Summary,False
+4,chapter,body/ch04_tactile_reconstruction.tex,触觉跨域重建,真实—仿真触觉跨域重建中的潜变量映射及对抗优化,Latent Mapping and Adversarial Optimization for Cross-Domain Reconstruction of Real and Simulated Touch,True
+4.1,section,body/ch04_tactile_reconstruction.tex,触觉域差异分析,真实—仿真触觉响应差异分析,Analysis of Response Differences between Real and Simulated Touch,True
+4.1.1,subsection,body/ch05_sections/section_5_1.tex,真实与仿真触觉差异分析,真实触觉与仿真触觉的响应差异,Response Differences between Real and Simulated Touch,True
+4.1.2,subsection,body/ch05_sections/section_5_2.tex,非配对条件下的跨域触觉重建问题定义,非配对条件下的触觉跨域重建问题定义,Problem Formulation for Cross-Domain Tactile Reconstruction from Unpaired Data,True
+4.2,section,body/ch04_tactile_reconstruction.tex,统计伪配对驱动的潜变量映射,统计伪配对驱动的潜变量映射方法,Latent Mapping Driven by Statistical Pseudo-Paired Data,True
+4.2.1,subsection,body/ch05_sections/section_5_3.tex,GMM统计先验引导的仿真触觉伪配对构建,GMM统计先验引导的仿真触觉伪配对构建,Constructing Simulated Tactile Pseudo-Pairs Using GMM Statistical Priors,False
+4.2.2,subsection,body/ch05_sections/section_5_4.tex,基于双域变分自编码器的触觉表示学习,双域变分自编码器的触觉表示学习,Tactile Representation Learning with Domain-Specific Variational Autoencoders,True
+4.2.3,subsection,body/ch05_sections/section_5_5.tex,基于伪配对监督的跨域潜变量映射,伪配对监督下的跨域潜变量映射,Cross-Domain Latent Mapping with Pseudo-Paired Supervision,True
+4.3,section,body/ch04_tactile_reconstruction.tex,初始重建结果分析,初始潜变量映射结果及重建误差分析,Initial Latent Mapping Results and Reconstruction Error Analysis,True
+4.4,section,body/ch04_tactile_reconstruction.tex,共享参数向量场优化,共享参数向量场驱动的潜变量优化,Latent Optimization Driven by a Shared-Parameter Vector Field,True
+4.4.1,subsection,body/ch06_sections/section_6_1_shared_vector_field.tex,共享参数向量场迁移方法,共享参数向量场的构建及积分更新,Construction and Integration of the Shared-Parameter Vector Field,True
+4.4.2,subsection,body/ch06_sections/section_6_2_discriminator_gradient.tex,判别器设计与梯度优化机制,判别器结构设计及梯度优化机制,Discriminator Architecture and Gradient-Based Optimization,True
+4.5,section,body/ch04_tactile_reconstruction.tex,对抗训练效果评价,对抗优化过程及触觉重建效果评价,Evaluation of Adversarial Optimization and Tactile Reconstruction,True
+4.5.1,subsection,body/ch06_sections/section_6_3_multi_round_adversarial.tex,多轮对抗优化实验,多轮对抗优化实验及结果分析,Experiments and Analysis of Multi-Round Adversarial Optimization,True
+4.5.2,subsection,body/ch06_sections/section_6_4_multiview_residual_refiner.tex,多视角判别与残差重建探索,多视角判别驱动的残差重建探索,Residual Reconstruction Guided by Multi-View Discrimination,True
+4.5.3,subsection,body/ch06_sections/section_6_5_distribution_quality_and_input_preservation.tex,触觉分布质量与输入保持评价,触觉分布质量及输入结构保持评价,Evaluation of Tactile Distribution Quality and Input Structure Preservation,True
+4.5.4,subsection,body/ch06_sections/section_6_6_discriminator_reliability_session_generalization.tex,多视角判别器的真实域校准与跨会话稳定性,真实域校准效果及跨会话稳定性分析,Real-Domain Calibration and Cross-Session Stability Analysis,True
+4.6,section,body/ch04_sections/seven_method_comparison.tex,不同跨域重建方法的统一对照,不同触觉跨域重建方法的统一对照实验,A Unified Comparison of Cross-Domain Tactile Reconstruction Methods,True
+4.6.1,subsection,body/ch04_sections/seven_method_comparison.tex,对照目的、方法设置与评价条件,对照方法设置及统一评价条件,Compared Methods and Common Evaluation Conditions,True
+4.6.2,subsection,body/ch04_sections/seven_method_comparison.tex,分布距离、冻结分类与局部覆盖,分布距离、冻结分类器判别及局部覆盖评价,"Evaluation of Distribution Distances, Frozen-Classifier Discrimination, and Local Coverage",True
+4.6.3,subsection,body/ch04_sections/seven_method_comparison.tex,输入依赖与UNIT共享潜空间结果,输入依赖评价及UNIT共享潜空间结果,Input Dependence Evaluation and Results of the UNIT Shared Latent Space,True
+4.6.4,subsection,body/ch04_sections/seven_method_comparison.tex,方法比较与综合讨论,不同方法的综合比较及适用范围分析,Comparative Assessment and Applicability of the Methods,True
+4.7,section,body/ch04_tactile_reconstruction.tex,本章小结,本章小结,Chapter Summary,False
+结论,chapter*,body/ch07_conclusion.tex,结论,结论,Conclusions,False

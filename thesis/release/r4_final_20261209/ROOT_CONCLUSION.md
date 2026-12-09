@@ -1,0 +1,1 @@
+检查Train及Validation共60个Root；均回查实际执行NPZ、Manifest与参考轨迹。数据为独立生成任务执行，引用源抓取不等于第三章数据集逐Episode派生；图1-1及图3-23保留虚线。未访问Holdout。
